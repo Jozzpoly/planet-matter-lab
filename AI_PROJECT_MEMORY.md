@@ -20,6 +20,8 @@ PRs #1–#10 establish method, analytic controls, Cartesian truth, reconstructio
 
 PR #11 freezes naive 2:1 extraction as a negative baseline. PR #12 rejects planar cover and refinement retreat. PR #13 introduces the first finite transition volume and smooth hands-on playground. PR #14 moves the LOD boundary through exact plane and wedge features, separates transition validity from sharp-feature fidelity, and adds the first browser-verified interaction-delivery contract.
 
+PR #15 is Foundation Grounding v0. It pauses representation expansion and establishes explicit ownership of draft configuration, validation, committed run, scientific evidence, and view state.
+
 ## Established evidence
 
 ### Geometry and topology
@@ -73,7 +75,7 @@ The transition plane is moved by complete coarse-cell increments and intersected
 
 The one topology failure has 3 boundary edges and 2 components. The same exact failure appears in the full-fine control, while both transition exits remain exact. It is classified as a shared scalar-only extraction failure at a sharp intersection, not a transition-exit failure.
 
-This is the central current conclusion: the adaptive transition volume survived better than the scalar-only visible-surface model.
+The adaptive transition volume survived better than the scalar-only visible-surface model.
 
 ## Interaction and delivery review
 
@@ -81,28 +83,15 @@ The first PR #14 delivery incorrectly claimed auto-recompute and `R` reset as wo
 
 The full root-cause and falsification history are frozen in `docs/23_INTERACTION_DELIVERY_REVIEW.md`.
 
-Corrected contract:
+Corrected PR #14 contract:
 
-- `transition-slab.html` is the familiar canonical route and redirects to `transition-stress.html`;
-- `transition-slab-control.html` explicitly preserves the archived PR #13 manual-Run control;
-- the current page visibly identifies itself as `CURRENT`;
-- verified UI revision: `pr14-ui-review-2`;
+- `transition-slab.html` redirects to `transition-stress.html`;
+- `transition-slab-control.html` preserves the archived PR #13 control;
+- the current page identifies itself as `CURRENT`;
 - no `Run` button exists on the current page;
 - parameter changes recompute automatically;
 - `R` resets scene, mode, parameters, LOD position, and camera even while an input owns focus;
-- evidence-layer visibility is preserved;
-- favicon, versioned assets, page identity, reset scope, completed-run count, last action, result signature, and runtime errors are observable;
-- CI has separate parallel `core-evidence` and `rendered-interaction` jobs.
-
-Browser evidence for `pr14-ui-review-2`:
-
-- familiar route resolved to the current page;
-- initial run completed with run count 1;
-- LOD offset changed from 0 to 2 without a Run button and completed run 2 with a changed signature;
-- `R` from a focused numeric input restored split 0, phase X 0, scene `plane-cut`, mode `transition-slab`, and completed run 3;
-- browser runtime errors: 0;
-- browser warnings/errors: 0;
-- rendered screenshot: 1600×900 and manually inspected for overlay collisions.
+- CI has separate numerical and rendered-interaction jobs.
 
 Status vocabulary is mandatory:
 
@@ -111,7 +100,144 @@ Status vocabulary is mandatory:
 - `browser-verified` — rendered browser completed the interaction flow;
 - `user-verified` — the user confirmed it in their own environment.
 
-Current PR #14 interaction status is `browser-verified`, not yet `user-verified`. Never present implemented/core-verified work as browser-verified or user-verified.
+Never present implemented/core-verified work as browser-verified or user-verified.
+
+## Foundation Grounding v0
+
+### Trigger
+
+The user tested PR #14 and confirmed that more controls updated, but screenshots showed a deeper problem:
+
+- invalid phase, radius, and cut drafts coexisted with an older visible mesh;
+- an error described the current draft while metrics described a previous run;
+- one verdict mixed execution, topology, transition exits, and feature fidelity;
+- mode-irrelevant controls remained active;
+- native HTML validation disagreed with scientific validation.
+
+### Central state contract
+
+Foundation Grounding separates:
+
+1. draft configuration;
+2. validation errors and research warnings;
+3. queued/computing work;
+4. immutable committed run;
+5. scientific result/evidence;
+6. view state.
+
+Session state machine:
+
+```text
+boot
+  -> editing-valid | editing-invalid
+  -> queued
+  -> computing
+  -> committed
+  -> error
+```
+
+A committed run owns:
+
+- run sequence;
+- deterministic configuration hash;
+- canonical applied configuration;
+- subject role;
+- warnings;
+- duration;
+- scientific result.
+
+An invalid draft cannot replace it. The viewport may retain the last valid result only with the explicit frozen label.
+
+### Canonical parameter schema
+
+One module owns defaults, domains, units, native steps, applicability, dynamic LOD bounds, mode roles, hard errors, research warnings, applied-config projection, and stable hash.
+
+Applied identity excludes irrelevant values. Examples:
+
+- full-fine does not include LOD split;
+- smooth sphere does not include plane/wedge parameters.
+
+Dynamic split bounds:
+
+- resolution 24 → `[-5, 4]`;
+- resolution 32 → `[-7, 6]`;
+- resolution 40 → `[-9, 8]`;
+- resolution 48 → `[-11, 10]`.
+
+### Independent status dimensions
+
+The UI reports separately:
+
+- subject role: reference control / negative control / candidate;
+- topology;
+- transition-interface exits;
+- feature fidelity;
+- session integrity.
+
+No single verdict may collapse these meanings.
+
+### View isolation
+
+Layer visibility, orbit, zoom, and camera reset use a monotonic view revision and do not increment scientific run count or change applied hash.
+
+Export is bound to the committed run, never the current draft.
+
+### Passive test instrumentation
+
+`GroundingEvidenceObserver.js` only observes identity and runtime errors. It cannot reset, click, edit, or implement product behavior.
+
+### Browser matrix
+
+The rendered matrix covers:
+
+- initial committed identity;
+- invalid phase `5` frozen against prior run;
+- phase recovery;
+- invalid radius `55` frozen against prior run;
+- radius recovery;
+- dynamic LOD range at resolution 48;
+- modes `1/2/3` and applicability;
+- layer toggle isolation;
+- native orbit isolation;
+- native wheel zoom isolation;
+- `R` reset from focused numeric field through production code;
+- committed export identity;
+- clean console/runtime;
+- screenshot at 1720×980.
+
+The successful matrix completed with:
+
+- committed runs: 8;
+- final applied hash: `f79cc4dc`;
+- view revisions: 4;
+- browser errors/warnings: 0.
+
+### Falsification findings
+
+The grounding gate found and caused correction of:
+
+- pointer-only drag assumptions;
+- two independent view counters that could publish the same revision;
+- transient navigation-context brittleness in the runner;
+- valid phase `0` marked native-invalid because `min=-0.49, step=0.05` excluded zero;
+- pitch default `13°` marked native-invalid because the old `2.5°` step lattice excluded it.
+
+The final schema uses phase step `0.01` and pitch step `1°`. Unit tests require numeric defaults to lie on their native `min + n·step` lattice.
+
+### Grounding verification
+
+On the code head before outcome-only documentation updates:
+
+- syntax-checked modules: 134;
+- tests: 138/138;
+- all historical evidence regenerated byte-identically;
+- old Transition Stress browser smoke passed;
+- new Foundation Grounding browser matrix passed;
+- final screenshot was manually reviewed.
+
+Outcome details are in `docs/25_FOUNDATION_GROUNDING_OUTCOME.md`.
+
+Current grounding status remains `browser-verified`, not `user-verified`.
 
 ## Candidate ranking
 
@@ -119,7 +245,8 @@ Current PR #14 interaction status is `browser-verified`, not yet `user-verified`
 - procedural base plus sparse versioned operations: leading static-world direction;
 - hidden Cartesian narrow-band field: serious bounded natural-surface candidate;
 - finite tetrahedral 2:1 transition slab: leading smooth adaptive-transition candidate;
-- persistent sharp-feature certificate / Hermite constraint: next fundamental representation candidate;
+- Foundation Grounding state contract: required research infrastructure;
+- persistent sharp-feature certificate / Hermite constraint: next fundamental representation candidate, blocked until grounding is user-verified;
 - exact global SDF storage for local editing: demoted;
 - visible cube geometry: rejected;
 - smooth rebuildable reconstruction: retained;
@@ -134,14 +261,16 @@ Current PR #14 interaction status is `browser-verified`, not yet `user-verified`
 
 The user explicitly wants to inspect and experiment with results as soon as they are coherent.
 
-- `transition-slab.html` and `transition-stress.html` open the current movable-LOD stress lab.
-- `transition-slab-control.html` is the archived smooth positive control.
+- `foundation-grounding.html` is the current grounding instrument under review;
+- `transition-slab.html` and `transition-stress.html` are the prior movable-LOD stress lab;
+- `transition-slab-control.html` is the archived smooth positive control;
 - `index.html` is the main research instrument.
 
-Future phases must preserve this experimental visibility. Parameters should recompute automatically when feasible. Diagnostic colors must correspond to measured evidence rather than decoration. User-observable behavior requires rendered-browser evidence before delivery claims.
+Future phases must preserve experimental visibility. Diagnostic colors must correspond to measured evidence. User-observable behavior requires rendered-browser evidence before delivery claims.
 
 ## Current limitations
 
+- Foundation Grounding is not yet user-verified on Windows;
 - one planar x-oriented 2:1 transition family only;
 - no octree edge or corner meetings;
 - no persistent sharp-feature or Hermite constraints;
@@ -150,19 +279,20 @@ Future phases must preserve this experimental visibility. Parameters should reco
 - no dynamic refinement transaction or persisted transition snapshot;
 - sharp features are diagnosed but not repaired;
 - heavy formal suites remain synchronous;
-- browser automation currently covers one 1600×900 desktop Chrome viewport;
-- pointer orbit, wheel zoom, mobile layout, and independent pixel-diff camera restoration are not yet automated;
-- the user's Windows browser remains a distinct environment until user verification.
+- browser automation covers one desktop Chrome viewport;
+- mobile layout and independent pixel-diff camera restoration are not verified.
 
 ## Immediate order
 
-1. retain both PR #14 gates and obtain user verification of `pr14-ui-review-2` without overstating it beforehand;
-2. define the smallest persistent feature certificate for one plane and one two-plane crease;
-3. compare a scalar-only control against Hermite/feature-constrained reconstruction in full-fine and transition regions;
-4. require exact feature identity, topology, deterministic ownership, chunk/LOD publication, and explicit destruction/degradation rules;
-5. only after that rotate the transition orientation and test LOD edge/corner meetings;
-6. extend materials, collision, and dynamic refinement only when these representation gates survive.
+1. complete final documentation-head CI for Foundation Grounding v0;
+2. deliver the exact branch/head and obtain user verification of draft/committed/frozen semantics, applicability, view isolation, reset, and export;
+3. do not begin persistent feature implementation until grounding is user-verified;
+4. define the smallest persistent feature certificate for one plane and one two-plane crease;
+5. compare scalar-only control against feature-constrained reconstruction in full-fine and transition regions;
+6. require exact feature identity, topology, deterministic ownership, chunk/LOD publication, and explicit destruction/degradation rules;
+7. only then rotate transition orientation and test LOD edge/corner meetings;
+8. extend materials, collision, and dynamic refinement only when representation gates survive.
 
 ## Agent mode
 
-Lead autonomously and prioritize representation knowledge plus user-observable experiments over infrastructure growth. Raw fields, cells, transition volumes, feature constraints, topology, ownership, local tangent error, interaction evidence, and failure cases remain visible.
+Lead autonomously and prioritize representation knowledge plus user-observable experiments over infrastructure growth. Raw fields, cells, transition volumes, feature constraints, topology, ownership, local tangent error, session identity, interaction evidence, and failure cases remain visible.
