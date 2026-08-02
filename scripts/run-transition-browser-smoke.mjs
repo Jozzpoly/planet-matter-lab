@@ -9,6 +9,7 @@ const artifactDirectory = path.join(repositoryRoot, 'artifacts');
 const serverPort = 4173;
 const debuggerPort = 9333;
 const baseUrl = `http://127.0.0.1:${serverPort}`;
+const checkpoint = (name, detail = '') => console.log(`BROWSER_SMOKE stage=${name}${detail ? ` ${detail}` : ''}`);
 
 const assert = (condition, message) => {
   if (!condition) throw new Error(message);
@@ -39,6 +40,16 @@ const waitForHttp = async (url, label, timeoutMs = 15000) => {
     await sleep(100);
   }
   throw new Error(`${label} did not become ready: ${lastError instanceof Error ? lastError.message : String(lastError)}`);
+};
+
+const isTransientNavigationError = (error) => {
+  const message = error instanceof Error ? error.message : String(error);
+  return [
+    'Inspected target navigated or closed',
+    'Execution context was destroyed',
+    'Cannot find context with specified id',
+    'Inspected target navigated',
+  ].some((fragment) => message.includes(fragment));
 };
 
 class CdpSession {
@@ -89,12 +100,22 @@ class CdpSession {
   async waitFor(expression, label, timeoutMs = 20000) {
     const deadline = Date.now() + timeoutMs;
     let lastValue;
+    let lastTransientError = null;
     while (Date.now() < deadline) {
-      lastValue = await this.evaluate(expression);
-      if (lastValue) return lastValue;
+      try {
+        lastValue = await this.evaluate(expression);
+        lastTransientError = null;
+        if (lastValue) return lastValue;
+      } catch (error) {
+        if (!isTransientNavigationError(error)) throw error;
+        lastTransientError = error;
+      }
       await sleep(100);
     }
-    throw new Error(`Timed out waiting for ${label}; last value: ${JSON.stringify(lastValue)}`);
+    const diagnostic = lastTransientError instanceof Error
+      ? `last transient error: ${lastTransientError.message}`
+      : `last value: ${JSON.stringify(lastValue)}`;
+    throw new Error(`Timed out waiting for ${label}; ${diagnostic}`);
   }
 
   close() {
@@ -113,6 +134,7 @@ assert(chromeExecutable, 'No Chromium/Chrome executable was found for rendered i
 
 await access(path.join(repositoryRoot, 'dist', 'transition-stress.html'));
 await access(path.join(repositoryRoot, 'dist', 'transition-slab.html'));
+await access(path.join(repositoryRoot, 'dist', 'favicon.svg'));
 await mkdir(artifactDirectory, { recursive: true });
 
 const profileDirectory = await mkdtemp(path.join(os.tmpdir(), 'pml-browser-'));
@@ -145,6 +167,7 @@ const cleanup = async () => {
 };
 
 try {
+  checkpoint('boot');
   await waitForHttp(`${baseUrl}/transition-slab.html`, 'static laboratory');
   await waitForHttp(`http://127.0.0.1:${debuggerPort}/json/version`, 'Chromium debugger');
 
@@ -164,6 +187,7 @@ try {
     mobile: false,
   });
 
+  checkpoint('legacy-route');
   await session.send('Page.navigate', { url: `${baseUrl}/transition-slab.html?browser-smoke=1` });
   await session.waitFor(
     `location.pathname.endsWith('/transition-stress.html') && document.documentElement.dataset.pmlPage === 'transition-stress' && Number(document.documentElement.dataset.runCount || 0) >= 1 && document.querySelector('#run-state')?.textContent.includes('COMPLETE')`,
@@ -176,6 +200,7 @@ try {
     title: document.title,
     page: document.documentElement.dataset.pmlPage,
     contract: document.documentElement.dataset.interactionContract,
+    resetScope: document.documentElement.dataset.resetScope,
     build: document.documentElement.dataset.pmlBuild,
     brand: document.querySelector('.brand')?.textContent,
     runButtonPresent: Boolean(document.querySelector('#run')),
@@ -188,11 +213,13 @@ try {
   assert(identity.title.includes('Current Transition Stress Lab'), `Unexpected page title: ${identity.title}`);
   assert(identity.page === 'transition-stress', `Unexpected page identity: ${identity.page}`);
   assert(identity.contract === 'browser-verified-v1', `Interaction contract did not load: ${identity.contract}`);
+  assert(identity.resetScope === 'experiment-and-camera', `Unexpected reset scope: ${identity.resetScope}`);
   assert(identity.build === 'pr14-ui-review-1', `Unexpected UI build marker: ${identity.build}`);
   assert(identity.brand?.includes('CURRENT'), 'Current-page identity is not visible in the brand.');
   assert(identity.runButtonPresent === false, 'The current auto-run lab unexpectedly exposes a Run button.');
-  assert(identity.resetLabel?.includes('R'), 'Reset control does not expose the R shortcut.');
+  assert(identity.resetLabel?.includes('Reset experiment') && identity.resetLabel.includes('R'), `Unexpected reset label: ${identity.resetLabel}`);
   assert(identity.runtimeError === '', `Runtime error reported during boot: ${identity.runtimeError}`);
+  checkpoint('identity-pass', `runCount=${identity.runCount}`);
 
   const initialRunCount = identity.runCount;
   const initialSignature = await session.evaluate('document.documentElement.dataset.lastRunSignature || ""');
@@ -221,6 +248,7 @@ try {
   assert(afterAutoRun.splitValue === '2' && afterAutoRun.splitLabel === '2', 'LOD control did not retain the changed value.');
   assert(afterAutoRun.signature !== initialSignature, 'Automatic recomputation did not publish a changed result signature.');
   assert(afterAutoRun.runtimeError === '', `Runtime error after automatic run: ${afterAutoRun.runtimeError}`);
+  checkpoint('auto-run-pass', `runCount=${afterAutoRun.runCount}`);
 
   await session.evaluate(`(() => {
     const phase = document.querySelector('#phase-x');
@@ -251,6 +279,7 @@ try {
   })`);
   assert(afterReset.lastAction === 'reset-keyboard', `Keyboard reset source was not preserved: ${afterReset.lastAction}`);
   assert(afterReset.runtimeError === '', `Runtime error after reset: ${afterReset.runtimeError}`);
+  checkpoint('keyboard-reset-pass', `runCount=${afterReset.runCount}`);
 
   const relevantBrowserErrors = session.events.filter((event) => {
     if (event.method === 'Runtime.exceptionThrown') return true;
@@ -259,6 +288,7 @@ try {
     return false;
   });
   assert(relevantBrowserErrors.length === 0, `Browser emitted errors/warnings: ${JSON.stringify(relevantBrowserErrors)}`);
+  checkpoint('console-pass');
 
   const screenshot = await session.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
   const screenshotPath = path.join(artifactDirectory, 'transition-stress-browser-smoke.png');
@@ -275,6 +305,7 @@ try {
     screenshot: path.relative(repositoryRoot, screenshotPath),
   };
   await writeFile(path.join(artifactDirectory, 'transition-stress-browser-smoke.json'), `${JSON.stringify(report, null, 2)}\n`);
+  checkpoint('complete', `screenshot=${report.screenshot}`);
   console.log(JSON.stringify(report));
 } finally {
   await cleanup();
