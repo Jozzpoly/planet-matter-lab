@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-pml-build="foundation-grounding-v0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <title>Planet Matter Lab · Foundation Grounding Lab</title>
+  <link rel="stylesheet" href="./src/styles/foundation-grounding.css?v=foundation-grounding-v0">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><b>PML</b><span><strong>Foundation Grounding Lab</strong><small>DRAFT → VALIDATION → COMMITTED RUN · explicit evidence ownership</small></span></div>
+    <nav class="mode-tabs" aria-label="Subject role and comparison mode">
+      <button data-mode="full-fine"><kbd>1</kbd> Reference</button>
+      <button data-mode="naive-split"><kbd>2</kbd> Negative control</button>
+      <button data-mode="transition-slab" class="active"><kbd>3</kbd> Candidate</button>
+    </nav>
+    <div class="actions"><span id="session-state" data-status="boot" aria-live="polite">BOOT</span><button id="reset" title="Reset experiment parameters and camera">Reset experiment <kbd>R</kbd></button><button id="export">Export committed run</button></div>
+  </header>
+  <main>
+    <aside class="controls">
+      <section class="identity">
+        <h2>Applied-state identity</h2>
+        <div class="identity-grid">
+          <span>committed run</span><strong id="run-sequence">0</strong>
+          <span>draft hash</span><strong id="draft-hash">—</strong>
+          <span>applied hash</span><strong id="applied-hash">—</strong>
+        </div>
+      </section>
+      <section>
+        <h2>World and subject</h2>
+        <label>Implicit scene<select id="scene" data-science-control><option value="plane-cut">Sphere + exact plane cut</option><option value="rotated-wedge">Sphere + rotated wedge</option><option value="sphere">Smooth sphere control</option><option value="shell">Thin spherical shell</option></select></label>
+        <label>Subject role<select id="mode" data-science-control><option value="full-fine">Reference control · full fine</option><option value="naive-split">Negative control · naive split</option><option value="transition-slab">Candidate · transition slab</option></select></label>
+        <label>Fine resolution<select id="resolution" data-science-control><option value="24">24 cells/axis</option><option value="32">32 cells/axis</option><option value="40">40 cells/axis</option><option value="48">48 cells/axis</option></select></label>
+        <label>Sphere radius<input id="radius" data-science-control type="number"></label>
+      </section>
+      <section data-applicability="splitOffsetCells">
+        <h2>LOD boundary</h2>
+        <label>Coarse-cell offset <strong id="split-value">0</strong><input id="split-offset" data-science-control type="range"></label>
+        <p class="hint">Dynamic valid range at this resolution: <code id="split-range">—</code>. The boundary moves by complete coarse cells <code>2h</code>.</p>
+      </section>
+      <section>
+        <h2>Grid phase</h2>
+        <div class="vector"><label>X<input id="phase-x" data-science-control type="number"></label><label>Y<input id="phase-y" data-science-control type="number"></label><label>Z<input id="phase-z" data-science-control type="number"></label></div>
+        <p class="hint">Hard domain: <code>[-0.49, 0.49]</code>. Invalid drafts never replace committed evidence.</p>
+      </section>
+      <section data-scene-control="plane-cut,rotated-wedge">
+        <h2>Exact feature</h2>
+        <label>Yaw<input id="feature-yaw" data-science-control type="number"></label>
+        <label>Pitch<input id="feature-pitch" data-science-control type="number"></label>
+        <label>Cut offset<input id="cut-offset" data-science-control type="number"></label>
+      </section>
+      <section data-scene-control="rotated-wedge" hidden>
+        <h2>Wedge</h2>
+        <label>Opening angle<input id="wedge-opening" data-science-control type="number"></label>
+      </section>
+      <section data-scene-control="shell" hidden>
+        <h2>Shell</h2>
+        <label>Thickness<input id="shell-thickness" data-science-control type="number"></label>
+      </section>
+      <section>
+        <h2>View-only evidence layers</h2>
+        <label class="check"><input data-layer="fine" type="checkbox" checked>fine surface</label>
+        <label class="check"><input data-layer="coarse" data-layer-requires="coarseLayer" type="checkbox" checked>coarse surface</label>
+        <label class="check"><input data-layer="transition" data-layer-requires="transitionLayer" type="checkbox" checked>transition surface</label>
+        <label class="check"><input data-layer="cells" data-layer-requires="transitionCellsLayer" type="checkbox">transition tetrahedra</label>
+        <label class="check"><input data-layer="plane" data-layer-requires="interfacePlaneLayer" type="checkbox" checked>LOD interface plane</label>
+        <label class="check"><input data-layer="issues" type="checkbox" checked>measured failure evidence</label>
+        <label class="check"><input data-layer="fill" type="checkbox" checked>mesh fill</label>
+        <label class="check"><input data-layer="wire" type="checkbox" checked>wireframe</label>
+        <p class="hint">View controls never create a scientific run or change the applied hash.</p>
+      </section>
+      <div id="draft-issues" class="draft-issues" hidden></div>
+    </aside>
+
+    <section class="viewer">
+      <div id="viewport"></div>
+      <div id="session-banner" class="session-banner boot"><strong>BOOT</strong><span>Preparing grounded session.</span></div>
+      <div class="legend"><span><i class="fine"></i>fine h</span><span><i class="transition"></i>transition</span><span><i class="coarse"></i>coarse 2h</span><span><i style="background:#ff3c50"></i>measured failure</span></div>
+    </section>
+
+    <aside class="evidence">
+      <div class="dimension-grid">
+        <div id="role-card" class="dimension-card na"><small>Subject role</small><strong>N/A</strong><span>No committed run.</span></div>
+        <div id="topology-card" class="dimension-card na"><small>Topology</small><strong>N/A</strong><span>No committed run.</span></div>
+        <div id="exits-card" class="dimension-card na"><small>Interface exits</small><strong>N/A</strong><span>No committed run.</span></div>
+        <div id="feature-card" class="dimension-card na"><small>Feature fidelity</small><strong>N/A</strong><span>No committed run.</span></div>
+      </div>
+      <section><h2>Committed evidence</h2><div id="metrics" class="metrics"></div></section>
+      <section class="grounding-note"><h2>Grounding rule</h2><p>The viewport, metrics, and export always belong to the displayed committed run and applied hash. A draft may be invalid, queued, or computing without silently changing that evidence.</p></section>
+      <section class="warning"><h2>Research warnings</h2><p>Warnings do not block destructive experiments. They mark configurations outside the currently certified feature-width, phase, or frozen-sweep contract.</p></section>
+    </aside>
+  </main>
+  <footer><span>Draft ≠ applied run · drag orbit · wheel zoom · 1/2/3 subject · [ ] LOD · R reset</span><a href="./transition-stress.html">Open previous stress lab →</a></footer>
+  <script type="module" src="./src/playground/GroundingEvidenceObserver.js?v=foundation-grounding-v0"></script>
+  <script type="module" src="./src/playground/GroundedTransitionLab.js?v=foundation-grounding-v0"></script>
+</body>
+</html>
