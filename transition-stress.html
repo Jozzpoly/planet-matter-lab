@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-pml-build="pr14-ui-review-1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Planet Matter Lab · Transition Stress Lab</title>
-  <link rel="stylesheet" href="./src/styles/transition-stress.css">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>Planet Matter Lab · Current Transition Stress Lab</title>
+  <link rel="stylesheet" href="./src/styles/transition-stress.css?v=pr14-ui-review-1">
 </head>
-<body>
+<body data-pml-page="transition-stress">
   <header class="topbar">
-    <div class="brand"><b>PML</b><span><strong>Transition Stress Lab</strong><small>Move the LOD boundary and expose sharp-feature loss</small></span></div>
+    <div class="brand"><b>PML</b><span><strong>Transition Stress Lab</strong><small>CURRENT · auto-recompute · browser interaction contract v1</small></span></div>
     <nav class="mode-tabs" aria-label="Comparison mode">
       <button data-mode="full-fine"><kbd>1</kbd> Full fine</button>
       <button data-mode="naive-split"><kbd>2</kbd> Naive crack</button>
       <button data-mode="transition-slab" class="active"><kbd>3</kbd> Transition slab</button>
     </nav>
-    <div class="actions"><span id="run-state">AUTO</span><button id="reset">Reset all</button><button id="export">Export</button></div>
+    <div class="actions"><span id="run-state" aria-live="polite">AUTO · BOOTING</span><button id="reset" title="Reset parameters and camera (R)">Reset all <kbd>R</kbd></button><button id="export">Export</button></div>
   </header>
   <main>
     <aside class="controls">
@@ -74,7 +75,8 @@
       <section class="warning"><h2>Scope boundary</h2><p>This lab diagnoses scalar-only sharp-feature loss. It does not yet contain the Hermite or persistent-feature mechanism that should repair it.</p></section>
     </aside>
   </main>
-  <footer><span>Auto recompute · drag to orbit · wheel to zoom · 1/2/3 compare · [ ] move LOD · R resets camera</span><a href="./transition-slab.html">Open smooth transition playground →</a></footer>
-  <script type="module" src="./src/playground/TransitionStressPlayground.js"></script>
+  <footer><span>Auto recompute · drag to orbit · wheel to zoom · 1/2/3 compare · [ ] move LOD · R resets all</span><a href="./transition-slab-control.html">Open archived smooth positive control →</a></footer>
+  <script type="module" src="./src/playground/TransitionStressInteractionContract.js?v=pr14-ui-review-1"></script>
+  <script type="module" src="./src/playground/TransitionStressPlayground.js?v=pr14-ui-review-1"></script>
 </body>
 </html>
