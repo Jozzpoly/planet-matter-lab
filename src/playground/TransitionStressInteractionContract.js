@@ -34,7 +34,9 @@ for (const control of document.querySelectorAll('[data-auto-run], #mode')) {
   control.addEventListener('change', () => { root.dataset.lastAction = `change:${control.id || 'anonymous'}`; }, { capture: true });
 }
 
-resetButton.addEventListener('click', () => { root.dataset.lastAction = 'reset-button'; }, { capture: true });
+resetButton.addEventListener('click', () => {
+  if (root.dataset.lastAction !== 'reset-keyboard') root.dataset.lastAction = 'reset-button';
+}, { capture: true });
 
 window.addEventListener('keydown', (event) => {
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
