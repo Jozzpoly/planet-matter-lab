@@ -1,3 +1,8 @@
 @import url('./transition-slab.css');
 
-.verdict.warning{border-color:#80652f;background:#241d0e}.verdict.warning strong{color:#ffd275}.controls input[type=range]{padding:0;accent-color:#c59aff}.controls label>strong{align-self:flex-end;color:#d8c0ff;font:12px ui-monospace,monospace}.legend span:last-child{color:#ff9aa4}
+.verdict.warning{border-color:#80652f;background:#241d0e}.verdict.warning strong{color:#ffd275}
+.controls input[type=range]{padding:0;accent-color:#c59aff}
+.controls label>strong{align-self:flex-end;color:#d8c0ff;font:12px ui-monospace,monospace}
+.legend{bottom:46px;z-index:3}
+.legend span:last-child{color:#ff9aa4}
+.mode-note{top:42px;left:50%;right:auto;transform:translateX(-50%);width:min(760px,calc(100% - 40px));padding:7px 11px;border:1px solid rgba(70,91,105,.7);border-radius:7px;background:rgba(6,12,17,.88);color:#9fb0ba;line-height:1.45;z-index:3;box-shadow:0 8px 24px rgba(0,0,0,.22)}
