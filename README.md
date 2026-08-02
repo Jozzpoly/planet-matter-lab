@@ -16,7 +16,8 @@ The project is not a spherical Minecraft clone. It investigates a real three-dim
 - PR #8 — target-scoped dependency closure and failure isolation;
 - PR #9 — exact versus narrow-band signed-distance locality;
 - PR #10 — local revisions, late-result rejection, and content-signed snapshots;
-- `lab/coarse-fine-baseline-v0` — first direct adaptive-resolution failure baseline.
+- PR #11 — naive 2:1 coarse-fine failure baseline;
+- PR #12 — planar zipper and refinement-retreat negative controls.
 
 ## Main conclusions
 
@@ -25,12 +26,13 @@ The project is not a spherical Minecraft clone. It investigates a real three-dim
 - ordinary reconstruction erodes sharp features;
 - manifold meshes may still have incorrect semantic topology;
 - thin topology requires explicit feature-size guarantees;
-- independently sampled chunks can exactly reproduce a monolithic uniform field;
+- independently sampled uniform chunks can exactly reproduce a monolithic field;
 - narrow-band storage restores local scalar invalidation for the current extractor;
 - per-chunk revisions preserve unrelated work and reject stale results;
-- content-signed snapshot schema v2 protects interior identity;
-- exact agreement of all shared coarse-lattice samples does not produce a watertight coarse-fine surface;
-- naive 2:1 extraction remains two open components even as global geometric errors decrease.
+- exact shared scalar samples do not produce a valid coarse-fine surface;
+- a planar zipper can remove all boundary edges while failing topology and producing 88–90 degree normal error;
+- moving the LOD boundary by refinement only succeeds after the coarse side stops representing the surface;
+- the next serious adaptive candidate must reconstruct a finite three-dimensional transition volume.
 
 ## Experiment families
 
@@ -42,7 +44,8 @@ The project is not a spherical Minecraft clone. It investigates a real three-dim
 - `CHN-*` — independent chunks and bounded publication;
 - `SDF-LOCALITY-*` — scalar edit footprint and narrow-band preservation;
 - `CHUNK-REVISION-RACE-*` — per-chunk requirements and in-flight result ordering;
-- `NAIVE-COARSE-FINE-*` — frozen adaptive-transition failure baseline.
+- `NAIVE-COARSE-FINE-*` — frozen adaptive-transition failure baseline;
+- `COARSE-FINE-STRATEGY-CONTROLS-*` — rejected planar-cover and retreat responses.
 
 ## Verification
 
@@ -58,6 +61,7 @@ npm run results:partial-publication
 npm run results:sdf-locality
 npm run results:revision-race
 npm run results:coarse-fine
+npm run results:coarse-fine-strategies
 npm run build
 ```
 

@@ -15,6 +15,7 @@ on:
       - lab/sdf-locality-v0
       - lab/chunk-revision-race-v0
       - lab/coarse-fine-baseline-v0
+      - lab/coarse-fine-strategies-v0
   pull_request:
 
 jobs:
@@ -67,6 +68,10 @@ jobs:
       - name: Reproduce coarse-fine evidence
         run: |
           npm run results:coarse-fine
+          git diff --exit-code -- results/
+      - name: Reproduce coarse-fine strategy evidence
+        run: |
+          npm run results:coarse-fine-strategies
           git diff --exit-code -- results/
       - name: Build
         run: npm run build
