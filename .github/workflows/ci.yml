@@ -21,7 +21,7 @@ on:
   pull_request:
 
 jobs:
-  verify:
+  core-evidence:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -84,6 +84,21 @@ jobs:
           npm run results:transition-stress
           git diff --exit-code -- results/
       - name: Build
+        run: npm run build
+
+  rendered-interaction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Syntax check browser path
+        run: npm run check
+      - name: Build browser surface
         run: npm run build
       - name: Rendered transition interaction smoke
         run: npm run browser:transition
