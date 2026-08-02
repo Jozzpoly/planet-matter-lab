@@ -19,7 +19,7 @@ Chunking is a storage, scheduling, dependency, and publication partition over on
 - topology and persistent features survive representation and LOD changes;
 - chunk, worker, frame, sector, and LOD boundaries do not change behavior;
 - equivalent rotated operations remain equivalent except for real anisotropy;
-- local edits remain local;
+- local edits remain local in the chosen stored representation, not merely in visible geometry;
 - completed evidence is immutable and reproducible;
 - integrity and candidate quality are separate verdicts.
 
@@ -32,7 +32,8 @@ Chunking is a storage, scheduling, dependency, and publication partition over on
 - PR #5 `lab/topology-boundaries-v0`;
 - PR #6 `lab/independent-chunks-v0`;
 - PR #7 `lab/chunk-publication-v0`;
-- active: `lab/partial-publication-v0`.
+- PR #8 `lab/partial-publication-v0`;
+- active: `lab/sdf-locality-v0`.
 
 GitHub is the authoritative repository interface. Git Diff Patcher Bridge / GDP is permanently prohibited.
 
@@ -46,31 +47,29 @@ Visible cube faces converge to the Cartesian anisotropic functional `∫(|nx|+|n
 
 Closed manifold validity is insufficient. The current spherical shell remains phase-stable through 1.75 cells and fails every phase at 1.5. Through-tunnels remain stable through 0.5-cell radius; 0.3-cell tunnels survive only half the tested phases.
 
-### Independent chunks
+### Independent chunks and publication
 
-A 32³ domain split into 64 independent 8³ chunks exactly matches monolithic sphere and center-cavity extraction under integer global vertex addressing, half-open cell ownership, inclusive boundary vertices, common operation sets, and one extraction owner per cell. Missing edits and coordinate drift are detected as seams.
+A 32³ domain split into 64 independent 8³ chunks exactly matches monolithic extraction under integer global vertex addressing, half-open cell ownership, inclusive boundary vertices, common operation sets, and one extraction owner per cell. Snapshot publication is revisioned, face-validated, deterministic across arrival orders, and target-scoped. Missing, stale, or corrupted required neighbors are rejected; unrelated failures outside the dependency closure are isolated.
 
-### All-domain publication
+### SDF locality
 
-Snapshot revision, operation-set hash, six face signatures, completeness, and duplicate conflicts are validated before publication. Three arrival orders produce publication hash `06237ba1`. Stale semantic state and one corrupted boundary sample are rejected with zero accepted chunks.
+A spherical cavity whose zero set lies inside one target chunk changes 1003 exact-SDF vertices, eleven chunks, and 313 shared-boundary vertices. Local geometry therefore does not imply local exact-SDF storage updates.
 
-### Target-scoped publication
+Symmetric truncation restores locality:
 
-For target `[8,8,8]`, the current one-hop face closure has seven dependencies and publication hash `61a88751` independent of arrival order.
+- at `sqrt(3)h`, the edit changes 171 vertices in one chunk and no shared-boundary vertices;
+- the resulting mesh is bit-identical to the exact-SDF mesh;
+- all twelve sphere, CSG, rotated-box, and grid-phase verification scenes match exactly;
+- a narrower `1.5h` band changes four of twelve scenes and moves the cavity surface by up to about 0.00476 cell.
 
-- missing neighbor: rejected;
-- stale neighbor: rejected;
-- corrupted neighbor face: rejected;
-- stale far chunk outside closure: isolated, target still accepted;
-- two adjacent targets: twelve unique dependencies, both accepted, hash `967aea67`.
-
-This is a bounded uniform-streaming reference, not final streaming architecture.
+The laboratory retains a conservative `2h` band for the next revision/invalidation phase. This is a bounded surface-storage contract, not a final matter ontology.
 
 ## Candidate ranking
 
 - semantic matter contract: leading;
 - procedural base plus sparse versioned operations: leading static-world direction;
-- hidden Cartesian field: retained baseline/candidate substrate;
+- hidden Cartesian narrow-band field: promoted from generic baseline to a serious bounded surface-storage candidate;
+- exact global SDF storage for locally edited planetary matter: demoted because edit influence is wider than zero-set geometry;
 - visible cube geometry: rejected;
 - smooth rebuildable reconstruction: retained;
 - ordinary Marching Tetrahedra for exact sharp/topology features: insufficient;
@@ -84,9 +83,10 @@ This is a bounded uniform-streaming reference, not final streaming architecture.
 ## Current limitations
 
 - uniform resolution;
-- one-hop face dependencies hard-coded for the current method;
-- no diagonal or semantic feature dependencies;
-- no edit commit racing against generation;
+- narrow-band reinitialization is not implemented;
+- scalar locality is tested for surface reconstruction, not material composition or physics;
+- one-hop face dependencies are hard-coded for the current method;
+- no per-chunk edit-revision race handling yet;
 - no persisted halo records;
 - no coarse-fine transition;
 - scalar signatures do not cover gradients or persistent features;
@@ -96,15 +96,14 @@ This is a bounded uniform-streaming reference, not final streaming architecture.
 
 ## Immediate order
 
-1. independently validate partial publication;
-2. derive dependency closure from algorithm stencils;
-3. test semantic edit commits racing with in-flight snapshots;
-4. persist halo/version records;
-5. implement deterministic worker cancellation and replacement;
-6. build the first coarse-fine transition baseline;
-7. place thin topology and persistent features across it;
-8. compare BCC only after identical evidence exists.
+1. independently validate SDF locality and the conservative `2h` support rule;
+2. implement per-chunk semantic requirements and reject late results using band-expanded affected sets;
+3. keep unrelated in-flight work valid across distant commits;
+4. build the first intentionally naive coarse-fine boundary;
+5. measure cracks, topology changes, and metric error at that boundary;
+6. add a persistent thin/sharp feature crossing the transition;
+7. compare explicit transition strategies before considering BCC.
 
 ## Agent mode
 
-Lead autonomously, challenge conclusions, and use experiments instead of asking for choices that can be resolved empirically. Raw cells, boundaries, topology, ownership, publication state, performance, and failures remain visible.
+Lead autonomously, challenge conclusions, and use experiments instead of asking for choices that can be resolved empirically. Raw cells, field bands, boundaries, topology, ownership, publication state, performance, and failures remain visible.

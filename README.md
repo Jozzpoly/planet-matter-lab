@@ -13,7 +13,8 @@ The project is not a spherical Minecraft clone. It investigates a real three-dim
 - PR #5 — semantic topology and extraction boundaries;
 - PR #6 — independent chunk coordinates and edit replay;
 - PR #7 — deterministic snapshot publication;
-- `lab/partial-publication-v0` — target-scoped dependency closure and failure isolation.
+- PR #8 — target-scoped dependency closure and failure isolation;
+- `lab/sdf-locality-v0` — exact versus truncated signed-distance edit locality.
 
 ## Main conclusions
 
@@ -25,7 +26,9 @@ The project is not a spherical Minecraft clone. It investigates a real three-dim
 - independently sampled chunks can exactly reproduce a monolithic field under one integer global lattice and operation set;
 - local completion does not grant publication authority;
 - target publication requires a complete, current, face-compatible dependency closure;
-- failures outside that closure do not block an unrelated target.
+- failures outside that closure do not block an unrelated target;
+- a local zero-set edit may have a non-local exact-SDF footprint;
+- a bounded narrow band can recover scalar locality while preserving the current reference mesh exactly.
 
 ## Experiment families
 
@@ -34,8 +37,8 @@ The project is not a spherical Minecraft clone. It investigates a real three-dim
 - `CAR-*` — raw volumetric baselines;
 - `SUR-*` — rebuildable surface projections;
 - `TOP-*` — semantic topology;
-- `CHN-001..006` — independent chunks and all-domain publication;
-- `CHN-007..012` — target-scoped partial publication.
+- `CHN-001..012` — independent chunks and bounded publication;
+- `SDF-LOCALITY-*` — scalar edit footprint and narrow-band preservation.
 
 ## Verification
 
@@ -48,6 +51,7 @@ npm run results:topology
 npm run results:chunks
 npm run results:publication
 npm run results:partial-publication
+npm run results:sdf-locality
 npm run build
 ```
 
