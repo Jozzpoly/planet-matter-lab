@@ -44,6 +44,10 @@ export class GroundedStressViewport {
   }
 
   bind() {
+    const insideCanvas = (event) => {
+      const rect = this.canvas.getBoundingClientRect();
+      return event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    };
     const startDrag = (event) => {
       this.drag = { x: event.clientX, y: event.clientY, yaw: this.yaw, pitch: this.pitch };
     };
@@ -71,12 +75,15 @@ export class GroundedStressViewport {
       endDrag();
     });
 
-    this.canvas.addEventListener('mousedown', (event) => {
-      if (this.pointerActive || event.button !== 0) return;
+    window.addEventListener('mousedown', (event) => {
+      if (this.pointerActive || event.button !== 0 || !insideCanvas(event)) return;
       startDrag(event);
-    });
+    }, { capture: true });
     window.addEventListener('mousemove', (event) => {
       if (this.pointerActive) return;
+      if (!this.drag && event.buttons === 1 && insideCanvas(event)) {
+        this.drag = { x: event.clientX - 1, y: event.clientY, yaw: this.yaw, pitch: this.pitch };
+      }
       moveDrag(event);
     });
     window.addEventListener('mouseup', () => {
