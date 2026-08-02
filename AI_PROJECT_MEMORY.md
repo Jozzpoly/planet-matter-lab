@@ -2,27 +2,27 @@
 
 ## Project identity
 
-Planet Matter Lab is a web-first research project for a globally curved, adaptive, editable planetary matter system. It is separate from JES, although its results may influence JES or a later project beyond JES.
+Planet Matter Lab is a web-first research project for globally curved, adaptive, editable planetary matter. It is separate from JES, although its results may influence JES or a later project beyond JES.
 
-The project does not aim to build Minecraft on a sphere and does not assume that a voxel is a visible cube, fixed-size cell, or permanent authoritative representation.
+It is not Minecraft on a sphere. A voxel is not assumed to be a visible cube, fixed-size cell, or permanent authoritative unit of matter.
 
 ## Confirmed vision
 
-- one real, globally curved planet in three-dimensional space;
+- one real planet embedded in global three-dimensional space;
 - no detectable seams, patch teleportation, special surface-grid poles, or stretched flat-map appearance;
-- true volumetric matter supporting caves, tunnels, overhangs, smooth hills, sharp cliffs, exact cuts, and angular forms;
-- organic irregularity is welcome in natural matter;
+- true volumetric matter supporting caves, tunnels, overhangs, smooth terrain, sharp cliffs, exact cuts, and angular forms;
+- organic irregularity is welcome for natural matter;
 - exact buildings, machines, vehicles, wheels, axles, and mechanisms remain independent of terrain-cell irregularity;
 - planetary scale requires sparse, adaptive, procedural representation rather than uniform full-resolution storage;
-- render and collision geometry are rebuildable projections, not world truth;
+- render and collision geometry are rebuildable projections, never world truth;
 - matter may change representation while preserving quantity, composition, ownership, significant topology, persistent features, and relevant provenance;
-- multi-iteration falsification comes before selecting a final representation.
+- falsification precedes candidate promotion.
 
 ## Leading architecture hypothesis
 
-Use a common semantic matter contract above multiple bounded representations. Exactly one representation owns a matter portion authoritatively at a time. Transitions are explicit, versioned, recoverable transactions with invariant checks.
+Use a semantic matter contract above multiple bounded numerical representations. Exactly one representation owns each matter portion authoritatively. Representation transitions are explicit, versioned, recoverable transactions.
 
-Natural static matter, stressed matter, coherent fragments, granular matter, fluids, settled matter, and exact engineered structures may use different numerical representations while preserving common semantic quantities.
+Natural static matter, stressed matter, coherent fragments, granular matter, fluids, settled matter, and exact structures may use different computational representations while preserving common semantic quantities.
 
 ## Core invariants
 
@@ -32,108 +32,102 @@ Natural static matter, stressed matter, coherent fragments, granular matter, flu
 - chunk, sector, worker, local-frame, and LOD boundaries do not change world meaning;
 - rotated equivalent operations remain equivalent except for real gravity or material anisotropy;
 - local edits do not require global reconstruction;
-- completed reports remain immutable and replayable from versioned manifests;
+- reports are immutable and replayable from versioned manifests;
 - experiment integrity and candidate quality are reported separately.
 
-## Repository state
+## Repository chain
 
-- repository: `Jozzpoly/planet-matter-lab`;
-- default branch: `main`;
-- formal foundation: `research/foundation-v0`, draft PR #1;
-- analytic/control scaffold: `lab/scaffold-v0`, draft PR #2;
-- Cartesian volumetric phase: `lab/cartesian-baseline-v0`, draft PR #3;
-- active surface phase: `lab/surface-reconstruction-v0`;
-- GitHub is the authoritative repository interface;
-- Git Diff Patcher Bridge / GDP is permanently prohibited.
+- `research/foundation-v0`, draft PR #1;
+- `lab/scaffold-v0`, draft PR #2;
+- `lab/cartesian-baseline-v0`, draft PR #3;
+- `lab/surface-reconstruction-v0`, draft PR #4;
+- `lab/topology-boundaries-v0`, draft PR #5;
+- active phase: `lab/independent-chunks-v0`.
 
-## Implemented control experiments
+GitHub is the authoritative repository interface. Git Diff Patcher Bridge / GDP is permanently prohibited.
 
-- `GEO-001@1`: analytic sphere signed distance, normals, volume, area, deterministic evidence;
-- `GEO-002@1`: great-circle closure and radial drift;
-- `GEO-003@1`: stable tangent frames and Earth-scale local/global round trips;
-- `MAT-001@1`: versioned authoritative ownership transfer;
-- `MAT-002@1`: write-ahead transaction journal, crash failpoints, state export/reload, idempotent recovery, and explicit abort of prepared-only intent.
+## Evidence summary
 
-## Implemented Cartesian experiments
+### Analytic and ownership controls
 
-### CAR-001@1 — sphere occupancy and grid phase
+- analytic sphere distance, normals, volume, and area;
+- full great-circle closure;
+- stable local tangent frames at planetary scale;
+- single authoritative matter ownership;
+- write-ahead crash recovery and idempotent transaction replay.
 
-A uniform cubic cell-center field samples an analytic sphere, exposes real cells and chunk lines, measures volume, boundary depth, phase sensitivity, Euclidean surface error, and error against the Cartesian anisotropic surface functional.
+### Cartesian baseline
 
-### CAR-002@1 — rotated sharp-cube anisotropy
+Visible exposed cube faces converge to the Cartesian anisotropic functional `∫(|nx|+|ny|+|nz|)dA`, not Euclidean area. For a sphere this is exactly 1.5 times Euclidean area. Permanent visible cubic terrain and exposed-face area are rejected. Cartesian sampling remains a possible hidden reference substrate.
 
-The same exact cube is rotated through a deterministic orientation suite. The report measures orientation-dependent volume, exposed-face area, and convergence toward the analytic Cartesian `L1` surface functional.
+### Surface reconstruction
 
-### Deterministic resolution sweep
+Deterministic marching tetrahedra over a Cartesian vertex SDF reduces sphere area error from about 0.719% at 16 cells per axis to 0.080% at 48. Smooth reconstruction is retained as a rebuildable projection. Sharp rotated cubes still retain about 10.107% off-face-normal area at 48 cells, so ordinary reconstruction is insufficient for exact sharp features.
 
-`npm run results:cartesian` generates nine sphere resolutions and seven rotated-cube resolutions in JSON, canonical JSON, and Markdown.
+### Semantic topology
 
-Key evidence:
+A closed two-manifold mesh may still represent the wrong material topology. In the current reference pair:
 
-- sphere volume error is usually small but non-monotonic with resolution and grid phase;
-- naïve exposed-face sphere area remains about 48.5%–55.2% above Euclidean area;
-- the same measurements approach the predicted Cartesian `L1` surface functional, which equals `1.5 ×` Euclidean area for a sphere;
-- rotated-cube Euclidean surface error remains about 41.8%–48.9%;
-- surface orientation spread remains about 37.5%–50.0%;
-- resolution alone does not remove cubic directional bias.
+- spherical shells remain phase-stable through 1.75 cells of thickness, but fail in every tested phase at 1.5 cells;
+- through-tunnels remain genus-one through 0.5 cells of radius, while 0.3-cell tunnels survive only in half the tested phases;
+- the tested disconnected cavities remain separate through 0.6 cells;
+- partitioning extraction over one shared global grid is triangle-identical, but does not prove independent chunk storage.
 
-## Implemented surface-reconstruction experiments
+### Independent chunks
 
-### SUR-001@1 — smooth sphere reconstruction
+A 32³ uniform domain split into 64 independently allocated 8³ chunks reproduces the monolithic sphere exactly when:
 
-A Cartesian vertex SDF is reconstructed through deterministic marching tetrahedra. Across 16–48 cells per axis, sphere surface-area error falls from about 0.719% to 0.080%, volume error from 1.396% to 0.155%, and mean normal error from 2.702° to 0.895°. Every tested mesh has zero boundary and non-manifold edges.
+- shared vertices are derived from integer global lattice coordinates;
+- cell ownership is half-open;
+- required boundary vertices are stored inclusively;
+- every chunk replays the same semantic operation set;
+- each cell is extracted exactly once.
 
-### SUR-002@1 — sharp rotated cube
+`CHN-001` matches monolithic hash `d289fae4` and triangle count 15,540. `CHN-002`, a subtraction crossing the intersection of eight chunks, matches hash `ca1a40a3` and triangle count 16,404.
 
-Global area, volume, and orientation metrics improve dramatically relative to exposed blocks. However, the area whose normal is more than 10° from every exact cube face normal remains about 10.107% at 48 cells per axis. Ordinary smooth reconstruction therefore does not preserve exact sharp features.
+Fault injection confirms the checks are meaningful:
 
-### Surface sweep decision
+- one chunk missing the edit creates 30 boundary edges and a triangle delta of -150;
+- one chunk drifting by 0.05 cell creates 156 boundary edges and a triangle delta of +24.
 
-- non-authoritative smooth reconstruction over Cartesian samples: retained;
-- Marching Tetrahedra as complete sharp/feature representation: rejected;
-- feature-preserving reconstruction, thin topology, chunk independence, and adaptive transitions: immediate gates.
+This validates a bounded uniform chunk-coordinate contract, not production streaming.
 
 ## Current candidate ranking
 
 - semantic matter contract: leading architecture hypothesis;
-- procedural base plus sparse persistent deltas: leading static-world hypothesis;
-- uniform Cartesian occupancy: retained as first correctness baseline and possible hidden substrate;
-- visible permanent cube boundary / exposed-face Euclidean surface: rejected;
-- smooth non-authoritative reconstruction over Cartesian samples: validated as a useful projection baseline;
-- ordinary Marching Tetrahedra for exact sharp features: insufficient;
-- feature-preserving and topology-preserving reconstruction: immediate next research gate;
-- BCC: retained as first regular non-cubic comparison after shared reconstruction and orientation metrics;
+- procedural base plus sparse, versioned local operations: leading static-world hypothesis;
+- uniform Cartesian field: retained as correctness baseline and possible hidden substrate;
+- visible cube boundary / exposed-face Euclidean geometry: rejected;
+- smooth non-authoritative reconstruction: retained;
+- ordinary Marching Tetrahedra for exact sharp or topology-critical features: insufficient;
+- integer global lattice plus half-open chunk cell ownership: retained for uniform chunk research;
+- persistent sharp/topological feature constraints: immediate major candidate;
+- BCC: deferred until identical topology, reconstruction, and chunk metrics exist;
 - global dynamic CVT/Voronoi storage: high-risk and demoted;
-- tetrahedral, particle, particle-grid, and Voronoi methods: bounded active-state candidates;
 - exact solids and structural semantics: required separate construction representation.
 
-## Validation state
+## Current limitations
 
-Latest local validation for the surface phase:
-
-- syntax check of 51 JavaScript modules;
-- 53/53 tests passed, including all prior scaffold and Cartesian tests;
-- deterministic Cartesian and surface result generation passed;
-- dependency-free static production build passed.
-
-Rendered browser screenshot and interaction QA remain unverified. The available Chromium executable hangs even on a trivial data URL and cannot reach the local server. Do not claim browser QA passed until a working browser path exists.
-
-## Current implementation constraints
-
-The laboratory uses browser-native ES modules, Canvas 2D, typed arrays, and Node built-in tests because package retrieval was unavailable. This is not a rejection of TypeScript, React, Vite, Three.js, workers, or WebGPU. Core experiment IDs, schemas, deterministic behavior, and evidence must survive any framework migration.
-
-The current synchronous reference experiments may block the browser at large resolutions. Worker execution, progress, cancellation, and hard budgets are required before heavy interactive suites are promoted.
+- uniform resolution only;
+- all independent chunks currently use one analytic sampler implementation;
+- no independently persisted halo values or version stamps;
+- no asynchronous write races or publication ordering;
+- no coarse-fine transition;
+- extraction orientation still queries analytic gradients directly;
+- heavy reference experiments run synchronously;
+- rendered browser screenshot and interaction QA remain unverified because the available Chromium path hangs before executing the app.
 
 ## Immediate next order
 
-1. commit and review the surface-reconstruction evidence as its own phase;
-2. implement thin-wall, narrow-tunnel, disconnected-cavity, and sharp-wedge truth scenes;
-3. measure topology, feature erosion, and chunk-boundary independence;
-4. implement a feature-preserving reconstruction baseline;
-5. move heavy extraction behind workers with progress, cancellation, and budgets;
-6. compare BCC only after identical reconstruction and topology metrics exist;
-7. keep static-delta representation and structure–terrain interaction as separate unresolved programs.
+1. finish and independently validate the independent-chunk phase;
+2. add persisted halo/version contracts and stale-neighbor fault injection;
+3. test a semantic edit exactly on a chunk boundary under asynchronous publication order;
+4. build the first coarse-fine transition baseline;
+5. place a thin topology-critical feature on that transition;
+6. introduce a persistent feature/topology certificate;
+7. move heavy suites behind Web Workers with progress, cancellation, and budgets;
+8. compare BCC only after the same full evidence battery is available.
 
 ## Agent operating mode
 
-The primary agent leads autonomously, challenges its own conclusions, and does not ask for choices that experiments can resolve. No candidate is promoted because it looks attractive. Raw samples/cells, boundaries, anisotropy, LOD behavior, quantity balance, performance, and failure cases must remain visible.
+The primary agent leads autonomously, challenges its own conclusions, and does not ask for choices that experiments can resolve. No candidate is promoted because it looks attractive. Raw cells, boundaries, anisotropy, topology, quantity balance, performance, and failure cases must remain visible.
