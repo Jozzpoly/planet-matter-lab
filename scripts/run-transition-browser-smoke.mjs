@@ -9,6 +9,7 @@ const artifactDirectory = path.join(repositoryRoot, 'artifacts');
 const serverPort = 4173;
 const debuggerPort = 9333;
 const baseUrl = `http://127.0.0.1:${serverPort}`;
+const expectedUiBuild = 'pr14-ui-review-2';
 const checkpoint = (name, detail = '') => console.log(`BROWSER_SMOKE stage=${name}${detail ? ` ${detail}` : ''}`);
 
 const assert = (condition, message) => {
@@ -214,7 +215,7 @@ try {
   assert(identity.page === 'transition-stress', `Unexpected page identity: ${identity.page}`);
   assert(identity.contract === 'browser-verified-v1', `Interaction contract did not load: ${identity.contract}`);
   assert(identity.resetScope === 'experiment-and-camera', `Unexpected reset scope: ${identity.resetScope}`);
-  assert(identity.build === 'pr14-ui-review-1', `Unexpected UI build marker: ${identity.build}`);
+  assert(identity.build === expectedUiBuild, `Unexpected UI build marker: ${identity.build}; expected ${expectedUiBuild}.`);
   assert(identity.brand?.includes('CURRENT'), 'Current-page identity is not visible in the brand.');
   assert(identity.runButtonPresent === false, 'The current auto-run lab unexpectedly exposes a Run button.');
   assert(identity.resetLabel?.includes('Reset experiment') && identity.resetLabel.includes('R'), `Unexpected reset label: ${identity.resetLabel}`);
