@@ -24,6 +24,7 @@ export class GroundedStressViewport {
     this.pitch = 0.34;
     this.zoom = 0.92;
     this.drag = null;
+    this.pointerActive = false;
     this.frozen = false;
     this.runLabel = 'NO COMMITTED RUN';
     this.viewRevision = 0;
@@ -43,19 +44,46 @@ export class GroundedStressViewport {
   }
 
   bind() {
-    this.canvas.addEventListener('pointerdown', (event) => {
+    const startDrag = (event) => {
       this.drag = { x: event.clientX, y: event.clientY, yaw: this.yaw, pitch: this.pitch };
-      this.canvas.setPointerCapture(event.pointerId);
-    });
-    this.canvas.addEventListener('pointermove', (event) => {
+    };
+    const moveDrag = (event) => {
       if (!this.drag) return;
       this.yaw = this.drag.yaw + (event.clientX - this.drag.x) * 0.008;
       this.pitch = Math.max(-1.42, Math.min(1.42, this.drag.pitch + (event.clientY - this.drag.y) * 0.008));
       this.draw();
       this.publishViewChange('orbit');
+    };
+    const endDrag = () => { this.drag = null; };
+
+    this.canvas.addEventListener('pointerdown', (event) => {
+      this.pointerActive = true;
+      startDrag(event);
+      this.canvas.setPointerCapture(event.pointerId);
     });
-    this.canvas.addEventListener('pointerup', () => { this.drag = null; });
-    this.canvas.addEventListener('pointercancel', () => { this.drag = null; });
+    this.canvas.addEventListener('pointermove', moveDrag);
+    this.canvas.addEventListener('pointerup', () => {
+      this.pointerActive = false;
+      endDrag();
+    });
+    this.canvas.addEventListener('pointercancel', () => {
+      this.pointerActive = false;
+      endDrag();
+    });
+
+    this.canvas.addEventListener('mousedown', (event) => {
+      if (this.pointerActive || event.button !== 0) return;
+      startDrag(event);
+    });
+    window.addEventListener('mousemove', (event) => {
+      if (this.pointerActive) return;
+      moveDrag(event);
+    });
+    window.addEventListener('mouseup', () => {
+      if (this.pointerActive) return;
+      endDrag();
+    });
+
     this.canvas.addEventListener('wheel', (event) => {
       event.preventDefault();
       this.zoom = Math.max(0.35, Math.min(2.2, this.zoom * Math.exp(-event.deltaY * 0.001)));
