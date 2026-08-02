@@ -17,14 +17,14 @@ The owner, Przemek / Jozz, confirmed the following direction:
 - buildings, machines, vehicles, axes, wheels, and other precise constructs must remain exact and must not inherit terrain-cell irregularity;
 - planetary-scale architecture must rely on sparse, adaptive, procedural representation rather than uniform full-resolution storage;
 - the render mesh is never the authoritative world state;
-- matter may change computational representation while preserving its semantic identity, quantity, composition, and important history;
-- research and multi-iteration validation come before implementation.
+- matter may change computational representation while preserving semantic identity, quantity, composition, important topology, persistent features, and relevant provenance;
+- research and multi-iteration validation come before choosing a final representation.
 
-## Current research hypothesis
+## Current leading architecture hypothesis
 
-The most promising direction is not one perfect voxel shape. It is a common matter contract above multiple representations.
+The most promising direction is a common semantic matter contract above multiple representations.
 
-A portion of matter may transition between:
+A matter portion may transition between:
 
 1. procedural dormant matter;
 2. locally resolved static matter;
@@ -35,60 +35,89 @@ A portion of matter may transition between:
 7. settling matter;
 8. precise engineered structures.
 
-Exactly one representation owns a given portion of matter authoritatively at any time. Rendering, collision, local simulation grids, particles, and LOD meshes are rebuildable projections.
+Exactly one representation owns a given portion of matter authoritatively at a time. Rendering, collision, local simulation grids, particles, and LOD meshes are rebuildable projections. Representation changes must be explicit ownership transactions with invariant checks.
 
 ## Core invariants under investigation
 
 - conservation of mass and material composition within explicit tolerances;
-- exactly one authoritative owner for each portion of matter;
-- preservation of important topology such as tunnels, openings, and connected cavities;
-- preservation of marked sharp, thin, or semantically important features across representation and LOD changes;
-- technical chunk, sector, and LOD boundaries must not affect world behavior;
+- exactly one authoritative owner for each matter portion;
+- preservation of significant topology such as tunnels, openings, connected cavities, and thin bridges;
+- preservation of marked sharp, thin, planar, layered, or anchored features;
+- technical chunk, sector, worker, frame, and LOD boundaries must not affect world behavior;
 - rotated equivalent experiments should produce equivalent results except for real gravity or material anisotropy;
-- local edits must not require global reconstruction.
+- local edits must not require global reconstruction;
+- completed experiment reports are immutable and reproducible from versioned manifests.
 
-## Current phase
+## Candidate ranking
 
-Formal research foundation, before implementation.
-
-The immediate work is to formalize:
-
-- research charter and vision contract;
-- terminology and matter ontology;
-- assumptions and competing hypotheses;
-- geometry/topology of a real planet;
-- failure atlas;
-- implementation-life-cycle simulations;
-- scale and memory models;
-- common experiment protocol;
-- decision log;
-- later specification of a browser-based Planet Matter Lab.
-
-## Web-only constraint
-
-The experimental implementation is restricted to a browser-based application. The expected stack is TypeScript with Vite, a UI layer suitable for research controls, and WebGL/Three.js initially. Heavy deterministic computation should be isolated from rendering and prepared for Web Workers. WebGPU is a later candidate, not a starting dependency.
+- Semantic matter contract: leading architecture hypothesis.
+- Procedural base plus sparse persistent deltas: leading static-world hypothesis; exact delta form unresolved.
+- Adaptive Cartesian field: first correctness baseline, not assumed winner.
+- BCC lattice: first regular non-cubic comparison after orientation infrastructure exists.
+- Persistent feature constraints: promising but must remain sparse and avoid becoming a second full mesh.
+- Global dynamic CVT/Voronoi storage: demoted to high-risk research because of topology, identity, refinement, and streaming risk.
+- Tetrahedral, particle, particle-grid, and Voronoi methods: retained for bounded active states.
+- Exact solids/structural semantics: required separate representation for engineered objects.
 
 ## Repository workflow
 
 - Repository: `Jozzpoly/planet-matter-lab`
 - Default branch: `main`
-- Active foundation branch: `research/foundation-v0`
-- The repository began empty and was initialized on 2026-08-02.
-- Research documents precede the first application scaffold.
-- Significant decisions must be recorded with rationale and falsification conditions.
+- Formal foundation branch: `research/foundation-v0`
+- Foundation review: draft PR #1
+- Active implementation branch: `lab/scaffold-v0`
+- Research documents and decision log remain authoritative for project intent.
+- Significant evidence must update the failure atlas and decision log.
+
+## Implemented laboratory state
+
+The first dependency-free browser scaffold implements:
+
+- browser-native ES modules and a Canvas evidence viewport;
+- framework-independent computational core;
+- deterministic seeded random generation;
+- analytic sphere truth model;
+- stable manifest hashing and JSON report export;
+- `GEO-001@1` analytic sphere sampling;
+- independently switchable truth, sample, normal, and axis layers;
+- editable deterministic manifest controls;
+- immutable completed report versus mutable draft manifest;
+- metrics, invariant violations, and scenario timeline;
+- syntax check, 13 tests, static build, and GitHub Actions CI.
+
+The dependency-free stack is a validated scaffold, not a final rejection of TypeScript, React, Vite, Three.js, workers, or WebGPU. Migration may occur only if experiment semantics and tests remain stable.
+
+## Validation state
+
+Completed locally:
+
+- syntax check of 15 JavaScript modules;
+- 13/13 Node tests;
+- dependency-free static production build.
+
+Not completed in the implementation session:
+
+- real rendered browser screenshot and interaction QA, because both local HTTP and file navigation through the available Chromium automation path were blocked by environment policy with `net::ERR_BLOCKED_BY_ADMINISTRATOR`.
+
+Do not claim browser QA passed until a real browser run is completed.
+
+## Immediate implementation order
+
+1. complete rendered browser QA for `GEO-001` when an accessible browser path exists;
+2. implement `GEO-002` great-circle closure;
+3. implement `GEO-003` local-frame round-trip and frame-independence controls;
+4. implement abstract `MAT-001` ownership-transfer ledger before geometric fracture;
+5. freeze initial manifest/report schema contracts;
+6. implement the adaptive Cartesian volumetric baseline and raw-cell views;
+7. add orientation, LOD, and boundary-placement suites;
+8. compare BCC only after shared metrics are working.
 
 ## Explicit tool prohibition
 
-**Never use, recommend, invoke, or rely on Git Diff Patcher Bridge / GDP for this project.**
-
-The owner has repeatedly validated that it does not provide the claimed local-repository workflow and considers it a broken ChatGPT artifact. GitHub is the authoritative repository interface available to the agent.
+**Never use, recommend, invoke, or rely on Git Diff Patcher Bridge / GDP for this project.** GitHub is the authoritative repository interface available to the agent.
 
 ## Agent operating mode
 
-The primary agent is expected to lead the research autonomously, continue the owner's vision, answer provisional questions on the owner's behalf when reasonably inferable, challenge its own conclusions, and avoid repeatedly asking for decisions that can be resolved through research or experiments.
+The primary agent leads the research autonomously, continues the owner's vision, answers provisional questions when reasonably inferable, challenges its own conclusions, and avoids repeatedly asking for decisions that can be resolved through research or experiments.
 
-The agent must not rush into implementation merely because a candidate looks visually attractive. Every candidate must expose its raw cells, boundaries, anisotropy, LOD behavior, mass balance, and failure cases.
-
-## Next action
-
-Complete the first formal research package on `research/foundation-v0`, then open a draft pull request for review before beginning the browser application scaffold.
+Do not promote a candidate because it is visually attractive. Every candidate must expose raw samples or cells, boundaries, anisotropy, LOD behavior, material balance, performance, and failure cases.
