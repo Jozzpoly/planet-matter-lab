@@ -10,7 +10,7 @@ The confirmed direction requires one real planet in global 3D space, true volume
 
 Use a semantic matter contract above bounded numerical representations. Exactly one representation owns each matter portion. Transitions are explicit, versioned, recoverable transactions.
 
-A hidden Cartesian narrow-band scalar field remains a serious bounded candidate for natural surface storage. It is not the complete matter ontology. A finite tetrahedral 2:1 transition slab is now the leading smooth adaptive-transition candidate.
+A hidden Cartesian narrow-band scalar field remains a serious bounded candidate for natural surface storage. A finite tetrahedral 2:1 transition slab is the leading smooth adaptive-transition candidate. Scalar samples alone are no longer considered sufficient for persistent technical planes, creases, corners, or construction interfaces.
 
 GitHub is authoritative. Git Diff Patcher Bridge / GDP is permanently prohibited.
 
@@ -18,7 +18,7 @@ GitHub is authoritative. Git Diff Patcher Bridge / GDP is permanently prohibited
 
 PRs #1–#10 establish method, analytic controls, Cartesian truth, reconstruction, topology limits, independent chunks, bounded publication, scalar locality, and revision correctness.
 
-PR #11 freezes naive 2:1 extraction as a negative baseline. PR #12 rejects planar cover and refinement retreat. PR #13 introduces the first finite transition volume and a hands-on browser playground.
+PR #11 freezes naive 2:1 extraction as a negative baseline. PR #12 rejects planar cover and refinement retreat. PR #13 introduces the first finite transition volume and smooth hands-on playground. PR #14 moves the LOD boundary through exact plane and wedge features and separates transition validity from sharp-feature fidelity.
 
 ## Established evidence
 
@@ -58,49 +58,71 @@ First battery: sphere, through-tunnel, shell, and two disconnected spheres; reso
 - maximum transition mean normal error: about 2.7581 degrees;
 - maximum transition truth distance: about 0.3374 fine cells.
 
-This is `pass-with-bounded-scope`, not a final representation decision.
+This remains `pass-with-bounded-scope`, not a final representation decision.
+
+### Movable LOD sharp-feature stress
+
+The transition plane is moved by complete coarse-cell increments and intersected with exact plane-cut and rotated-wedge scenes. Formal battery: resolutions 24/32/40, two grid phases, split offsets -2/0/+2; 36 scenarios.
+
+- exact fine and coarse exits: 36/36;
+- duplicate-free: 36/36;
+- visible sharp-feature loss above a 7.5-degree normal contract: 36/36;
+- expected topology: 35/36;
+- maximum failing feature-area fraction: about 32.7652%;
+- maximum local feature-normal error: about 94.1100 degrees.
+
+The one topology failure has 3 boundary edges and 2 components. The same exact failure appears in the full-fine control, while both transition exits remain exact. It is classified as a shared scalar-only extraction failure at a sharp intersection, not a transition-exit failure.
+
+This is the central current conclusion: the adaptive transition volume survived better than the scalar-only visible-surface model.
 
 ## Candidate ranking
 
 - semantic matter contract: leading;
 - procedural base plus sparse versioned operations: leading static-world direction;
-- hidden Cartesian narrow-band field: serious bounded surface-storage candidate;
+- hidden Cartesian narrow-band field: serious bounded natural-surface candidate;
 - finite tetrahedral 2:1 transition slab: leading smooth adaptive-transition candidate;
+- persistent sharp-feature certificate / Hermite constraint: next fundamental representation candidate;
 - exact global SDF storage for local editing: demoted;
 - visible cube geometry: rejected;
 - smooth rebuildable reconstruction: retained;
 - independent fine/coarse extraction: rejected;
 - planar zipper/skirt: rejected as semantic solution, retained negative control;
 - refinement retreat: rejected for active surfaces;
-- ordinary Marching Tetrahedra for exact sharp/topology features: insufficient;
-- persistent sharp/topological feature certificates: next fundamental representation candidate;
+- ordinary scalar-only Marching Tetrahedra for exact sharp/topology features: insufficient;
 - BCC: deferred until adaptive Cartesian candidates face the same battery;
-- exact engineered structures: required separate representation.
+- exact engineered structures: required separate representation, potentially sharing persistent feature constraints at terrain contact.
 
 ## Hands-on workflow
 
-The user explicitly wants to inspect and experiment with results as soon as they are coherent. `transition-slab.html` is the first dedicated hands-on instrument. Future phases should preserve or improve this experimental visibility rather than returning to report-only development.
+The user explicitly wants to inspect and experiment with results as soon as they are coherent.
+
+- `transition-slab.html` is the smooth positive control.
+- `transition-stress.html` is the movable-LOD and sharp-feature falsification instrument.
+
+Future phases must preserve this experimental visibility. Parameters should recompute automatically when feasible. Diagnostic colors must correspond to measured evidence rather than decoration.
 
 ## Current limitations
 
-- one planar x-oriented 2:1 transition only;
+- one planar x-oriented 2:1 transition family only;
 - no octree edge or corner meetings;
-- no sharp-feature or Hermite constraints;
+- no persistent sharp-feature or Hermite constraints;
 - no material-composition, mass, physics, or collision transition contract;
 - no narrow-band reinitialization after long edit histories;
 - no dynamic refinement transaction or persisted transition snapshot;
+- sharp features are diagnosed but not repaired;
 - heavy formal suites remain synchronous;
-- automated rendered-browser QA remains unavailable in the execution environment; the user-facing page must be tested manually in a real browser.
+- automated rendered-browser QA remains unavailable in the execution environment; the user-facing pages require manual testing in a real browser.
 
 ## Immediate order
 
-1. independently reproduce PR #13 through GitHub Actions;
-2. let the user manually test the transition playground and collect visual/interaction feedback;
-3. add exact planar cut and rotated wedge scenes to the same playground;
-4. test transition orientation rotation, then octree edge/corner meetings;
-5. define the first persistent feature certificate only after the transition operator exposes its sharp-feature failure mode;
-6. extend infrastructure only when these representation experiments demand it.
+1. finish and independently reproduce PR #14 evidence and build;
+2. let the user explore movable LOD, plane, wedge, shell, and red failure overlays;
+3. define the smallest persistent feature certificate for one plane and one two-plane crease;
+4. compare a scalar-only control against Hermite/feature-constrained reconstruction in full-fine and transition regions;
+5. require exact feature identity, topology, deterministic ownership, chunk/LOD publication, and explicit destruction/degradation rules;
+6. only after that rotate the transition orientation and test LOD edge/corner meetings;
+7. extend materials, collision, and dynamic refinement only when these representation gates survive.
 
 ## Agent mode
 
-Lead autonomously and prioritize representation knowledge plus user-observable experiments over infrastructure growth. Raw fields, cells, transition volumes, topology, ownership, local tangent error, and failure cases remain visible.
+Lead autonomously and prioritize representation knowledge plus user-observable experiments over infrastructure growth. Raw fields, cells, transition volumes, feature constraints, topology, ownership, local tangent error, and failure cases remain visible.

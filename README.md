@@ -10,13 +10,14 @@ PRs #1–#10 establish the formal method, analytic controls, Cartesian field bas
 
 - PR #11 — naive 2:1 coarse–fine failure baseline;
 - PR #12 — planar zipper and refinement-retreat negative controls;
-- PR #13 — finite tetrahedral transition slab and hands-on playground.
+- PR #13 — finite tetrahedral transition slab and first hands-on playground;
+- PR #14 — movable transition stress lab and explicit sharp-feature failure evidence.
 
 ## Current result
 
-The first finite 2:1 transition volume replaces one coarse-cell layer rather than covering its crack.
+The finite 2:1 transition volume replaces one coarse-cell layer rather than covering its crack.
 
-Across 32 deterministic scenarios — sphere, through-tunnel, spherical shell, and two disconnected bodies at four resolutions and two grid phases — the reference candidate currently reports:
+Its first smooth/topological battery reports:
 
 - expected topology: `32/32`;
 - exact fine-side exit: `32/32`;
@@ -24,26 +25,48 @@ Across 32 deterministic scenarios — sphere, through-tunnel, spherical shell, a
 - duplicate-free output: `32/32`;
 - order-independent canonical identity: `32/32`.
 
-This is a bounded research pass, not final architecture. Sharp features, rotated transitions, octree edge/corner meetings, materials, physics, collision, and dynamic refinement remain unresolved.
+The new sharp-feature stress battery moves the LOD plane and intersects it with exact plane and wedge cuts:
 
-## Hands-on transition playground
+- exact fine and coarse exits: `36/36`;
+- duplicate-free output: `36/36`;
+- visible sharp-feature loss: `36/36`;
+- expected topology: `35/36`;
+- maximum feature area beyond the 7.5-degree normal contract: about `32.7652%`;
+- maximum local feature-normal error: about `94.1100°`.
 
-Serve the repository through any local static server and open `transition-slab.html`.
+The isolated topology failure is reproduced unchanged by the full-fine control. It is therefore a shared scalar-only extraction failure at an exact sharp intersection, not a transition-exit failure.
+
+The transition slab remains the leading bounded smooth adaptive candidate. Scalar-only Marching Tetrahedra is now formally insufficient for persistent walls, planes, creases, corners, and technical cuts.
+
+## Hands-on playgrounds
+
+Serve the repository through a local static server:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open the local server in a browser and select `transition-slab.html`.
+### Smooth transition control
 
-The playground lets you:
+Open `transition-slab.html`.
 
-- switch instantly between full-fine, naive cracked, and volumetric transition results;
-- test sphere, tunnel, shell, and disconnected-matter scenes;
-- change resolution and grid phase;
-- toggle fine, coarse, transition, interface-plane, and raw tetrahedral layers;
-- orbit, zoom, inspect topology metrics, and export the current run;
-- deliberately reduce shell thickness until semantic topology collapses.
+It provides full-fine, naive-crack, and volumetric-slab comparisons for sphere, tunnel, shell, and disconnected-body scenes.
+
+### Transition Stress Lab
+
+Open `transition-stress.html`.
+
+It provides:
+
+- automatic recomputation after parameter changes;
+- exact plane-cut and rotated-wedge scenes;
+- integer coarse-cell movement of the LOD boundary;
+- separate topological and sharp-feature failure overlays;
+- live component, Euler, exit, truth-distance, and feature-normal metrics;
+- `1/2/3` comparison keys;
+- `[` and `]` LOD movement;
+- `R` camera reset;
+- JSON export.
 
 The main research instrument remains available through `index.html`.
 
@@ -58,7 +81,10 @@ The main research instrument remains available through `index.html`.
 - exact shared scalar samples do not create a valid coarse–fine surface;
 - planar cover geometry can hide cracks while producing approximately 90-degree normal error;
 - refinement retreat only succeeds after the LOD boundary leaves the active surface;
-- a finite transition volume can reconcile the tested fine/coarse exits without a skirt.
+- a finite transition volume can reconcile the tested fine/coarse exits without a skirt;
+- moving that transition does not remove the need for persistent sharp-feature information;
+- full-fine and adaptive scalar-only extraction can fail identically at an exact plane/crease intersection;
+- the next fundamental candidate is a persistent feature certificate or equivalent Hermite constraint.
 
 ## Experiment families
 
@@ -72,7 +98,8 @@ The main research instrument remains available through `index.html`.
 - `CHUNK-REVISION-RACE-*` — per-chunk requirements and in-flight result ordering;
 - `NAIVE-COARSE-FINE-*` — frozen adaptive-transition failure baseline;
 - `COARSE-FINE-STRATEGY-CONTROLS-*` — rejected planar-cover and retreat responses;
-- `TRANSITION-SLAB-*` / `LOD-001` — finite 3D adaptive transition candidate.
+- `TRANSITION-SLAB-*` / `LOD-001` — finite 3D adaptive transition candidate;
+- `TRANSITION-STRESS-*` — movable LOD and persistent-feature falsification battery.
 
 ## Verification
 
@@ -90,6 +117,7 @@ npm run results:revision-race
 npm run results:coarse-fine
 npm run results:coarse-fine-strategies
 npm run results:transition-slab
+npm run results:transition-stress
 npm run build
 ```
 

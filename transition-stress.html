@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Planet Matter Lab · Transition Stress Lab</title>
+  <link rel="stylesheet" href="./src/styles/transition-stress.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><b>PML</b><span><strong>Transition Stress Lab</strong><small>Move the LOD boundary and expose sharp-feature loss</small></span></div>
+    <nav class="mode-tabs" aria-label="Comparison mode">
+      <button data-mode="full-fine"><kbd>1</kbd> Full fine</button>
+      <button data-mode="naive-split"><kbd>2</kbd> Naive crack</button>
+      <button data-mode="transition-slab" class="active"><kbd>3</kbd> Transition slab</button>
+    </nav>
+    <div class="actions"><span id="run-state">AUTO</span><button id="reset">Reset all</button><button id="export">Export</button></div>
+  </header>
+  <main>
+    <aside class="controls">
+      <section>
+        <h2>Stress scene</h2>
+        <label>Implicit scene<select id="scene" data-auto-run><option value="plane-cut" selected>Sphere + exact plane cut</option><option value="rotated-wedge">Sphere + rotated wedge</option><option value="sphere">Smooth sphere control</option><option value="shell">Thin spherical shell</option></select></label>
+        <label>Comparison mode<select id="mode"><option value="full-fine">Full fine control</option><option value="naive-split">Naive fine/coarse split</option><option value="transition-slab" selected>Volumetric transition slab</option></select></label>
+        <label>Fine resolution<select id="resolution" data-auto-run><option>24</option><option selected>32</option><option>40</option><option>48</option></select></label>
+        <label>Sphere radius<input id="radius" data-auto-run type="number" min="3" max="12.5" step="0.25" value="10"></label>
+      </section>
+      <section>
+        <h2>LOD boundary</h2>
+        <label>Coarse-cell offset <strong id="split-value">0</strong><input id="split-offset" data-auto-run type="range" min="-5" max="4" step="1" value="0"></label>
+        <p class="hint">The boundary moves only by real coarse cells <code>2h</code>. Keys <code>[</code> and <code>]</code> move it one cell.</p>
+      </section>
+      <section>
+        <h2>Grid phase</h2>
+        <div class="vector"><label>X<input id="phase-x" data-auto-run type="number" min="-0.49" max="0.49" step="0.05" value="0"></label><label>Y<input id="phase-y" data-auto-run type="number" min="-0.49" max="0.49" step="0.05" value="0"></label><label>Z<input id="phase-z" data-auto-run type="number" min="-0.49" max="0.49" step="0.05" value="0"></label></div>
+        <p class="hint">Try <code>0.25, -0.25, 0.1</code> after moving the LOD boundary.</p>
+      </section>
+      <section data-scene-control="plane-cut,rotated-wedge">
+        <h2>Exact feature</h2>
+        <label>Yaw<input id="feature-yaw" data-auto-run type="number" min="-180" max="180" step="2.5" value="27.5"></label>
+        <label>Pitch<input id="feature-pitch" data-auto-run type="number" min="-80" max="80" step="2.5" value="13"></label>
+        <label>Cut offset<input id="cut-offset" data-auto-run type="number" min="-7" max="7" step="0.25" value="1.5"></label>
+      </section>
+      <section data-scene-control="rotated-wedge" hidden>
+        <h2>Wedge</h2>
+        <label>Opening angle<input id="wedge-opening" data-auto-run type="number" min="15" max="150" step="2.5" value="70"></label>
+      </section>
+      <section data-scene-control="shell" hidden>
+        <h2>Shell</h2>
+        <label>Thickness<input id="shell-thickness" data-auto-run type="number" min="0.1" max="12" step="0.1" value="3.5"></label>
+      </section>
+      <section>
+        <h2>Evidence layers</h2>
+        <label class="check"><input data-layer="fine" type="checkbox" checked>fine surface</label>
+        <label class="check"><input data-layer="coarse" type="checkbox" checked>coarse surface</label>
+        <label class="check"><input data-layer="transition" type="checkbox" checked>transition surface</label>
+        <label class="check"><input data-layer="cells" type="checkbox">transition tetrahedra</label>
+        <label class="check"><input data-layer="plane" type="checkbox" checked>LOD interface plane</label>
+        <label class="check"><input data-layer="issues" type="checkbox" checked>real failure evidence</label>
+        <label class="check"><input data-layer="fill" type="checkbox" checked>mesh fill</label>
+        <label class="check"><input data-layer="wire" type="checkbox" checked>wireframe</label>
+      </section>
+      <div id="errors" class="errors" hidden></div>
+    </aside>
+    <section class="viewer">
+      <div id="viewport"></div>
+      <div id="mode-note" class="mode-note"></div>
+      <div class="legend"><span><i class="fine"></i>fine h</span><span><i class="transition"></i>transition</span><span><i class="coarse"></i>coarse 2h</span><span><i style="background:#ff3c50"></i>lost feature / broken edge</span></div>
+    </section>
+    <aside class="evidence">
+      <div id="verdict" class="verdict"><small>WAITING</small><strong>—</strong></div>
+      <section><h2>Live evidence</h2><div id="metrics" class="metrics"></div></section>
+      <section class="warning"><h2>How to read red</h2><p>Red lines are actual boundary or non-manifold edges. Red triangles are closed geometry whose normal no longer matches an exact plane or wedge face by more than 7.5°.</p></section>
+      <section class="warning"><h2>Scope boundary</h2><p>This lab diagnoses scalar-only sharp-feature loss. It does not yet contain the Hermite or persistent-feature mechanism that should repair it.</p></section>
+    </aside>
+  </main>
+  <footer><span>Auto recompute · drag to orbit · wheel to zoom · 1/2/3 compare · [ ] move LOD · R resets camera</span><a href="./transition-slab.html">Open smooth transition playground →</a></footer>
+  <script type="module" src="./src/playground/TransitionStressPlayground.js"></script>
+</body>
+</html>

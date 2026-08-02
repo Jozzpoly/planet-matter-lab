@@ -1,0 +1,3 @@
+@import url('./transition-slab.css');
+
+.verdict.warning{border-color:#80652f;background:#241d0e}.verdict.warning strong{color:#ffd275}.controls input[type=range]{padding:0;accent-color:#c59aff}.controls label>strong{align-self:flex-end;color:#d8c0ff;font:12px ui-monospace,monospace}.legend span:last-child{color:#ff9aa4}

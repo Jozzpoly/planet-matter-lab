@@ -1,7 +1,7 @@
 {
   "name": "planet-matter-lab",
   "private": true,
-  "version": "0.0.12",
+  "version": "0.0.13",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
@@ -20,6 +20,7 @@
     "results:revision-race": "node scripts/generate-revision-race-results.mjs",
     "results:coarse-fine": "node scripts/generate-coarse-fine-results.mjs",
     "results:coarse-fine-strategies": "node scripts/generate-coarse-fine-strategy-results.mjs",
-    "results:transition-slab": "node scripts/generate-transition-slab-results.mjs"
+    "results:transition-slab": "node scripts/generate-transition-slab-results.mjs",
+    "results:transition-stress": "node scripts/generate-transition-stress-results.mjs"
   }
 }

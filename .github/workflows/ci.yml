@@ -17,6 +17,7 @@ on:
       - lab/coarse-fine-baseline-v0
       - lab/coarse-fine-strategies-v0
       - lab/transition-slab-v0
+      - lab/transition-stress-v0
   pull_request:
 
 jobs:
@@ -77,6 +78,10 @@ jobs:
       - name: Reproduce transition-slab evidence
         run: |
           npm run results:transition-slab
+          git diff --exit-code -- results/
+      - name: Reproduce transition-stress evidence
+        run: |
+          npm run results:transition-stress
           git diff --exit-code -- results/
       - name: Build
         run: npm run build
