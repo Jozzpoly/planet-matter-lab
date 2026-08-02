@@ -19,6 +19,7 @@ on:
       - lab/transition-slab-v0
       - lab/transition-stress-v0
       - foundation/grounding-v0
+      - feature/plane-crease-certificate-v0
   pull_request:
 
 jobs:
@@ -83,6 +84,10 @@ jobs:
       - name: Reproduce transition-stress evidence
         run: |
           npm run results:transition-stress
+          git diff --exit-code -- results/
+      - name: Reproduce feature-certificate evidence
+        run: |
+          npm run results:feature-certificate
           git diff --exit-code -- results/
       - name: Build
         run: npm run build
