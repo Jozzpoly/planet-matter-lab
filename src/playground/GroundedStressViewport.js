@@ -33,7 +33,9 @@ export class GroundedStressViewport {
   }
 
   publishViewChange(source) {
-    this.viewRevision += 1;
+    const root = this.host.ownerDocument.documentElement;
+    const publishedRevision = Number(root.dataset.viewRevision || 0);
+    this.viewRevision = Math.max(this.viewRevision, publishedRevision) + 1;
     this.onViewChange(Object.freeze({
       source,
       revision: this.viewRevision,
