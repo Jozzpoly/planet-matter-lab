@@ -11,6 +11,7 @@ on:
       - lab/topology-boundaries-v0
       - lab/independent-chunks-v0
       - lab/chunk-publication-v0
+      - lab/partial-publication-v0
   pull_request:
 
 jobs:
@@ -20,42 +21,37 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '22.14.0'
-
       - name: Syntax check
         run: npm run check
-
       - name: Test
         run: npm test
-
       - name: Reproduce Cartesian evidence
         run: |
           npm run results:cartesian
           git diff --exit-code -- results/
-
       - name: Reproduce surface evidence
         run: |
           npm run results:surface
           git diff --exit-code -- results/
-
       - name: Reproduce topology evidence
         run: |
           npm run results:topology
           git diff --exit-code -- results/
-
       - name: Reproduce independent-chunk evidence
         run: |
           npm run results:chunks
           git diff --exit-code -- results/
-
       - name: Reproduce chunk-publication evidence
         run: |
           npm run results:publication
           git diff --exit-code -- results/
-
+      - name: Reproduce partial-publication evidence
+        run: |
+          npm run results:partial-publication
+          git diff --exit-code -- results/
       - name: Build
         run: npm run build

@@ -1,7 +1,7 @@
 {
   "name": "planet-matter-lab",
   "private": true,
-  "version": "0.0.6",
+  "version": "0.0.7",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
@@ -14,6 +14,7 @@
     "results:surface": "node scripts/generate-surface-results.mjs",
     "results:topology": "node scripts/generate-topology-results.mjs",
     "results:chunks": "node scripts/generate-chunk-results.mjs",
-    "results:publication": "node scripts/generate-publication-results.mjs"
+    "results:publication": "node scripts/generate-publication-results.mjs",
+    "results:partial-publication": "node scripts/generate-partial-publication-results.mjs"
   }
 }

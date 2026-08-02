@@ -2,41 +2,42 @@
 
 A web-first research laboratory for a globally curved, adaptive, editable planetary matter system.
 
-The project is not a spherical Minecraft clone and does not assume that a voxel is a visible cube. It investigates a real three-dimensional planet whose natural matter may change shape and computational representation without exposing seams, patch transitions, or implementation artifacts.
+The project is not a spherical Minecraft clone. It investigates a real three-dimensional planet whose matter may change geometry and computational representation without exposing seams or implementation partitions.
 
 ## Current research chain
 
-- `research/foundation-v0` — formal research foundation, draft PR #1;
-- `lab/scaffold-v0` — analytic geometry and matter-ownership controls, draft PR #2;
-- `lab/cartesian-baseline-v0` — raw volumetric Cartesian baseline, draft PR #3;
-- `lab/surface-reconstruction-v0` — non-authoritative smooth/sharp reconstruction, draft PR #4;
-- `lab/topology-boundaries-v0` — thin matter, tunnels, cavities, and extraction partitions, draft PR #5;
-- `lab/independent-chunks-v0` — independently sampled chunk-coordinate and edit-replay contracts, draft PR #6;
-- `lab/chunk-publication-v0` — snapshot revision, face agreement, and deterministic publication contracts.
+- PR #1 — formal research foundation;
+- PR #2 — analytic geometry and matter-ownership controls;
+- PR #3 — raw Cartesian volumetric baseline;
+- PR #4 — non-authoritative surface reconstruction;
+- PR #5 — semantic topology and extraction boundaries;
+- PR #6 — independent chunk coordinates and edit replay;
+- PR #7 — deterministic snapshot publication;
+- `lab/partial-publication-v0` — target-scoped dependency closure and failure isolation.
 
-## Main conclusions so far
+## Main conclusions
 
-- visible cube faces encode a Cartesian `L1` metric, not Euclidean surface geometry;
-- a rebuildable isosurface can recover smooth Euclidean geometry from a hidden Cartesian field;
-- ordinary reconstruction still erodes sharp features;
-- closed manifold meshes may nevertheless have incorrect semantic topology;
-- thin shells become phase-unstable below roughly two cells in the current reference pair;
-- independently sampled uniform chunks reproduce monolithic extraction exactly when they derive vertices from one integer global lattice and replay the same edit set;
-- missing edits and coordinate drift create measurable seams;
-- worker arrival order must not define world identity;
-- stale revisions, operation-set disagreement, duplicate conflicts, missing chunks, and shared-face disagreement block publication before geometry becomes visible.
+- exposed cube faces encode a Cartesian `L1` metric, not Euclidean geometry;
+- smooth Euclidean surfaces can be rebuilt from a hidden Cartesian field;
+- ordinary reconstruction erodes sharp features;
+- manifold meshes may still have incorrect semantic topology;
+- thin topology requires explicit feature-size guarantees;
+- independently sampled chunks can exactly reproduce a monolithic field under one integer global lattice and operation set;
+- local completion does not grant publication authority;
+- target publication requires a complete, current, face-compatible dependency closure;
+- failures outside that closure do not block an unrelated target.
 
-## Implemented experiment families
+## Experiment families
 
-- `GEO-*` — global geometry and local-frame controls;
-- `MAT-*` — authoritative ownership and crash-recoverable transactions;
-- `CAR-*` — raw Cartesian volume and anisotropy;
-- `SUR-*` — smooth and sharp surface reconstruction;
-- `TOP-*` — semantic topology and extraction partitions;
-- `CHN-001..003` — independent chunk sampling, edit replay, and fault injection;
-- `CHN-004..006` — deterministic snapshot publication and invalid-neighborhood rejection.
+- `GEO-*` — global geometry and local frames;
+- `MAT-*` — authoritative matter ownership and recovery;
+- `CAR-*` — raw volumetric baselines;
+- `SUR-*` — rebuildable surface projections;
+- `TOP-*` — semantic topology;
+- `CHN-001..006` — independent chunks and all-domain publication;
+- `CHN-007..012` — target-scoped partial publication.
 
-## Local verification
+## Verification
 
 ```bash
 npm run check
@@ -46,7 +47,8 @@ npm run results:surface
 npm run results:topology
 npm run results:chunks
 npm run results:publication
+npm run results:partial-publication
 npm run build
 ```
 
-The laboratory currently has no external runtime or build dependencies. Read `AI_PROJECT_MEMORY.md` and the numbered files in `docs/` before significant changes.
+The current reference laboratory has no external runtime dependencies. Read `AI_PROJECT_MEMORY.md` and `docs/` before significant changes.
