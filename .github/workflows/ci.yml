@@ -14,6 +14,7 @@ on:
       - lab/partial-publication-v0
       - lab/sdf-locality-v0
       - lab/chunk-revision-race-v0
+      - lab/coarse-fine-baseline-v0
   pull_request:
 
 jobs:
@@ -62,6 +63,10 @@ jobs:
       - name: Reproduce revision-race evidence
         run: |
           npm run results:revision-race
+          git diff --exit-code -- results/
+      - name: Reproduce coarse-fine evidence
+        run: |
+          npm run results:coarse-fine
           git diff --exit-code -- results/
       - name: Build
         run: npm run build

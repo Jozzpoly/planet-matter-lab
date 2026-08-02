@@ -15,7 +15,8 @@ The project is not a spherical Minecraft clone. It investigates a real three-dim
 - PR #7 — deterministic snapshot publication;
 - PR #8 — target-scoped dependency closure and failure isolation;
 - PR #9 — exact versus narrow-band signed-distance locality;
-- `lab/chunk-revision-race-v0` — local revisions, late-result rejection, and content-signed snapshots.
+- PR #10 — local revisions, late-result rejection, and content-signed snapshots;
+- `lab/coarse-fine-baseline-v0` — first direct adaptive-resolution failure baseline.
 
 ## Main conclusions
 
@@ -24,13 +25,12 @@ The project is not a spherical Minecraft clone. It investigates a real three-dim
 - ordinary reconstruction erodes sharp features;
 - manifold meshes may still have incorrect semantic topology;
 - thin topology requires explicit feature-size guarantees;
-- independently sampled chunks can exactly reproduce a monolithic field under one integer global lattice and operation set;
-- target publication requires a complete, compatible dependency closure;
-- a local zero-set edit may have a non-local exact-SDF footprint;
-- a conservative narrow band restores scalar locality while preserving the current reference mesh;
-- global commit order does not require one global chunk revision;
-- late affected work is rejected while unrelated in-flight work remains valid;
-- face-only snapshot identity is insufficient; subsequent phases use content-signed snapshot schema v2.
+- independently sampled chunks can exactly reproduce a monolithic uniform field;
+- narrow-band storage restores local scalar invalidation for the current extractor;
+- per-chunk revisions preserve unrelated work and reject stale results;
+- content-signed snapshot schema v2 protects interior identity;
+- exact agreement of all shared coarse-lattice samples does not produce a watertight coarse-fine surface;
+- naive 2:1 extraction remains two open components even as global geometric errors decrease.
 
 ## Experiment families
 
@@ -39,9 +39,10 @@ The project is not a spherical Minecraft clone. It investigates a real three-dim
 - `CAR-*` — raw volumetric baselines;
 - `SUR-*` — rebuildable surface projections;
 - `TOP-*` — semantic topology;
-- `CHN-001..012` — independent chunks and bounded publication;
+- `CHN-*` — independent chunks and bounded publication;
 - `SDF-LOCALITY-*` — scalar edit footprint and narrow-band preservation;
-- `CHUNK-REVISION-RACE-*` — per-chunk requirements and in-flight result ordering.
+- `CHUNK-REVISION-RACE-*` — per-chunk requirements and in-flight result ordering;
+- `NAIVE-COARSE-FINE-*` — frozen adaptive-transition failure baseline.
 
 ## Verification
 
@@ -56,6 +57,7 @@ npm run results:publication
 npm run results:partial-publication
 npm run results:sdf-locality
 npm run results:revision-race
+npm run results:coarse-fine
 npm run build
 ```
 
