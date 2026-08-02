@@ -9,9 +9,12 @@ if (!runState || !metrics || !resetButton) throw new Error('Transition stress in
 
 root.dataset.pmlPage = 'transition-stress';
 root.dataset.interactionContract = 'browser-verified-v1';
+root.dataset.resetScope = 'experiment-and-camera';
 root.dataset.runCount = '0';
 root.dataset.lastAction = 'boot';
 root.dataset.runtimeError = '';
+resetButton.innerHTML = 'Reset experiment <kbd>R</kbd>';
+resetButton.title = 'Reset scene, mode, parameters, LOD boundary, and camera. Evidence-layer visibility is preserved.';
 
 let runCount = 0;
 let wasComplete = false;
