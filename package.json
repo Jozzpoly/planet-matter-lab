@@ -24,6 +24,7 @@
     "results:coarse-fine-strategies": "node scripts/generate-coarse-fine-strategy-results.mjs",
     "results:transition-slab": "node scripts/generate-transition-slab-results.mjs",
     "results:transition-stress": "node scripts/generate-transition-stress-results.mjs",
-    "results:feature-certificate": "node scripts/generate-feature-certificate-results.mjs"
+    "results:feature-certificate": "node scripts/generate-feature-certificate-results.mjs",
+    "results:feature-projection": "node scripts/generate-feature-projection-results.mjs"
   }
 }
