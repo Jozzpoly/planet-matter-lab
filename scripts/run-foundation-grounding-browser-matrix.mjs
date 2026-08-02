@@ -38,6 +38,14 @@ const waitForHttp = async (url, label, timeoutMs = 15000) => {
   throw new Error(`${label} did not become ready: ${lastError instanceof Error ? lastError.message : String(lastError)}`);
 };
 
+const transientContextError = (error) => {
+  const message = error instanceof Error ? error.message : String(error);
+  return message.includes('Inspected target navigated or closed')
+    || message.includes('Execution context was destroyed')
+    || message.includes('Cannot find context with specified id')
+    || message.includes('Cannot read properties of null');
+};
+
 class CdpSession {
   constructor(webSocketUrl) {
     this.socket = new WebSocket(webSocketUrl);
@@ -73,20 +81,32 @@ class CdpSession {
   }
 
   async evaluate(expression) {
-    const response = await this.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true, userGesture: true });
+    const response = await this.send('Runtime.evaluate', {
+      expression,
+      returnByValue: true,
+      awaitPromise: true,
+      userGesture: true,
+    });
     if (response.exceptionDetails) throw new Error(`Browser evaluation failed: ${JSON.stringify(response.exceptionDetails)}`);
     return response.result.value;
   }
 
   async waitFor(expression, label, timeoutMs = 30000) {
     const deadline = Date.now() + timeoutMs;
-    let lastValue;
+    let lastValue = null;
+    let lastError = null;
     while (Date.now() < deadline) {
-      lastValue = await this.evaluate(expression);
-      if (lastValue) return lastValue;
+      try {
+        lastValue = await this.evaluate(expression);
+        lastError = null;
+        if (lastValue) return lastValue;
+      } catch (error) {
+        if (!transientContextError(error)) throw error;
+        lastError = error;
+      }
       await sleep(100);
     }
-    throw new Error(`Timed out waiting for ${label}; last value: ${JSON.stringify(lastValue)}`);
+    throw new Error(`Timed out waiting for ${label}; last value: ${JSON.stringify(lastValue)}; last error: ${lastError instanceof Error ? lastError.message : 'none'}`);
   }
 
   close() { this.socket.close(); }
@@ -104,11 +124,23 @@ await access(path.join(repositoryRoot, 'dist', 'foundation-grounding.html'));
 await mkdir(artifactDirectory, { recursive: true });
 
 const profileDirectory = await mkdtemp(path.join(os.tmpdir(), 'pml-grounding-browser-'));
-const server = spawn('python3', ['-m', 'http.server', String(serverPort), '--bind', '127.0.0.1', '--directory', 'dist'], { cwd: repositoryRoot, stdio: ['ignore', 'pipe', 'pipe'] });
+const server = spawn('python3', ['-m', 'http.server', String(serverPort), '--bind', '127.0.0.1', '--directory', 'dist'], {
+  cwd: repositoryRoot,
+  stdio: ['ignore', 'pipe', 'pipe'],
+});
 const chrome = spawn(chromeExecutable, [
-  '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--disable-background-networking',
-  '--disable-default-apps', '--disable-extensions', '--no-first-run', '--remote-allow-origins=*',
-  `--remote-debugging-port=${debuggerPort}`, `--user-data-dir=${profileDirectory}`, 'about:blank',
+  '--headless=new',
+  '--no-sandbox',
+  '--disable-gpu',
+  '--disable-dev-shm-usage',
+  '--disable-background-networking',
+  '--disable-default-apps',
+  '--disable-extensions',
+  '--no-first-run',
+  '--remote-allow-origins=*',
+  `--remote-debugging-port=${debuggerPort}`,
+  `--user-data-dir=${profileDirectory}`,
+  'about:blank',
 ], { stdio: ['ignore', 'pipe', 'pipe'] });
 
 let session = null;
@@ -146,23 +178,25 @@ try {
   await session.send('Runtime.enable');
   await session.send('Log.enable');
   await session.send('Emulation.setDeviceMetricsOverride', { width: 1720, height: 980, deviceScaleFactor: 1, mobile: false });
-  await session.send('Page.navigate', { url: `${baseUrl}/foundation-grounding.html?browser-matrix=1` });
+  await session.send('Page.bringToFront');
+  await session.send('Page.navigate', { url: `${baseUrl}/foundation-grounding.html?browser-matrix=2` });
+  await sleep(150);
 
   await session.waitFor(
-    `document.documentElement.dataset.pmlPage === 'foundation-grounding' && document.documentElement.dataset.groundingBuild === '${expectedBuild}' && document.documentElement.dataset.sessionStatus === 'committed' && Number(document.documentElement.dataset.runCount || 0) === 1`,
+    `Boolean(document.documentElement?.dataset && document.documentElement.dataset.pmlPage === 'foundation-grounding' && document.documentElement.dataset.groundingBuild === '${expectedBuild}' && document.documentElement.dataset.sessionStatus === 'committed' && Number(document.documentElement.dataset.runCount || 0) === 1)`,
     'initial grounded committed run',
   );
 
   const initial = await session.evaluate(`({
-    page: document.documentElement.dataset.pmlPage,
-    build: document.documentElement.dataset.groundingBuild,
-    observer: document.documentElement.dataset.interactionContract,
-    observerReady: document.documentElement.dataset.observerReady,
-    runtimeError: document.documentElement.dataset.runtimeError,
-    runCount: Number(document.documentElement.dataset.runCount || 0),
-    appliedHash: document.documentElement.dataset.appliedHash,
-    draftHash: document.documentElement.dataset.draftHash,
-    status: document.documentElement.dataset.sessionStatus,
+    page: document.documentElement?.dataset.pmlPage,
+    build: document.documentElement?.dataset.groundingBuild,
+    observer: document.documentElement?.dataset.interactionContract,
+    observerReady: document.documentElement?.dataset.observerReady,
+    runtimeError: document.documentElement?.dataset.runtimeError,
+    runCount: Number(document.documentElement?.dataset.runCount || 0),
+    appliedHash: document.documentElement?.dataset.appliedHash,
+    draftHash: document.documentElement?.dataset.draftHash,
+    status: document.documentElement?.dataset.sessionStatus,
     runButton: Boolean(document.querySelector('#run')),
   })`);
   assert(initial.page === 'foundation-grounding', `Unexpected page ${initial.page}`);
@@ -175,7 +209,7 @@ try {
   checkpoint('identity-pass', `run=${initial.runCount} hash=${initial.appliedHash}`);
 
   await session.evaluate(setControl('#phase-x', 5));
-  await session.waitFor(`document.documentElement.dataset.sessionStatus === 'editing-invalid' && document.documentElement.dataset.stale === 'true'`, 'invalid phase draft');
+  await session.waitFor(`document.documentElement?.dataset.sessionStatus === 'editing-invalid' && document.documentElement?.dataset.stale === 'true'`, 'invalid phase draft');
   const invalidPhase = await session.evaluate(`({
     runCount: Number(document.documentElement.dataset.runCount || 0),
     appliedHash: document.documentElement.dataset.appliedHash,
@@ -192,24 +226,24 @@ try {
   checkpoint('invalid-phase-frozen');
 
   await session.evaluate(setControl('#phase-x', 0.25));
-  await session.waitFor(`document.documentElement.dataset.sessionStatus === 'committed' && Number(document.documentElement.dataset.runCount || 0) === ${initial.runCount + 1}`, 'phase recovery commit');
+  await session.waitFor(`document.documentElement?.dataset.sessionStatus === 'committed' && Number(document.documentElement?.dataset.runCount || 0) === ${initial.runCount + 1}`, 'phase recovery commit');
   const recoveredHash = await session.evaluate('document.documentElement.dataset.appliedHash');
   assert(recoveredHash !== initial.appliedHash, 'Recovered phase did not change applied hash.');
 
   await session.evaluate(setControl('#radius', 55));
-  await session.waitFor(`document.documentElement.dataset.sessionStatus === 'editing-invalid'`, 'invalid radius draft');
+  await session.waitFor(`document.documentElement?.dataset.sessionStatus === 'editing-invalid'`, 'invalid radius draft');
   const invalidRadius = await session.evaluate(`({ runCount: Number(document.documentElement.dataset.runCount || 0), appliedHash: document.documentElement.dataset.appliedHash, issues: document.querySelector('#draft-issues')?.textContent })`);
   assert(invalidRadius.runCount === initial.runCount + 1, 'Invalid radius created a scientific run.');
   assert(invalidRadius.appliedHash === recoveredHash, 'Invalid radius replaced committed evidence.');
   assert(invalidRadius.issues?.includes('Radius must remain'), `Invalid radius issue missing: ${invalidRadius.issues}`);
 
   await session.evaluate(setControl('#radius', 10));
-  await session.waitFor(`document.documentElement.dataset.sessionStatus === 'committed' && Number(document.documentElement.dataset.runCount || 0) === ${initial.runCount + 2}`, 'radius recovery commit');
+  await session.waitFor(`document.documentElement?.dataset.sessionStatus === 'committed' && Number(document.documentElement?.dataset.runCount || 0) === ${initial.runCount + 2}`, 'radius recovery commit');
   checkpoint('invalid-recovery-pass', `run=${initial.runCount + 2}`);
 
   const beforeResolutionRun = initial.runCount + 2;
   await session.evaluate(setControl('#resolution', 48, ['change']));
-  await session.waitFor(`document.documentElement.dataset.sessionStatus === 'committed' && Number(document.documentElement.dataset.runCount || 0) > ${beforeResolutionRun}`, 'resolution 48 commit', 45000);
+  await session.waitFor(`document.documentElement?.dataset.sessionStatus === 'committed' && Number(document.documentElement?.dataset.runCount || 0) > ${beforeResolutionRun}`, 'resolution 48 commit', 45000);
   const splitBounds = await session.evaluate(`({ min: document.querySelector('#split-offset')?.min, max: document.querySelector('#split-offset')?.max, label: document.querySelector('#split-range')?.textContent })`);
   assert(splitBounds.min === '-11' && splitBounds.max === '10', `Dynamic LOD bounds are wrong: ${JSON.stringify(splitBounds)}`);
   assert(splitBounds.label?.includes('-11') && splitBounds.label.includes('10'), `Dynamic LOD label is wrong: ${splitBounds.label}`);
@@ -218,7 +252,7 @@ try {
   const beforeModes = Number(await session.evaluate('document.documentElement.dataset.runCount'));
   await session.evaluate('document.body.focus(); true');
   await key('1', 'Digit1', 49);
-  await session.waitFor(`document.documentElement.dataset.sessionStatus === 'committed' && document.querySelector('#mode')?.value === 'full-fine' && Number(document.documentElement.dataset.runCount || 0) > ${beforeModes}`, 'full-fine keyboard mode');
+  await session.waitFor(`document.documentElement?.dataset.sessionStatus === 'committed' && document.querySelector('#mode')?.value === 'full-fine' && Number(document.documentElement?.dataset.runCount || 0) > ${beforeModes}`, 'full-fine keyboard mode');
   const referenceState = await session.evaluate(`({
     splitDisabled: document.querySelector('#split-offset')?.disabled,
     coarseDisabled: document.querySelector('[data-layer="coarse"]')?.disabled,
@@ -234,7 +268,7 @@ try {
 
   const beforeNegative = Number(await session.evaluate('document.documentElement.dataset.runCount'));
   await key('2', 'Digit2', 50);
-  await session.waitFor(`document.documentElement.dataset.sessionStatus === 'committed' && document.querySelector('#mode')?.value === 'naive-split' && Number(document.documentElement.dataset.runCount || 0) > ${beforeNegative}`, 'negative-control keyboard mode');
+  await session.waitFor(`document.documentElement?.dataset.sessionStatus === 'committed' && document.querySelector('#mode')?.value === 'naive-split' && Number(document.documentElement?.dataset.runCount || 0) > ${beforeNegative}`, 'negative-control keyboard mode');
   const negativeState = await session.evaluate(`({ splitDisabled: document.querySelector('#split-offset')?.disabled, transitionDisabled: document.querySelector('[data-layer="transition"]')?.disabled, active: document.querySelector('[data-mode].active')?.dataset.mode, role: document.querySelector('#role-card')?.textContent })`);
   assert(!negativeState.splitDisabled && negativeState.transitionDisabled, `Negative-control applicability is wrong: ${JSON.stringify(negativeState)}`);
   assert(negativeState.active === 'naive-split', 'Negative-control tab not synchronized.');
@@ -242,42 +276,49 @@ try {
 
   const beforeCandidate = Number(await session.evaluate('document.documentElement.dataset.runCount'));
   await key('3', 'Digit3', 51);
-  await session.waitFor(`document.documentElement.dataset.sessionStatus === 'committed' && document.querySelector('#mode')?.value === 'transition-slab' && Number(document.documentElement.dataset.runCount || 0) > ${beforeCandidate}`, 'candidate keyboard mode');
+  await session.waitFor(`document.documentElement?.dataset.sessionStatus === 'committed' && document.querySelector('#mode')?.value === 'transition-slab' && Number(document.documentElement?.dataset.runCount || 0) > ${beforeCandidate}`, 'candidate keyboard mode');
   checkpoint('mode-applicability-pass');
 
   const beforeViewRun = Number(await session.evaluate('document.documentElement.dataset.runCount'));
   const beforeViewRevision = Number(await session.evaluate('document.documentElement.dataset.viewRevision || 0'));
   await session.evaluate(`(() => { const control = document.querySelector('[data-layer="wire"]'); control.click(); return true; })()`);
-  await session.waitFor(`Number(document.documentElement.dataset.viewRevision || 0) > ${beforeViewRevision}`, 'view layer revision');
-  const afterLayerRun = Number(await session.evaluate('document.documentElement.dataset.runCount'));
-  assert(afterLayerRun === beforeViewRun, 'View-layer toggle created a scientific run.');
+  await session.waitFor(`Number(document.documentElement?.dataset.viewRevision || 0) > ${beforeViewRevision}`, 'view layer revision');
+  assert(Number(await session.evaluate('document.documentElement.dataset.runCount')) === beforeViewRun, 'View-layer toggle created a scientific run.');
 
-  const canvasBox = await session.evaluate(`(() => { const rect = document.querySelector('.playground-canvas').getBoundingClientRect(); return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }; })()`);
+  const canvasBox = await session.evaluate(`(() => { const rect = document.querySelector('.playground-canvas').getBoundingClientRect(); return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, target: document.elementFromPoint(rect.x + rect.width * 0.52, rect.y + rect.height * 0.52)?.className || document.elementFromPoint(rect.x + rect.width * 0.52, rect.y + rect.height * 0.52)?.tagName }; })()`);
+  assert(canvasBox.width > 100 && canvasBox.height > 100, `Canvas has invalid bounds: ${JSON.stringify(canvasBox)}`);
+  assert(String(canvasBox.target).includes('playground-canvas'), `Orbit point does not target canvas: ${JSON.stringify(canvasBox)}`);
   const startX = canvasBox.x + canvasBox.width * 0.52;
   const startY = canvasBox.y + canvasBox.height * 0.52;
   const beforeOrbitRevision = Number(await session.evaluate('document.documentElement.dataset.viewRevision || 0'));
-  await session.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: startX, y: startY, button: 'left', buttons: 1, clickCount: 1 });
-  await session.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: startX + 90, y: startY + 45, button: 'left', buttons: 1 });
-  await session.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: startX + 90, y: startY + 45, button: 'left', buttons: 0, clickCount: 1 });
-  await session.waitFor(`Number(document.documentElement.dataset.viewRevision || 0) > ${beforeOrbitRevision} && document.documentElement.dataset.lastViewAction === 'orbit'`, 'pointer orbit evidence');
-  assert(Number(await session.evaluate('document.documentElement.dataset.runCount')) === beforeViewRun, 'Orbit created a scientific run.');
+  await session.send('Page.bringToFront');
+  await session.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: startX, y: startY, button: 'none', buttons: 0, pointerType: 'mouse' });
+  await session.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: startX, y: startY, button: 'left', buttons: 1, clickCount: 1, pointerType: 'mouse' });
+  await session.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: startX + 90, y: startY + 45, button: 'left', buttons: 1, pointerType: 'mouse' });
+  await session.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: startX + 90, y: startY + 45, button: 'left', buttons: 0, clickCount: 1, pointerType: 'mouse' });
+  await sleep(250);
+  const orbitState = await session.evaluate(`({ revision: Number(document.documentElement.dataset.viewRevision || 0), action: document.documentElement.dataset.lastViewAction, runCount: Number(document.documentElement.dataset.runCount || 0) })`);
+  assert(orbitState.revision > beforeOrbitRevision && orbitState.action === 'orbit', `Native orbit did not publish view evidence: ${JSON.stringify({ canvasBox, beforeOrbitRevision, orbitState })}`);
+  assert(orbitState.runCount === beforeViewRun, 'Orbit created a scientific run.');
 
-  const beforeZoomRevision = Number(await session.evaluate('document.documentElement.dataset.viewRevision || 0'));
-  await session.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: startX, y: startY, deltaX: 0, deltaY: -180 });
-  await session.waitFor(`Number(document.documentElement.dataset.viewRevision || 0) > ${beforeZoomRevision} && document.documentElement.dataset.lastViewAction === 'zoom'`, 'wheel zoom evidence');
-  assert(Number(await session.evaluate('document.documentElement.dataset.runCount')) === beforeViewRun, 'Zoom created a scientific run.');
-  checkpoint('view-isolation-pass');
+  const beforeZoomRevision = orbitState.revision;
+  await session.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: startX, y: startY, deltaX: 0, deltaY: -180, pointerType: 'mouse' });
+  await sleep(250);
+  const zoomState = await session.evaluate(`({ revision: Number(document.documentElement.dataset.viewRevision || 0), action: document.documentElement.dataset.lastViewAction, runCount: Number(document.documentElement.dataset.runCount || 0) })`);
+  assert(zoomState.revision > beforeZoomRevision && zoomState.action === 'zoom', `Native zoom did not publish view evidence: ${JSON.stringify(zoomState)}`);
+  assert(zoomState.runCount === beforeViewRun, 'Zoom created a scientific run.');
+  checkpoint('view-isolation-pass', `revision=${zoomState.revision}`);
 
   await session.evaluate(`(() => { const field = document.querySelector('#phase-y'); field.value = '0.4'; field.dispatchEvent(new Event('input', { bubbles: true })); field.focus(); return true; })()`);
   const beforeReset = Number(await session.evaluate('document.documentElement.dataset.runCount'));
   await key('r', 'KeyR', 82);
-  await session.waitFor(`document.documentElement.dataset.sessionStatus === 'committed' && Number(document.documentElement.dataset.runCount || 0) > ${beforeReset} && document.querySelector('#phase-y')?.value === '0' && document.querySelector('#resolution')?.value === '32' && document.querySelector('#mode')?.value === 'transition-slab'`, 'keyboard reset from focused field');
+  await session.waitFor(`document.documentElement?.dataset.sessionStatus === 'committed' && Number(document.documentElement?.dataset.runCount || 0) > ${beforeReset} && document.querySelector('#phase-y')?.value === '0' && document.querySelector('#resolution')?.value === '32' && document.querySelector('#mode')?.value === 'transition-slab'`, 'keyboard reset from focused field');
   assert(await session.evaluate('document.documentElement.dataset.lastAction') === 'reset-keyboard', 'Production controller did not own keyboard reset.');
   checkpoint('keyboard-reset-pass');
 
   const appliedHashBeforeExport = await session.evaluate('document.documentElement.dataset.appliedHash');
   await session.evaluate(`document.querySelector('#export').click(); true`);
-  await session.waitFor(`document.documentElement.dataset.lastExportHash === document.documentElement.dataset.appliedHash && Boolean(window.__PML_LAST_EXPORT__)`, 'committed export identity');
+  await session.waitFor(`document.documentElement?.dataset.lastExportHash === document.documentElement?.dataset.appliedHash && Boolean(window.__PML_LAST_EXPORT__)`, 'committed export identity');
   const exportIdentity = await session.evaluate(`({ datasetHash: document.documentElement.dataset.lastExportHash, payloadHash: window.__PML_LAST_EXPORT__.configHash, payloadRun: window.__PML_LAST_EXPORT__.runSequence })`);
   assert(exportIdentity.datasetHash === appliedHashBeforeExport && exportIdentity.payloadHash === appliedHashBeforeExport, `Export did not use committed hash: ${JSON.stringify(exportIdentity)}`);
   checkpoint('export-pass', `run=${exportIdentity.payloadRun} hash=${exportIdentity.payloadHash}`);
@@ -315,6 +356,8 @@ try {
     splitBounds,
     referenceState,
     negativeState,
+    orbitState,
+    zoomState,
     exportIdentity,
     finalState,
     browserErrorCount: relevantBrowserErrors.length,
