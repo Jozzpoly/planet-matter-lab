@@ -18,6 +18,7 @@ on:
       - lab/coarse-fine-strategies-v0
       - lab/transition-slab-v0
       - lab/transition-stress-v0
+      - foundation/grounding-v0
   pull_request:
 
 jobs:
@@ -109,4 +110,29 @@ jobs:
           path: |
             artifacts/transition-stress-browser-smoke.png
             artifacts/transition-stress-browser-smoke.json
+          if-no-files-found: error
+
+  grounding-interaction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Syntax check grounding path
+        run: npm run check
+      - name: Build grounding surface
+        run: npm run build
+      - name: Rendered foundation grounding matrix
+        run: npm run browser:grounding
+      - name: Upload foundation grounding evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: foundation-grounding-browser-matrix
+          path: |
+            artifacts/foundation-grounding-browser-matrix.png
+            artifacts/foundation-grounding-browser-matrix.json
           if-no-files-found: error
