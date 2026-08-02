@@ -241,6 +241,56 @@ export class EvidenceViewport {
     ctx.fillText(`${n}×${n} SLICE · CELL ${meta.cellSize.toPrecision(4)} WU · ${meta.sliceAxis.toUpperCase()}=${meta.sliceCoordinate.toPrecision(4)}`, left, top - 12);
   }
 
+  drawTruthBox(metadata, width, height) {
+    const half = metadata.sideLength / 2;
+    const yaw = metadata.evidenceAngleDegrees * Math.PI / 180;
+    const pitch = yaw * 0.37;
+    const rotateLocal = (point) => {
+      const cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const y1 = cp * point.y - sp * point.z, z1 = sp * point.y + cp * point.z;
+      return { x: cy * point.x + sy * z1, y: y1, z: -sy * point.x + cy * z1 };
+    };
+    const corners = [];
+    for (const z of [-half, half]) for (const y of [-half, half]) for (const x of [-half, half]) corners.push(rotateLocal({ x, y, z }));
+    const edges = [[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+    this.ctx.strokeStyle = '#71d5b3'; this.ctx.lineWidth = 1.5;
+    for (const [aIndex, bIndex] of edges) {
+      const a = this.project(corners[aIndex].x, corners[aIndex].y, corners[aIndex].z, metadata.halfExtent, width, height);
+      const b = this.project(corners[bIndex].x, corners[bIndex].y, corners[bIndex].z, metadata.halfExtent, width, height);
+      this.ctx.beginPath(); this.ctx.moveTo(a.x, a.y); this.ctx.lineTo(b.x, b.y); this.ctx.stroke();
+    }
+  }
+
+  drawTriangleMesh(width, height) {
+    const evidence = this.record.evidence;
+    const metadata = evidence.metadata;
+    const extent = metadata.halfExtent;
+    if (this.layers.truthSurface) {
+      if (metadata.truthType === 'sphere') this.drawSphereBase(metadata.radius, width, height, { surface: true, axes: this.layers.axes });
+      else if (metadata.truthType === 'oriented-box') this.drawTruthBox(metadata, width, height);
+    } else if (this.layers.axes) this.drawSphereBase(extent, width, height, { surface: false, axes: true });
+
+    const positions = evidence.trianglePositions;
+    const triangleCount = positions.length / 9;
+    const stride = Math.max(1, Math.ceil(triangleCount / 7000));
+    const triangles = [];
+    for (let triangle = 0; triangle < triangleCount; triangle += stride) {
+      const offset = triangle * 9;
+      const a = this.project(positions[offset], positions[offset + 1], positions[offset + 2], extent, width, height);
+      const b = this.project(positions[offset + 3], positions[offset + 4], positions[offset + 5], extent, width, height);
+      const c = this.project(positions[offset + 6], positions[offset + 7], positions[offset + 8], extent, width, height);
+      triangles.push({ a, b, c, z: (a.z + b.z + c.z) / 3 });
+    }
+    triangles.sort((a, b) => a.z - b.z);
+    for (const triangle of triangles) {
+      this.ctx.beginPath(); this.ctx.moveTo(triangle.a.x, triangle.a.y); this.ctx.lineTo(triangle.b.x, triangle.b.y); this.ctx.lineTo(triangle.c.x, triangle.c.y); this.ctx.closePath();
+      if (this.layers.meshFill) { this.ctx.fillStyle = triangle.z < 0 ? 'rgba(50,104,133,.16)' : 'rgba(226,164,95,.18)'; this.ctx.fill(); }
+      if (this.layers.meshWireframe) { this.ctx.strokeStyle = triangle.z < 0 ? 'rgba(78,127,151,.20)' : 'rgba(226,164,95,.48)'; this.ctx.lineWidth = 0.55; this.ctx.stroke(); }
+    }
+    this.ctx.fillStyle = '#80939f'; this.ctx.font = '10px monospace';
+    this.ctx.fillText(`${triangleCount.toLocaleString()} TRIANGLES · DISPLAY STRIDE ${stride} · NON-AUTHORITATIVE`, 14, 25);
+  }
+
   wrapText(text, x, y, maxWidth, lineHeight) {
     const words = text.split(' '); let line = '', lineY = y;
     for (const word of words) {
@@ -263,6 +313,7 @@ export class EvidenceViewport {
     else if (this.record.evidenceKind === 'frame-cloud') this.drawFrameCloud(width, height);
     else if (this.record.evidenceKind === 'ownership-ledger' || this.record.evidenceKind === 'ownership-recovery') this.drawOwnership(width, height);
     else if (this.record.evidenceKind === 'cartesian-slice') this.drawCartesianSlice(width, height);
+    else if (this.record.evidenceKind === 'triangle-mesh') this.drawTriangleMesh(width, height);
     else { ctx.fillStyle = '#8fa1ad'; ctx.font = '13px monospace'; ctx.fillText(`NO VIEWPORT FOR ${this.record.evidenceKind}`, 24, 36); }
     ctx.fillStyle = '#687b87'; ctx.font = '10px monospace'; ctx.fillText('REFERENCE EVIDENCE VIEW · NEVER AUTHORITATIVE WORLD STATE', 14, height - 16);
   }

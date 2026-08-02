@@ -7,6 +7,8 @@ import { DEFAULT_MAT001_MANIFEST, runMat001 } from '../experiments/mat001.js';
 import { DEFAULT_MAT002_MANIFEST, cloneMat002Manifest, runMat002, validateMat002Manifest } from '../experiments/mat002.js';
 import { DEFAULT_CAR001_MANIFEST, cloneCar001Manifest, runCar001, validateCar001Manifest } from '../experiments/car001.js';
 import { DEFAULT_CAR002_MANIFEST, cloneCar002Manifest, runCar002, validateCar002Manifest } from '../experiments/car002.js';
+import { DEFAULT_SUR001_MANIFEST, cloneSur001Manifest, runSur001, validateSur001Manifest } from '../experiments/sur001.js';
+import { DEFAULT_SUR002_MANIFEST, cloneSur002Manifest, runSur002, validateSur002Manifest } from '../experiments/sur002.js';
 
 const cloneManifest = (manifest) => ({ ...manifest, parameters: { ...manifest.parameters }, tolerances: { ...manifest.tolerances } });
 const numberControl = (section, label, path, options = {}) => ({ section, label, path, type: 'number', ...options });
@@ -125,5 +127,51 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'maximumRelativeCartesianMetricError', label: 'Maximum Cartesian L1 metric error', unit: 'ratio' },
       { id: 'surfaceOrientationSpread', label: 'Surface orientation spread', unit: 'ratio' },
       { id: 'orientationCount', label: 'Orientations tested', unit: 'orientations' },
+    ],
+  })
+  .register({
+    ...common('SUR-001', 1, 'Smooth sphere isosurface baseline', 'Surface candidates', 80, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
+    summary: 'Tests whether a non-authoritative reconstructed surface removes cubic L1 bias for smooth Euclidean geometry.',
+    createManifest: () => cloneSur001Manifest(DEFAULT_SUR001_MANIFEST), validateManifest: validateSur001Manifest, run: runSur001,
+    controls: [
+      numberControl('Truth body', 'Sphere radius', 'parameters.radius', { min: 0.1, step: 0.5, unit: 'wu' }),
+      numberControl('Scalar grid', 'Cells per axis', 'parameters.cellResolution', { min: 10, max: 96, step: 2, integer: true }),
+      numberControl('Scalar grid', 'Padding cells', 'parameters.paddingCells', { min: 2, max: 20, step: 1, integer: true }),
+      { section: 'Scalar grid', label: 'Grid offset', path: 'parameters.offsetFractions', type: 'vector3', step: 0.05 },
+      { section: 'Phase suite', label: 'Run phase suite', path: 'parameters.runPhaseSuite', type: 'boolean' },
+    ],
+    layers: [{ id: 'truthSurface', label: 'analytic truth', default: true }, { id: 'meshFill', label: 'reconstructed fill', default: true }, { id: 'meshWireframe', label: 'triangle wireframe', default: true }, { id: 'axes', label: 'global axes', default: false }],
+    metrics: [
+      { id: 'relativeVolumeError', label: 'Relative volume error', unit: 'ratio', tolerancePath: 'manifest.tolerances.relativeVolumeError' },
+      { id: 'relativeSurfaceAreaError', label: 'Relative surface-area error', unit: 'ratio', tolerancePath: 'manifest.tolerances.relativeSurfaceAreaError' },
+      { id: 'maxTruthDistanceCells', label: 'Maximum truth distance', unit: 'cells', tolerancePath: 'manifest.tolerances.maxTruthDistanceCells' },
+      { id: 'meanNormalErrorRadians', label: 'Mean normal error', unit: 'rad', tolerancePath: 'manifest.tolerances.meanNormalErrorRadians' },
+      { id: 'phaseAreaSpread', label: 'Grid-phase area spread', unit: 'ratio', tolerancePath: 'manifest.tolerances.phaseAreaSpread' },
+      { id: 'triangleCount', label: 'Triangle count', unit: 'count' },
+      { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'count', tolerancePath: 'manifest.tolerances.boundaryEdgeCount', comparison: 'equal' },
+      { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'count', tolerancePath: 'manifest.tolerances.nonManifoldEdgeCount', comparison: 'equal' },
+    ],
+  })
+  .register({
+    ...common('SUR-002', 1, 'Sharp cube isosurface reconstruction', 'Surface candidates', 90, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
+    summary: 'Measures whether smooth isosurface reconstruction preserves exact planes and sharp edges under rotation.',
+    createManifest: () => cloneSur002Manifest(DEFAULT_SUR002_MANIFEST), validateManifest: validateSur002Manifest, run: runSur002,
+    controls: [
+      numberControl('Truth solid', 'Cube side length', 'parameters.sideLength', { min: 0.1, step: 0.5, unit: 'wu' }),
+      numberControl('Scalar grid', 'Cells per axis', 'parameters.cellResolution', { min: 12, max: 80, step: 2, integer: true }),
+      numberControl('Scalar grid', 'Padding cells', 'parameters.paddingCells', { min: 2, max: 20, step: 1, integer: true }),
+      { section: 'Orientation suite', label: 'Angles', path: 'parameters.anglesDegrees', type: 'numberList', step: 1 },
+      numberControl('Orientation suite', 'Evidence angle', 'parameters.evidenceAngleDegrees', { step: 1, unit: 'deg' }),
+    ],
+    layers: [{ id: 'truthSurface', label: 'exact cube edges', default: true }, { id: 'meshFill', label: 'reconstructed fill', default: true }, { id: 'meshWireframe', label: 'triangle wireframe', default: true }, { id: 'axes', label: 'global axes', default: false }],
+    metrics: [
+      { id: 'maximumRelativeVolumeError', label: 'Maximum volume error', unit: 'ratio', tolerancePath: 'manifest.tolerances.maximumRelativeVolumeError' },
+      { id: 'maximumRelativeSurfaceAreaError', label: 'Maximum area error', unit: 'ratio', tolerancePath: 'manifest.tolerances.maximumRelativeSurfaceAreaError' },
+      { id: 'volumeOrientationSpread', label: 'Volume orientation spread', unit: 'ratio', tolerancePath: 'manifest.tolerances.volumeOrientationSpread' },
+      { id: 'surfaceOrientationSpread', label: 'Area orientation spread', unit: 'ratio', tolerancePath: 'manifest.tolerances.surfaceOrientationSpread' },
+      { id: 'maximumDeviatingAreaFraction', label: 'Area off exact face normals', unit: 'ratio', tolerancePath: 'manifest.tolerances.deviatingAreaFraction' },
+      { id: 'maximumTruthDistanceCells', label: 'Maximum truth distance', unit: 'cells' },
+      { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'count' },
+      { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'count' },
     ],
   });

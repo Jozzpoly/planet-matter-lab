@@ -41,7 +41,8 @@ Natural static matter, stressed matter, coherent fragments, granular matter, flu
 - default branch: `main`;
 - formal foundation: `research/foundation-v0`, draft PR #1;
 - analytic/control scaffold: `lab/scaffold-v0`, draft PR #2;
-- active volumetric phase: `lab/cartesian-baseline-v0`;
+- Cartesian volumetric phase: `lab/cartesian-baseline-v0`, draft PR #3;
+- active surface phase: `lab/surface-reconstruction-v0`;
 - GitHub is the authoritative repository interface;
 - Git Diff Patcher Bridge / GDP is permanently prohibited.
 
@@ -76,13 +77,31 @@ Key evidence:
 - surface orientation spread remains about 37.5%–50.0%;
 - resolution alone does not remove cubic directional bias.
 
+## Implemented surface-reconstruction experiments
+
+### SUR-001@1 — smooth sphere reconstruction
+
+A Cartesian vertex SDF is reconstructed through deterministic marching tetrahedra. Across 16–48 cells per axis, sphere surface-area error falls from about 0.719% to 0.080%, volume error from 1.396% to 0.155%, and mean normal error from 2.702° to 0.895°. Every tested mesh has zero boundary and non-manifold edges.
+
+### SUR-002@1 — sharp rotated cube
+
+Global area, volume, and orientation metrics improve dramatically relative to exposed blocks. However, the area whose normal is more than 10° from every exact cube face normal remains about 10.107% at 48 cells per axis. Ordinary smooth reconstruction therefore does not preserve exact sharp features.
+
+### Surface sweep decision
+
+- non-authoritative smooth reconstruction over Cartesian samples: retained;
+- Marching Tetrahedra as complete sharp/feature representation: rejected;
+- feature-preserving reconstruction, thin topology, chunk independence, and adaptive transitions: immediate gates.
+
 ## Current candidate ranking
 
 - semantic matter contract: leading architecture hypothesis;
 - procedural base plus sparse persistent deltas: leading static-world hypothesis;
 - uniform Cartesian occupancy: retained as first correctness baseline and possible hidden substrate;
 - visible permanent cube boundary / exposed-face Euclidean surface: rejected;
-- non-authoritative surface reconstruction over Cartesian samples: immediate next research gate;
+- smooth non-authoritative reconstruction over Cartesian samples: validated as a useful projection baseline;
+- ordinary Marching Tetrahedra for exact sharp features: insufficient;
+- feature-preserving and topology-preserving reconstruction: immediate next research gate;
 - BCC: retained as first regular non-cubic comparison after shared reconstruction and orientation metrics;
 - global dynamic CVT/Voronoi storage: high-risk and demoted;
 - tetrahedral, particle, particle-grid, and Voronoi methods: bounded active-state candidates;
@@ -90,12 +109,12 @@ Key evidence:
 
 ## Validation state
 
-Latest local validation for the Cartesian phase:
+Latest local validation for the surface phase:
 
-- syntax check of 42 JavaScript modules, including exact prior scaffold tests;
-- 44/44 tests passed;
-- dependency-free static production build passed;
-- deterministic Cartesian result generation passed.
+- syntax check of 51 JavaScript modules;
+- 53/53 tests passed, including all prior scaffold and Cartesian tests;
+- deterministic Cartesian and surface result generation passed;
+- dependency-free static production build passed.
 
 Rendered browser screenshot and interaction QA remain unverified. The available Chromium executable hangs even on a trivial data URL and cannot reach the local server. Do not claim browser QA passed until a working browser path exists.
 
@@ -107,13 +126,13 @@ The current synchronous reference experiments may block the browser at large res
 
 ## Immediate next order
 
-1. commit and review the Cartesian baseline evidence as its own phase;
-2. implement a simple non-authoritative isosurface reconstruction baseline over the same analytic fields;
-3. compare Euclidean distance, normals, orientation dependence, volume, and topology against raw Cartesian cells;
-4. add thin-wall, narrow-tunnel, sharp-wedge, and chunk-boundary scenes;
-5. introduce workers before scaling browser experiments;
-6. compare feature-preserving reconstruction and then BCC under identical metrics;
-7. keep static-delta representation and structure–terrain interface as separate unresolved programs.
+1. commit and review the surface-reconstruction evidence as its own phase;
+2. implement thin-wall, narrow-tunnel, disconnected-cavity, and sharp-wedge truth scenes;
+3. measure topology, feature erosion, and chunk-boundary independence;
+4. implement a feature-preserving reconstruction baseline;
+5. move heavy extraction behind workers with progress, cancellation, and budgets;
+6. compare BCC only after identical reconstruction and topology metrics exist;
+7. keep static-delta representation and structure–terrain interaction as separate unresolved programs.
 
 ## Agent operating mode
 

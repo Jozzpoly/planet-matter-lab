@@ -7,7 +7,7 @@ import { serializeReport } from '../src/core/reports/serializeReport.js';
 test('registry exposes unique ordered experiment descriptors', () => {
   const descriptors = experimentRegistry.list();
   assert.equal(new Set(descriptors.map((entry) => entry.key)).size, descriptors.length);
-  assert.deepEqual(descriptors.map((entry) => entry.key), ['GEO-001@1','GEO-002@1','GEO-003@1','MAT-001@1','MAT-002@1','CAR-001@1','CAR-002@1']);
+  assert.deepEqual(descriptors.map((entry) => entry.key), ['GEO-001@1','GEO-002@1','GEO-003@1','MAT-001@1','MAT-002@1','CAR-001@1','CAR-002@1','SUR-001@1','SUR-002@1']);
 });
 
 test('registry runs every default manifest through schema v1', () => {

@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, research/foundation-v0, lab/scaffold-v0, lab/cartesian-baseline-v0]
+    branches: [main, research/foundation-v0, lab/scaffold-v0, lab/cartesian-baseline-v0, lab/surface-reconstruction-v0]
   pull_request:
 
 jobs:
@@ -27,6 +27,11 @@ jobs:
       - name: Reproduce Cartesian evidence
         run: |
           npm run results:cartesian
+          git diff --exit-code -- results/
+
+      - name: Reproduce surface evidence
+        run: |
+          npm run results:surface
           git diff --exit-code -- results/
 
       - name: Build
