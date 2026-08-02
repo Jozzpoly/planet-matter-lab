@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Planet Matter Lab · Smooth Transition Control</title>
+  <link rel="stylesheet" href="./src/styles/transition-slab.css">
+</head>
+<body data-pml-page="transition-slab-control">
+  <header class="topbar">
+    <div class="brand"><b>PML</b><span><strong>Smooth Transition Control</strong><small>Archived PR #13 positive control · manual Run workflow</small></span></div>
+    <nav class="mode-tabs" aria-label="Comparison mode">
+      <button data-mode="full-fine"><kbd>1</kbd> Full fine</button>
+      <button data-mode="naive-split"><kbd>2</kbd> Naive crack</button>
+      <button data-mode="transition-slab" class="active"><kbd>3</kbd> Transition slab</button>
+    </nav>
+    <div class="actions"><span id="run-state">READY</span><button type="button" onclick="location.href='./transition-stress.html'">Open current lab</button><button id="reset">Reset</button><button id="export">Export</button><button id="run" class="primary">Run <kbd>R</kbd></button></div>
+  </header>
+  <main>
+    <aside class="controls">
+      <section>
+        <h2>Scenario</h2>
+        <label>Implicit scene<select id="scene"><option value="sphere">Sphere</option><option value="tunnel">Sphere + through tunnel</option><option value="shell">Thin spherical shell</option><option value="double-sphere">Two disconnected spheres</option></select></label>
+        <label>Comparison mode<select id="mode"><option value="full-fine">Full fine control</option><option value="naive-split">Naive fine/coarse split</option><option value="transition-slab">Volumetric transition slab</option></select></label>
+        <label>Fine resolution<select id="resolution"><option>24</option><option selected>32</option><option>40</option><option>48</option></select></label>
+        <label>Sphere radius<input id="radius" type="number" min="2" max="12" step="0.25" value="10"></label>
+      </section>
+      <section>
+        <h2>Grid phase</h2>
+        <div class="vector"><label>X<input id="phase-x" type="number" min="-0.49" max="0.49" step="0.05" value="0"></label><label>Y<input id="phase-y" type="number" min="-0.49" max="0.49" step="0.05" value="0"></label><label>Z<input id="phase-z" type="number" min="-0.49" max="0.49" step="0.05" value="0"></label></div>
+        <p class="hint">Try <code>0.25, -0.25, 0.1</code> to break the favorable aligned phase.</p>
+      </section>
+      <section data-scene-control="tunnel" hidden><h2>Tunnel</h2><label>Radius<input id="tunnel-radius" type="number" min="0.1" max="9" step="0.1" value="2.4"></label></section>
+      <section data-scene-control="shell" hidden><h2>Shell</h2><label>Thickness<input id="shell-thickness" type="number" min="0.1" max="12" step="0.1" value="3.5"></label><p class="hint">Reduce this until the closed mesh silently changes topology.</p></section>
+      <section data-scene-control="double-sphere" hidden><h2>Disconnected matter</h2><label>Sphere radius<input id="double-radius" type="number" min="0.2" max="6" step="0.1" value="3.5"></label><label>Offset<input id="double-offset" type="number" min="0.5" max="10" step="0.1" value="5"></label></section>
+      <section>
+        <h2>Evidence layers</h2>
+        <label class="check"><input data-layer="fine" type="checkbox" checked>fine surface</label>
+        <label class="check"><input data-layer="coarse" type="checkbox" checked>coarse surface</label>
+        <label class="check"><input data-layer="transition" type="checkbox" checked>transition surface</label>
+        <label class="check"><input data-layer="cells" type="checkbox">transition tetrahedra</label>
+        <label class="check"><input data-layer="plane" type="checkbox" checked>LOD interface plane</label>
+        <label class="check"><input data-layer="fill" type="checkbox" checked>mesh fill</label>
+        <label class="check"><input data-layer="wire" type="checkbox" checked>wireframe</label>
+      </section>
+      <div id="errors" class="errors" hidden></div>
+    </aside>
+    <section class="viewer">
+      <div id="viewport"></div>
+      <div id="mode-note" class="mode-note"></div>
+      <div class="legend"><span><i class="fine"></i>fine h</span><span><i class="transition"></i>transition volume</span><span><i class="coarse"></i>coarse 2h</span></div>
+    </section>
+    <aside class="evidence">
+      <div id="verdict" class="verdict"><small>WAITING</small><strong>—</strong></div>
+      <section><h2>Live evidence</h2><div id="metrics" class="metrics"></div></section>
+      <section><h2>One transition cell</h2><div id="cell-metrics" class="cell-metrics"></div></section>
+      <section class="warning"><h2>Archived interaction contract</h2><p>This page intentionally preserves the PR #13 manual-Run positive control. The current auto-recompute and movable-LOD instrument is <code>transition-stress.html</code>.</p></section>
+    </aside>
+  </main>
+  <footer><span>Archived control · manual Run · drag to orbit · wheel to zoom · 1/2/3 compare</span><a href="./transition-stress.html">Open current Transition Stress Lab →</a></footer>
+  <script type="module" src="./src/playground/TransitionSlabPlayground.js"></script>
+</body>
+</html>
