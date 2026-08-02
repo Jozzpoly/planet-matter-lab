@@ -13,6 +13,7 @@ on:
       - lab/chunk-publication-v0
       - lab/partial-publication-v0
       - lab/sdf-locality-v0
+      - lab/chunk-revision-race-v0
   pull_request:
 
 jobs:
@@ -57,6 +58,10 @@ jobs:
       - name: Reproduce SDF-locality evidence
         run: |
           npm run results:sdf-locality
+          git diff --exit-code -- results/
+      - name: Reproduce revision-race evidence
+        run: |
+          npm run results:revision-race
           git diff --exit-code -- results/
       - name: Build
         run: npm run build

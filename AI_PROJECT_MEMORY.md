@@ -10,7 +10,9 @@ The confirmed direction requires one real planet in global 3D space, true volume
 
 Use a semantic matter contract above bounded numerical representations. Exactly one representation owns each matter portion. Transitions are explicit, versioned, recoverable transactions.
 
-Chunking is a storage, scheduling, dependency, and publication partition over one global matter-coordinate contract. Chunk boundaries may not define geometry or world meaning. Worker completion never grants publication authority.
+Natural surface matter currently has a serious bounded candidate: a hidden Cartesian narrow-band scalar field plus rebuildable surface projection and future persistent feature certificates. This remains a candidate representation, not the full matter ontology.
+
+Chunking is storage, scheduling, dependency, and publication over one global coordinate contract. Boundaries may not define geometry or world meaning. Worker completion never grants publication authority.
 
 ## Core invariants
 
@@ -19,91 +21,84 @@ Chunking is a storage, scheduling, dependency, and publication partition over on
 - topology and persistent features survive representation and LOD changes;
 - chunk, worker, frame, sector, and LOD boundaries do not change behavior;
 - equivalent rotated operations remain equivalent except for real anisotropy;
-- local edits remain local in the chosen stored representation, not merely in visible geometry;
+- local edits remain local in the chosen stored representation;
 - completed evidence is immutable and reproducible;
 - integrity and candidate quality are separate verdicts.
 
 ## Repository chain
 
-- PR #1 `research/foundation-v0`;
-- PR #2 `lab/scaffold-v0`;
-- PR #3 `lab/cartesian-baseline-v0`;
-- PR #4 `lab/surface-reconstruction-v0`;
-- PR #5 `lab/topology-boundaries-v0`;
-- PR #6 `lab/independent-chunks-v0`;
-- PR #7 `lab/chunk-publication-v0`;
-- PR #8 `lab/partial-publication-v0`;
-- active: `lab/sdf-locality-v0`.
+- PR #1 research foundation;
+- PR #2 scaffold and controls;
+- PR #3 Cartesian baseline;
+- PR #4 surface reconstruction;
+- PR #5 topology boundaries;
+- PR #6 independent chunks;
+- PR #7 deterministic publication;
+- PR #8 target-scoped publication;
+- PR #9 SDF locality;
+- active: `lab/chunk-revision-race-v0`.
 
-GitHub is the authoritative repository interface. Git Diff Patcher Bridge / GDP is permanently prohibited.
+GitHub is authoritative. Git Diff Patcher Bridge / GDP is permanently prohibited.
 
 ## Evidence summary
 
-### Geometry
+### Geometry and topology
 
-Visible cube faces converge to the Cartesian anisotropic functional `∫(|nx|+|ny|+|nz|)dA`; for a sphere this is exactly 1.5 times Euclidean area. Visible permanent cubic terrain is rejected. Smooth marching-tetrahedra projection over a Cartesian SDF reaches about 0.080% sphere-area error at 48 cells, but still erodes sharp features.
-
-### Topology
-
-Closed manifold validity is insufficient. The current spherical shell remains phase-stable through 1.75 cells and fails every phase at 1.5. Through-tunnels remain stable through 0.5-cell radius; 0.3-cell tunnels survive only half the tested phases.
+Visible cube faces converge to an anisotropic Cartesian metric and are rejected as natural surface geometry. Smooth rebuildable extraction over a hidden field is accurate, but ordinary Marching Tetrahedra erodes sharp features. A closed manifold mesh can still have the wrong topology; thin matter requires explicit feature-size guarantees.
 
 ### Independent chunks and publication
 
-A 32³ domain split into 64 independent 8³ chunks exactly matches monolithic extraction under integer global vertex addressing, half-open cell ownership, inclusive boundary vertices, common operation sets, and one extraction owner per cell. Snapshot publication is revisioned, face-validated, deterministic across arrival orders, and target-scoped. Missing, stale, or corrupted required neighbors are rejected; unrelated failures outside the dependency closure are isolated.
+Uniform independent chunks reproduce monolithic extraction exactly under integer global vertex addressing, half-open cell ownership, inclusive boundary vertices, compatible semantic operations, and one extraction owner per cell. Publication is deterministic, dependency-scoped, and rejects missing, stale, or boundary-corrupted required snapshots.
 
-### SDF locality
+### Scalar locality
 
-A spherical cavity whose zero set lies inside one target chunk changes 1003 exact-SDF vertices, eleven chunks, and 313 shared-boundary vertices. Local geometry therefore does not imply local exact-SDF storage updates.
+An internal cavity confined geometrically to one chunk changes eleven chunks in an exact SDF store. Symmetric truncation at `sqrt(3)h` preserves all twelve tested reference meshes bit-for-bit; a conservative `2h` band changes 202 stored values in exactly one chunk and no shared boundary values.
 
-Symmetric truncation restores locality:
+### Local revisions and in-flight work
 
-- at `sqrt(3)h`, the edit changes 171 vertices in one chunk and no shared-boundary vertices;
-- the resulting mesh is bit-identical to the exact-SDF mesh;
-- all twelve sphere, CSG, rotated-box, and grid-phase verification scenes match exactly;
-- a narrower `1.5h` band changes four of twelve scenes and moves the cavity surface by up to about 0.00476 cell.
+The affected set is derived from changed narrow-band storage rather than hand-authored. A local commit supersedes only target work; unrelated neighbor work remains valid. A mixed closure with target revision 1 and six neighbors at revision 0 publishes with zero state and face mismatches. One global revision barrier would invalidate six valid dependencies.
 
-The laboratory retains a conservative `2h` band for the next revision/invalidation phase. This is a bounded surface-storage contract, not a final matter ontology.
+Snapshot v1 signs metadata and faces but cannot distinguish different interior content. Snapshot v2 signs all stored scalar values. Conflicting same-revision interior results are rejected, and late old work cannot overwrite a current accepted snapshot.
 
 ## Candidate ranking
 
 - semantic matter contract: leading;
 - procedural base plus sparse versioned operations: leading static-world direction;
-- hidden Cartesian narrow-band field: promoted from generic baseline to a serious bounded surface-storage candidate;
-- exact global SDF storage for locally edited planetary matter: demoted because edit influence is wider than zero-set geometry;
+- hidden Cartesian narrow-band field: serious bounded surface-storage candidate;
+- exact global SDF storage for local editing: demoted;
 - visible cube geometry: rejected;
 - smooth rebuildable reconstruction: retained;
 - ordinary Marching Tetrahedra for exact sharp/topology features: insufficient;
-- integer global lattice and half-open chunk ownership: retained;
-- canonical snapshot publication and target-scoped dependency closure: retained reference contracts;
+- integer global lattice and half-open chunk ownership: retained reference;
+- per-chunk semantic requirements and content-signed snapshot v2: retained reference;
 - persistent sharp/topological feature certificates: immediate major candidate;
-- BCC: deferred until the same complete evidence battery exists;
+- BCC: deferred until the same evidence battery exists;
 - global dynamic CVT/Voronoi storage: high risk;
 - exact engineered structures: required separate representation.
 
 ## Current limitations
 
 - uniform resolution;
-- narrow-band reinitialization is not implemented;
-- scalar locality is tested for surface reconstruction, not material composition or physics;
-- one-hop face dependencies are hard-coded for the current method;
-- no per-chunk edit-revision race handling yet;
-- no persisted halo records;
+- no narrow-band reinitialization after long edit histories;
+- scalar locality is not yet material-composition or physics locality;
+- affected-set derivation is a slow oracle;
+- no persisted snapshot recovery format;
 - no coarse-fine transition;
-- scalar signatures do not cover gradients or persistent features;
+- content signatures do not cover gradients, Hermite data, composition, or persistent features;
 - no real worker transport/cancellation;
 - heavy suites are synchronous;
 - rendered browser interaction QA remains blocked by the available Chromium path.
 
 ## Immediate order
 
-1. independently validate SDF locality and the conservative `2h` support rule;
-2. implement per-chunk semantic requirements and reject late results using band-expanded affected sets;
-3. keep unrelated in-flight work valid across distant commits;
-4. build the first intentionally naive coarse-fine boundary;
-5. measure cracks, topology changes, and metric error at that boundary;
-6. add a persistent thin/sharp feature crossing the transition;
-7. compare explicit transition strategies before considering BCC.
+1. independently validate local revision and content-signature contracts;
+2. stop generic chunk/streaming expansion;
+3. build an intentionally naive 2:1 coarse-fine boundary;
+4. measure cracks, topology, volume/area error, and orientation sensitivity;
+5. place thin topology and an exact sharp feature across the transition;
+6. compare explicit transition strategies and persistent certificates;
+7. extend synchronization only when an adaptive experiment proves a concrete need.
 
 ## Agent mode
 
-Lead autonomously, challenge conclusions, and use experiments instead of asking for choices that can be resolved empirically. Raw cells, field bands, boundaries, topology, ownership, publication state, performance, and failures remain visible.
+Lead autonomously, challenge conclusions, and prioritize representation knowledge over infrastructure growth. Raw cells, field bands, boundaries, topology, ownership, publication state, performance, and failures remain visible.

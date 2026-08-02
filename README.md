@@ -14,7 +14,8 @@ The project is not a spherical Minecraft clone. It investigates a real three-dim
 - PR #6 — independent chunk coordinates and edit replay;
 - PR #7 — deterministic snapshot publication;
 - PR #8 — target-scoped dependency closure and failure isolation;
-- `lab/sdf-locality-v0` — exact versus truncated signed-distance edit locality.
+- PR #9 — exact versus narrow-band signed-distance locality;
+- `lab/chunk-revision-race-v0` — local revisions, late-result rejection, and content-signed snapshots.
 
 ## Main conclusions
 
@@ -24,11 +25,12 @@ The project is not a spherical Minecraft clone. It investigates a real three-dim
 - manifold meshes may still have incorrect semantic topology;
 - thin topology requires explicit feature-size guarantees;
 - independently sampled chunks can exactly reproduce a monolithic field under one integer global lattice and operation set;
-- local completion does not grant publication authority;
-- target publication requires a complete, current, face-compatible dependency closure;
-- failures outside that closure do not block an unrelated target;
+- target publication requires a complete, compatible dependency closure;
 - a local zero-set edit may have a non-local exact-SDF footprint;
-- a bounded narrow band can recover scalar locality while preserving the current reference mesh exactly.
+- a conservative narrow band restores scalar locality while preserving the current reference mesh;
+- global commit order does not require one global chunk revision;
+- late affected work is rejected while unrelated in-flight work remains valid;
+- face-only snapshot identity is insufficient; subsequent phases use content-signed snapshot schema v2.
 
 ## Experiment families
 
@@ -38,7 +40,8 @@ The project is not a spherical Minecraft clone. It investigates a real three-dim
 - `SUR-*` — rebuildable surface projections;
 - `TOP-*` — semantic topology;
 - `CHN-001..012` — independent chunks and bounded publication;
-- `SDF-LOCALITY-*` — scalar edit footprint and narrow-band preservation.
+- `SDF-LOCALITY-*` — scalar edit footprint and narrow-band preservation;
+- `CHUNK-REVISION-RACE-*` — per-chunk requirements and in-flight result ordering.
 
 ## Verification
 
@@ -52,6 +55,7 @@ npm run results:chunks
 npm run results:publication
 npm run results:partial-publication
 npm run results:sdf-locality
+npm run results:revision-race
 npm run build
 ```
 
