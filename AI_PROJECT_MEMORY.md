@@ -18,7 +18,7 @@ GitHub is authoritative. Git Diff Patcher Bridge / GDP is permanently prohibited
 
 PRs #1–#10 establish method, analytic controls, Cartesian truth, reconstruction, topology limits, independent chunks, bounded publication, scalar locality, and revision correctness.
 
-PR #11 freezes naive 2:1 extraction as a negative baseline. PR #12 rejects planar cover and refinement retreat. PR #13 introduces the first finite transition volume and smooth hands-on playground. PR #14 moves the LOD boundary through exact plane and wedge features and separates transition validity from sharp-feature fidelity.
+PR #11 freezes naive 2:1 extraction as a negative baseline. PR #12 rejects planar cover and refinement retreat. PR #13 introduces the first finite transition volume and smooth hands-on playground. PR #14 moves the LOD boundary through exact plane and wedge features, separates transition validity from sharp-feature fidelity, and adds the first browser-verified interaction-delivery contract.
 
 ## Established evidence
 
@@ -75,6 +75,44 @@ The one topology failure has 3 boundary edges and 2 components. The same exact f
 
 This is the central current conclusion: the adaptive transition volume survived better than the scalar-only visible-surface model.
 
+## Interaction and delivery review
+
+The first PR #14 delivery incorrectly claimed auto-recompute and `R` reset as working based on source inspection, unit tests, and a green static build. The user opened the familiar `transition-slab.html`, which was still the old manual-Run control. The current stress page also ignored keyboard shortcuts while a form field retained focus, and its `R` behavior did not match the visible reset label.
+
+The full root-cause and falsification history are frozen in `docs/23_INTERACTION_DELIVERY_REVIEW.md`.
+
+Corrected contract:
+
+- `transition-slab.html` is the familiar canonical route and redirects to `transition-stress.html`;
+- `transition-slab-control.html` explicitly preserves the archived PR #13 manual-Run control;
+- the current page visibly identifies itself as `CURRENT`;
+- verified UI revision: `pr14-ui-review-2`;
+- no `Run` button exists on the current page;
+- parameter changes recompute automatically;
+- `R` resets scene, mode, parameters, LOD position, and camera even while an input owns focus;
+- evidence-layer visibility is preserved;
+- favicon, versioned assets, page identity, reset scope, completed-run count, last action, result signature, and runtime errors are observable;
+- CI has separate parallel `core-evidence` and `rendered-interaction` jobs.
+
+Browser evidence for `pr14-ui-review-2`:
+
+- familiar route resolved to the current page;
+- initial run completed with run count 1;
+- LOD offset changed from 0 to 2 without a Run button and completed run 2 with a changed signature;
+- `R` from a focused numeric input restored split 0, phase X 0, scene `plane-cut`, mode `transition-slab`, and completed run 3;
+- browser runtime errors: 0;
+- browser warnings/errors: 0;
+- rendered screenshot: 1600×900 and manually inspected for overlay collisions.
+
+Status vocabulary is mandatory:
+
+- `implemented` — source exists;
+- `core-verified` — deterministic/unit evidence passes;
+- `browser-verified` — rendered browser completed the interaction flow;
+- `user-verified` — the user confirmed it in their own environment.
+
+Current PR #14 interaction status is `browser-verified`, not yet `user-verified`. Never present implemented/core-verified work as browser-verified or user-verified.
+
 ## Candidate ranking
 
 - semantic matter contract: leading;
@@ -96,10 +134,11 @@ This is the central current conclusion: the adaptive transition volume survived 
 
 The user explicitly wants to inspect and experiment with results as soon as they are coherent.
 
-- `transition-slab.html` is the smooth positive control.
-- `transition-stress.html` is the movable-LOD and sharp-feature falsification instrument.
+- `transition-slab.html` and `transition-stress.html` open the current movable-LOD stress lab.
+- `transition-slab-control.html` is the archived smooth positive control.
+- `index.html` is the main research instrument.
 
-Future phases must preserve this experimental visibility. Parameters should recompute automatically when feasible. Diagnostic colors must correspond to measured evidence rather than decoration.
+Future phases must preserve this experimental visibility. Parameters should recompute automatically when feasible. Diagnostic colors must correspond to measured evidence rather than decoration. User-observable behavior requires rendered-browser evidence before delivery claims.
 
 ## Current limitations
 
@@ -111,18 +150,19 @@ Future phases must preserve this experimental visibility. Parameters should reco
 - no dynamic refinement transaction or persisted transition snapshot;
 - sharp features are diagnosed but not repaired;
 - heavy formal suites remain synchronous;
-- automated rendered-browser QA remains unavailable in the execution environment; the user-facing pages require manual testing in a real browser.
+- browser automation currently covers one 1600×900 desktop Chrome viewport;
+- pointer orbit, wheel zoom, mobile layout, and independent pixel-diff camera restoration are not yet automated;
+- the user's Windows browser remains a distinct environment until user verification.
 
 ## Immediate order
 
-1. finish and independently reproduce PR #14 evidence and build;
-2. let the user explore movable LOD, plane, wedge, shell, and red failure overlays;
-3. define the smallest persistent feature certificate for one plane and one two-plane crease;
-4. compare a scalar-only control against Hermite/feature-constrained reconstruction in full-fine and transition regions;
-5. require exact feature identity, topology, deterministic ownership, chunk/LOD publication, and explicit destruction/degradation rules;
-6. only after that rotate the transition orientation and test LOD edge/corner meetings;
-7. extend materials, collision, and dynamic refinement only when these representation gates survive.
+1. retain both PR #14 gates and obtain user verification of `pr14-ui-review-2` without overstating it beforehand;
+2. define the smallest persistent feature certificate for one plane and one two-plane crease;
+3. compare a scalar-only control against Hermite/feature-constrained reconstruction in full-fine and transition regions;
+4. require exact feature identity, topology, deterministic ownership, chunk/LOD publication, and explicit destruction/degradation rules;
+5. only after that rotate the transition orientation and test LOD edge/corner meetings;
+6. extend materials, collision, and dynamic refinement only when these representation gates survive.
 
 ## Agent mode
 
-Lead autonomously and prioritize representation knowledge plus user-observable experiments over infrastructure growth. Raw fields, cells, transition volumes, feature constraints, topology, ownership, local tangent error, and failure cases remain visible.
+Lead autonomously and prioritize representation knowledge plus user-observable experiments over infrastructure growth. Raw fields, cells, transition volumes, feature constraints, topology, ownership, local tangent error, interaction evidence, and failure cases remain visible.
