@@ -3,6 +3,7 @@ import test from 'node:test';
 
 import {
   TRANSITION_STRESS_DEFAULTS,
+  TRANSITION_STRESS_PARAMETER_SCHEMA,
   deriveSplitOffsetBounds,
   resolveTransitionStressDraft,
 } from '../src/core/experiments/transitionStressConfig.js';
@@ -14,6 +15,14 @@ test('default grounded transition configuration is valid and stable', () => {
   assert.equal(a.hash, b.hash);
   assert.deepEqual(a.appliedConfig, b.appliedConfig);
   assert.equal(a.role.role, 'candidate');
+});
+
+test('numeric defaults align with their native min/step lattice', () => {
+  for (const [key, definition] of Object.entries(TRANSITION_STRESS_PARAMETER_SCHEMA)) {
+    if (!Number.isFinite(definition.default) || !Number.isFinite(definition.step) || !Number.isFinite(definition.min)) continue;
+    const stepsFromMinimum = (definition.default - definition.min) / definition.step;
+    assert.ok(Math.abs(stepsFromMinimum - Math.round(stepsFromMinimum)) < 1e-9, `${key} default ${definition.default} is not aligned to min ${definition.min} and step ${definition.step}`);
+  }
 });
 
 test('LOD split bounds derive from resolution rather than a fixed slider range', () => {
