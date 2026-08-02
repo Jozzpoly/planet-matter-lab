@@ -11,7 +11,7 @@ PRs #1–#10 establish the formal method, analytic controls, Cartesian field bas
 - PR #11 — naive 2:1 coarse–fine failure baseline;
 - PR #12 — planar zipper and refinement-retreat negative controls;
 - PR #13 — finite tetrahedral transition slab and first hands-on playground;
-- PR #14 — movable transition stress lab and explicit sharp-feature failure evidence.
+- PR #14 — movable transition stress lab, sharp-feature evidence, and browser-verified interaction delivery.
 
 ## Current result
 
@@ -25,7 +25,7 @@ Its first smooth/topological battery reports:
 - duplicate-free output: `32/32`;
 - order-independent canonical identity: `32/32`.
 
-The new sharp-feature stress battery moves the LOD plane and intersects it with exact plane and wedge cuts:
+The sharp-feature stress battery moves the LOD plane and intersects it with exact plane and wedge cuts:
 
 - exact fine and coarse exits: `36/36`;
 - duplicate-free output: `36/36`;
@@ -36,9 +36,9 @@ The new sharp-feature stress battery moves the LOD plane and intersects it with 
 
 The isolated topology failure is reproduced unchanged by the full-fine control. It is therefore a shared scalar-only extraction failure at an exact sharp intersection, not a transition-exit failure.
 
-The transition slab remains the leading bounded smooth adaptive candidate. Scalar-only Marching Tetrahedra is now formally insufficient for persistent walls, planes, creases, corners, and technical cuts.
+The transition slab remains the leading bounded smooth adaptive candidate. Scalar-only Marching Tetrahedra is formally insufficient for persistent walls, planes, creases, corners, and technical cuts.
 
-## Hands-on playgrounds
+## Hands-on laboratory
 
 Serve the repository through a local static server:
 
@@ -46,29 +46,55 @@ Serve the repository through a local static server:
 python -m http.server 8000
 ```
 
-### Smooth transition control
+Open either:
 
-Open `transition-slab.html`.
+```text
+http://localhost:8000/transition-slab.html
+http://localhost:8000/transition-stress.html
+```
 
-It provides full-fine, naive-crack, and volumetric-slab comparisons for sphere, tunnel, shell, and disconnected-body scenes.
+`transition-slab.html` is now the familiar canonical route and redirects to the current Transition Stress Lab. The current page visibly identifies itself as `CURRENT`.
 
-### Transition Stress Lab
+The archived PR #13 smooth positive control remains available as:
 
-Open `transition-stress.html`.
+```text
+http://localhost:8000/transition-slab-control.html
+```
 
-It provides:
+The current stress lab provides:
 
-- automatic recomputation after parameter changes;
+- automatic recomputation after parameter changes — no `Run` button;
 - exact plane-cut and rotated-wedge scenes;
 - integer coarse-cell movement of the LOD boundary;
 - separate topological and sharp-feature failure overlays;
 - live component, Euler, exit, truth-distance, and feature-normal metrics;
 - `1/2/3` comparison keys;
 - `[` and `]` LOD movement;
-- `R` camera reset;
+- `R` reset of scene, mode, parameters, LOD boundary, and camera, including while a field owns focus;
 - JSON export.
 
+Evidence-layer visibility is intentionally preserved by the experiment reset.
+
 The main research instrument remains available through `index.html`.
+
+## Browser verification
+
+PR #14 uses a dependency-free Chrome DevTools Protocol smoke test. It opens the familiar route in a real headless Chrome instance, verifies the redirect and current build identity, changes LOD without clicking a button, requires a new completed result, presses `R` while a numeric field owns focus, requires restored defaults and a third result, audits browser errors/warnings, and captures a 1600×900 screenshot plus JSON report.
+
+The verified UI revision is:
+
+```text
+pr14-ui-review-2
+```
+
+Current interaction status:
+
+- implemented: yes;
+- core-verified: yes;
+- browser-verified: yes;
+- user-verified in the user's Windows environment: pending.
+
+The full failure analysis and delivery rules are in `docs/23_INTERACTION_DELIVERY_REVIEW.md`.
 
 ## Main conclusions
 
@@ -119,6 +145,7 @@ npm run results:coarse-fine-strategies
 npm run results:transition-slab
 npm run results:transition-stress
 npm run build
+npm run browser:transition
 ```
 
-The reference laboratory has no external runtime dependencies. Read `AI_PROJECT_MEMORY.md` and `docs/` before significant changes.
+CI runs the complete numerical evidence and rendered browser interaction as separate parallel gates. The reference laboratory has no external runtime dependencies. Read `AI_PROJECT_MEMORY.md` and `docs/` before significant changes.
