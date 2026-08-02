@@ -7,5 +7,6 @@ await cp('favicon.svg', 'dist/favicon.svg');
 await cp('transition-slab.html', 'dist/transition-slab.html');
 await cp('transition-slab-control.html', 'dist/transition-slab-control.html');
 await cp('transition-stress.html', 'dist/transition-stress.html');
+await cp('foundation-grounding.html', 'dist/foundation-grounding.html');
 await cp('src', 'dist/src', { recursive: true });
-console.log('Built dependency-free static laboratory, current transition stress lab, redirect route, archived smooth control, and explicit favicon in dist/.');
+console.log('Built dependency-free static laboratory, transition stress instruments, archived smooth control, foundation grounding lab, and explicit favicon in dist/.');
