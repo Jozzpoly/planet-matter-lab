@@ -1,0 +1,12 @@
+// @ts-check
+const C=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
+const T=[[0,5,1,6],[0,1,2,6],[0,2,3,6],[0,3,7,6],[0,7,4,6],[0,4,5,6]];
+const interp=(a,b,va,vb)=>{const d=va-vb,t=d===0?.5:Math.max(0,Math.min(1,va/d));return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t};};
+const sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y,z:a.z-b.z});
+const cross=(a,b)=>({x:a.y*b.z-a.z*b.y,y:a.z*b.x-a.x*b.z,z:a.x*b.y-a.y*b.x});
+const dot=(a,b)=>a.x*b.x+a.y*b.y+a.z*b.z;
+const grad=(s,p,e)=>({x:s({x:p.x+e,y:p.y,z:p.z})-s({x:p.x-e,y:p.y,z:p.z}),y:s({x:p.x,y:p.y+e,z:p.z})-s({x:p.x,y:p.y-e,z:p.z}),z:s({x:p.x,y:p.y,z:p.z+e})-s({x:p.x,y:p.y,z:p.z-e})});
+const append=(out,a,b,c,s,e)=>{if(Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)<=e*1e-7||Math.hypot(b.x-c.x,b.y-c.y,b.z-c.z)<=e*1e-7||Math.hypot(c.x-a.x,c.y-a.y,c.z-a.z)<=e*1e-7)return;const n=cross(sub(b,a),sub(c,a));if(Math.hypot(n.x,n.y,n.z)<=e*e*1e-10)return;const m={x:(a.x+b.x+c.x)/3,y:(a.y+b.y+c.y)/3,z:(a.z+b.z+c.z)/3};const o=grad(s,m,e),second=dot(n,o)>=0?b:c,third=dot(n,o)>=0?c:b;out.push(a.x,a.y,a.z,second.x,second.y,second.z,third.x,third.y,third.z);};
+const poly=(p,v,out,s,e)=>{const inside=[],outside=[];for(let i=0;i<4;i++)(v[i]<=0?inside:outside).push(i);if(!inside.length||inside.length===4)return;if(inside.length===1||inside.length===3){const oddIn=inside.length===1,odd=(oddIn?inside:outside)[0],others=oddIn?outside:inside,pts=others.map(j=>interp(p[odd],p[j],v[odd],v[j]));append(out,pts[0],pts[1],pts[2],s,e);return;}const[i0,i1]=inside,[o0,o1]=outside,p00=interp(p[i0],p[o0],v[i0],v[o0]),p01=interp(p[i0],p[o1],v[i0],v[o1]),p10=interp(p[i1],p[o0],v[i1],v[o0]),p11=interp(p[i1],p[o1],v[i1],v[o1]);append(out,p00,p01,p11,s,e);append(out,p00,p11,p10,s,e);};
+export const extractMarchingTetrahedraRegion=(grid,region={})=>{const out=[],n=grid.cellResolution,min=region.min??[0,0,0],max=region.max??[n,n,n],e=grid.cellSize*.25;if(![...min,...max].every(Number.isInteger)||min.some(v=>v<0)||max.some((v,i)=>v>n||v<=min[i]))throw new Error('Invalid extraction region.');for(let z=min[2];z<max[2];z++)for(let y=min[1];y<max[1];y++)for(let x=min[0];x<max[0];x++){const p=C.map(([dx,dy,dz])=>grid.vertexPosition(x+dx,y+dy,z+dz)),bias=grid.cellSize*1e-12,v=C.map(([dx,dy,dz])=>{const q=grid.value(x+dx,y+dy,z+dz);return Math.abs(q)<=bias?bias:q;});for(const tet of T)poly(tet.map(i=>p[i]),tet.map(i=>v[i]),out,grid.sampler,e);}return{positions:new Float32Array(out),triangleCount:out.length/9};};
+export const extractPartitionableMarchingTetrahedra=grid=>extractMarchingTetrahedraRegion(grid);

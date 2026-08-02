@@ -1,16 +1,15 @@
 {
   "name": "planet-matter-lab",
   "private": true,
-  "version": "0.0.3",
+  "version": "0.0.4",
   "type": "module",
-  "engines": {
-    "node": ">=22.12.0"
-  },
+  "engines": {"node": ">=22.12.0"},
   "scripts": {
     "test": "node --test",
     "check": "node scripts/check.mjs",
     "build": "node scripts/build.mjs",
     "results:cartesian": "node scripts/generate-cartesian-results.mjs",
-    "results:surface": "node scripts/generate-surface-results.mjs"
+    "results:surface": "node scripts/generate-surface-results.mjs",
+    "results:topology": "node scripts/generate-topology-results.mjs"
   }
 }
