@@ -10,6 +10,7 @@ on:
       - lab/surface-reconstruction-v0
       - lab/topology-boundaries-v0
       - lab/independent-chunks-v0
+      - lab/chunk-publication-v0
   pull_request:
 
 jobs:
@@ -49,6 +50,11 @@ jobs:
       - name: Reproduce independent-chunk evidence
         run: |
           npm run results:chunks
+          git diff --exit-code -- results/
+
+      - name: Reproduce chunk-publication evidence
+        run: |
+          npm run results:publication
           git diff --exit-code -- results/
 
       - name: Build
