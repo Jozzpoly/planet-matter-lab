@@ -1,0 +1,269 @@
+// @ts-check
+
+const rotate = (x, y, z, yaw, pitch) => {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = cy * x + sy * z;
+  const z1 = -sy * x + cy * z;
+  return { x: x1, y: cp * y - sp * z1, z: sp * y + cp * z1 };
+};
+
+const colorForOwner = (owner) => {
+  const map = { 'static-planet': '#6d9fba', 'dynamic-fragment': '#f0a45d', 'granular-active': '#d6c36d', static: '#6d9fba', fragment: '#f0a45d' };
+  return map[owner] ?? '#8a9daa';
+};
+
+export class EvidenceViewport {
+  /** @param {HTMLElement} host */
+  constructor(host) {
+    this.host = host;
+    this.canvas = document.createElement('canvas');
+    this.canvas.className = 'viewport-canvas';
+    this.canvas.setAttribute('aria-label', 'Planet Matter Lab evidence viewport');
+    host.replaceChildren(this.canvas);
+    this.ctx = this.canvas.getContext('2d');
+    if (!this.ctx) throw new Error('Canvas 2D context unavailable.');
+    this.record = null;
+    this.layers = {};
+    this.yaw = -0.55;
+    this.pitch = 0.35;
+    this.zoom = 0.82;
+    this.drag = null;
+    this.resizeObserver = new ResizeObserver(() => this.draw());
+    this.resizeObserver.observe(host);
+    this.bindInput();
+  }
+
+  bindInput() {
+    this.canvas.addEventListener('pointerdown', (event) => {
+      if (!this.record || ['ownership-ledger', 'ownership-recovery', 'cartesian-slice'].includes(this.record.evidenceKind)) return;
+      this.drag = { x: event.clientX, y: event.clientY, yaw: this.yaw, pitch: this.pitch };
+      this.canvas.setPointerCapture(event.pointerId);
+    });
+    this.canvas.addEventListener('pointermove', (event) => {
+      if (!this.drag) return;
+      this.yaw = this.drag.yaw + (event.clientX - this.drag.x) * 0.008;
+      this.pitch = Math.max(-1.35, Math.min(1.35, this.drag.pitch + (event.clientY - this.drag.y) * 0.008));
+      this.draw();
+    });
+    this.canvas.addEventListener('pointerup', () => { this.drag = null; });
+    this.canvas.addEventListener('wheel', (event) => {
+      if (!this.record || ['ownership-ledger', 'ownership-recovery', 'cartesian-slice'].includes(this.record.evidenceKind)) return;
+      event.preventDefault();
+      this.zoom = Math.max(0.42, Math.min(1.45, this.zoom * Math.exp(-event.deltaY * 0.001)));
+      this.draw();
+    }, { passive: false });
+  }
+
+  set(record, layers) {
+    this.record = record;
+    this.layers = { ...layers };
+    this.draw();
+  }
+
+  project(x, y, z, radius, width, height) {
+    const point = rotate(x, y, z, this.yaw, this.pitch);
+    const scale = Math.min(width, height) * 0.41 * this.zoom / radius;
+    return { x: width / 2 + point.x * scale, y: height / 2 - point.y * scale, z: point.z, scale };
+  }
+
+  drawCircle3D(radius, axis, width, height) {
+    const ctx = this.ctx;
+    ctx.beginPath();
+    for (let i = 0; i <= 96; i += 1) {
+      const a = i / 96 * Math.PI * 2;
+      const c = Math.cos(a) * radius, s = Math.sin(a) * radius;
+      const point = axis === 'x' ? [0, c, s] : axis === 'y' ? [c, 0, s] : [c, s, 0];
+      const p = this.project(point[0], point[1], point[2], radius, width, height);
+      if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  }
+
+  drawSphereBase(radius, width, height, options = {}) {
+    const ctx = this.ctx;
+    const centre = this.project(0, 0, 0, radius, width, height);
+    const screenRadius = radius * centre.scale;
+    if (options.surface !== false) {
+      const gradient = ctx.createRadialGradient(centre.x - screenRadius * 0.35, centre.y - screenRadius * 0.42, screenRadius * 0.05, centre.x, centre.y, screenRadius);
+      gradient.addColorStop(0, '#183849'); gradient.addColorStop(0.72, '#10212d'); gradient.addColorStop(1, '#091018');
+      ctx.beginPath(); ctx.arc(centre.x, centre.y, screenRadius, 0, Math.PI * 2); ctx.fillStyle = gradient; ctx.fill();
+      ctx.strokeStyle = '#4d7387'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.strokeStyle = 'rgba(105,165,190,.2)'; ctx.lineWidth = 0.8;
+      this.drawCircle3D(radius, 'x', width, height); this.drawCircle3D(radius, 'y', width, height); this.drawCircle3D(radius, 'z', width, height);
+    }
+    if (options.axes) {
+      for (const [x, y, z, color, label] of [[radius * 1.35, 0, 0, '#e87777', 'X'], [0, radius * 1.35, 0, '#71d5b3', 'Y'], [0, 0, radius * 1.35, '#70b9f2', 'Z']]) {
+        const end = this.project(Number(x), Number(y), Number(z), radius, width, height);
+        ctx.beginPath(); ctx.moveTo(centre.x, centre.y); ctx.lineTo(end.x, end.y); ctx.strokeStyle = String(color); ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = String(color); ctx.font = '11px monospace'; ctx.fillText(String(label), end.x + 4, end.y - 4);
+      }
+    }
+    return { centre, screenRadius };
+  }
+
+  drawSphereSamples(width, height) {
+    const evidence = this.record.evidence;
+    const radius = evidence.metadata.sphereRadius;
+    this.drawSphereBase(radius, width, height, { surface: this.layers.truthSurface, axes: this.layers.axes });
+    const samples = [];
+    for (let i = 0; i < evidence.sampleSignedDistances.length; i += 1) {
+      const o = i * 3;
+      samples.push({ ...this.project(evidence.samplePositions[o], evidence.samplePositions[o + 1], evidence.samplePositions[o + 2], radius, width, height), d: evidence.sampleSignedDistances[i] });
+    }
+    samples.sort((a, b) => a.z - b.z);
+    if (this.layers.normals) this.drawSegments(evidence.normalSegments, radius, width, height, 'rgba(158,233,206,.34)', 0.7);
+    if (this.layers.samples) {
+      for (const point of samples) {
+        const alpha = point.z < 0 ? 0.25 : 0.88;
+        this.ctx.fillStyle = point.d < 0 ? `rgba(85,183,255,${alpha})` : `rgba(255,168,92,${alpha})`;
+        this.ctx.beginPath(); this.ctx.arc(point.x, point.y, point.z < 0 ? 1.1 : 1.7, 0, Math.PI * 2); this.ctx.fill();
+      }
+    }
+  }
+
+  drawSegments(segments, radius, width, height, color, lineWidth = 1) {
+    const ctx = this.ctx; ctx.strokeStyle = color; ctx.lineWidth = lineWidth;
+    for (let i = 0; i < segments.length; i += 6) {
+      const a = this.project(segments[i], segments[i + 1], segments[i + 2], radius, width, height);
+      const b = this.project(segments[i + 3], segments[i + 4], segments[i + 5], radius, width, height);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+  }
+
+  drawGreatCircle(width, height) {
+    const { radius } = this.record.evidence.metadata;
+    this.drawSphereBase(radius, width, height, { surface: this.layers.truthSurface, axes: this.layers.axes });
+    if (this.layers.path) this.drawSegments(this.record.evidence.lineSegments, radius, width, height, '#f2be6b', 2);
+  }
+
+  drawFrameCloud(width, height) {
+    const { radius, localSpan } = this.record.evidence.metadata;
+    this.drawSphereBase(radius, width, height, { surface: this.layers.truthSurface, axes: this.layers.axes });
+    if (!this.layers.frames) return;
+    const source = this.record.evidence.normalSegments;
+    const amplified = new Float32Array(source.length);
+    const gain = Math.max(1, radius / localSpan * 0.055);
+    for (let i = 0; i < source.length; i += 6) {
+      const ox = source[i], oy = source[i + 1], oz = source[i + 2];
+      amplified.set([ox, oy, oz, ox + (source[i + 3] - ox) * gain, oy + (source[i + 4] - oy) * gain, oz + (source[i + 5] - oz) * gain], i);
+    }
+    this.drawSegments(amplified, radius, width, height, 'rgba(113,213,179,.46)', 0.65);
+    this.ctx.fillStyle = '#778a95'; this.ctx.font = '10px monospace'; this.ctx.fillText(`FRAME DISPLAY GAIN ×${gain.toFixed(1)} · GEOMETRY DATA UNCHANGED`, 14, 24);
+  }
+
+  drawOwnership(width, height) {
+    const ctx = this.ctx;
+    const scenarios = this.record.evidence.scenarios;
+    if (scenarios) {
+      const columnWidth = (width - 48) / scenarios.length;
+      scenarios.forEach((scenario, index) => {
+        const x = 18 + index * columnWidth;
+        ctx.fillStyle = '#9db0bc'; ctx.font = '600 12px system-ui'; ctx.fillText(scenario.id, x, 34);
+        ctx.fillStyle = '#647681'; ctx.font = '10px monospace'; ctx.fillText(`recovered ${scenario.recovery.committed}`, x, 51);
+        this.drawBatchBars(scenario.batches, x, 70, columnWidth - 16, height - 112);
+        const statuses = scenario.journal.map((tx) => `${tx.id}:${tx.status}`).join(' · ');
+        ctx.fillStyle = '#7d909b'; ctx.font = '9px monospace'; this.wrapText(statuses, x, height - 30, columnWidth - 20, 12);
+      });
+      return;
+    }
+    this.drawBatchBars(this.record.evidence.batches ?? [], 36, 58, width - 72, height - 116);
+    ctx.fillStyle = '#8ea0ab'; ctx.font = '11px monospace'; ctx.fillText('ONE AUTHORITATIVE BAR PER BATCH · WIDTH = MASS SHARE', 36, 32);
+  }
+
+  drawBatchBars(batches, x, y, width, height) {
+    const ctx = this.ctx;
+    const total = batches.reduce((sum, batch) => sum + batch.mass, 0) || 1;
+    const rowHeight = Math.min(54, Math.max(28, height / Math.max(1, batches.length)));
+    batches.forEach((batch, index) => {
+      const top = y + index * rowHeight;
+      ctx.fillStyle = '#121c24'; ctx.fillRect(x, top, width, rowHeight - 8);
+      ctx.fillStyle = colorForOwner(batch.owner); ctx.fillRect(x, top, width * batch.mass / total, rowHeight - 8);
+      ctx.fillStyle = '#e5edf2'; ctx.font = '600 10px monospace'; ctx.fillText(`${batch.owner} · ${batch.mass.toFixed(3)}`, x + 8, top + 16);
+      ctx.fillStyle = '#71838e'; ctx.font = '9px monospace'; ctx.fillText(batch.id, x + 8, top + 31);
+    });
+  }
+
+  drawCartesianSlice(width, height) {
+    const ctx = this.ctx;
+    const evidence = this.record.evidence;
+    const meta = evidence.metadata;
+    const n = meta.resolution;
+    const size = Math.max(20, Math.min(width - 82, height - 82));
+    const left = (width - size) / 2;
+    const top = (height - size) / 2;
+    const cell = size / n;
+    ctx.fillStyle = '#0a1118'; ctx.fillRect(left, top, size, size);
+
+    if (this.layers.cells || this.layers.boundaryCells) {
+      for (let v = 0; v < n; v += 1) {
+        for (let u = 0; u < n; u += 1) {
+          const value = evidence.sliceValues[u + n * v];
+          if (value === 1 && this.layers.cells) ctx.fillStyle = '#173245';
+          else if (value === 2 && this.layers.boundaryCells) ctx.fillStyle = '#e2a45f';
+          else continue;
+          ctx.fillRect(left + u * cell, top + (n - 1 - v) * cell, Math.ceil(cell), Math.ceil(cell));
+        }
+      }
+    }
+
+    if (this.layers.grid && cell >= 4) {
+      ctx.strokeStyle = 'rgba(101,125,139,.18)'; ctx.lineWidth = 0.5; ctx.beginPath();
+      for (let i = 0; i <= n; i += 1) {
+        const p = left + i * cell; ctx.moveTo(p, top); ctx.lineTo(p, top + size);
+        const q = top + i * cell; ctx.moveTo(left, q); ctx.lineTo(left + size, q);
+      }
+      ctx.stroke();
+    }
+    if (this.layers.chunks) {
+      ctx.strokeStyle = 'rgba(111,191,239,.65)'; ctx.lineWidth = 1.2; ctx.beginPath();
+      for (let i = 0; i <= n; i += meta.chunkSize) {
+        const p = left + i * cell; ctx.moveTo(p, top); ctx.lineTo(p, top + size);
+        const q = top + i * cell; ctx.moveTo(left, q); ctx.lineTo(left + size, q);
+      }
+      ctx.stroke();
+    }
+    if (this.layers.analyticBoundary && evidence.contourPoints) {
+      ctx.strokeStyle = '#71d5b3'; ctx.lineWidth = 1.8; ctx.beginPath();
+      let started = false;
+      for (let i = 0; i < evidence.contourPoints.length; i += 2) {
+        const contourIndex = i / 2;
+        if (evidence.contourValid && !evidence.contourValid[contourIndex]) { started = false; continue; }
+        const u = evidence.contourPoints[i], v = evidence.contourPoints[i + 1];
+        const x = left + (u / (meta.halfExtent * 2) + 0.5) * size;
+        const y = top + (0.5 - v / (meta.halfExtent * 2)) * size;
+        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      }
+      ctx.closePath(); ctx.stroke();
+    }
+    ctx.strokeStyle = '#3f5260'; ctx.lineWidth = 1; ctx.strokeRect(left, top, size, size);
+    ctx.fillStyle = '#80939f'; ctx.font = '10px monospace';
+    ctx.fillText(`${n}×${n} SLICE · CELL ${meta.cellSize.toPrecision(4)} WU · ${meta.sliceAxis.toUpperCase()}=${meta.sliceCoordinate.toPrecision(4)}`, left, top - 12);
+  }
+
+  wrapText(text, x, y, maxWidth, lineHeight) {
+    const words = text.split(' '); let line = '', lineY = y;
+    for (const word of words) {
+      const test = line ? `${line} ${word}` : word;
+      if (this.ctx.measureText(test).width > maxWidth && line) { this.ctx.fillText(line, x, lineY); line = word; lineY += lineHeight; }
+      else line = test;
+    }
+    if (line) this.ctx.fillText(line, x, lineY);
+  }
+
+  draw() {
+    const rect = this.canvas.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const width = Math.max(1, Math.round(rect.width)); const height = Math.max(1, Math.round(rect.height));
+    if (this.canvas.width !== Math.round(width * dpr) || this.canvas.height !== Math.round(height * dpr)) { this.canvas.width = Math.round(width * dpr); this.canvas.height = Math.round(height * dpr); }
+    const ctx = this.ctx; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, width, height); ctx.fillStyle = '#080d12'; ctx.fillRect(0, 0, width, height);
+    if (!this.record) return;
+    if (this.record.evidenceKind === 'sphere-samples') this.drawSphereSamples(width, height);
+    else if (this.record.evidenceKind === 'great-circle') this.drawGreatCircle(width, height);
+    else if (this.record.evidenceKind === 'frame-cloud') this.drawFrameCloud(width, height);
+    else if (this.record.evidenceKind === 'ownership-ledger' || this.record.evidenceKind === 'ownership-recovery') this.drawOwnership(width, height);
+    else if (this.record.evidenceKind === 'cartesian-slice') this.drawCartesianSlice(width, height);
+    else { ctx.fillStyle = '#8fa1ad'; ctx.font = '13px monospace'; ctx.fillText(`NO VIEWPORT FOR ${this.record.evidenceKind}`, 24, 36); }
+    ctx.fillStyle = '#687b87'; ctx.font = '10px monospace'; ctx.fillText('REFERENCE EVIDENCE VIEW · NEVER AUTHORITATIVE WORLD STATE', 14, height - 16);
+  }
+}

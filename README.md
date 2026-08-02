@@ -4,20 +4,23 @@ A web-first research laboratory for a globally curved, adaptive, editable planet
 
 The project is not a spherical Minecraft clone and does not assume that a voxel is a visible cube. Its central problem is the representation of a real three-dimensional planet whose matter can change shape and computational representation without exposing seams, patch transitions, or implementation artifacts.
 
-## Current phase
+## Current phases
 
-The formal research foundation is recorded on `research/foundation-v0` and reviewed through draft PR #1.
+- `research/foundation-v0` — formal research foundation, draft PR #1;
+- `lab/scaffold-v0` — analytic geometry and matter-ownership controls, draft PR #2;
+- `lab/cartesian-baseline-v0` — general experiment registry, recoverable transactions, and first volumetric Cartesian baseline.
 
-The first browser laboratory scaffold is developed on `lab/scaffold-v0` and reviewed through draft PR #2. It currently contains:
+## Implemented experiments
 
 - `GEO-001@1` — deterministic analytic sphere sampling;
-- `GEO-002@1` — full great-circle closure and arc-length control;
-- `GEO-003@1` — cross-scale local-frame round trips and pole checks;
-- `MAT-001@1` — transactional authoritative matter ownership and conservation;
-- Canvas evidence layers for `GEO-001`;
-- immutable reports, stable hashes, JSON export, tests, build scripts, and CI.
+- `GEO-002@1` — full great-circle closure;
+- `GEO-003@1` — cross-scale local-frame round trips;
+- `MAT-001@1` — authoritative matter ownership transfer;
+- `MAT-002@1` — crash-recoverable write-ahead ownership transactions;
+- `CAR-001@1` — Cartesian sphere occupancy, phase sensitivity, and raw slices;
+- `CAR-002@1` — rotated sharp-cube anisotropy.
 
-Read `AI_PROJECT_MEMORY.md` and the numbered files in `docs/` before significant changes.
+The Cartesian sweep rejects exposed cube faces as final Euclidean geometry while retaining Cartesian occupancy as a possible hidden correctness substrate. See `docs/11_CARTESIAN_BASELINE_NOTE.md` and `results/CARTESIAN_BASELINE_V0.md`.
 
 ## Local verification
 
@@ -25,6 +28,7 @@ Read `AI_PROJECT_MEMORY.md` and the numbered files in `docs/` before significant
 npm run check
 npm test
 npm run build
+npm run results:cartesian
 ```
 
-The current scaffold has no external runtime or build dependencies.
+The current laboratory has no external runtime or build dependencies. Read `AI_PROJECT_MEMORY.md` and the numbered files in `docs/` before significant changes.

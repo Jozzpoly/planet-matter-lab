@@ -1,0 +1,129 @@
+// @ts-check
+import { ExperimentRegistry } from './ExperimentRegistry.js';
+import { DEFAULT_GEO001_MANIFEST, cloneGeo001Manifest, runGeo001, validateGeo001Manifest } from '../experiments/geo001.js';
+import { DEFAULT_GEO002_MANIFEST, cloneGeo002Manifest, runGeo002, validateGeo002Manifest } from '../experiments/geo002.js';
+import { DEFAULT_GEO003_MANIFEST, runGeo003 } from '../experiments/geo003.js';
+import { DEFAULT_MAT001_MANIFEST, runMat001 } from '../experiments/mat001.js';
+import { DEFAULT_MAT002_MANIFEST, cloneMat002Manifest, runMat002, validateMat002Manifest } from '../experiments/mat002.js';
+import { DEFAULT_CAR001_MANIFEST, cloneCar001Manifest, runCar001, validateCar001Manifest } from '../experiments/car001.js';
+import { DEFAULT_CAR002_MANIFEST, cloneCar002Manifest, runCar002, validateCar002Manifest } from '../experiments/car002.js';
+
+const cloneManifest = (manifest) => ({ ...manifest, parameters: { ...manifest.parameters }, tolerances: { ...manifest.tolerances } });
+const numberControl = (section, label, path, options = {}) => ({ section, label, path, type: 'number', ...options });
+const common = (id, version, title, category, order, candidateId, evidenceKind) => ({ key: `${id}@${version}`, id, version, title, category, order, candidateId, evidenceKind });
+
+export const experimentRegistry = new ExperimentRegistry()
+  .register({
+    ...common('GEO-001', 1, 'Analytic sphere sampling', 'Geometry controls', 10, 'analytic-sphere-truth', 'sphere-samples'),
+    summary: 'Analytic signed-distance and normal reference for later discretized candidates.',
+    createManifest: () => cloneGeo001Manifest(DEFAULT_GEO001_MANIFEST), validateManifest: validateGeo001Manifest, run: runGeo001,
+    controls: [numberControl('Truth body', 'Sphere radius', 'parameters.radius', { min: 0.1, step: 0.1, unit: 'wu' }), numberControl('Truth body', 'Sample count', 'parameters.sampleCount', { min: 16, max: 100000, step: 16, integer: true }), numberControl('Truth body', 'Radial jitter', 'parameters.radialJitter', { min: 0, step: 0.05, unit: 'wu' })],
+    layers: [{ id: 'truthSurface', label: 'truth surface', default: true }, { id: 'samples', label: 'samples', default: true }, { id: 'normals', label: 'normals', default: false }, { id: 'axes', label: 'axes', default: true }],
+    metrics: [
+      { id: 'meanSignedDistanceError', label: 'Mean signed-distance error', unit: 'wu' },
+      { id: 'maxSignedDistanceError', label: 'Maximum signed-distance error', unit: 'wu' },
+      { id: 'maxNormalAngleRadians', label: 'Maximum normal-angle error', unit: 'rad' },
+      { id: 'analyticVolume', label: 'Analytic sphere volume', unit: 'wu³' },
+      { id: 'sampleCount', label: 'Sample count', unit: 'samples' },
+    ],
+  })
+  .register({
+    ...common('GEO-002', 1, 'Great-circle closure', 'Geometry controls', 20, 'analytic-great-circle', 'great-circle'),
+    summary: 'A global-space geodesic control that closes one full orbit without patch transitions.',
+    createManifest: () => cloneGeo002Manifest(DEFAULT_GEO002_MANIFEST), validateManifest: validateGeo002Manifest, run: runGeo002,
+    controls: [numberControl('Path', 'Sphere radius', 'parameters.radius', { min: 0.1, step: 0.1, unit: 'wu' }), numberControl('Path', 'Segment count', 'parameters.segmentCount', { min: 8, max: 100000, step: 8, integer: true }), { section: 'Path', label: 'Rotation axis', path: 'parameters.axis', type: 'vector3', step: 0.01 }],
+    layers: [{ id: 'truthSurface', label: 'truth surface', default: true }, { id: 'path', label: 'great-circle path', default: true }, { id: 'axes', label: 'axes', default: true }],
+    metrics: [
+      { id: 'closureError', label: 'Full-orbit closure error', unit: 'wu', tolerancePath: 'manifest.tolerances.closureError' },
+      { id: 'maxRadialError', label: 'Maximum radial drift', unit: 'wu', tolerancePath: 'manifest.tolerances.maxRadialError' },
+      { id: 'relativeLengthError', label: 'Relative length error', unit: 'ratio', tolerancePath: 'manifest.tolerances.relativeLengthError' },
+      { id: 'segmentCount', label: 'Segment count', unit: 'segments' },
+    ],
+  })
+  .register({
+    ...common('GEO-003', 1, 'Local-frame round trip', 'Geometry controls', 30, 'stable-tangent-frame', 'frame-cloud'),
+    summary: 'Tests local frames as numerical projections on one global planet, including pole cases.',
+    createManifest: () => cloneManifest(DEFAULT_GEO003_MANIFEST),
+    validateManifest: (manifest) => {
+      const p = manifest.parameters; const errors = [];
+      if (!(p.radius > 0)) errors.push('Radius must be positive.');
+      if (!Number.isInteger(p.sampleCount) || p.sampleCount < 4 || p.sampleCount > 100000) errors.push('Sample count must be an integer from 4 to 100000.');
+      if (!(p.localSpan > 0)) errors.push('Local span must be positive.');
+      return errors;
+    },
+    run: runGeo003,
+    controls: [numberControl('Cross-scale frame', 'Planet radius', 'parameters.radius', { min: 1, step: 1000, unit: 'wu' }), numberControl('Cross-scale frame', 'Sample count', 'parameters.sampleCount', { min: 4, max: 100000, integer: true, step: 4 }), numberControl('Cross-scale frame', 'Local span', 'parameters.localSpan', { min: 0.001, step: 1, unit: 'wu' })],
+    layers: [{ id: 'truthSurface', label: 'planet reference', default: true }, { id: 'frames', label: 'local frames', default: true }, { id: 'axes', label: 'global axes', default: false }],
+    metrics: [
+      { id: 'maxRoundTripError', label: 'Maximum round-trip error', unit: 'wu', tolerancePath: 'manifest.tolerances.maxRoundTripError' },
+      { id: 'maxOrthogonalityError', label: 'Maximum orthogonality error', unit: 'ratio', tolerancePath: 'manifest.tolerances.maxOrthogonalityError' },
+      { id: 'maxDeterminantError', label: 'Maximum handedness error', unit: 'ratio', tolerancePath: 'manifest.tolerances.maxDeterminantError' },
+      { id: 'sampleCount', label: 'Frame sample count', unit: 'frames' },
+    ],
+  })
+  .register({
+    ...common('MAT-001', 1, 'Authoritative ownership transfer', 'Matter controls', 40, 'transactional-ownership-ledger', 'ownership-ledger'),
+    summary: 'Transfers static matter to fragment and granular states without duplicate ownership.',
+    createManifest: () => cloneManifest(DEFAULT_MAT001_MANIFEST),
+    validateManifest: (manifest) => { const { initialMass, extractedMass, granularMass } = manifest.parameters; return initialMass > extractedMass && extractedMass > granularMass && granularMass > 0 ? [] : ['Mass sequence must satisfy initial > extracted > granular > 0.']; },
+    run: runMat001,
+    controls: [numberControl('Matter transfer', 'Initial mass', 'parameters.initialMass', { min: 0.001, step: 1, unit: 'mass' }), numberControl('Matter transfer', 'Extracted mass', 'parameters.extractedMass', { min: 0.001, step: 0.5, unit: 'mass' }), numberControl('Matter transfer', 'Granular mass', 'parameters.granularMass', { min: 0.001, step: 0.5, unit: 'mass' })],
+    layers: [],
+    metrics: [
+      { id: 'initialMass', label: 'Initial mass', unit: 'mass' }, { id: 'finalMass', label: 'Final mass', unit: 'mass' },
+      { id: 'massError', label: 'Mass error', unit: 'mass', tolerancePath: 'manifest.tolerances.massError' },
+      { id: 'materialError', label: 'Material error', unit: 'mass', tolerancePath: 'manifest.tolerances.materialError' },
+      { id: 'ownershipViolations', label: 'Ownership violations', unit: 'count', tolerancePath: 'manifest.tolerances.ownershipViolations', comparison: 'equal' },
+      { id: 'batchCount', label: 'Authoritative batches', unit: 'batches' },
+    ],
+  })
+  .register({
+    ...common('MAT-002', 1, 'Recoverable ownership transactions', 'Matter controls', 50, 'write-ahead-ownership-ledger', 'ownership-recovery'),
+    summary: 'Simulates crashes before and after batch application, then replays durable transaction intent exactly once.',
+    createManifest: () => cloneMat002Manifest(DEFAULT_MAT002_MANIFEST), validateManifest: validateMat002Manifest, run: runMat002,
+    controls: [numberControl('Recovery scenarios', 'Initial mass', 'parameters.initialMass', { min: 0.001, step: 1, unit: 'mass' }), numberControl('Recovery scenarios', 'Transfer mass', 'parameters.transferMass', { min: 0.001, step: 0.5, unit: 'mass' })],
+    layers: [],
+    metrics: [
+      { id: 'scenarioCount', label: 'Crash scenarios', unit: 'scenarios' }, { id: 'recoveryCommitCount', label: 'Recovered commits', unit: 'transactions' },
+      { id: 'maxMassError', label: 'Maximum mass error', unit: 'mass', tolerancePath: 'manifest.tolerances.massError' },
+      { id: 'maxCompositionError', label: 'Maximum material error', unit: 'mass', tolerancePath: 'manifest.tolerances.materialError' },
+      { id: 'ownershipViolations', label: 'Ownership violations', unit: 'count', tolerancePath: 'manifest.tolerances.ownershipViolations', comparison: 'equal' },
+      { id: 'unresolvedCommitting', label: 'Unresolved committing transactions', unit: 'count', tolerancePath: 'manifest.tolerances.unresolvedCommitting', comparison: 'equal' },
+      { id: 'idempotentRecoveryMassDelta', label: 'Repeated recovery mass delta', unit: 'mass', tolerancePath: 'manifest.tolerances.massError' },
+    ],
+  })
+  .register({
+    ...common('CAR-001', 1, 'Cartesian sphere volume baseline', 'Volume candidates', 60, 'uniform-cartesian-cell-center', 'cartesian-slice'),
+    summary: 'First raw cubic-cell representation of analytic planetary matter, including grid-phase sensitivity.',
+    createManifest: () => cloneCar001Manifest(DEFAULT_CAR001_MANIFEST), validateManifest: validateCar001Manifest, run: runCar001,
+    controls: [
+      numberControl('Volume grid', 'Sphere radius', 'parameters.radius', { min: 0.1, step: 0.5, unit: 'wu' }), numberControl('Volume grid', 'Resolution', 'parameters.resolution', { min: 12, max: 128, step: 2, integer: true }), numberControl('Volume grid', 'Padding cells', 'parameters.paddingCells', { min: 2, max: 32, step: 1, integer: true }), numberControl('Volume grid', 'Chunk size', 'parameters.chunkSize', { min: 2, max: 64, step: 1, integer: true }),
+      { section: 'Volume grid', label: 'Grid offset', path: 'parameters.offsetFractions', type: 'vector3', step: 0.05 },
+      { section: 'Evidence slice', label: 'Slice axis', path: 'parameters.sliceAxis', type: 'select', options: ['x', 'y', 'z'] }, numberControl('Evidence slice', 'Slice index', 'parameters.sliceIndex', { min: 0, maxPath: 'parameters.resolution', step: 1, integer: true }),
+      { section: 'Phase suite', label: 'Run phase suite', path: 'parameters.runPhaseSuite', type: 'boolean' },
+    ],
+    layers: [{ id: 'analyticBoundary', label: 'analytic boundary', default: true }, { id: 'cells', label: 'occupied cells', default: true }, { id: 'boundaryCells', label: 'boundary cells', default: true }, { id: 'grid', label: 'cell grid', default: true }, { id: 'chunks', label: 'chunk boundaries', default: true }],
+    metrics: [
+      { id: 'relativeVolumeError', label: 'Relative volume error', unit: 'ratio', tolerancePath: 'manifest.tolerances.relativeVolumeError' },
+      { id: 'relativeSurfaceAreaError', label: 'Euclidean surface error', unit: 'ratio' },
+      { id: 'relativeCartesianMetricError', label: 'Cartesian L1 surface error', unit: 'ratio' },
+      { id: 'maxBoundaryDistanceCells', label: 'Maximum boundary depth', unit: 'cells', tolerancePath: 'manifest.tolerances.maxBoundaryDistanceCells' },
+      { id: 'phaseVolumeSpread', label: 'Grid-phase volume spread', unit: 'ratio', tolerancePath: 'manifest.tolerances.phaseVolumeSpread' },
+      { id: 'occupiedCount', label: 'Occupied cells', unit: 'cells' }, { id: 'boundaryCellCount', label: 'Boundary cells', unit: 'cells' }, { id: 'cellSize', label: 'Cell size', unit: 'wu' },
+    ],
+  })
+  .register({
+    ...common('CAR-002', 1, 'Rotated sharp-cube anisotropy', 'Volume candidates', 70, 'uniform-cartesian-cell-center', 'cartesian-slice'),
+    summary: 'Rotates one exact sharp solid against a cubic lattice and measures orientation-dependent volume and face area.',
+    createManifest: () => cloneCar002Manifest(DEFAULT_CAR002_MANIFEST), validateManifest: validateCar002Manifest, run: runCar002,
+    controls: [numberControl('Sharp solid', 'Cube side length', 'parameters.sideLength', { min: 0.1, step: 0.5, unit: 'wu' }), numberControl('Volume grid', 'Resolution', 'parameters.resolution', { min: 16, max: 128, step: 2, integer: true }), numberControl('Volume grid', 'Padding cells', 'parameters.paddingCells', { min: 2, max: 32, step: 1, integer: true }), numberControl('Volume grid', 'Chunk size', 'parameters.chunkSize', { min: 2, max: 64, step: 1, integer: true }), { section: 'Orientation suite', label: 'Angles', path: 'parameters.anglesDegrees', type: 'numberList', step: 1 }, numberControl('Orientation suite', 'Evidence angle', 'parameters.evidenceAngleDegrees', { step: 1, unit: 'deg' }), { section: 'Evidence slice', label: 'Slice axis', path: 'parameters.sliceAxis', type: 'select', options: ['x', 'y', 'z'] }],
+    layers: [{ id: 'analyticBoundary', label: 'analytic cross-section', default: true }, { id: 'cells', label: 'occupied cells', default: true }, { id: 'boundaryCells', label: 'boundary cells', default: true }, { id: 'grid', label: 'cell grid', default: true }, { id: 'chunks', label: 'chunk boundaries', default: true }],
+    metrics: [
+      { id: 'maximumRelativeVolumeError', label: 'Maximum relative volume error', unit: 'ratio', tolerancePath: 'manifest.tolerances.maximumRelativeVolumeError' },
+      { id: 'volumeOrientationSpread', label: 'Volume orientation spread', unit: 'ratio', tolerancePath: 'manifest.tolerances.volumeOrientationSpread' },
+      { id: 'maximumRelativeSurfaceAreaError', label: 'Maximum Euclidean surface error', unit: 'ratio' },
+      { id: 'maximumRelativeCartesianMetricError', label: 'Maximum Cartesian L1 metric error', unit: 'ratio' },
+      { id: 'surfaceOrientationSpread', label: 'Surface orientation spread', unit: 'ratio' },
+      { id: 'orientationCount', label: 'Orientations tested', unit: 'orientations' },
+    ],
+  });
