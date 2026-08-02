@@ -52,12 +52,9 @@ export class GroundedStressViewport {
       this.yaw = this.drag.yaw + (event.clientX - this.drag.x) * 0.008;
       this.pitch = Math.max(-1.42, Math.min(1.42, this.drag.pitch + (event.clientY - this.drag.y) * 0.008));
       this.draw();
-    });
-    this.canvas.addEventListener('pointerup', () => {
-      if (!this.drag) return;
-      this.drag = null;
       this.publishViewChange('orbit');
     });
+    this.canvas.addEventListener('pointerup', () => { this.drag = null; });
     this.canvas.addEventListener('pointercancel', () => { this.drag = null; });
     this.canvas.addEventListener('wheel', (event) => {
       event.preventDefault();
