@@ -85,3 +85,13 @@ jobs:
           git diff --exit-code -- results/
       - name: Build
         run: npm run build
+      - name: Rendered transition interaction smoke
+        run: npm run browser:transition
+      - name: Upload rendered transition evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: transition-browser-smoke
+          path: |
+            artifacts/transition-stress-browser-smoke.png
+            artifacts/transition-stress-browser-smoke.json
+          if-no-files-found: error
