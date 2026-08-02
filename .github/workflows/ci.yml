@@ -16,6 +16,7 @@ on:
       - lab/chunk-revision-race-v0
       - lab/coarse-fine-baseline-v0
       - lab/coarse-fine-strategies-v0
+      - lab/transition-slab-v0
   pull_request:
 
 jobs:
@@ -72,6 +73,10 @@ jobs:
       - name: Reproduce coarse-fine strategy evidence
         run: |
           npm run results:coarse-fine-strategies
+          git diff --exit-code -- results/
+      - name: Reproduce transition-slab evidence
+        run: |
+          npm run results:transition-slab
           git diff --exit-code -- results/
       - name: Build
         run: npm run build

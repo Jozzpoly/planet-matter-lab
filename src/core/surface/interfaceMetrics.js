@@ -39,6 +39,22 @@ export const collectBoundarySegmentsAtPlane = (positions, { axis = 0, coordinate
   return segments;
 };
 
+export const canonicalSegmentSet = (segments, tolerance) => {
+  if (!(tolerance > 0)) throw new Error('Positive tolerance required.');
+  const inverse = 1 / tolerance;
+  const key = (point) => `${Math.round(point[0] * inverse)},${Math.round(point[1] * inverse)},${Math.round(point[2] * inverse)}`;
+  return segments.map(([a, b]) => {
+    const aKey = key(a), bKey = key(b);
+    return aKey < bKey ? `${aKey}|${bKey}` : `${bKey}|${aKey}`;
+  }).sort();
+};
+
+export const segmentSetsEqual = (a, b, tolerance) => {
+  const aCanonical = canonicalSegmentSet(a, tolerance);
+  const bCanonical = canonicalSegmentSet(b, tolerance);
+  return aCanonical.length === bCanonical.length && aCanonical.every((value, index) => value === bCanonical[index]);
+};
+
 const pointSegmentDistance = (point, [a, b]) => {
   const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
   const ap = [point[0] - a[0], point[1] - a[1], point[2] - a[2]];

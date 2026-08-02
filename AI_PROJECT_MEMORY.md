@@ -10,7 +10,7 @@ The confirmed direction requires one real planet in global 3D space, true volume
 
 Use a semantic matter contract above bounded numerical representations. Exactly one representation owns each matter portion. Transitions are explicit, versioned, recoverable transactions.
 
-A hidden Cartesian narrow-band scalar field remains a serious bounded candidate for natural surface storage. It is not the complete matter ontology. Adaptive transition volumes and persistent features are now the primary unresolved representation problem.
+A hidden Cartesian narrow-band scalar field remains a serious bounded candidate for natural surface storage. It is not the complete matter ontology. A finite tetrahedral 2:1 transition slab is now the leading smooth adaptive-transition candidate.
 
 GitHub is authoritative. Git Diff Patcher Bridge / GDP is permanently prohibited.
 
@@ -18,7 +18,7 @@ GitHub is authoritative. Git Diff Patcher Bridge / GDP is permanently prohibited
 
 PRs #1–#10 establish method, analytic controls, Cartesian truth, reconstruction, topology limits, independent chunks, bounded publication, scalar locality, and revision correctness.
 
-PR #11 freezes naive 2:1 coarse-fine extraction as a negative baseline. PR #12 evaluates and rejects planar zipper and refinement-retreat responses.
+PR #11 freezes naive 2:1 extraction as a negative baseline. PR #12 rejects planar cover and refinement retreat. PR #13 introduces the first finite transition volume and a hands-on browser playground.
 
 ## Established evidence
 
@@ -30,68 +30,77 @@ Visible cube geometry is rejected. Smooth extraction from a hidden field is accu
 
 Integer global addressing, half-open ownership, inclusive boundary values, dependency-scoped publication, narrow-band affected sets, per-chunk revisions, receive-time validation, and content-signed snapshot v2 form the deterministic uniform reference. Generic streaming expansion is paused.
 
-### Naive adaptive transition
+### Failed adaptive controls
 
-Fine `h` and coarse `2h` grids agree at all shared samples. Independent extraction nevertheless gives two open components and 176–356 boundary edges. Global area, volume, and world-space gap errors decrease while topology remains invalid.
+Fine `h` and coarse `2h` grids can agree at every shared sample while independent extraction produces two open components and 176–356 boundary edges.
 
-### Simple transition controls
+A planar zipper closes visible edges but passes complete topology only 5/8 times and has 88.321–90 degree mean bridge-normal error. Refinement retreat closes only after the coarse side stops representing the surface.
 
-Planar angular zipper:
+### Finite transition slab
 
-- removes boundary edges in 8/8 scenes;
-- remains one component in 7/8;
-- passes complete topology in 5/8;
-- passes the analytic normal contract in 0/8;
-- has 88.321–90 degree mean bridge-normal error.
+One coarse-cell layer is removed and owned by explicit transition cells. Each transition cell has:
 
-It is classified as skirt-like cover geometry, not a material-surface transition.
+- a fine-compatible 3×3 exit;
+- a coarse-compatible four-corner exit;
+- four canonical side pentagons;
+- a closed 22-triangle boundary;
+- 22 positive tetrahedra that partition the cell exactly.
 
-Coarse-boundary refinement:
+First battery: sphere, through-tunnel, shell, and two disconnected spheres; resolutions 24/32/40/48; aligned and shifted phases.
 
-- produces zero valid active-surface transitions;
-- closes only after coarse triangle count becomes zero;
-- requires refinement across at least 87.5% of the x domain and 10.5 world units.
+- expected topology: 32/32;
+- exact fine exit: 32/32;
+- exact coarse exit: 32/32;
+- duplicate-free: 32/32;
+- cell-order deterministic: 32/32;
+- maximum sphere area error: about 0.8064%;
+- maximum sphere volume error: about 1.5496%;
+- maximum transition mean normal error: about 2.7581 degrees;
+- maximum transition truth distance: about 0.3374 fine cells.
+
+This is `pass-with-bounded-scope`, not a final representation decision.
 
 ## Candidate ranking
 
 - semantic matter contract: leading;
 - procedural base plus sparse versioned operations: leading static-world direction;
 - hidden Cartesian narrow-band field: serious bounded surface-storage candidate;
+- finite tetrahedral 2:1 transition slab: leading smooth adaptive-transition candidate;
 - exact global SDF storage for local editing: demoted;
 - visible cube geometry: rejected;
 - smooth rebuildable reconstruction: retained;
 - independent fine/coarse extraction: rejected;
 - planar zipper/skirt: rejected as semantic solution, retained negative control;
-- refinement retreat: rejected for active surfaces; allowed only outside the active surface band;
-- finite 3D transition slab / explicit transition cells: next primary candidate;
+- refinement retreat: rejected for active surfaces;
 - ordinary Marching Tetrahedra for exact sharp/topology features: insufficient;
-- uniform chunk/revision contracts: retained reference infrastructure;
-- persistent sharp/topological feature certificates: immediate major candidate after a smooth volumetric transition survives;
+- persistent sharp/topological feature certificates: next fundamental representation candidate;
 - BCC: deferred until adaptive Cartesian candidates face the same battery;
 - exact engineered structures: required separate representation.
 
+## Hands-on workflow
+
+The user explicitly wants to inspect and experiment with results as soon as they are coherent. `transition-slab.html` is the first dedicated hands-on instrument. Future phases should preserve or improve this experimental visibility rather than returning to report-only development.
+
 ## Current limitations
 
-- no valid coarse-fine transition volume;
-- single smooth loop only in current controls;
+- one planar x-oriented 2:1 transition only;
+- no octree edge or corner meetings;
+- no sharp-feature or Hermite constraints;
+- no material-composition, mass, physics, or collision transition contract;
 - no narrow-band reinitialization after long edit histories;
-- no material-composition or physics locality model;
-- no persistent feature certificates;
-- no worker transport or persisted snapshot recovery;
-- heavy suites are synchronous;
-- rendered browser interaction QA remains blocked by the available Chromium path.
+- no dynamic refinement transaction or persisted transition snapshot;
+- heavy formal suites remain synchronous;
+- automated rendered-browser QA remains unavailable in the execution environment; the user-facing page must be tested manually in a real browser.
 
 ## Immediate order
 
-1. independently validate the corrected PR #12 controls;
-2. construct a minimal finite 3D transition slab that replaces both neighboring projection layers;
-3. measure where its fine-compatible and coarse-compatible exits fail;
-4. derive the smallest explicit 2:1 transition-cell topology that closes both exits;
-5. require truth-distance, normal, topology, determinism, and ownership gates;
-6. attack the surviving operator with multiple loops, a tunnel, and a thin shell;
-7. place an exact planar cut or sharp wedge across the transition;
-8. define the first persistent feature/topology certificate.
+1. independently reproduce PR #13 through GitHub Actions;
+2. let the user manually test the transition playground and collect visual/interaction feedback;
+3. add exact planar cut and rotated wedge scenes to the same playground;
+4. test transition orientation rotation, then octree edge/corner meetings;
+5. define the first persistent feature certificate only after the transition operator exposes its sharp-feature failure mode;
+6. extend infrastructure only when these representation experiments demand it.
 
 ## Agent mode
 
-Lead autonomously and prioritize representation knowledge over infrastructure growth. Raw fields, cells, transition volumes, topology, ownership, local tangent error, and failure cases remain visible.
+Lead autonomously and prioritize representation knowledge plus user-observable experiments over infrastructure growth. Raw fields, cells, transition volumes, topology, ownership, local tangent error, and failure cases remain visible.
