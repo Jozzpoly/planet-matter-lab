@@ -29,3 +29,10 @@ export const normalizeVec3 = (value) => {
 
 export const distanceVec3 = (a, b) => lengthVec3(subVec3(a, b));
 export const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+/** @returns {Vec3} */
+export const crossVec3 = (a, b) => vec3(
+  a.y * b.z - a.z * b.y,
+  a.z * b.x - a.x * b.z,
+  a.x * b.y - a.y * b.x,
+);

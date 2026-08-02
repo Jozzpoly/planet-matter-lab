@@ -1,102 +1,66 @@
 # Scaffold Implementation Note
 
-Status: laboratory scaffold v0.1
+Status: laboratory scaffold v0.2
 
-## 1. Why this scaffold is dependency-free
+## Why the scaffold is dependency-free
 
-The browser-laboratory specification names TypeScript, Vite, React, and Three.js as the intended application stack. During the first implementation session, the available execution environment could not retrieve packages from npm, so that stack could not be installed and validated honestly.
+The intended long-term application stack remains TypeScript, Vite, React, and a true 3D web renderer. During the first implementation session, npm packages could not be retrieved and therefore could not be honestly validated.
 
-Rather than commit an untested framework scaffold, the first working instrument uses:
+The working scaffold instead uses browser-native ES modules, Canvas 2D, a framework-independent JavaScript core, Node's built-in test runner, and dependency-free build scripts. This is an environment decision, not an architectural reversal.
 
-- browser-native ES modules;
-- Canvas 2D for the reference evidence viewport;
-- framework-independent JavaScript core modules;
-- Node's built-in test runner;
-- dependency-free syntax and static-build scripts.
-
-This is an execution-environment decision, not a reversal of the architectural specification.
-
-## 2. What remains architecturally stable
-
-The scaffold preserves the boundaries required by the research program:
+## Stable boundaries
 
 - computational truth and experiment logic live outside the UI;
-- the renderer consumes evidence snapshots and is not authoritative;
+- rendering consumes evidence and is never authoritative;
 - completed reports are immutable while draft manifests may change;
-- experiment runs are deterministic from an explicit seed;
-- raw evidence layers are independently switchable;
-- report export is based on serializable data rather than Canvas state;
+- every stochastic path uses an explicit seed;
 - no research algorithm uses `Math.random()`;
-- the first experiment is an analytic truth control, not a candidate voxel implementation.
+- report data are serializable independently of Canvas state;
+- analytic controls precede candidate voxel implementation.
 
-The UI and renderer can therefore be replaced later without changing the meaning of `GEO-001` reports.
+## Implemented controls
 
-## 3. Implemented first experiment
+- `GEO-001@1`: analytic sphere distance, normals, volume, area, deterministic samples, and Canvas evidence layers;
+- `GEO-002@1`: full great-circle closure, radial drift, polyline length, and analytic circumference;
+- `GEO-003@1`: stable tangent frames, pole checks, cross-scale local/global round trips, orthogonality, and handedness;
+- `MAT-001@1`: versioned ownership transactions, partial and full transfers, stale-transaction rejection, mass and composition conservation.
 
-`GEO-001@1` samples an analytic sphere with deterministic points displaced inward and outward from the surface. It measures:
+Only `GEO-001` is currently exposed in the UI. The other controls are implemented and validated in the framework-independent core and test suite; the next UI step is a general experiment registry.
 
-- signed-distance error;
-- normal-angle error;
-- analytic sphere volume;
-- analytic sphere surface area;
-- deterministic manifest hash;
-- invariant violations against visible tolerances.
+## Validation completed
 
-Evidence layers include:
-
-- truth sphere;
-- sampled points;
-- normal lines;
-- reference axes and great-circle guides.
-
-The Canvas view is explicitly labelled as a reference projection and not authoritative geometry.
-
-## 4. Local validation completed
-
-The implementation was validated with the tools available in the execution environment:
-
-- syntax check across 15 JavaScript modules;
-- 13 deterministic unit and experiment tests;
+- syntax check across 23 JavaScript modules;
+- 20 deterministic unit and experiment tests;
 - dependency-free production build into `dist/`.
 
-The tests cover:
+## Browser-validation blocker
 
-- seeded random repeatability and bounds;
-- analytic sphere distance, normal, projection, volume, and area;
-- stable recursive JSON hashing;
-- `GEO-001` pass criteria, deterministic replay, and manifest validation.
-
-## 5. Browser-validation blocker
-
-A browser automation fallback was attempted with the available system Chromium through Playwright. Navigation to both the local HTTP server and local file URL was blocked by the environment with:
+Browser automation was attempted with the available system Chromium through Playwright. Both local HTTP and file navigation were blocked by environment policy with:
 
 ```text
 net::ERR_BLOCKED_BY_ADMINISTRATOR
 ```
 
-Therefore this session does **not** claim completed browser screenshot or interaction validation. The code has passed syntax, unit, experiment, and build validation, while rendered browser QA remains an explicit pending gate.
+This work does not claim completed screenshot or interaction QA. Syntax, numerical tests, experiment tests, and production build passed; rendered browser QA remains pending.
 
-## 6. Migration rule
+## Migration rule
 
-When package installation and browser validation are available, migration to the intended TypeScript/React/Three.js stack should occur only if it preserves:
+A future TypeScript/React/Three.js migration must preserve or strengthen:
 
-- experiment manifest and report schemas;
-- deterministic core behavior;
-- stable hashing semantics;
-- evidence snapshot separation;
+- experiment IDs and version semantics;
+- manifest and report contracts;
+- deterministic CPU behavior;
+- stable hashing;
+- evidence separation;
 - immutable completed reports;
-- independent evidence layers;
-- all existing tests or equivalent stricter replacements.
+- current tests and tolerances.
 
-Framework migration must not be confused with progress on the planetary-matter hypotheses themselves.
+Framework migration is infrastructure work, not evidence for any planetary-matter hypothesis.
 
-## 7. Next implementation gates
+## Next gates before the Cartesian volume baseline
 
-Before adding adaptive fields or surface extraction:
-
-1. complete real-browser QA of `GEO-001`;
-2. add `GEO-002` great-circle closure;
-3. add `GEO-003` local-frame round-trip tests;
-4. add an abstract `MAT-001` ownership transaction ledger;
-5. freeze the initial manifest/report schema version;
-6. only then implement the Cartesian volumetric baseline.
+1. create a common experiment registry and generic report UI;
+2. add interrupted and recoverable ownership transactions;
+3. freeze schema v1 for current controls;
+4. complete real-browser QA;
+5. then implement the Cartesian field as the first volumetric candidate.

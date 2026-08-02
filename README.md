@@ -8,19 +8,16 @@ The project is not a spherical Minecraft clone and does not assume that a voxel 
 
 The formal research foundation is recorded on `research/foundation-v0` and reviewed through draft PR #1.
 
-The first browser laboratory scaffold is developed on `lab/scaffold-v0`. It currently implements the deterministic analytic control experiment `GEO-001@1`, raw evidence layers, immutable reports, JSON export, unit tests, and CI.
+The first browser laboratory scaffold is developed on `lab/scaffold-v0` and reviewed through draft PR #2. It currently contains:
 
-Read in this order before making significant changes:
+- `GEO-001@1` — deterministic analytic sphere sampling;
+- `GEO-002@1` — full great-circle closure and arc-length control;
+- `GEO-003@1` — cross-scale local-frame round trips and pole checks;
+- `MAT-001@1` — transactional authoritative matter ownership and conservation;
+- Canvas evidence layers for `GEO-001`;
+- immutable reports, stable hashes, JSON export, tests, build scripts, and CI.
 
-1. `AI_PROJECT_MEMORY.md`
-2. `docs/00_RESEARCH_CHARTER.md`
-3. `docs/01_VISION_CONTRACT.md`
-4. `docs/02_TERMS_AND_ONTOLOGY.md`
-5. `docs/05_FAILURE_ATLAS.md`
-6. `docs/07_EXPERIMENT_PROTOCOL.md`
-7. `docs/08_DECISION_LOG.md`
-8. `docs/09_WEB_LAB_SPEC.md`
-9. `docs/10_SCAFFOLD_IMPLEMENTATION_NOTE.md`
+Read `AI_PROJECT_MEMORY.md` and the numbered files in `docs/` before significant changes.
 
 ## Local verification
 

@@ -4,120 +4,107 @@
 
 Planet Matter Lab is a web-first research project for a globally curved, adaptive, editable planetary matter system. It is a separate experimental project, not JES itself, although its results may influence JES or a later project beyond JES.
 
-The project does **not** aim to build Minecraft on a sphere. It does not assume that a voxel is a visible cube, a fixed-size cell, or the permanent authoritative representation of matter.
+The project does not aim to build Minecraft on a sphere and does not assume that a voxel is a visible cube, fixed-size cell, or permanent authoritative representation.
 
-## Owner's confirmed vision
-
-The owner, Przemek / Jozz, confirmed the following direction:
+## Confirmed vision
 
 - one real, globally curved planet in three-dimensional space;
 - no detectable world seams, patch teleportation, special surface-grid poles, or stretched flat-map appearance;
 - true volumetric matter supporting caves, tunnels, overhangs, cuts, smooth hills, sharp cliffs, and angular forms;
-- natural matter may be irregular and organic;
-- buildings, machines, vehicles, axes, wheels, and other precise constructs must remain exact and must not inherit terrain-cell irregularity;
-- planetary-scale architecture must rely on sparse, adaptive, procedural representation rather than uniform full-resolution storage;
-- the render mesh is never the authoritative world state;
-- matter may change computational representation while preserving semantic identity, quantity, composition, important topology, persistent features, and relevant provenance;
-- research and multi-iteration validation come before choosing a final representation.
+- organic irregularity is welcome in natural matter;
+- exact buildings, machines, vehicles, wheels, axles, and mechanisms must remain independent of terrain-cell irregularity;
+- planetary scale requires sparse, adaptive, procedural representation rather than uniform full-resolution storage;
+- render and collision geometry are rebuildable projections, not world truth;
+- matter may change representation while preserving quantity, composition, ownership, significant topology, persistent features, and relevant provenance;
+- multi-iteration falsification comes before choosing a final representation.
 
-## Current leading architecture hypothesis
+## Leading architecture hypothesis
 
-The most promising direction is a common semantic matter contract above multiple representations.
+Use a common semantic matter contract above multiple bounded representations. A matter portion may transition between procedural dormant matter, locally resolved static matter, stressed matter, coherent fragments, granular matter, fluids, settling matter, and exact structures.
 
-A matter portion may transition between:
+Exactly one representation owns a matter portion authoritatively at a time. Transitions are explicit transactions with invariant checks.
 
-1. procedural dormant matter;
-2. locally resolved static matter;
-3. bound or stressed matter;
-4. coherent dynamic fragments;
-5. granular matter;
-6. fluid or gas;
-7. settling matter;
-8. precise engineered structures.
+## Core invariants
 
-Exactly one representation owns a given portion of matter authoritatively at a time. Rendering, collision, local simulation grids, particles, and LOD meshes are rebuildable projections. Representation changes must be explicit ownership transactions with invariant checks.
-
-## Core invariants under investigation
-
-- conservation of mass and material composition within explicit tolerances;
-- exactly one authoritative owner for each matter portion;
-- preservation of significant topology such as tunnels, openings, connected cavities, and thin bridges;
-- preservation of marked sharp, thin, planar, layered, or anchored features;
-- technical chunk, sector, worker, frame, and LOD boundaries must not affect world behavior;
-- rotated equivalent experiments should produce equivalent results except for real gravity or material anisotropy;
-- local edits must not require global reconstruction;
-- completed experiment reports are immutable and reproducible from versioned manifests.
+- mass and composition conservation within visible tolerances;
+- exactly one authoritative owner per matter portion;
+- significant topology and marked features survive save/load, refinement, coarsening, and representation changes;
+- chunk, sector, worker, local-frame, and LOD boundaries do not affect world meaning;
+- rotated equivalent operations remain equivalent except for real gravity or material anisotropy;
+- local edits do not require global reconstruction;
+- completed reports remain immutable and replayable from versioned manifests.
 
 ## Candidate ranking
 
-- Semantic matter contract: leading architecture hypothesis.
-- Procedural base plus sparse persistent deltas: leading static-world hypothesis; exact delta form unresolved.
-- Adaptive Cartesian field: first correctness baseline, not assumed winner.
-- BCC lattice: first regular non-cubic comparison after orientation infrastructure exists.
-- Persistent feature constraints: promising but must remain sparse and avoid becoming a second full mesh.
-- Global dynamic CVT/Voronoi storage: demoted to high-risk research because of topology, identity, refinement, and streaming risk.
-- Tetrahedral, particle, particle-grid, and Voronoi methods: retained for bounded active states.
-- Exact solids/structural semantics: required separate representation for engineered objects.
+- semantic matter contract: leading architecture hypothesis;
+- procedural base plus sparse deltas: leading static-world hypothesis;
+- adaptive Cartesian field: first correctness baseline, not assumed winner;
+- BCC: first regular non-cubic comparison after shared orientation metrics;
+- persistent feature constraints: promising but must remain sparse;
+- global CVT/Voronoi storage: high-risk and currently demoted;
+- tetrahedral, particle, particle-grid, and Voronoi methods: bounded active-state candidates;
+- exact solids and structural semantics: required separate construction representation.
 
-## Repository workflow
+## Repository state
 
-- Repository: `Jozzpoly/planet-matter-lab`
-- Default branch: `main`
-- Formal foundation branch: `research/foundation-v0`
-- Foundation review: draft PR #1
-- Active implementation branch: `lab/scaffold-v0`
-- Research documents and decision log remain authoritative for project intent.
-- Significant evidence must update the failure atlas and decision log.
+- repository: `Jozzpoly/planet-matter-lab`;
+- default branch: `main`;
+- formal foundation: `research/foundation-v0`, draft PR #1;
+- active laboratory: `lab/scaffold-v0`, draft PR #2;
+- GitHub is the authoritative repository interface;
+- significant evidence must update the failure atlas and decision log.
 
-## Implemented laboratory state
+## Implemented experiments
 
-The first dependency-free browser scaffold implements:
+### GEO-001@1 — Analytic sphere sampling
 
-- browser-native ES modules and a Canvas evidence viewport;
-- framework-independent computational core;
-- deterministic seeded random generation;
-- analytic sphere truth model;
-- stable manifest hashing and JSON report export;
-- `GEO-001@1` analytic sphere sampling;
-- independently switchable truth, sample, normal, and axis layers;
-- editable deterministic manifest controls;
-- immutable completed report versus mutable draft manifest;
-- metrics, invariant violations, and scenario timeline;
-- syntax check, 13 tests, static build, and GitHub Actions CI.
+Deterministic inside/outside samples, signed-distance and normal error, analytic volume/area, evidence layers, stable manifest hash, and JSON report export.
 
-The dependency-free stack is a validated scaffold, not a final rejection of TypeScript, React, Vite, Three.js, workers, or WebGPU. Migration may occur only if experiment semantics and tests remain stable.
+### GEO-002@1 — Great-circle closure
+
+Repeated Rodrigues rotation around an arbitrary normalized axis completes a full orbit. The report measures closure error, radial drift, numerical polyline length, analytic circumference, and relative length error.
+
+### GEO-003@1 — Local-frame round trip
+
+Stable tangent frames choose a least-aligned reference axis rather than a privileged planetary pole. Tests cover all six principal poles, random global locations, orthogonality, right-handed determinant, and large-radius local point round trips.
+
+### MAT-001@1 — Authoritative ownership transfer
+
+A transactional ledger transfers matter from static planet to dynamic fragment and granular state while conserving total and per-material mass. Versioned batches reject stale concurrent transfers and prevent ambiguous ownership.
 
 ## Validation state
 
 Completed locally:
 
-- syntax check of 15 JavaScript modules;
-- 13/13 Node tests;
+- syntax check of 23 JavaScript modules;
+- 20/20 tests;
 - dependency-free static production build.
 
-Not completed in the implementation session:
+Not completed:
 
-- real rendered browser screenshot and interaction QA, because both local HTTP and file navigation through the available Chromium automation path were blocked by environment policy with `net::ERR_BLOCKED_BY_ADMINISTRATOR`.
+- real rendered browser screenshot and interaction QA. The available Chromium automation path blocked local HTTP and file navigation with `net::ERR_BLOCKED_BY_ADMINISTRATOR`.
 
-Do not claim browser QA passed until a real browser run is completed.
+Do not claim browser QA passed until a real browser run succeeds.
 
-## Immediate implementation order
+## Current implementation constraints
 
-1. complete rendered browser QA for `GEO-001` when an accessible browser path exists;
-2. implement `GEO-002` great-circle closure;
-3. implement `GEO-003` local-frame round-trip and frame-independence controls;
-4. implement abstract `MAT-001` ownership-transfer ledger before geometric fracture;
-5. freeze initial manifest/report schema contracts;
-6. implement the adaptive Cartesian volumetric baseline and raw-cell views;
-7. add orientation, LOD, and boundary-placement suites;
-8. compare BCC only after shared metrics are working.
+The scaffold uses browser-native ES modules, Canvas 2D, and Node built-in tests because npm packages could not be retrieved in the implementation environment. This is not a final rejection of TypeScript, React, Vite, Three.js, workers, or WebGPU. Core experiment semantics must survive any framework migration.
+
+## Immediate next order
+
+1. expose `GEO-002`, `GEO-003`, and `MAT-001` through a general experiment registry and the browser UI;
+2. freeze common manifest/report schema contracts;
+3. add save/reload and interrupted-transfer tests to `MAT-001`;
+4. complete browser QA when an accessible browser path exists;
+5. implement the adaptive Cartesian volumetric baseline with raw samples/cells;
+6. build orientation, LOD, topology, and chunk-boundary suites before BCC comparison.
 
 ## Explicit tool prohibition
 
-**Never use, recommend, invoke, or rely on Git Diff Patcher Bridge / GDP for this project.** GitHub is the authoritative repository interface available to the agent.
+Never use, recommend, invoke, or rely on Git Diff Patcher Bridge / GDP for this project.
 
 ## Agent operating mode
 
-The primary agent leads the research autonomously, continues the owner's vision, answers provisional questions when reasonably inferable, challenges its own conclusions, and avoids repeatedly asking for decisions that can be resolved through research or experiments.
+The primary agent leads the research autonomously, continues the owner's vision, answers provisional questions when reasonably inferable, challenges its own conclusions, and avoids asking for decisions that experiments can resolve.
 
-Do not promote a candidate because it is visually attractive. Every candidate must expose raw samples or cells, boundaries, anisotropy, LOD behavior, material balance, performance, and failure cases.
+Never promote a candidate because it is visually attractive. Expose raw samples or cells, boundaries, anisotropy, LOD behavior, material balance, performance, and failure cases.
