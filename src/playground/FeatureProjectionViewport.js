@@ -83,7 +83,9 @@ export class FeatureProjectionViewport {
       return event.clientX >= rect.left && event.clientX <= rect.right
         && event.clientY >= rect.top && event.clientY <= rect.bottom;
     };
-    const anyCanvasContains = (event) => Object.values(this.panels).some(({ canvas }) => insideCanvas(event, canvas));
+    const anyCanvasContains = (event) => Object.values(this.panels).some(({ canvas }) => (
+      !canvas.closest('[hidden]') && insideCanvas(event, canvas)
+    ));
     const startDrag = (event) => {
       this.drag = { x: event.clientX, y: event.clientY, yaw: this.yaw, pitch: this.pitch };
     };
@@ -94,30 +96,30 @@ export class FeatureProjectionViewport {
       this.draw();
       this.publishViewChange('orbit');
     };
-    const endDrag = () => { this.drag = null; };
+    const endPointerDrag = () => {
+      this.pointerActive = false;
+      this.drag = null;
+    };
+    const endMouseDrag = () => {
+      if (this.pointerActive) return;
+      this.drag = null;
+    };
 
-    for (const { canvas } of Object.values(this.panels)) {
-      canvas.addEventListener('pointerdown', (event) => {
+    window.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || !anyCanvasContains(event)) return;
+      this.pointerActive = true;
+      startDrag(event);
+    }, { capture: true });
+    window.addEventListener('pointermove', (event) => {
+      if (!this.pointerActive) {
+        if (event.buttons !== 1 || !anyCanvasContains(event)) return;
         this.pointerActive = true;
-        startDrag(event);
-        canvas.setPointerCapture(event.pointerId);
-      });
-      canvas.addEventListener('pointermove', moveDrag);
-      canvas.addEventListener('pointerup', () => {
-        this.pointerActive = false;
-        endDrag();
-      });
-      canvas.addEventListener('pointercancel', () => {
-        this.pointerActive = false;
-        endDrag();
-      });
-      canvas.addEventListener('wheel', (event) => {
-        event.preventDefault();
-        this.zoom = Math.max(0.35, Math.min(2.2, this.zoom * Math.exp(-event.deltaY * 0.001)));
-        this.draw();
-        this.publishViewChange('zoom');
-      }, { passive: false });
-    }
+        this.drag = { x: event.clientX - 1, y: event.clientY, yaw: this.yaw, pitch: this.pitch };
+      }
+      moveDrag(event);
+    }, { capture: true });
+    window.addEventListener('pointerup', endPointerDrag, { capture: true });
+    window.addEventListener('pointercancel', endPointerDrag, { capture: true });
 
     window.addEventListener('mousedown', (event) => {
       if (this.pointerActive || event.button !== 0 || !anyCanvasContains(event)) return;
@@ -129,11 +131,17 @@ export class FeatureProjectionViewport {
         this.drag = { x: event.clientX - 1, y: event.clientY, yaw: this.yaw, pitch: this.pitch };
       }
       moveDrag(event);
-    });
-    window.addEventListener('mouseup', () => {
-      if (this.pointerActive) return;
-      endDrag();
-    });
+    }, { capture: true });
+    window.addEventListener('mouseup', endMouseDrag, { capture: true });
+
+    for (const { canvas } of Object.values(this.panels)) {
+      canvas.addEventListener('wheel', (event) => {
+        event.preventDefault();
+        this.zoom = Math.max(0.35, Math.min(2.2, this.zoom * Math.exp(-event.deltaY * 0.001)));
+        this.draw();
+        this.publishViewChange('zoom');
+      }, { passive: false });
+    }
   }
 
   applyViewMode() {
