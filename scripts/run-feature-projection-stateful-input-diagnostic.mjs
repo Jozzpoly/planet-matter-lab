@@ -47,18 +47,20 @@ try {
     revision = Number(await session.evaluate('document.documentElement.dataset.viewRevision || 0'));
   }
 
-  await session.evaluate(setControlExpression('#phase-x', 5));
-  await session.waitFor(`document.documentElement.dataset.sessionStatus === 'editing-invalid'`, 'invalid phase');
-  await session.evaluate(setControlExpression('#phase-x', 0.25));
+  // Native-orbit scope intentionally uses only valid committed transitions.
+  // Invalid/frozen semantics belong to the independent browser contract matrix.
+  await session.evaluate(setControlExpression('#phase-x', 0.25, ['input']));
   await session.waitFor(
     `document.documentElement.dataset.sessionStatus === 'committed'
-      && Number(document.documentElement.dataset.runCount || 0) === 2`,
-    'phase recovery',
+      && Number(document.documentElement.dataset.runCount || 0) === 2
+      && document.querySelector('#phase-x')?.value === '0.25'`,
+    'valid phase commit',
   );
   await session.evaluate(setControlExpression('#transform', 'compound-shifted', ['change']));
   await session.waitFor(
     `document.documentElement.dataset.sessionStatus === 'committed'
-      && Number(document.documentElement.dataset.runCount || 0) === 3`,
+      && Number(document.documentElement.dataset.runCount || 0) === 3
+      && document.querySelector('#transform')?.value === 'compound-shifted'`,
     'transform commit',
   );
   const beforeLayerRevision = Number(await session.evaluate('document.documentElement.dataset.viewRevision || 0'));
@@ -158,6 +160,7 @@ try {
   })`);
   const report = {
     status: 'stateful-diagnostic-complete',
+    scope: 'view-modes-valid-recompute-transform-layer-native-orbit',
     before,
     after,
     eventTypeCounts: Object.fromEntries([...new Set(after.trace.map((event) => event.type))].map((type) => [
