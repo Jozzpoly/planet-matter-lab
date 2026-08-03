@@ -1,26 +1,9 @@
 name: CI
 
+# SAFETY LOCK: GitHub-hosted CI is manual-only.
+# Do not restore push or pull_request triggers without explicit user approval.
 on:
-  push:
-    branches:
-      - main
-      - research/foundation-v0
-      - lab/scaffold-v0
-      - lab/cartesian-baseline-v0
-      - lab/surface-reconstruction-v0
-      - lab/topology-boundaries-v0
-      - lab/independent-chunks-v0
-      - lab/chunk-publication-v0
-      - lab/partial-publication-v0
-      - lab/sdf-locality-v0
-      - lab/chunk-revision-race-v0
-      - lab/coarse-fine-baseline-v0
-      - lab/coarse-fine-strategies-v0
-      - lab/transition-slab-v0
-      - lab/transition-stress-v0
-      - foundation/grounding-v0
-      - feature/plane-crease-certificate-v0
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   core-evidence:
