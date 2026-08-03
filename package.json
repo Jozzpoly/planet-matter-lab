@@ -12,6 +12,7 @@
     "build": "node scripts/build.mjs",
     "browser:transition": "node scripts/run-transition-browser-smoke.mjs",
     "browser:grounding": "node scripts/run-foundation-grounding-browser-matrix.mjs",
+    "browser:feature-projection": "node scripts/run-feature-projection-browser-matrix.mjs",
     "results:cartesian": "node scripts/generate-cartesian-results.mjs",
     "results:surface": "node scripts/generate-surface-results.mjs",
     "results:topology": "node scripts/generate-topology-results.mjs",
