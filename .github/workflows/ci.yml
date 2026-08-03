@@ -148,7 +148,7 @@ jobs:
 
   feature-projection-interaction:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 8
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -160,6 +160,8 @@ jobs:
         run: npm run check
       - name: Build feature projection surface
         run: npm run build
+      - name: Trace native feature projection input
+        run: npm run browser:feature-input-diagnostic
       - name: Rendered feature projection matrix
         run: npm run browser:feature-projection
       - name: Upload feature projection evidence and debug build
@@ -168,6 +170,7 @@ jobs:
         with:
           name: feature-projection-browser-matrix
           path: |
+            artifacts/feature-projection-input-diagnostic.json
             artifacts/feature-projection-browser-matrix.png
             artifacts/feature-projection-browser-matrix.json
             dist/
