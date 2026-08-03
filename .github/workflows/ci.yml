@@ -145,3 +145,28 @@ jobs:
             artifacts/foundation-grounding-browser-matrix.png
             artifacts/foundation-grounding-browser-matrix.json
           if-no-files-found: error
+
+  feature-projection-interaction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Syntax check feature projection path
+        run: npm run check
+      - name: Build feature projection surface
+        run: npm run build
+      - name: Rendered feature projection matrix
+        run: npm run browser:feature-projection
+      - name: Upload feature projection evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-projection-browser-matrix
+          path: |
+            artifacts/feature-projection-browser-matrix.png
+            artifacts/feature-projection-browser-matrix.json
+          if-no-files-found: error
