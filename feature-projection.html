@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-pml-build="feature-projection-lab-v0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <title>Planet Matter Lab · Feature Projection Lab</title>
+  <link rel="stylesheet" href="./src/styles/feature-projection.css?v=feature-projection-lab-v0">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><b>PML</b><span><strong>Feature Projection Lab</strong><small>ONE CERTIFICATE → TWO PROJECTIONS · full-fine candidate gate</small></span></div>
+    <nav class="mode-tabs" aria-label="Projection view mode">
+      <button data-view-mode="scalar"><kbd>1</kbd> Scalar control</button>
+      <button data-view-mode="candidate"><kbd>2</kbd> Candidate</button>
+      <button data-view-mode="compare" class="active"><kbd>3</kbd> Compare</button>
+    </nav>
+    <div class="actions"><span id="session-state" data-status="boot" aria-live="polite">BOOT</span><button id="reset" title="Reset projection parameters and camera">Reset experiment <kbd>R</kbd></button><button id="export">Export committed run</button></div>
+  </header>
+
+  <main>
+    <aside class="controls">
+      <section class="identity">
+        <h2>Applied-state identity</h2>
+        <div class="identity-grid">
+          <span>committed run</span><strong id="run-sequence">0</strong>
+          <span>draft hash</span><strong id="draft-hash">—</strong>
+          <span>applied hash</span><strong id="applied-hash">—</strong>
+          <span>certificate</span><strong id="certificate-signature">—</strong>
+        </div>
+      </section>
+
+      <section>
+        <h2>Authoritative feature</h2>
+        <label>Feature kind<select id="feature-kind" data-science-control><option value="plane">One exact plane</option><option value="crease">Two-plane crease</option></select></label>
+        <label>Frozen orientation<select id="transform" data-science-control><option value="identity">Identity</option><option value="z37-shifted">37° rotated + shifted</option><option value="compound-shifted">Compound rotation + shifted</option></select></label>
+        <p class="hint">Both panels use the same certificate ID, equations, surface IDs, revision, and signature.</p>
+      </section>
+
+      <section>
+        <h2>Sampling projection</h2>
+        <label>Resolution<select id="resolution" data-science-control><option value="16">16 cells/axis</option><option value="24">24 cells/axis</option><option value="32">32 cells/axis</option></select></label>
+        <div class="vector"><label>Phase X<input id="phase-x" data-science-control type="number"></label><label>Y<input id="phase-y" data-science-control type="number"></label><label>Z<input id="phase-z" data-science-control type="number"></label></div>
+        <p class="hint">Hard phase domain: <code>[-0.49, 0.49]</code>. Custom phases are valid but marked outside the frozen 36-scenario sweep.</p>
+      </section>
+
+      <section>
+        <h2>View-only evidence layers</h2>
+        <label class="check"><input data-layer="scalar" type="checkbox" checked>scalar mesh</label>
+        <label class="check"><input data-layer="candidateHost" type="checkbox" checked>candidate host surface</label>
+        <label class="check"><input data-layer="candidateFeatures" type="checkbox" checked>labelled feature surfaces</label>
+        <label class="check"><input data-layer="crease" type="checkbox" checked>exact crease ID line</label>
+        <label class="check"><input data-layer="issues" type="checkbox" checked>scalar 7.5° failure overlay</label>
+        <label class="check"><input data-layer="fill" type="checkbox" checked>mesh fill</label>
+        <label class="check"><input data-layer="wire" type="checkbox" checked>wireframe</label>
+        <p class="hint">Tabs, layers, orbit, and zoom change only view revision. They never create a scientific run.</p>
+      </section>
+
+      <div id="draft-issues" class="draft-issues" hidden></div>
+    </aside>
+
+    <section class="viewer projection-viewer">
+      <div id="viewport" class="projection-viewport"></div>
+      <div id="session-banner" class="session-banner boot"><strong>BOOT</strong><span>Preparing grounded projection comparison.</span></div>
+      <div class="legend projection-legend">
+        <span><i class="scalar"></i>scalar host</span>
+        <span><i class="host"></i>candidate host</span>
+        <span><i class="feature-a"></i>surface A</span>
+        <span><i class="feature-b"></i>surface B</span>
+        <span><i class="crease"></i>crease ID</span>
+        <span><i class="failure"></i>measured scalar loss</span>
+      </div>
+    </section>
+
+    <aside class="evidence">
+      <div class="dimension-grid">
+        <div id="scalar-topology-card" class="dimension-card na"><small>Scalar topology</small><strong>N/A</strong><span>No committed run.</span></div>
+        <div id="scalar-feature-card" class="dimension-card na"><small>Scalar fidelity</small><strong>N/A</strong><span>No committed run.</span></div>
+        <div id="candidate-topology-card" class="dimension-card na"><small>Candidate topology</small><strong>N/A</strong><span>No committed run.</span></div>
+        <div id="candidate-feature-card" class="dimension-card na"><small>Candidate fidelity</small><strong>N/A</strong><span>No committed run.</span></div>
+      </div>
+      <section><h2>Committed comparison evidence</h2><div id="metrics" class="metrics"></div></section>
+      <section class="grounding-note"><h2>Grounding rule</h2><p>Both panels, all metrics, and export belong to one committed run, one applied hash, and one certificate signature. An invalid or computing draft cannot update either panel independently.</p></section>
+      <section class="warning"><h2>Scope boundary</h2><p>The constrained candidate is full-fine only. This page does not claim compatibility with the transition slab, coarse exits, adaptive publication, destruction, collision, or structures.</p></section>
+    </aside>
+  </main>
+
+  <footer><span>Draft ≠ applied run · synchronized orbit/zoom · 1/2/3 view · R reset</span><a href="./foundation-grounding.html">Open Foundation Grounding →</a></footer>
+  <script type="module" src="./src/playground/ProjectionEvidenceObserver.js?v=feature-projection-lab-v0"></script>
+  <script type="module" src="./src/playground/FeatureProjectionLab.js?v=feature-projection-lab-v0"></script>
+</body>
+</html>
