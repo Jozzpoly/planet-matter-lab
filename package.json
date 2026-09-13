@@ -4,9 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "check": "node scripts/check.mjs",
-    "serve": "node scripts/serve.mjs",
-    "browser:test": "node scripts/browser-test.mjs",
-    "results:foundation": "node scripts/generate-foundation-results.mjs"
+    "results:foundation": "node scripts/generate-foundation-results.mjs",
+    "results:c0-reference": "node scripts/generate-track-c-c0-reference.mjs",
+    "results:c0-sampling": "node scripts/generate-track-c-c0-sampling.mjs"
   }
 }
