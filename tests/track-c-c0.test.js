@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { getTruthScene, TRUTH_SCENE_IDS } from '../src/truth/scenes.js';
 import { TRANSFORMS } from '../src/truth/transforms.js';
 import { scalarOnlyInformationContract, validateInformationContract } from '../src/trackC/informationContract.js';
-import { interiorTestPaper, interiorTestVega, interiorTestPaper13, interiorTestVega13, PUBLISHED_VEGA_CASE10_NEGATIVE_FIXTURES, verifyTrilinearConvention } from '../src/trackC/mc33Reference.js';
+import { interiorTestPaper, interiorTestVega, interiorTestPaper13, interiorTestVega13, PUBLISHED_VEGA_CASE10_NEGATIVE_FIXTURES, verifyTrilinearConvention, faceTestsVega, selectCase13Vega } from '../src/trackC/mc33Reference.js';
 import { trilinearFromObject, mc33ArrayToObject } from '../src/trackC/trilinear.js';
 import { samplingAudit } from '../src/trackC/samplingAudit.js';
 
@@ -26,3 +26,91 @@ test('case-13 flag oracle agrees across independent equation and Vega control fl
 test('case-13 negative-control collapses distinctions and is killed',()=>{const next=rng(0x13badbad);let killed=0,seenOne=0,seenTwo=0;for(let n=0;n<4096;n++){const bits=(n&1)?0x5a:0xa5;const v=Array.from({length:8},(_,i)=>{const m=0.05+next()*25;return(bits&(1<<i))?m:-m;});for(let d=0;d<4;d++){const expected=interiorTestPaper13(d,v);if(expected===1)seenOne++;if(expected===2)seenTwo++;const broken=expected?2:0;if(broken!==expected)killed++;}}assert.ok(seenOne>0&&seenTwo>0,'battery must exercise both 13.5.2 orientations');assert.ok(killed>0,'collapsed orientation must be detected');});
 
 test('sampling audit exposes resolution-dependent information loss before extraction',()=>{const shell16=samplingAudit(getTruthScene('TRUTH-003','identity'),16,8192);const shell32=samplingAudit(getTruthScene('TRUTH-003','identity'),32,8192);assert.equal(shell16.h,1);assert.equal(shell32.h,0.5);assert.ok(shell16.signDisagreements>0);assert.ok(shell32.signDisagreements<shell16.signDisagreements,'shell sign loss should reduce with finer sampling in this bounded probe');const b16=shell16.bands.find((b)=>b.multiple===1),b32=shell32.bands.find((b)=>b.multiple===1);assert.ok(b32.rate<b16.rate,'near-boundary sign disagreement should improve at finer resolution');});
+
+import { canonicalPattern, samePattern, oneOfPatterns, MC33_EDGE_ENDPOINTS, R1_FIXTURES } from '../src/trackC/mc33Connectivity.js';
+
+test('R1 edge token contract covers exactly the 12 cube edges',()=>{
+  assert.equal(Object.keys(MC33_EDGE_ENDPOINTS).length,12);
+  const pairs=new Set(Object.values(MC33_EDGE_ENDPOINTS).map((p)=>[...p].sort().join('-')));
+  assert.equal(pairs.size,12);
+});
+
+test('R1 published/current-Vega fixture patterns are canonicalizable',()=>{
+  for(const fixture of Object.values(R1_FIXTURES)){
+    const sets=fixture.allowed ?? [fixture.expected];
+    for(const pattern of sets){
+      const canonical=canonicalPattern(pattern);
+      assert.equal(canonical.length,pattern.length);
+      assert.ok(canonical.every((tri)=>tri.length===3));
+    }
+  }
+});
+
+test('R1 Figure 8 tie explicitly accepts both published case 3.1 and 3.2 patterns',()=>{
+  const f=R1_FIXTURES.figure8;
+  assert.equal(oneOfPatterns(f.allowed[0],f.allowed),true);
+  assert.equal(oneOfPatterns(f.allowed[1],f.allowed),true);
+  assert.equal(samePattern(f.allowed[0],f.allowed[1]),false);
+});
+
+test('R1 triangle-pattern mutations are killed by hard fixtures',()=>{
+  const f7=R1_FIXTURES.figure7a;
+  const f9=R1_FIXTURES.figure9;
+  const f13a=R1_FIXTURES.case13orientation1;
+  const f13b=R1_FIXTURES.case13orientation2;
+  const broken7=[...f7.expected]; broken7[0]='7A6';
+  const broken9=f9.expected.filter((_,i)=>i!==0);
+  assert.equal(samePattern(broken7,f7.expected),false);
+  assert.equal(samePattern(broken9,f9.expected),false);
+  // The two valid 13.5.2 orientations must not collapse to one connectivity pattern.
+  assert.equal(samePattern(f13a.expected,f13b.expected),false);
+});
+
+test('R1 deterministic case-13 fixtures exercise the intended special interior results',()=>{
+  const a=R1_FIXTURES.case13orientation1, b=R1_FIXTURES.case13orientation2;
+  assert.equal(interiorTestVega13(1,a.values),1);
+  assert.equal(interiorTestPaper13(1,a.values),1);
+  assert.equal(interiorTestVega13(1,b.values),2);
+  assert.equal(interiorTestPaper13(1,b.values),2);
+});
+
+
+test('R1 Figure 7 fixture selects the positive-face-test 10.1.1 LUT block',()=>{
+  for(const key of ['figure7a','figure7b']){
+    const f=R1_FIXTURES[key];
+    const face=faceTestsVega(0xC3,f.values);
+    assert.equal(face.reduce((a,b)=>a+b,0),2);
+    assert.equal(interiorTestVega(1,f.values),false);
+  }
+});
+
+test('R1 case-13 fixtures pass the full special-case selector, not just interiorTest in isolation',()=>{
+  const one=selectCase13Vega(R1_FIXTURES.case13orientation1.values);
+  const two=selectCase13Vega(R1_FIXTURES.case13orientation2.values);
+  assert.deepEqual({kind:one.kind,k:one.k,interior:one.interior},{kind:'13.5.2',k:1,interior:1});
+  assert.deepEqual({kind:two.kind,k:two.k,interior:two.interior},{kind:'13.5.2',k:1,interior:2});
+});
+
+import { topologySignature, sameTopologySignature } from '../src/trackC/mc33Connectivity.js';
+
+test('R1 topology signature ignores internal triangulation diagonals but preserves patch boundary connectivity',()=>{
+  const vega=R1_FIXTURES.figure7a.expected;
+  const alternate=['13A','3AB','578','589']; // observed in skimage 0.26 Lewiner control
+  assert.equal(samePattern(vega,alternate),false);
+  assert.equal(sameTopologySignature(vega,alternate),true);
+});
+
+test('R1 Figure 8 case 3.2 alternate triangulation shares topology, while case 3.1 remains distinct',()=>{
+  const case31=R1_FIXTURES.figure8.allowed[0];
+  const case32=R1_FIXTURES.figure8.allowed[1];
+  const alternate32=['234','24B','348','47B'];
+  assert.equal(sameTopologySignature(case32,alternate32),true);
+  assert.equal(sameTopologySignature(case31,case32),false);
+});
+
+test('R1 special case-13 orientations remain topologically distinguishable after removing internal diagonals',()=>{
+  const one=R1_FIXTURES.case13orientation1.expected;
+  const two=R1_FIXTURES.case13orientation2.expected;
+  assert.equal(sameTopologySignature(one,two),false);
+  assert.notDeepEqual(topologySignature(one),topologySignature(two));
+});

@@ -85,3 +85,35 @@ export function verifyTrilinearConvention(values) {
   const o=mc33ArrayToObject(values);
   return { F000:o['000'],F010:o['010'],F110:o['110'],F100:o['100'],F001:o['001'],F011:o['011'],F111:o['111'],F101:o['101'] };
 }
+
+export function faceTestsVega(ind, v) {
+  const face=[0,0,0,0,0,0];
+  if(ind&0x80){
+    face[0]=((ind&0xCC)===0x84?(v[0]*v[5]<v[1]*v[4]?-1:1):0);
+    face[3]=((ind&0x99)===0x81?(v[0]*v[7]<v[3]*v[4]?-1:1):0);
+    face[4]=((ind&0xF0)===0xA0?(v[0]*v[2]<v[1]*v[3]?-1:1):0);
+  } else {
+    face[0]=((ind&0xCC)===0x48?(v[0]*v[5]<v[1]*v[4]?1:-1):0);
+    face[3]=((ind&0x99)===0x18?(v[0]*v[7]<v[3]*v[4]?1:-1):0);
+    face[4]=((ind&0xF0)===0x50?(v[0]*v[2]<v[1]*v[3]?1:-1):0);
+  }
+  if(ind&0x02){
+    face[1]=((ind&0x66)===0x42?(v[1]*v[6]<v[2]*v[5]?-1:1):0);
+    face[2]=((ind&0x33)===0x12?(v[3]*v[6]<v[2]*v[7]?-1:1):0);
+    face[5]=((ind&0x0F)===0x0A?(v[4]*v[6]<v[5]*v[7]?-1:1):0);
+  } else {
+    face[1]=((ind&0x66)===0x24?(v[1]*v[6]<v[2]*v[5]?1:-1):0);
+    face[2]=((ind&0x33)===0x21?(v[3]*v[6]<v[2]*v[7]?1:-1):0);
+    face[5]=((ind&0x0F)===0x05?(v[4]*v[6]<v[5]*v[7]?1:-1):0);
+  }
+  return face;
+}
+
+export function selectCase13Vega(v) {
+  const face=faceTestsVega(165,v);
+  if(Math.abs(face.reduce((a,b)=>a+b,0))!==0) return {kind:'not-13.4-or-13.5',face};
+  const k=((face[1]<0)?2:0)|((face[5]<0)?1:0);
+  if(face[0]*face[1]===face[5]) return {kind:'13.4',face,k};
+  const interior=interiorTestVega13(k,v);
+  return {kind:interior===0?'13.5.1':'13.5.2',face,k,interior};
+}
