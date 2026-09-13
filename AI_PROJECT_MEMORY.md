@@ -13,15 +13,17 @@ It is not a spherical Minecraft clone and does not assume that any voxel, SDF, m
 
 ## Current phase
 
-**Research reset v2 — pre-architecture.**
+**Research reset v2 — pre-architecture, layer-separated comparative research.**
 
 Do not continue the first research run as if its architecture had been accepted.
 
 Read first:
 
 1. `docs/RESEARCH_CHARTER_V2.md`
-2. `docs/LEGACY_RETENTION_MANIFEST.md`
-3. `README.md`
+2. `docs/TOURNAMENT_0_FOUNDATION.md`
+3. `docs/TRACK_C_PROJECTION_RESEARCH.md`
+4. `docs/LEGACY_RETENTION_MANIFEST.md`
+5. `README.md`
 
 ## Why the reset happened
 
@@ -63,24 +65,52 @@ Research is separated into layer-specific tracks:
 
 Only after useful candidates are understood within their own layer should composed stacks be compared.
 
-## Immediate research direction
+## Tournament 0 foundation state
 
-The next implementation stage is **Tournament 0 neutral foundations**.
+The neutral T0.0 foundation plus two unlike pilots exists on:
 
-Do not start with a full representation candidate. First establish:
+- branch `research/tournament-0-foundation`;
+- single logical commit `2c7efd74b5b74960fdb9ce8e7c23b2173ba1234e` above its then-current `main` base.
 
-- analytic truth scenes independent of candidate representation;
-- reusable topology/geometry measurements where applicable;
-- deterministic run/evidence identity and draft/applied separation;
-- visualization primitives capable of exposing unlike candidate internals;
-- one tiny pilot from at least two different tracks, specifically to falsify whether the harness is genuinely neutral.
+Bounded status:
 
-Initial serious research targets include:
+- core tests: `16/16` pass;
+- syntax gate: `16` modules pass;
+- deterministic foundation sweep: `56` runs;
+- canonical report hash: `fec92d0d`;
+- published branch snapshot was audited blob-for-blob against the locally tested snapshot;
+- browser navigation remains unverified because the available Chromium environment blocks local HTTP and `file://` before application load.
 
-- authority: analytic/procedural operation history, robust local CSG/BSP, sampled implicit authority, explicit-feature/solid hybrids;
-- storage: blocked sparse/VDB-like trees, SVO, compressed editable DAGs;
-- projection: scalar MT/MC control, Dual Contouring/Manifold DC, Dual Marching Cubes, feature-aware tetrahedral/cut-cell approaches;
-- adaptivity: Transvoxel-style cells, adaptive dual contouring, simplicial multiresolution partitions, and explicit promotion regions between representations.
+The foundation is **core-verified, browser-unverified, not yet merged into `main`**.
+
+Do not treat the browser policy block as a product pass or product failure.
+
+## Track C current research decision
+
+Track C surface projection must compare **information contracts before algorithms**.
+
+The initial lanes are:
+
+- `C0-S` — scalar-only;
+- `C0-H` — scalar/sign information plus Hermite intersections/normals, with numeric and oracle sources distinguished;
+- `C0-E` — explicit exact feature primitives/IDs/incidences.
+
+A method using richer input information cannot be declared globally superior to a scalar-only method without accounting for that information privilege.
+
+Current candidate decisions:
+
+- corrected **MC33**: primary scalar scientific control because it targets topology of the trilinear interpolant;
+- **Marching Tetrahedra**: secondary/legacy scalar control, not canonical scalar-grid truth extractor because tetrahedralization changes interpolation semantics;
+- bounded uniform **Manifold-Dual-Contouring-style** specimen: first Hermite-aware candidate;
+- **Dual Marching Cubes**: serious later candidate, especially for adaptivity;
+- legacy feature-constrained tetrahedral clipping: exact-feature donor for C0-E, not architecture;
+- FlexiCubes: watchlist, not foundational because its primary problem is differentiable optimization;
+- Neural Dual Contouring: excluded from foundational causal research;
+- adaptive LOD: deferred until uniform projection semantics are understood.
+
+Important kill probe: do not assume one surface component, one minimizer, or one sharp feature per spatial cell.
+
+See `docs/TRACK_C_PROJECTION_RESEARCH.md`.
 
 ## Legacy findings worth retaining
 
@@ -123,18 +153,22 @@ Always separate:
 - global planetary coordinates;
 - dynamic-regime representation.
 
+For Track C specifically, every run must record what information the extractor was allowed to consume.
+
 Use bounded claim language. A passing local experiment does not become architecture without comparative evidence appropriate to its layer.
 
 Owner testing should be used when Owner judgement or experience provides unique evidence. Do not use the Owner as routine QA that can be automated or inspected independently.
 
 ## Repository workflow
 
-- `main` is current accepted truth.
+- `main` is current accepted research truth.
 - Research branches are short-lived and question-scoped.
-- Completed evidence is consolidated back into `main`.
+- Completed evidence is consolidated back into `main` only after its stated gates are met.
 - The first run remains read-only in the archive branch.
 - Do not re-enable automatic GitHub-hosted CI without explicit cost/cadence review.
 
 ## Next action
 
-Design the smallest neutral Tournament 0 truth/instrumentation foundation and use two deliberately unlike pilot specimens to verify that the harness does not encode the assumptions of either one.
+Do not implement adaptive LOD.
+
+First close or explicitly defer the T0 browser-render gate, then implement the smallest bounded **uniform Track C C0-S/C0-H experiment** with explicit information-contract provenance: corrected MC33 scalar control, optional MT cross-check, and a bounded Manifold-DC-style Hermite candidate. Only after those semantics are grounded should C0-E or Track D begin.

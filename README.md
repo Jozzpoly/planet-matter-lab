@@ -8,14 +8,16 @@ The project is **not** a spherical Minecraft clone and is not committed to one v
 
 ## Current phase
 
-**Research reset v2 — pre-architecture, comparative representation research.**
+**Research reset v2 — pre-architecture, layer-separated comparative research.**
 
 The first research run produced useful bounded evidence but overcommitted to one solution lineage before comparing the wider representation landscape. That run is retired from active development and preserved intact for forensic recovery and donor reuse.
 
 Current active documents:
 
 - [`AI_PROJECT_MEMORY.md`](AI_PROJECT_MEMORY.md) — compact current truth for future agents;
-- [`docs/RESEARCH_CHARTER_V2.md`](docs/RESEARCH_CHARTER_V2.md) — current mission, methodology, candidate field, common evidence contract, and next gate;
+- [`docs/RESEARCH_CHARTER_V2.md`](docs/RESEARCH_CHARTER_V2.md) — current mission and layer-separated methodology;
+- [`docs/TOURNAMENT_0_FOUNDATION.md`](docs/TOURNAMENT_0_FOUNDATION.md) — neutral truth/evidence harness design;
+- [`docs/TRACK_C_PROJECTION_RESEARCH.md`](docs/TRACK_C_PROJECTION_RESEARCH.md) — current surface-projection research map and information-contract discipline;
 - [`docs/LEGACY_RETENTION_MANIFEST.md`](docs/LEGACY_RETENTION_MANIFEST.md) — what is retained from the first run and what must not silently become v2 architecture.
 
 Legacy archive:
@@ -25,10 +27,41 @@ Legacy archive:
 
 Historical draft PRs from the first run are retired project history, not active work.
 
-## Immediate direction
+## Tournament 0 foundation
 
-The next implementation work is **Representation Tournament 0**, not a planet prototype and not a continuation of the old transition-slab/feature-certificate stack.
+A bounded neutral foundation exists on branch `research/tournament-0-foundation`.
 
-Several representation families will be tested against the same bounded truth scenes and evidence contract before one lineage receives deeper investment. The initial field includes adaptive implicit/octree contouring, sparse VDB-like volumes, robust CSG/BSP approaches, feature-aware tetrahedral/cut-cell methods, editable sparse voxel trees/DAGs, and explicitly justified hybrids.
+Current evidence:
 
-`main` is the only branch that represents current accepted project truth. Research branches should be short-lived and question-scoped.
+- T0.0 shared truth/evidence kernel;
+- unlike A0 authority and B0 storage pilots;
+- `16/16` core tests pass;
+- `16` modules pass syntax validation;
+- `56` deterministic foundation runs;
+- canonical report hash `fec92d0d`;
+- published branch snapshot audited against the locally tested snapshot.
+
+Browser navigation is still **unverified** because the available Chromium environment blocks local HTTP and `file://` before application load. This is an environment limitation, not a product pass or product failure. The foundation is therefore not yet merged into `main`.
+
+## Current research direction
+
+Research is separated by role rather than mixing unlike technologies into one leaderboard:
+
+- **Track A** — authoritative solid / matter semantics;
+- **Track B** — sparse storage / indexing;
+- **Track C** — surface / boundary projection;
+- **Track D** — adaptivity and representation interfaces;
+- **Track E** — global planetary coordinates / partitioning;
+- **Track F** — dynamic matter regimes, later.
+
+Track C is the next grounded implementation target, but **adaptive LOD is deliberately deferred**.
+
+The first projection gate distinguishes information contracts:
+
+- scalar-only (`C0-S`);
+- Hermite-aware (`C0-H`);
+- explicit exact features (`C0-E`, later).
+
+Corrected MC33 is the current scalar scientific control candidate, Marching Tetrahedra remains a secondary cross-check, and a bounded uniform Manifold-Dual-Contouring-style specimen is the first Hermite candidate. No production extractor has been selected.
+
+`main` is the branch that represents current accepted project truth. Research branches should be short-lived and question-scoped.
