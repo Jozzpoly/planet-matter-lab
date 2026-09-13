@@ -21,9 +21,10 @@ Read first:
 
 1. `docs/RESEARCH_CHARTER_V2.md`
 2. `docs/TOURNAMENT_0_FOUNDATION.md`
-3. `docs/TRACK_C_PROJECTION_RESEARCH.md`
-4. `docs/LEGACY_RETENTION_MANIFEST.md`
-5. `README.md`
+3. `docs/TOURNAMENT_0_FOUNDATION_OUTCOME.md`
+4. `docs/TRACK_C_PROJECTION_RESEARCH.md`
+5. `docs/LEGACY_RETENTION_MANIFEST.md`
+6. `README.md`
 
 ## Why the reset happened
 
@@ -39,6 +40,8 @@ The first run is preserved intact at:
 - tip `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`
 
 Treat it as evidence and donor material, not current architecture.
+
+All first-run draft PRs `#1..#14` are closed. Their commits/evidence remain recoverable through the archive lineage.
 
 ## Current strongest meta-hypothesis
 
@@ -67,23 +70,29 @@ Only after useful candidates are understood within their own layer should compos
 
 ## Tournament 0 foundation state
 
-The neutral T0.0 foundation plus two unlike pilots exists on:
+The bounded neutral T0.0 foundation and unlike A0/B0 pilots are now **accepted into `main`** through PR `#17`.
 
-- branch `research/tournament-0-foundation`;
-- single logical commit `2c7efd74b5b74960fdb9ce8e7c23b2173ba1234e` above its then-current `main` base.
+Merge commit:
 
-Bounded status:
+- `a9829514f5eb94ba697c3778e879056cb79c6d8c`
+
+Core evidence:
 
 - core tests: `16/16` pass;
 - syntax gate: `16` modules pass;
 - deterministic foundation sweep: `56` runs;
 - canonical report hash: `fec92d0d`;
-- published branch snapshot was audited blob-for-blob against the locally tested snapshot;
-- browser navigation remains unverified because the available Chromium environment blocks local HTTP and `file://` before application load.
+- published implementation was audited blob-for-blob against the locally tested snapshot;
+- the neutral harness supports unlike authority and storage pilots without forcing a universal voxel/chunk/mesh interface.
 
-The foundation is **core-verified, browser-unverified, not yet merged into `main`**.
+Browser-rendered verification remains **open debt** because the available execution environment blocks local Chromium navigation, lacks installed Firefox/WebKit binaries, and could not download them. This is not a product pass or product failure.
 
-Do not treat the browser policy block as a product pass or product failure.
+Important evidence-dimension rule:
+
+- browser verification blocks claims about browser UI quality, rendered interaction, and Owner delivery;
+- it does **not** invalidate independently core-verified non-rendered research results.
+
+The old `research/tournament-0-foundation` branch is no longer current truth after the merge; it may remain only because branch-ref deletion is not exposed by the available connector.
 
 ## Track C current research decision
 
@@ -165,10 +174,13 @@ Owner testing should be used when Owner judgement or experience provides unique 
 - Research branches are short-lived and question-scoped.
 - Completed evidence is consolidated back into `main` only after its stated gates are met.
 - The first run remains read-only in the archive branch.
+- Historical research branches may remain visible until a safe branch-delete interface is available; they are not current truth.
 - Do not re-enable automatic GitHub-hosted CI without explicit cost/cadence review.
 
 ## Next action
 
 Do not implement adaptive LOD.
 
-First close or explicitly defer the T0 browser-render gate, then implement the smallest bounded **uniform Track C C0-S/C0-H experiment** with explicit information-contract provenance: corrected MC33 scalar control, optional MT cross-check, and a bounded Manifold-DC-style Hermite candidate. Only after those semantics are grounded should C0-E or Track D begin.
+Design and then implement the smallest bounded **uniform Track C C0-S/C0-H experiment** with explicit information-contract provenance: corrected MC33 scalar control, Marching Tetrahedra secondary cross-check if it adds cheap falsification value, and a bounded Manifold-DC-style Hermite candidate.
+
+First ground the exact experiment contract and reference implementation provenance. Only after uniform projection semantics are understood should C0-E or Track D begin.
