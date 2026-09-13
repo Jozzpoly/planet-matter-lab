@@ -4,9 +4,14 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.mjs",
+    "serve": "node scripts/serve.mjs",
+    "browser:test": "node scripts/browser-test.mjs",
     "results:foundation": "node scripts/generate-foundation-results.mjs",
     "results:c0-reference": "node scripts/generate-track-c-c0-reference.mjs",
     "results:c0-sampling": "node scripts/generate-track-c-c0-sampling.mjs",
-    "results:c0-r1": "node scripts/generate-track-c-c0-r1-connectivity.mjs"
+    "results:c0-r1": "node scripts/generate-track-c-c0-r1-connectivity.mjs",
+    "results:s0a": "node scripts/generate-track-c-s0a.mjs",
+    "results:s0a-pressure": "node scripts/generate-track-c-s0a-pressure.mjs"
   }
 }

@@ -40,3 +40,18 @@ export function samplingAudit(scene, resolution, sampleCount=4096) {
   }
   return {sceneId:scene.id,transformId:scene.transform.id,resolution,h:lattice.h,sampleCount,signDisagreements,signDisagreementRate:signDisagreements/sampleCount,meanAbsScalarError:absErrorSum/sampleCount,maxAbsScalarError:maxAbsError,bands:bands.map((b)=>({...b,rate:b.count?b.signDisagreements/b.count:0}))};
 }
+
+
+export function probeSegmentFields(scene,resolution,a,b,sampleCount=1001){
+  const lattice=buildScalarLattice(scene,resolution);
+  let analyticNegative=0,trilinearNegative=0,minAnalytic=Infinity,maxAnalytic=-Infinity,minTrilinear=Infinity,maxTrilinear=-Infinity;
+  for(let n=0;n<sampleCount;n++){
+    const t=sampleCount===1?0:n/(sampleCount-1);
+    const p=a.map((x,i)=>x+(b[i]-x)*t);
+    const analytic=scene.scalar(p), trilinear=interpolateLattice(lattice,p);
+    minAnalytic=Math.min(minAnalytic,analytic);maxAnalytic=Math.max(maxAnalytic,analytic);
+    minTrilinear=Math.min(minTrilinear,trilinear);maxTrilinear=Math.max(maxTrilinear,trilinear);
+    if(analytic<0)analyticNegative++; if(trilinear<0)trilinearNegative++;
+  }
+  return {resolution,h:lattice.h,sampleCount,analyticNegative,trilinearNegative,minAnalytic,maxAnalytic,minTrilinear,maxTrilinear};
+}
