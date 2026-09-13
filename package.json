@@ -1,0 +1,12 @@
+{
+  "name": "planet-matter-lab-tournament-0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.mjs",
+    "serve": "node scripts/serve.mjs",
+    "browser:test": "node scripts/browser-test.mjs",
+    "results:foundation": "node scripts/generate-foundation-results.mjs"
+  }
+}

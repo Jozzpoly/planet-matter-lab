@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Planet Matter Lab — Tournament 0</title>
+  <link rel="stylesheet" href="./src/app/styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">PLANET MATTER LAB / RESEARCH RESET V2</div>
+      <h1>Tournament 0 — Neutrality Pilots</h1>
+      <p>Shared truth and evidence kernel. Track A authority and Track B storage are intentionally unlike.</p>
+    </div>
+    <div id="status-pill" class="status-pill">BOOT</div>
+  </header>
+  <main>
+    <section class="panel controls">
+      <h2>Draft experiment</h2>
+      <label>Truth scene<select id="scene"></select></label>
+      <label>Transform<select id="transform"></select></label>
+      <label>Candidate<select id="candidate"></select></label>
+      <div id="storage-controls" class="nested">
+        <label>Resolution<input id="resolution" type="number" min="16" max="64" step="8" value="32" /></label>
+        <label>Block size<select id="block-size"><option>2</option><option selected>4</option><option>8</option></select></label>
+      </div>
+      <button id="apply">Apply run</button>
+      <div id="stale-banner" class="stale hidden">DRAFT DIFFERS FROM COMMITTED RUN</div>
+      <h3>View state</h3>
+      <label class="check"><input id="show-truth" type="checkbox" checked /> truth slice</label>
+      <label class="check"><input id="show-candidate" type="checkbox" checked /> candidate evidence</label>
+      <label class="check"><input id="show-grid" type="checkbox" /> reference grid</label>
+    </section>
+    <section class="viewport-wrap">
+      <canvas id="viewport" width="960" height="720"></canvas>
+      <div class="viewport-meta">
+        <span id="run-id">run —</span>
+        <span id="run-count">runs 0</span>
+        <span id="view-revision">view 0</span>
+      </div>
+    </section>
+    <section class="panel evidence">
+      <h2>Committed evidence</h2>
+      <dl id="summary"></dl>
+      <h3>Raw evidence</h3>
+      <pre id="raw-evidence"></pre>
+      <h3>Scope</h3>
+      <p id="scope"></p>
+    </section>
+  </main>
+  <script type="module" src="./src/app/app.js"></script>
+</body>
+</html>
