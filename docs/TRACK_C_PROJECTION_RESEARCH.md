@@ -1,7 +1,7 @@
 # Track C — Surface Projection Research Map
 
 Date: 2026-09-13
-Status: current research map; no extractor promoted
+Status: current research map; no production extractor promoted
 
 ## Purpose
 
@@ -90,37 +90,56 @@ For a regular cubic scalar lattice, that makes Marching Tetrahedra a weaker scie
 
 > what surface is actually implied by these eight corner samples under trilinear interpolation?
 
-A better scalar reference is a topologically-correct Marching Cubes family implementation such as corrected **Marching Cubes 33 (MC33)**.
+A better scalar reference is a **corrected Marching Cubes 33 family** implementation that explicitly targets the topology of the trilinear interpolant.
 
-MC33 is specifically intended to preserve the topology of the trilinear interpolant, and later work identified and repaired subtle correctness issues in earlier implementations.
+### MC33 provenance warning
 
-This does **not** make MC33 the preferred production mesher. It makes it a useful scientific control.
+Do not equate “Lewiner MC33” with a final topologically-correct oracle.
 
-Reference:
+Lewiner et al. (2003) provided an important full implementation of Chernyaev MC33, but Custodio et al. (2013) later demonstrated remaining algorithmic/implementation failures, including configuration 13.5, and published corrected C-MC33 code plus verification datasets.
+
+A later independent MC33 C implementation by Vega, Abache and Coll (2019) focuses on the correct interior test and is maintained as an MIT-licensed library.
+
+Therefore the project must distinguish:
+
+- Chernyaev's original MC33 specification;
+- Lewiner 2003 implementation lineage;
+- Custodio 2013 corrected C-MC33 + verification datasets;
+- Vega/Abache/Coll 2019+ implementation lineage.
+
+The C0-S implementation must be validated against published ambiguity cases/datasets rather than being called “corrected MC33” merely because it uses a 33-case table.
+
+References:
+- Lewiner et al., *Efficient implementation of marching cubes cases with topological guarantees*, Journal of Graphics Tools 8(2), 2003. DOI 10.1080/10867651.2003.10487582.
+  https://thomas.lewiner.org/pub/marching_cubes_jgt.html
 - Custodio et al., *Practical considerations on Marching Cubes 33 topological correctness*, Computers & Graphics 37(7), 2013. DOI 10.1016/j.cag.2013.04.004.
   https://www.sciencedirect.com/science/article/pii/S0097849313000563
+  Supplemental corrected implementation/datasets: https://liscustodio.github.io/C_MC33/
+- Vega, Abache, Coll, *A Fast and Memory-Saving Marching Cubes 33 Implementation with the Correct Interior Test*, JCGT 8(3), 2019.
+  https://jcgt.org/published/0008/03/01/
 - Nielson and Hamann, *The Asymptotic Decider: Resolving the Ambiguity in Marching Cubes*, IEEE Visualization 1991.
-  https://people.eecs.berkeley.edu/~jrs/meshpapers/NielsonHamann.pdf
 
 ## Candidate landscape
 
-### 1. Corrected MC33 — scalar topology control
+### 1. Corrected MC33 family — scalar topology control
 
 Role:
 - C0-S reference candidate.
 
 Strengths:
 - operates on scalar samples only;
-- attempts topological correctness relative to the trilinear interpolant;
+- targets topological correctness relative to the trilinear interpolant;
 - gives a strong baseline for separating interpolation/sampling failures from extraction failures.
 
 Limits:
+- implementation correctness is non-trivial and historically error-prone;
 - cannot recover information absent from scalar samples;
 - exact plane/crease identity is not naturally persistent;
 - uniform-grid first; adaptive behavior is not part of C0.
 
 Decision:
-- **promote to first scalar control candidate**.
+- **promote corrected MC33-family behavior to first scalar scientific control**;
+- **do not accept a new implementation until ambiguity/correctness fixtures are reproduced**.
 
 ### 2. Marching Tetrahedra — secondary scalar control
 
@@ -140,25 +159,24 @@ Limits:
 Decision:
 - **retain as secondary control, not primary reference**.
 
-### 3. Dual Contouring / Manifold Dual Contouring — Hermite lane
+### 3. Component-aware uniform Dual Contouring — first Hermite lane candidate
 
-Original Dual Contouring contours signed grids whose sign-changing edges carry Hermite intersection/normal data. It can reproduce sharp features and supports adaptive octrees without conventional crack patching.
+Original Dual Contouring contours signed grids whose sign-changing edges carry Hermite intersection/normal data and places vertices by minimizing a quadratic error function.
 
-Manifold Dual Contouring adds topology-preserving clustering intended to guarantee manifold output under adaptive simplification while retaining sharp features.
+Classic one-vertex-per-cell DC has an important failure mode for this project: more than one disconnected contour component can pass through the same cell. Forcing those components to share one dual vertex can pinch/connect surfaces incorrectly or create non-manifold output.
+
+The Manifold Dual Contouring literature explicitly identifies this one-contour-vertex-per-cell restriction and discusses detecting multiple contour components on a uniform grid, including via modified Marching Cubes cycles. The 2007 paper's principal contribution then extends topology-preserving clustering into adaptive simplification.
+
+Therefore the first C0-H specimen is deliberately **not** called a full Manifold Dual Contouring implementation. It is a bounded, uniform-grid, **component-aware Dual Contouring** specimen that must be able to emit multiple dual vertices for distinct surface components in one cell.
 
 References:
 - Ju et al., *Dual Contouring of Hermite Data*, SIGGRAPH 2002. DOI 10.1145/566570.566586.
-  https://profiles.wustl.edu/en/publications/dual-contouring-of-hermite-data/
 - Schaefer, Ju, Warren, *Manifold Dual Contouring*, IEEE TVCG 13(3), 2007. DOI 10.1109/TVCG.2007.1012.
-  https://pubmed.ncbi.nlm.nih.gov/17356225/
-
-Important caveat:
-- classic/naive Dual Contouring can generate non-manifold configurations or mishandle topology ambiguities when multiple surface components occupy one cell; later variants exist precisely because this is not a solved issue by default.
 
 Decision:
-- **promote a bounded uniform-grid Manifold-DC-style specimen to first C0-H candidate**;
-- do not begin with adaptive octrees;
-- separate H-numeric from H-oracle evidence.
+- **promote component-aware uniform DC to first C0-H candidate**;
+- keep H-numeric and H-oracle evidence separate;
+- defer adaptive octree simplification / full Manifold DC machinery to Track D.
 
 ### 4. Dual Marching Cubes — later Hermite/feature candidate
 
@@ -166,7 +184,6 @@ Dual Marching Cubes constructs a dual grid aligned to surface features and repor
 
 Reference:
 - Schaefer and Warren, *Dual Marching Cubes: Primal Contouring of Dual Grids*, Computer Graphics Forum 24(2), 2005. DOI 10.1111/j.1467-8659.2005.00843.x.
-  https://onlinelibrary.wiley.com/doi/10.1111/j.1467-8659.2005.00843.x
 
 Decision:
 - **serious later candidate**, especially when Track D reaches adaptivity;
@@ -180,7 +197,6 @@ Independent literature confirms that sequential feature-preserving surface cutti
 
 Reference:
 - Bagley et al., *A Marching-tetrahedra Algorithm for Feature-preserving Meshing of Piecewise-smooth Implicit Surfaces*, Procedia Engineering 163, 2016. DOI 10.1016/j.proeng.2016.11.042.
-  https://www.sciencedirect.com/science/article/pii/S1877705816333471
 
 Decision:
 - **retain as C0-E donor candidate**;
@@ -191,10 +207,6 @@ Decision:
 
 OpenVDB provides production-grade scalar-volume meshing with an adaptivity parameter and reference-grid support for fracture seams.
 
-Reference:
-- OpenVDB `VolumeToMesh` documentation.
-  https://www.openvdb.org/documentation/doxygen/structopenvdb_1_1v13__0_1_1tools_1_1VolumeToMesh.html
-
 Decision:
 - potentially useful later as an external implementation/control;
 - not suitable as the first web-native foundational candidate because it bundles mature C++ infrastructure and would obscure what part of the result comes from which contract.
@@ -202,10 +214,6 @@ Decision:
 ### 7. FlexiCubes — relevant modern technique, currently not a primary candidate
 
 FlexiCubes (SIGGRAPH 2023) adapts Dual Marching Cubes for differentiable, gradient-based mesh optimization and can also produce tetrahedral/hierarchically adaptive outputs.
-
-Reference:
-- Shen et al., *Flexible Isosurface Extraction for Gradient-Based Mesh Optimization*, ACM TOG 42(4), 2023. DOI 10.1145/3592430.
-  https://research.nvidia.com/labs/toronto-ai/flexicubes/
 
 Why not first:
 - its central problem is optimization of an unknown mesh/field with differentiable degrees of freedom;
@@ -219,24 +227,21 @@ Decision:
 
 Neural Dual Contouring predicts edge crossings and dual vertices from learned models and can work from SDFs, unsigned fields, voxels, or point clouds.
 
-Reference:
-- Chen et al., *Neural Dual Contouring*, 2022.
-  https://arxiv.org/abs/2202.01999
-
 Decision:
 - **exclude from foundational Track C** because learned priors make causality, reproducibility, failure attribution, and exact semantic guarantees harder;
 - may be revisited for reconstruction/compression tasks later.
 
-### 9. Multi-feature-per-cell methods — important falsification pressure
+### 9. Multi-feature / multi-component-per-cell methods — mandatory falsification pressure
 
-Recent CAD work shows that even many feature-preserving voxel extractors implicitly assume at most one sharp feature per minimal cell. A 2024 method for triple-dexel data explicitly generalizes feature preservation to multiple sharp features in one voxel while targeting manifoldness and normal adherence.
+Both older Manifold-DC reasoning and recent CAD work show why “one thing per cell” must not remain an invisible assumption.
+
+A 2024 method for triple-dexel data explicitly generalizes feature preservation to multiple sharp features in one voxel while targeting manifoldness and normal adherence.
 
 Reference:
 - Schleifstein et al., *Generalizing feature preservation in iso-surface extraction from triple dexel models*, Computer-Aided Design 177, 2024, 103777. DOI 10.1016/j.cad.2024.103777.
-  https://www.sciencedirect.com/science/article/abs/pii/S0010448524001040
 
 Implication:
-- **"one QEF/minimizer/feature per cell" must become an explicit kill probe**, not an invisible assumption.
+- **one QEF/minimizer/feature/surface-component per cell is an explicit kill probe**.
 
 ## C0 experiment design
 
@@ -273,7 +278,7 @@ Start bounded:
 - 24^3 or 32^3;
 - 48^3 or 64^3 only where needed to establish convergence behavior.
 
-The exact sizes should be chosen after measuring browser/core cost, not canonized in advance.
+The exact sizes should be chosen after measuring core cost, not canonized in advance.
 
 ### Shared output measurements
 
@@ -294,12 +299,13 @@ C0-S:
 - topology relative to the sampled-field interpolant;
 - topology relative to analytic truth;
 - scalar sampling error vs extraction error;
-- grid-phase/orientation sensitivity.
+- grid-phase/orientation sensitivity;
+- MC33 ambiguity-fixture correctness.
 
 C0-H:
 - QEF/residual behavior;
 - sharp-feature angular fidelity;
-- multi-component-per-cell handling;
+- multiple contour components per cell;
 - dependence on normal quality;
 - difference between H-numeric and H-oracle.
 
@@ -330,20 +336,39 @@ A candidate cannot be declared globally better when it consumed a strictly stron
 
 ## First implementation gate
 
-The first Track C implementation should contain **only**:
+Before building the full C0 comparison, establish two reference-verification subgates.
 
-1. a scalar lattice sampler over Tournament truth;
-2. corrected MC33 as the C0-S primary control;
-3. Marching Tetrahedra as a secondary scalar cross-check if inexpensive to retain;
-4. mesh evidence utilities required by the shared metrics;
-5. one uniform-grid Manifold-Dual-Contouring-style C0-H specimen;
+### C0-S reference gate
+
+1. obtain/inspect corrected C-MC33 ambiguity fixtures and published reference behavior;
+2. independently inspect the 2019 MC33 correct-interior-test implementation as a second lineage;
+3. implement or port the smallest web-native scalar extractor only after the expected ambiguous-cell behavior is explicit;
+4. run published ambiguity fixtures plus project-owned randomized/adversarial trilinear-cell tests;
+5. only then label the implementation `corrected-mc33-control`.
+
+### C0-H reference gate
+
+1. define how contour components inside one uniform cell are identified;
+2. make one-vs-multiple dual vertices observable evidence;
+3. implement QEF minimization separately from component classification;
+4. validate deliberately multi-component cells before whole-scene comparisons;
+5. call the specimen `component-aware-uniform-dc`, not full Manifold DC.
+
+After those subgates, the first whole-scene Track C implementation may contain only:
+
+1. scalar lattice sampler over Tournament truth;
+2. corrected-MC33-family C0-S control;
+3. Marching Tetrahedra secondary cross-check if it adds cheap falsification value;
+4. mesh evidence utilities required by shared metrics;
+5. component-aware uniform C0-H Dual Contouring specimen;
 6. explicit information-contract metadata;
-7. browser visualization that can switch between truth, samples/Hermite data, reconstructed mesh, feature diagnostics, and errors without changing run identity.
+7. browser visualization plumbing, without claiming browser verification until the environment permits that gate.
 
 Do not yet add:
 
 - adaptive octrees;
 - Transvoxel/transition cells;
+- full adaptive Manifold DC;
 - Dual Marching Cubes adaptivity;
 - VDB integration;
 - WebGPU acceleration;
@@ -374,9 +399,10 @@ Then Track D can compare adaptive strategies without using LOD machinery to hide
 
 ## Current decision
 
-- corrected MC33: **promoted to scalar scientific control**;
+- corrected MC33-family behavior: **promoted to scalar scientific control target, implementation must earn the label through published fixtures**;
 - Marching Tetrahedra: **retained as secondary/legacy scalar control**;
-- bounded uniform Manifold-DC-style specimen: **promoted to first Hermite candidate**;
+- component-aware uniform Dual Contouring: **promoted to first Hermite candidate**;
+- adaptive/full Manifold Dual Contouring: **deferred to Track D**;
 - Dual Marching Cubes: **serious later candidate, especially for adaptivity**;
 - legacy feature-constrained tetra clipping: **retained as exact-feature donor**;
 - FlexiCubes: **watchlist, not foundational**;
