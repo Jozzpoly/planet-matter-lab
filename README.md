@@ -14,6 +14,7 @@ The first research run produced useful bounded evidence but overcommitted to one
 
 Current active documents:
 
+- [`AI_PROJECT_MEMORY.md`](AI_PROJECT_MEMORY.md) — compact current truth for future agents;
 - [`docs/RESEARCH_CHARTER_V2.md`](docs/RESEARCH_CHARTER_V2.md) — current mission, methodology, candidate field, common evidence contract, and next gate;
 - [`docs/LEGACY_RETENTION_MANIFEST.md`](docs/LEGACY_RETENTION_MANIFEST.md) — what is retained from the first run and what must not silently become v2 architecture.
 
@@ -21,6 +22,8 @@ Legacy archive:
 
 - branch `archive/first-research-run-2026-08-03`;
 - archived tip `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`.
+
+Historical draft PRs from the first run are retired project history, not active work.
 
 ## Immediate direction
 
