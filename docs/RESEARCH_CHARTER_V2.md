@@ -5,7 +5,7 @@ Status: current research reset; pre-architecture
 
 ## Mission
 
-Planet Matter Lab investigates how to represent one real, globally curved, editable three-dimensional planet whose matter can exist across enormous scale differences, support true volumetric topology, precise engineered geometry, local modification, adaptive detail, and multiple physical regimes without exposing technical partitions as world behavior.
+Planet Matter Lab investigates how to represent one real, globally curved, editable three-dimensional planet whose matter can span enormous scale differences, support true volumetric topology, precise engineered geometry, local modification, adaptive detail, and multiple physical regimes without exposing technical partitions as world behavior.
 
 The project is not a spherical voxel game and is not committed to any single voxel, mesh, SDF, octree, tetrahedral, CSG, BSP, particle, or surface representation.
 
@@ -30,7 +30,7 @@ It developed one lineage deeply:
 
 `Cartesian scalar field -> Marching Tetrahedra -> chunks -> coarse/fine transition -> transition slab -> feature certificates -> feature-constrained tetrahedral clipping`
 
-before sufficiently comparing that lineage against other mature representation families.
+before sufficiently comparing that lineage against other mature approaches.
 
 Version 2 therefore starts with **comparative falsification**, not continuation of the legacy architecture.
 
@@ -46,92 +46,185 @@ A future system may use different representations for dormant planetary mass, lo
 
 The research must distinguish at least:
 
-1. **semantic/authoritative matter state** — what matter exists and what owns it;
-2. **spatial indexing/storage** — how relevant matter is located sparsely;
-3. **geometric boundary representation** — how surfaces/features are encoded;
-4. **render projection** — disposable visual geometry;
+1. **semantic/authoritative matter state** — what matter exists, its composition, topology, feature identity, and ownership;
+2. **spatial indexing/storage** — how relevant state is found and stored sparsely;
+3. **geometric boundary representation** — how exact or approximate boundaries/features are encoded;
+4. **surface projection / meshing** — disposable visible geometry;
 5. **collision/physics projection** — disposable simulation geometry or fields;
-6. **LOD and streaming policy** — what resolution is active where;
-7. **global planetary coordinate model** — how a large curved world is addressed;
+6. **LOD and streaming policy** — what representation/resolution is active where;
+7. **global planetary coordinate model** — how a huge curved world is addressed;
 8. **dynamic-regime representation** — how matter changes representation when behavior changes.
 
 A technique that performs well in one layer must not silently become the ontology of the others.
 
-## Representation Tournament 0
+## Critical correction: no single mixed “representation tournament”
 
-The next implementation phase is a small comparative tournament, not a planet prototype.
+Methods that act at different layers are not valid head-to-head competitors.
 
-### Candidate families
+For example:
 
-The initial field should include at least the following, with implementations scoped to the smallest useful reference specimen:
+- Dual Contouring and Dual Marching Cubes are principally surface-extraction families;
+- OpenVDB is principally a sparse volumetric storage/grid toolkit with level-set and CSG operations;
+- SVO/SVDAG structures are principally sparse/compressed spatial representations;
+- octree-embedded BSP can be a persistent exact solid representation as well as a spatially localized CSG mechanism;
+- tetrahedral/cut-cell methods may represent local volumetric geometry and/or produce simulation-ready discretizations.
 
-#### A. Adaptive Cartesian/octree implicit + Dual Contouring family
+Version 2 therefore uses **layer-specific tournaments** followed by composed-stack experiments. This avoids repeating the first run’s category error in a more sophisticated form.
 
-Why it deserves testing:
-- Dual Contouring was designed to use Hermite intersection/normal data and preserve sharp features.
-- Manifold/adaptive variants explicitly target crack-free adaptive octrees and topology preservation.
+# Tournament 0 — neutral foundations
 
-Primary questions:
-- Can we obtain robust topology and exact/near-exact technical features without a separate ad-hoc transition stack?
-- What information must be authoritative versus derived?
+Tournament 0 does not select a final planetary architecture. It establishes comparable truth scenes, evidence vocabulary, instrumentation, and minimal adapters that do not assume the legacy Cartesian/chunk/mesher stack.
 
-#### B. Sparse grid / VDB-like narrow-band volume
+The same analytic scenes may be reused across tracks, but each track has its own valid metrics.
 
-Why it deserves testing:
-- mature sparse hierarchical storage;
-- effectively large integer index spaces;
-- efficient narrow-band level sets and CSG tooling;
-- explicit separation between sparse storage and world-space transform.
+## Track A — authoritative solid / matter semantics
 
-Primary questions:
-- Is VDB-like sparsity useful as storage/substrate even if it is not the complete matter ontology?
-- How local are repeated edits and reinitialization under the operations relevant to the project?
+Question: **What can own the meaning of local static matter and edits?**
 
-#### C. Octree-embedded BSP / robust iterated CSG
+Initial approaches to investigate:
 
-Why it deserves testing:
-- exact plane-based geometry;
-- persistent iterated Boolean editing;
-- octree localization bounds otherwise-growing BSP complexity;
-- directly relevant to precise cuts and engineered forms.
+### A1. Analytic / procedural implicit operation history
 
-Primary questions:
-- How well can exact technical geometry coexist with organic matter without pathological complexity?
-- Could this be a local exact-feature representation rather than the global terrain representation?
+A compact operation-based model can preserve authored intent and exact primitive identity while deferring discretization.
 
-#### D. Feature-aware tetrahedral / cut-cell representation
+Questions:
+- how does complexity grow under repeated overlapping edits;
+- what topology/material queries are reliable without global resampling;
+- when must history be baked or promoted into another representation?
 
-Why it deserves testing:
-- the legacy constrained-clipping specimen produced strong bounded results;
-- published feature-preserving marching-tetrahedra work demonstrates that sequential surface cutting/retetrahedralization is an established family, not merely a project-specific trick.
+### A2. Exact/local CSG or octree-embedded BSP
 
-Primary questions:
-- Does a local tetrahedral/cut-cell representation offer a better bridge between exact boundaries and later physical simulation?
-- What are its refinement, degeneracy, and remeshing costs?
+Why serious:
+- published octree-embedded BSP work provides persistent iterated CSG with exact plane-based geometry and uses the octree to localize operations and bound BSP complexity;
+- directly relevant to precise technical cuts and engineered geometry.
 
-#### E. Editable sparse voxel tree/DAG family
+Questions:
+- behavior under organic/curved boundaries;
+- complexity after many edits;
+- whether it should own only exact local regions rather than general terrain.
 
-Why it deserves testing:
-- excellent large-scale sparse/discrete storage and traversal;
-- research demonstrates interactive edits even in compressed sparse voxel DAG representations.
+### A3. Sampled implicit field as authority
 
-Primary questions:
-- Is this useful for dormant/coarse matter, occupancy/material indexing, or far-field representation even if it is insufficient for exact visible geometry?
-- How expensive is the transition from compressed dormant state to locally editable high-quality state?
+Legacy SDF work remains a candidate, not a default.
 
-#### F. Hybrid representation
+Questions:
+- whether semantic feature identity and materials can survive without a parallel exact layer;
+- locality/reinitialization under repeated edits;
+- topology guarantees versus sampling phase/resolution.
 
-This is not a free pass to combine everything. A hybrid qualifies only if it has explicit ownership and transition rules and demonstrably beats simpler candidates.
+### A4. Explicit feature/solid hybrid authority
 
-Examples worth falsifying include:
-- sparse volume + exact local CSG/BSP features;
-- sparse implicit field + feature-aware contouring;
-- coarse compressed occupancy + locally promoted high-fidelity cells;
-- static volumetric representation + separate dynamic particle/grid regime.
+Legacy feature certificates are donor evidence for this class, not an accepted schema.
 
-## Common tournament scenes
+Question:
+- can natural volumetric matter and exact authored features have one coherent ownership model without duplicating matter?
 
-Every serious candidate should face substantially the same bounded scenes before project-specific expansion:
+## Track B — sparse spatial storage / indexing
+
+Question: **How can planet-scale matter be dormant and sparse without deciding surface geometry for us?**
+
+Initial approaches:
+
+### B1. Blocked sparse tree / VDB-like hierarchy
+
+Why serious:
+- OpenVDB explicitly separates sparse tree storage, index space, world-space transform, and grid interpretation;
+- mature narrow-band and volumetric tooling.
+
+Questions:
+- memory/access characteristics in our workload;
+- cost of activation/deactivation around local edits;
+- suitability of integer hierarchical addressing for enormous worlds;
+- which semantics must live outside the grid.
+
+### B2. Sparse voxel octree
+
+Questions:
+- simple dynamic edit behavior;
+- locality and traversal cost;
+- usefulness as occupancy/material index independent of surface quality.
+
+### B3. Compressed sparse voxel DAG
+
+Why serious:
+- modern work demonstrates interactive modification of compressed DAG geometry, including GPU editing.
+
+Questions:
+- how destructive local edits are to compression/sharing;
+- whether it is useful for dormant/far-field matter rather than active authored regions;
+- promotion cost to a more editable representation.
+
+Track B does **not** score visual surface fidelity unless a storage method explicitly claims to own it.
+
+## Track C — surface / boundary projection
+
+Question: **Given authoritative local matter/boundary evidence, how should disposable visible/collision surfaces be reconstructed?**
+
+Controls and candidates:
+
+### C0. Scalar Marching Tetrahedra / Marching Cubes control
+
+Retained as a falsification baseline, not a preferred solution.
+
+### C1. Dual Contouring / Manifold Dual Contouring
+
+Why serious:
+- Dual Contouring uses Hermite intersection/normal evidence;
+- adaptive/manifold variants target crack-free octrees, topology preservation, and sharp features.
+
+### C2. Dual Marching Cubes / related feature-aligned dual-grid methods
+
+Why serious:
+- published work explicitly targets crack-free adaptive polygonization and thin/sharp feature reproduction with less subdivision.
+
+### C3. Feature-preserving tetrahedral / cut-cell extraction
+
+Why serious:
+- legacy constrained clipping produced strong bounded full-fine evidence;
+- published marching-tetrahedra work preserves piecewise-smooth intersections through sequential surface processing and retetrahedralization.
+
+### C4. Other topology/feature-aware adaptive contouring families
+
+Includes simplicial partitions of multiresolution grids and cubical marching-square descendants where evidence justifies implementation.
+
+Track C must not own semantic feature identity merely because a mesh looks exact.
+
+## Track D — adaptivity and representation interfaces
+
+Question: **How do different resolutions or local representations meet without seams, duplicated matter, or semantic disagreement?**
+
+Candidates are evaluated only after their underlying representation/projection semantics are understood.
+
+Examples:
+
+- Transvoxel-style transition cells for MC-like scalar fields;
+- unrestricted adaptive Dual Contouring families;
+- simplicial multiresolution partitions;
+- explicit promotion regions where a dormant representation hands authority to a locally richer one.
+
+The legacy transition slab is retained as a bounded donor/control, not the default Track D architecture.
+
+## Track E — global planetary coordinates and partitioning
+
+This is deliberately later than local static-matter experiments.
+
+Question: **What actually needs to know that the world is a planet?**
+
+Surface-oriented cubed-sphere/quadtree/clipmap techniques may be excellent rendering/navigation structures while being inappropriate as authoritative volumetric matter partitions.
+
+A sparse global 3D tree/lattice may avoid surface poles entirely but introduces other costs such as axis bias and large-coordinate precision.
+
+Do not force storage, LOD, render tiling, and matter ownership to share one global partition.
+
+## Track F — dynamic matter regimes
+
+Deferred until static authoritative semantics and representation transitions are clearer.
+
+Future candidates may include rigid/coherent fragments, particles, MPM-like grids/particles, granular solvers, and fluids. Their existence is one reason the static representation must not be treated as the permanent identity of matter.
+
+# Shared truth scenes
+
+Where applicable, tracks should reuse the same small analytic scenes:
 
 1. smooth sphere;
 2. narrow through-tunnel;
@@ -141,120 +234,121 @@ Every serious candidate should face substantially the same bounded scenes before
 6. exact two-plane crease/wedge;
 7. local subtractive edit;
 8. repeated overlapping edits;
-9. edit crossing a storage/partition boundary;
-10. two resolution levels meeting through active matter;
-11. rotated equivalent cases;
+9. edit crossing a spatial partition boundary;
+10. two local resolutions meeting through active matter;
+11. rotated-equivalent cases;
 12. translated cases away from the coordinate origin.
 
-Later gates may add materials, dynamic fracture, granular conversion, collision, planetary curvature, floating/local origins, and persistence.
+Not every track must process every scene. A scene is required only when it tests a claim that the track actually makes.
 
-## Common evidence contract
+# Evidence contracts by track
 
-Each candidate must answer the same questions.
+## Authority evidence
 
-### Semantic correctness
+- explicit owner of each portion of matter;
+- inside/outside/material queries;
+- mass/composition accounting when applicable;
+- stable authored-feature identity;
+- topology under edits;
+- edit-history growth and bake/promotion behavior.
 
-- What is authoritative?
-- Is inside/outside/material identity unambiguous?
-- Can one portion of matter accidentally have two owners?
-- Can important authored features retain stable identity independent of current mesh/sampling?
+## Storage evidence
 
-### Geometry/topology
+- bytes/nodes by occupied and empty volume;
+- random and sequential query cost;
+- changed nodes/pages after local edits;
+- locality and fragmentation;
+- deterministic identity independent of traversal/worker order;
+- promotion/demotion cost.
 
-- connected components;
-- Euler characteristic/genus where meaningful;
-- boundary and non-manifold defects;
+## Projection evidence
+
+- connected components and topology truth;
+- boundary/non-manifold/self-intersection defects;
 - truth distance;
-- surface-normal/feature-orientation error;
+- normal/feature-orientation error;
 - thin-feature survival envelope;
-- exact-feature equation error when exact geometry is expected.
+- exact-feature equation error;
+- mesh complexity and stability across phase/orientation.
 
-### Locality/adaptivity
+## Adaptivity/interface evidence
 
-- changed authoritative state after a local edit;
-- rebuild scope;
-- dependency closure;
-- partition/processing-order sensitivity;
-- coarse/fine interface behavior;
-- cost of promoting/demoting representation detail.
+- crack/seam count;
+- overlap/duplicate ownership;
+- exact or bounded interface agreement;
+- topology across the interface;
+- feature preservation through the interface;
+- refinement/coarsening hysteresis and rebuild scope.
 
-### Scale/performance
+## Research-instrument evidence
 
-- bytes or nodes per represented volume/feature;
-- time per edit/query/extraction at bounded sizes;
-- asymptotic or measured growth under repeated edits;
-- browser feasibility;
-- CPU/WASM/GPU division of labor.
+Across all tracks:
+- raw state being measured must be inspectable;
+- partitions/features/cells/nodes should be visualizable where meaningful;
+- draft input must never masquerade as committed evidence;
+- automated browser checks validate observable interaction before Owner delivery;
+- Owner testing is reserved for judgement/experience that automation cannot supply.
 
-### Research usability
+# Browser constraint
 
-- can the state being measured be inspected directly;
-- can raw cells/nodes/features/partitions be visualized;
-- can the Owner manipulate meaningful parameters without confusing draft and applied evidence;
-- does a rendered specimen make failure modes visible rather than merely reporting a green metric.
+The implementation remains web-first.
 
-## Global planet is a later gate
+Current WGSL provides concrete `f16` and `f32` floating-point types and no concrete 64-bit integer type. Global authority/addressing should therefore not depend on native GPU 64-bit scalar support. Use CPU/WASM integer/f64 or hierarchical/local coordinate authority as needed, then project bounded local data to GPU-friendly coordinates.
 
-The first tournament must not conflate local matter representation with planetary surface tiling.
+WebGPU is an accelerator candidate, not a research premise. Tournament 0 begins CPU-first where that produces clearer evidence.
 
-A cubed-sphere, quadtree, clipmap, or other globe-oriented surface partition may be useful for rendering/navigation while being inappropriate as the authoritative volumetric matter partition.
-
-Likewise, a sparse three-dimensional global lattice/tree may avoid surface-pole topology entirely but introduces its own issues such as axis bias, sparsity, and large-coordinate precision.
-
-Global curvature enters only after local candidates are understood well enough to ask what must actually be global.
-
-## Browser constraint
-
-The research implementation remains web-first.
-
-Current WebGPU/WGSL should be treated as a local high-throughput projection/compute layer, not as the source of global numeric authority. WGSL exposes `f16`/`f32` concrete floating-point types and no concrete 64-bit integer type in the current standard, so global addressing/precision should be designed around CPU/WASM integer/f64 or hierarchical local coordinates, then projected into local GPU-friendly coordinates.
-
-No WebGPU dependency is required for Tournament 0 unless it materially improves an experiment. Correctness precedes GPU acceleration.
-
-## Evidence vocabulary
-
-Claims must use bounded status language:
+# Evidence vocabulary
 
 - **implemented** — source exists;
 - **core-verified** — deterministic/non-rendered checks pass;
 - **browser-verified** — target rendered interaction completed in an actual browser;
-- **owner-verified** — Owner has tested the relevant behavior;
+- **owner-verified** — Owner confirmed the relevant behavior/experience;
 - **bounded pass** — candidate passed a precisely stated experiment family;
 - **material finding** — evidence changes candidate ranking or project direction;
 - **unproven** — not established by current evidence.
 
-No local pass is promoted to architectural truth without a comparison that justifies the promotion.
+A local pass never becomes architectural truth merely because it is numerically impressive.
 
-## Branch and experiment workflow
+# Branch and experiment workflow
 
 - `main` contains current accepted research truth and reusable neutral harnesses.
 - Experiment branches are short-lived and question-scoped.
-- Completed experiments produce compact reproducible evidence committed back to `main`.
-- Historical negative results do not require permanent branches.
-- The first research run is preserved only in `archive/first-research-run-2026-08-03` plus the retention manifest.
+- Completed experiments contribute compact reproducible evidence back to `main`.
+- Negative results do not require permanent branches.
+- The first run is preserved in `archive/first-research-run-2026-08-03` plus `docs/LEGACY_RETENTION_MANIFEST.md`.
 - GitHub-hosted CI remains manual/off by default until cost and cadence are intentionally redesigned.
 
-## External starting references
+# External starting references
 
-These sources are starting points, not authorities for the project:
+Starting points, not project authorities:
 
-- Ju, Losasso, Schaefer, Warren, **Dual Contouring of Hermite Data**, SIGGRAPH 2002.
+- Ju, Losasso, Schaefer, Warren — **Dual Contouring of Hermite Data**, SIGGRAPH 2002.
   https://www.cs.rice.edu/~jwarren/papers/dualcontour.pdf
-- Schaefer, Ju, Warren, **Manifold Dual Contouring**, IEEE TVCG.
+- Schaefer, Ju, Warren — **Manifold Dual Contouring**.
   https://people.engr.tamu.edu/schaefer/research/dualsimp_tvcg.pdf
-- Lengyel, **Transition Cells for Dynamic Multiresolution Marching Cubes / Transvoxel**.
+- Schaefer, Warren — **Dual Marching Cubes: Primal Contouring of Dual Grids**.
+  https://www.cs.rice.edu/~jwarren/papers/dmc.pdf
+- Manson, Schaefer — **Isosurfaces Over Simplicial Partitions of Multiresolution Grids**.
+  https://people.engr.tamu.edu/schaefer/research/iso_simplicial.pdf
+- Lengyel — **Transition Cells for Dynamic Multiresolution Marching Cubes / Transvoxel**.
   https://transvoxel.org/
-- OpenVDB documentation, sparse hierarchical volumetric data and narrow-band level sets.
+- OpenVDB documentation — sparse volumetric storage, index/world transforms, level sets.
   https://www.openvdb.org/documentation/doxygen/overview.html
-- Nehring-Wirxel, Trettner, Kobbelt, **Fast Exact Booleans for Iterated CSG using Octree-Embedded BSPs**, Computer-Aided Design 2021, DOI 10.1016/j.cad.2021.103015.
-- Bagley et al., **A Marching-tetrahedra Algorithm for Feature-preserving Meshing of Piecewise-smooth Implicit Surfaces**, Procedia Engineering 2016, DOI 10.1016/j.proeng.2016.11.042.
-- Careil, Billeter, Eisemann, **Interactively Modifying Compressed Sparse Voxel Representations**, Computer Graphics Forum 2020, DOI 10.1111/cgf.13916.
-- Molenaar, Eisemann, **Editing Compact Voxel Representations on the GPU**, Pacific Graphics 2024, DOI 10.2312/pg.20241310.
-- W3C, **WebGPU Shading Language**, current Candidate Recommendation Draft.
+- Nehring-Wirxel, Trettner, Kobbelt — **Fast Exact Booleans for Iterated CSG using Octree-Embedded BSPs**, Computer-Aided Design 2021, DOI 10.1016/j.cad.2021.103015.
+- Bagley et al. — **A Marching-tetrahedra Algorithm for Feature-preserving Meshing of Piecewise-smooth Implicit Surfaces**, Procedia Engineering 2016, DOI 10.1016/j.proeng.2016.11.042.
+- Careil, Billeter, Eisemann — **Interactively Modifying Compressed Sparse Voxel Representations**, Computer Graphics Forum 2020, DOI 10.1111/cgf.13916.
+- Molenaar, Eisemann — **Editing Compact Voxel Representations on the GPU**, Pacific Graphics 2024, DOI 10.2312/pg.20241310.
+- W3C — **WebGPU Shading Language**.
   https://www.w3.org/TR/WGSL/
 
-## Immediate next gate
+# Immediate next gate
 
-Before implementing a full tournament candidate, define the smallest neutral experiment harness and truth scenes that do not assume Cartesian voxels, a particular mesher, or a particular chunk model.
+Design **Tournament 0 neutral truth + instrumentation**, not a generic adapter that pretends unlike layers have the same interface.
 
-The harness should make candidate differences visible rather than force all candidates into the legacy architecture.
+The first concrete implementation should establish:
+
+1. analytic truth-scene definitions independent of candidate representation;
+2. reusable topology/geometry measurement where meaningful;
+3. run identity, deterministic evidence records, and draft/applied separation;
+4. visualization primitives that can display very different candidate internals without hiding them behind one legacy UI model;
+5. one tiny pilot from at least two different tracks, specifically to test whether the harness itself is neutral before expanding the candidate field.
