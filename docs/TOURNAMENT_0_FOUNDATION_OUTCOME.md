@@ -9,9 +9,27 @@ Date: 2026-09-13
 - core tests: **16/16 pass**
 - deterministic foundation sweep: **56 runs**
 - canonical report hash: **`fec92d0d`**
+- core research status: **accepted for continued research**
 - browser verification: **unproven in current execution environment**
+- Owner delivery status: **not ready to claim browser-verified**
 
-The browser gate was attempted through both local HTTP and `file://`. Chromium returned an organization-policy block before loading the application in both cases. This is classified as an execution-environment limitation, not a browser pass and not a demonstrated product failure.
+The browser gate was attempted through both local HTTP and `file://`. Chromium returned an organization-policy block before loading the application in both cases. Firefox/WebKit were not installed and could not be downloaded because the execution environment could not resolve the Playwright download hosts. A final `about:blank`/injected-render probe did not complete reliably and is not accepted as evidence.
+
+This is classified as an execution-environment limitation, not a browser pass and not a demonstrated product failure.
+
+## Evidence-dimension correction
+
+Browser verification measures rendered interaction and delivery quality. It does **not** measure whether the representation-neutral truth/evidence kernel, deterministic run identity, A0 authority pilot, or B0 storage pilot are scientifically correct.
+
+Therefore browser verification remains a hard gate for:
+
+- claiming the UI is browser-verified;
+- Owner delivery of the hands-on instrument;
+- relying on rendered behavior as scientific evidence.
+
+It is **not** a hard gate for accepting the independently core-verified neutral kernel as research infrastructure or for beginning non-UI Track C core experiments.
+
+This prevents one evidence dimension from blocking unrelated research claims while preserving the browser debt explicitly.
 
 ## What exists
 
@@ -22,7 +40,7 @@ The browser gate was attempted through both local HTTP and `file://`. Chromium r
 - view revision isolated from scientific run identity;
 - **A0 analytic operation authority** pilot (Track A, no required mesh);
 - **B0 sparse blocked spatial index** pilot (Track B, no surface/authority claim);
-- non-mesh-centric browser UI capable of truth slices, exact-feature overlays, and sparse block/AABB overlays;
+- non-mesh-centric browser UI capable of truth slices, exact-feature overlays, and sparse block/AABB overlays, but not yet browser-verified in the current environment;
 - CDP browser contract prepared for an environment that permits local browser navigation.
 
 ## Neutrality evidence
@@ -49,6 +67,12 @@ B0 uses fixed axis-aligned blocks and center-sampled occupancy. Differences unde
 
 The first bounded domain was too small for the translated truth transform, which would have clipped transformed matter and contaminated Track B results. The shared experiment domain was enlarged before accepting the sweep. All transform-wrapper tests pass after the correction.
 
+## Publication integrity
+
+The branch was audited against the exact local snapshot used for the accepted core tests. During that audit, manually transported files that were semantically similar but not byte-identical were detected and corrected. The final published implementation blobs match the locally tested snapshot.
+
+This transport audit is part of the evidence chain: a local PASS is not silently inherited by a different remote snapshot.
+
 ## Browser gate contract
 
 The prepared browser test requires:
@@ -62,7 +86,7 @@ The prepared browser test requires:
 7. no runtime/console errors;
 8. screenshot capture for agent visual inspection.
 
-The contract has **not** completed in this environment because Chrome blocks the navigation itself.
+The contract has **not** completed in this environment.
 
 ## Scope boundaries
 
@@ -79,4 +103,4 @@ This phase does not implement or prove:
 
 ## Next gate
 
-Before Track C implementation, run the browser contract in a permitted browser environment and manually inspect rendered evidence. If that passes, use the neutral truth kernel for the first projection control/candidate pair without changing truth semantics to favor either method.
+Accept the neutral core into `main` while keeping browser verification explicitly open. Then begin the smallest bounded **uniform Track C core experiment** with explicit information-contract provenance. Do not claim browser-verified Track C delivery until the rendered gate can be executed and manually inspected in a permitted environment.
