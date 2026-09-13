@@ -25,7 +25,7 @@ Read first:
 
 ## Why the reset happened
 
-The first run produced substantial bounded evidence but invested too deeply in one lineage before comparing enough competing representation families:
+The first run produced substantial bounded evidence but invested too deeply in one lineage before comparing enough competing approaches:
 
 `Cartesian scalar field -> Marching Tetrahedra -> chunks -> coarse/fine transition -> custom transition slab -> feature certificates -> feature-constrained tetrahedral clipping`
 
@@ -46,22 +46,41 @@ Possible future roles may include different representations for dormant matter, 
 
 No representation should inherit authority over all roles merely because it is convenient for one role.
 
+## Critical methodological rule
+
+Do not run one mixed tournament across methods from different abstraction layers.
+
+Dual Contouring, OpenVDB, SVDAGs, BSP solids, transition cells, and tetrahedral cut cells are not automatically head-to-head alternatives. They may solve different parts of a representation stack.
+
+Research is separated into layer-specific tracks:
+
+- **Track A — authoritative solid / matter semantics**;
+- **Track B — sparse spatial storage / indexing**;
+- **Track C — surface / boundary projection**;
+- **Track D — adaptivity and representation interfaces**;
+- **Track E — global planetary coordinates and partitioning**;
+- **Track F — dynamic matter regimes**, later.
+
+Only after useful candidates are understood within their own layer should composed stacks be compared.
+
 ## Immediate research direction
 
-The next implementation stage is **Representation Tournament 0**.
+The next implementation stage is **Tournament 0 neutral foundations**.
 
-Before investing deeply in one representation, compare several families against the same small truth scenes and the same evidence contract.
+Do not start with a full representation candidate. First establish:
 
-Initial candidate families include:
+- analytic truth scenes independent of candidate representation;
+- reusable topology/geometry measurements where applicable;
+- deterministic run/evidence identity and draft/applied separation;
+- visualization primitives capable of exposing unlike candidate internals;
+- one tiny pilot from at least two different tracks, specifically to falsify whether the harness is genuinely neutral.
 
-- adaptive Cartesian/octree implicit methods with Dual Contouring-family extraction;
-- sparse VDB-like volumetric storage / narrow-band fields;
-- octree-embedded BSP or other robust iterated CSG approaches;
-- feature-aware tetrahedral / cut-cell methods;
-- editable sparse voxel tree/DAG representations;
-- hybrids only when ownership and transitions are explicit and the hybrid demonstrably beats simpler candidates.
+Initial serious research targets include:
 
-The tournament must not force candidates into the old chunk, SDF, mesher, or transition-cell architecture.
+- authority: analytic/procedural operation history, robust local CSG/BSP, sampled implicit authority, explicit-feature/solid hybrids;
+- storage: blocked sparse/VDB-like trees, SVO, compressed editable DAGs;
+- projection: scalar MT/MC control, Dual Contouring/Manifold DC, Dual Marching Cubes, feature-aware tetrahedral/cut-cell approaches;
+- adaptivity: Transvoxel-style cells, adaptive dual contouring, simplicial multiresolution partitions, and explicit promotion regions between representations.
 
 ## Legacy findings worth retaining
 
@@ -87,11 +106,13 @@ Do NOT silently assume:
 - the custom transition slab is the chosen adaptive seam solution;
 - the v0 feature-certificate schema is canonical;
 - first-run chunk/publication contracts are production architecture;
+- OpenVDB, SVO, or SVDAG storage determines visible surface geometry;
+- a surface extractor owns matter semantics;
 - one spatial partition should own storage, LOD, rendering, collision, physics, and global planet topology simultaneously.
 
 ## Research discipline
 
-For each candidate, separate:
+Always separate:
 
 - authoritative/semantic state;
 - spatial storage/indexing;
@@ -102,7 +123,7 @@ For each candidate, separate:
 - global planetary coordinates;
 - dynamic-regime representation.
 
-Use bounded claim language. A passing local experiment does not become architecture without comparative evidence.
+Use bounded claim language. A passing local experiment does not become architecture without comparative evidence appropriate to its layer.
 
 Owner testing should be used when Owner judgement or experience provides unique evidence. Do not use the Owner as routine QA that can be automated or inspected independently.
 
@@ -116,4 +137,4 @@ Owner testing should be used when Owner judgement or experience provides unique 
 
 ## Next action
 
-Design the smallest **neutral tournament harness and truth-scene contract** that can host multiple representation families without encoding the old architecture into the harness itself.
+Design the smallest neutral Tournament 0 truth/instrumentation foundation and use two deliberately unlike pilot specimens to verify that the harness does not encode the assumptions of either one.
