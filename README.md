@@ -17,6 +17,7 @@ Current active documents:
 - [`AI_PROJECT_MEMORY.md`](AI_PROJECT_MEMORY.md) — compact current truth for future agents;
 - [`docs/RESEARCH_CHARTER_V2.md`](docs/RESEARCH_CHARTER_V2.md) — current mission and layer-separated methodology;
 - [`docs/TOURNAMENT_0_FOUNDATION.md`](docs/TOURNAMENT_0_FOUNDATION.md) — neutral truth/evidence harness design;
+- [`docs/TOURNAMENT_0_FOUNDATION_OUTCOME.md`](docs/TOURNAMENT_0_FOUNDATION_OUTCOME.md) — accepted T0 core evidence and open browser-delivery debt;
 - [`docs/TRACK_C_PROJECTION_RESEARCH.md`](docs/TRACK_C_PROJECTION_RESEARCH.md) — current surface-projection research map and information-contract discipline;
 - [`docs/LEGACY_RETENTION_MANIFEST.md`](docs/LEGACY_RETENTION_MANIFEST.md) — what is retained from the first run and what must not silently become v2 architecture.
 
@@ -25,13 +26,13 @@ Legacy archive:
 - branch `archive/first-research-run-2026-08-03`;
 - archived tip `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`.
 
-Historical draft PRs from the first run are retired project history, not active work.
+Historical draft PRs `#1..#14` are closed and retained only as project history/evidence.
 
 ## Tournament 0 foundation
 
-A bounded neutral foundation exists on branch `research/tournament-0-foundation`.
+The bounded neutral T0 core was accepted into `main` through PR `#17`.
 
-Current evidence:
+Core evidence:
 
 - T0.0 shared truth/evidence kernel;
 - unlike A0 authority and B0 storage pilots;
@@ -39,9 +40,9 @@ Current evidence:
 - `16` modules pass syntax validation;
 - `56` deterministic foundation runs;
 - canonical report hash `fec92d0d`;
-- published branch snapshot audited against the locally tested snapshot.
+- published implementation audited blob-for-blob against the locally tested snapshot.
 
-Browser navigation is still **unverified** because the available Chromium environment blocks local HTTP and `file://` before application load. This is an environment limitation, not a product pass or product failure. The foundation is therefore not yet merged into `main`.
+Browser navigation remains **unverified** because the available execution environment blocks local Chromium navigation and could not provide an alternate browser engine. This remains explicit delivery debt; it is not a product pass or product failure and does not invalidate independently verified non-rendered core evidence.
 
 ## Current research direction
 
