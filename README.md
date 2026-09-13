@@ -1,13 +1,31 @@
 # Planet Matter Lab
 
-A web-first research laboratory for a globally curved, adaptive, editable planetary matter system.
+Planet Matter Lab is a web-first research laboratory for globally curved, adaptive, editable planetary matter.
 
-This repository is intentionally research-led. The first phase formalizes the vision, invariants, failure criteria, matter ontology, geometry model, and experiment protocol before implementation begins.
+The target is one real three-dimensional planet whose matter can support caves, tunnels, overhangs, smooth natural terrain, exact engineered geometry, local editing, adaptive detail, and later transitions between static, coherent dynamic, granular, fluid, and other physical regimes.
+
+The project is **not** a spherical Minecraft clone and is not committed to one voxel, SDF, mesh, octree, tetrahedral, CSG, BSP, particle, or surface representation.
 
 ## Current phase
 
-**Formal research foundation — pre-implementation.**
+**Research reset v2 — pre-architecture, comparative representation research.**
 
-The project is not a spherical Minecraft clone and does not assume that a voxel is a visible cube. Its central problem is the representation of a real three-dimensional planet whose matter can change shape and representation without exposing seams, patch transitions, or implementation artifacts.
+The first research run produced useful bounded evidence but overcommitted to one solution lineage before comparing the wider representation landscape. That run is retired from active development and preserved intact for forensic recovery and donor reuse.
 
-See `AI_PROJECT_MEMORY.md` and `docs/` before making changes.
+Current active documents:
+
+- [`docs/RESEARCH_CHARTER_V2.md`](docs/RESEARCH_CHARTER_V2.md) — current mission, methodology, candidate field, common evidence contract, and next gate;
+- [`docs/LEGACY_RETENTION_MANIFEST.md`](docs/LEGACY_RETENTION_MANIFEST.md) — what is retained from the first run and what must not silently become v2 architecture.
+
+Legacy archive:
+
+- branch `archive/first-research-run-2026-08-03`;
+- archived tip `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`.
+
+## Immediate direction
+
+The next implementation work is **Representation Tournament 0**, not a planet prototype and not a continuation of the old transition-slab/feature-certificate stack.
+
+Several representation families will be tested against the same bounded truth scenes and evidence contract before one lineage receives deeper investment. The initial field includes adaptive implicit/octree contouring, sparse VDB-like volumes, robust CSG/BSP approaches, feature-aware tetrahedral/cut-cell methods, editable sparse voxel trees/DAGs, and explicitly justified hybrids.
+
+`main` is the only branch that represents current accepted project truth. Research branches should be short-lived and question-scoped.
