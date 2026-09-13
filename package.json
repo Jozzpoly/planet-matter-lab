@@ -12,6 +12,8 @@
     "results:c0-sampling": "node scripts/generate-track-c-c0-sampling.mjs",
     "results:c0-r1": "node scripts/generate-track-c-c0-r1-connectivity.mjs",
     "results:s0a": "node scripts/generate-track-c-s0a.mjs",
-    "results:s0a-pressure": "node scripts/generate-track-c-s0a-pressure.mjs"
+    "results:s0a-pressure": "node scripts/generate-track-c-s0a-pressure.mjs",
+    "results:c0-r2": "node scripts/generate-track-c-c0-r2-topology.mjs",
+    "results:c0-r2-kills": "node scripts/generate-track-c-c0-r2-kills.mjs"
   }
 }

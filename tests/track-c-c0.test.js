@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { getTruthScene, TRUTH_SCENE_IDS } from '../src/truth/scenes.js';
 import { TRANSFORMS } from '../src/truth/transforms.js';
 import { scalarOnlyInformationContract, validateInformationContract } from '../src/trackC/informationContract.js';
-import { interiorTestPaper, interiorTestVega, interiorTestPaper13, interiorTestVega13, PUBLISHED_VEGA_CASE10_NEGATIVE_FIXTURES, verifyTrilinearConvention, faceTestsVega, selectCase13Vega } from '../src/trackC/mc33Reference.js';
+import { interiorTestPaper, interiorTestVega, interiorTestPaper13, interiorTestVega13, PUBLISHED_VEGA_CASE10_NEGATIVE_FIXTURES, verifyTrilinearConvention, faceTestsVega, selectCase13Vega, classifySignsMc33 } from '../src/trackC/mc33Reference.js';
 import { trilinearFromObject, mc33ArrayToObject } from '../src/trackC/trilinear.js';
 import { samplingAudit } from '../src/trackC/samplingAudit.js';
 
@@ -113,4 +113,58 @@ test('R1 special case-13 orientations remain topologically distinguishable after
   const two=R1_FIXTURES.case13orientation2.expected;
   assert.equal(sameTopologySignature(one,two),false);
   assert.notDeepEqual(topologySignature(one),topologySignature(two));
+});
+
+import { boundaryLoops, boundaryLoopsFromTriangles } from '../src/trackC/mc33BoundaryTopology.js';
+
+test('R2 table-independent face resolver matches R1 fixture boundary loops',()=>{
+  for(const key of ['figure7a','figure7b','figure9','case13orientation1','case13orientation2']){
+    const f=R1_FIXTURES[key];
+    assert.deepEqual(boundaryLoops(f.values).loops,boundaryLoopsFromTriangles(f.expected),key);
+  }
+});
+
+test('R2 Figure 8 tie resolver chooses one allowed boundary topology without consulting LUT',()=>{
+  const f=R1_FIXTURES.figure8;
+  const actual=boundaryLoops(f.values).loops;
+  const allowed=f.allowed.map(boundaryLoopsFromTriangles);
+  assert.ok(allowed.some(x=>JSON.stringify(x)===JSON.stringify(actual)));
+});
+
+test('R2 boundary resolver is sign-complement invariant away from exact-zero corners',()=>{
+  const next=rng(0xfaceb00c);
+  for(let n=0;n<2048;n++){
+    const v=Array.from({length:8},()=>{let x=(next()*2-1)*30;if(Math.abs(x)<1e-6)x=.125;return x;});
+    assert.deepEqual(boundaryLoops(v).loops,boundaryLoops(v.map(x=>-x)).loops,`n=${n}`);
+  }
+});
+
+import { R2_LEWINER_KILL_FIXTURES } from '../src/trackC/r2LewinerKillFixtures.js';
+
+const sortedBoundaryLoopSets=(components)=>components.flatMap(c=>c.loops).map(s=>[...s].sort().join('')).sort();
+
+test('R2 Lewiner kill fixtures preserve deterministic sign masks and exact nonzero corners',()=>{
+  for(const f of R2_LEWINER_KILL_FIXTURES){
+    assert.equal(classifySignsMc33(f.values),f.signMask,f.id);
+    assert.equal(f.values.some(v=>v===0),false,f.id);
+  }
+});
+
+test('R2 Lewiner kill fixtures isolate interior grouping rather than boundary-face disagreement',()=>{
+  for(const f of R2_LEWINER_KILL_FIXTURES){
+    const js=boundaryLoops(f.values).loops.map(s=>[...s].sort().join('')).sort();
+    assert.deepEqual(sortedBoundaryLoopSets(f.direct),js,`${f.id} direct boundary`);
+    assert.deepEqual(sortedBoundaryLoopSets(f.refined),js,`${f.id} refined boundary`);
+    assert.notDeepEqual(f.direct,f.refined,`${f.id} must remain a topology kill fixture`);
+  }
+});
+
+test('R2 Lewiner kill fixture set exercises both false-split and false-join directions',()=>{
+  let falseSplit=0,falseJoin=0;
+  for(const f of R2_LEWINER_KILL_FIXTURES){
+    if(f.direct.length>f.refined.length)falseSplit++;
+    if(f.direct.length<f.refined.length)falseJoin++;
+  }
+  assert.equal(falseSplit,5);
+  assert.equal(falseJoin,3);
 });
