@@ -278,11 +278,28 @@ export const createTruthContoursForPlane = (primitives, axis, coordinate, pointC
       const offset = coordinate - primitive.centre[axes.normal];
       const radiusSquared = primitive.radius ** 2 - offset ** 2;
       if (radiusSquared <= 0) continue;
+      const sectionRadius = Math.sqrt(radiusSquared);
+      let fullyRemovedByCylinder = false;
+      for (const exclusion of primitive.excludeCylinders ?? []) {
+        if (exclusion.axis !== axis || !(exclusion.radius > 0) || !Number.isFinite(exclusion.radius)
+          || !Array.isArray(exclusion.centre) || exclusion.centre.length !== 3 || !exclusion.centre.every(Number.isFinite)) {
+          throw new Error('Sphere cylinder exclusions must use the section axis and finite cylinder geometry.');
+        }
+        const du = primitive.centre[axes.u] - exclusion.centre[axes.u];
+        const dv = primitive.centre[axes.v] - exclusion.centre[axes.v];
+        const centreDistance = Math.hypot(du, dv);
+        const concentricTolerance = Math.max(primitive.radius, exclusion.radius, 1) * 1e-10;
+        if (centreDistance > concentricTolerance) {
+          throw new Error('Non-concentric sphere/cylinder section boundaries require an explicit intersection contour.');
+        }
+        if (sectionRadius <= exclusion.radius) fullyRemovedByCylinder = true;
+      }
+      if (fullyRemovedByCylinder) continue;
       contours.push(createCircleContour(
         primitive.id,
         primitive.centre[axes.u],
         primitive.centre[axes.v],
-        Math.sqrt(radiusSquared),
+        sectionRadius,
         pointCount,
       ));
     } else if (primitive.type === 'cylinder') {
