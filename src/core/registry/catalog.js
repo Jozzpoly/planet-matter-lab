@@ -178,7 +178,7 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'count' },
       { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'count' },
     ],
-
+  })
   .register({
     ...common('TOP-001', 1, 'Thin spherical shell topology', 'Volumetric topology', 100, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
     summary: 'Tests whether a discretized thin spherical shell preserves two closed surface components. The extracted triangle mesh is evidence only, not authoritative matter.',
