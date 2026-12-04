@@ -153,6 +153,24 @@ With `npm run serve` running on the default port, the current source tree expose
 
 The Feature Projection instrument and its browser test scripts exist in this branch. Its frozen numerical result is `full-fine-projection-pass-adaptive-unproven`. Do not infer Owner verification or adaptive compatibility from that core result.
 
+## Newly exposed volumetric topology experiments
+
+The revival Workbench registry now includes four pre-existing topology experiments, each with its own reproducible manifest and derived triangle-mesh evidence:
+
+- `TOP-001` — thin spherical shell; tests whether two closed boundary components survive sampling;
+- `TOP-002` — a through-tunnel across a spherical host; tests a single connected genus-one surface;
+- `TOP-003` — two enclosed cavities; the host remains one connected solid, while its boundary mesh has three connected components;
+- `TOP-004` — compares whole-grid extraction with aligned and shifted extraction regions on one shared scalar grid.
+
+These are scalar-field/topology experiments, not yet an authoritative editable matter volume, independent chunk ownership, LOD continuity, or a full planet viewer. The triangles are explicitly non-authoritative. The new registry integration and stronger parameter validators are on `revival/boot-to-planet-v0`; browser interaction and complete-suite verification remain open.
+
+Workbench entry points:
+
+- `/?experiment=TOP-001%401` — thin shell;
+- `/?experiment=TOP-002%401` — through-tunnel;
+- `/?experiment=TOP-003%401` — internal cavities;
+- `/?experiment=TOP-004%401` — extraction partition invariance.
+
 ## Main conclusions
 
 - exposed cube faces encode a Cartesian `L1` metric, not Euclidean geometry;
@@ -177,7 +195,7 @@ The Feature Projection instrument and its browser test scripts exist in this bra
 - `MAT-*` — authoritative matter ownership and recovery;
 - `CAR-*` — raw volumetric baselines;
 - `SUR-*` — rebuildable surface projections;
-- `TOP-*` — semantic topology;
+- `TOP-*` — thin shells, through-tunnels, enclosed cavities, and extraction-partition topology; results are derived from scalar-field samples and do not establish authoritative matter ownership;
 - `CHN-*` — independent chunks and bounded publication;
 - `SDF-LOCALITY-*` — scalar edit footprint and narrow-band preservation;
 - `CHUNK-REVISION-RACE-*` — per-chunk requirements and in-flight result ordering;
