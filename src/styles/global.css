@@ -115,3 +115,9 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   footer { display: block; }
   #timeline { grid-auto-flow: row; grid-auto-columns: auto; margin-top: 10px; overflow: visible; }
 }
+
+
+.lab-links{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:3px}
+.lab-links a{color:#8eaa9b;text-decoration:none;font:9px ui-monospace,monospace;letter-spacing:.025em;white-space:nowrap}
+.lab-links a:hover{color:#c9f8e8;text-decoration:underline;text-underline-offset:3px}
+.lab-links a[aria-current=page]{color:#edf7f3;text-decoration:underline;text-decoration-color:#6fbc9e;text-underline-offset:3px}
