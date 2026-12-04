@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { analyzeSectionTopology, extractTrianglePlaneSegments } from '../src/core/surface/topologySection.js';
+import { createTopologySectionAtCoordinate } from '../src/core/surface/topologySection.js';
 import assert from 'node:assert/strict';
 import {
   runTop001,
@@ -102,6 +102,11 @@ test('partitioned extraction matches the whole-grid canonical mesh', () => {
   assert.equal(report.evidence.section.truthContours.length, 2);
   assert.ok(report.evidence.section.candidateSegmentCount > 0);
   assert.equal(report.evidence.section.partitionComparison.mismatchCount, 0);
+  const movedSection = createTopologySectionAtCoordinate(report.evidence.section, report.evidence.trianglePositions, report.evidence.section.coordinate + 0.5);
+  assert.equal(movedSection.partitionComparison, undefined);
+  assert.equal(movedSection.partitionComparisonCoordinate, report.evidence.section.coordinate);
+  const restoredSection = createTopologySectionAtCoordinate(report.evidence.section, report.evidence.trianglePositions, report.evidence.section.coordinate);
+  assert.equal(restoredSection.partitionComparison.mismatchCount, 0);
   assert.equal(report.metrics.sectionClosedLoopCount, 2);
   assert.equal(report.metrics.sectionOpenComponentCount, 0);
   assert.equal(report.metrics.sectionBranchPointCount, 0);
@@ -112,10 +117,11 @@ test('partitioned extraction matches the whole-grid canonical mesh', () => {
 
 test('axial section topology follows the shell, tunnel, and cavity features', () => {
   const inspect = (report, axis, coordinates) => coordinates.map(([coordinate, expectedLoops]) => {
-    const tolerance = report.metrics.cellSize * 1e-5;
-    const cut = extractTrianglePlaneSegments(report.evidence.trianglePositions, { axis, coordinate, tolerance });
-    const topology = analyzeSectionTopology(cut.segments, tolerance);
-    assert.ok(cut.segmentCount > 0, `Expected section segments at ${axis}=${coordinate}.`);
+    const section = createTopologySectionAtCoordinate(report.evidence.section, report.evidence.trianglePositions, coordinate);
+    const topology = section.candidateTopology;
+    assert.equal(section.axis, axis);
+    assert.equal(section.coordinate, coordinate);
+    assert.equal(section.reportCoordinate, report.evidence.section.coordinate);
     assert.equal(topology.closedLoopCount, expectedLoops, `Unexpected loops at ${axis}=${coordinate}.`);
     assert.equal(topology.openComponentCount, 0);
     assert.equal(topology.endpointCount, 0);
