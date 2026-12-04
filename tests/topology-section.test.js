@@ -87,7 +87,7 @@ test('analytic section primitives move on the plane without changing their sourc
   ], 'z', 7, 32);
   assert.equal(spheres.length, 1);
   assert.deepEqual(spheres[0].centre, [1, 2]);
-  assert.ok(Math.abs(spheres[0].radius - 4) < 1e-12);
+  assert.ok(Math.abs(spheres[0].radius - 3) < 1e-12);
 
   const tangent = createTruthContoursForPlane([
     { id: 'sphere', type: 'sphere', centre: [1, 2, 3], radius: 5 },
