@@ -409,6 +409,8 @@ export class EvidenceViewport {
     else if (this.record.evidenceKind === 'cartesian-slice') this.drawCartesianSlice(width, height);
     else if (this.record.evidenceKind === 'triangle-mesh') this.drawTriangleMesh(width, height);
     else { ctx.fillStyle = '#8fa1ad'; ctx.font = '13px monospace'; ctx.fillText(`NO VIEWPORT FOR ${this.record.evidenceKind}`, 24, 36); }
-    ctx.fillStyle = '#687b87'; ctx.font = '10px monospace'; ctx.fillText('REFERENCE EVIDENCE VIEW · NEVER AUTHORITATIVE WORLD STATE', 14, height - 16);
+    if (!(this.record.evidenceKind === 'triangle-mesh' && this.record.evidence?.section)) {
+      ctx.fillStyle = '#687b87'; ctx.font = '10px monospace'; ctx.fillText('REFERENCE EVIDENCE VIEW · NEVER AUTHORITATIVE WORLD STATE', 14, height - 16);
+    }
   }
 }
