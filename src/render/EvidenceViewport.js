@@ -1,4 +1,5 @@
 // @ts-check
+import { createTopologySectionAtCoordinate } from '../core/surface/topologySection.js';
 
 const rotate = (x, y, z, yaw, pitch) => {
   const cy = Math.cos(yaw), sy = Math.sin(yaw);
@@ -25,6 +26,9 @@ export class EvidenceViewport {
     if (!this.ctx) throw new Error('Canvas 2D context unavailable.');
     this.record = null;
     this.layers = {};
+    this.reportSection = null;
+    this.sectionView = null;
+    this.sectionCoordinate = null;
     this.yaw = -0.55;
     this.pitch = 0.35;
     this.zoom = 0.82;
@@ -58,7 +62,26 @@ export class EvidenceViewport {
   set(record, layers) {
     this.record = record;
     this.layers = { ...layers };
+    this.reportSection = record?.evidence?.section ?? null;
+    this.sectionView = this.reportSection;
+    this.sectionCoordinate = this.reportSection?.coordinate ?? null;
     this.draw();
+  }
+
+  setSectionCoordinate(coordinate) {
+    if (!this.record?.evidence?.trianglePositions || !this.reportSection?.truthPrimitives) {
+      throw new Error('The active report does not expose a movable analytic section.');
+    }
+    if (!Number.isFinite(coordinate)) throw new Error('Section coordinate must be finite.');
+    const bounded = Math.max(-this.reportSection.extent, Math.min(this.reportSection.extent, coordinate));
+    this.sectionView = createTopologySectionAtCoordinate(
+      this.reportSection,
+      this.record.evidence.trianglePositions,
+      bounded,
+    );
+    this.sectionCoordinate = bounded;
+    this.draw();
+    return bounded;
   }
 
   project(x, y, z, radius, width, height, xOffset = 0) {
@@ -275,6 +298,8 @@ export class EvidenceViewport {
 
     ctx.fillStyle = '#8fa1ad'; ctx.font = '600 10px monospace';
     ctx.fillText(`SECTION ${section.axis.toUpperCase()} = ${section.coordinate.toPrecision(5)}`, left + 14, 21);
+    ctx.fillStyle = '#657985'; ctx.font = '8px monospace';
+    ctx.fillText('VIEW ONLY · THE SAVED RUN IS UNCHANGED', left + 14, 50);
     ctx.fillStyle = '#657985'; ctx.font = '9px monospace';
     ctx.fillText(`${section.uAxis.toUpperCase()} / ${section.vAxis.toUpperCase()} PLANE · WORLD UNITS`, left + 14, 36);
 
@@ -336,12 +361,19 @@ export class EvidenceViewport {
       ctx.fillStyle = '#f2be6b'; ctx.font = '8px monospace';
       ctx.fillText(`COPLANAR FACETS SKIPPED: ${section.coplanarTriangleCount}`, left + 14, 53);
     }
+    if (Math.abs(section.coordinate - section.reportCoordinate) > section.tolerance) {
+      ctx.fillStyle = '#f2be6b'; ctx.font = '8px monospace';
+      ctx.fillText(`RUN METRICS REFER TO ${section.axis.toUpperCase()} = ${section.reportCoordinate.toPrecision(5)}`, left + 14, height - 78);
+    }
     if (section.partitionComparison && this.layers.sectionPartitions !== false) {
       const p = section.partitionComparison;
       ctx.fillStyle = '#657985'; ctx.font = '8px monospace';
       ctx.fillText(`${p.wholeSegmentCount} / ${p.alignedSegmentCount} / ${p.shiftedSegmentCount} SEGMENTS`, left + 14, height - 31);
       ctx.fillStyle = p.mismatchCount === 0 ? '#71d5b3' : '#f2be6b';
       ctx.fillText(`WHOLE / ALIGNED / SHIFTED · Δ ${p.mismatchCount}`, left + 14, height - 16);
+    } else if (section.partitionComparisonCoordinate !== undefined && this.layers.sectionPartitions !== false) {
+      ctx.fillStyle = '#657985'; ctx.font = '8px monospace';
+      ctx.fillText(`PARTITION CHECK FIXED AT ${section.axis.toUpperCase()} = ${section.partitionComparisonCoordinate.toPrecision(5)}`, left + 14, height - 16);
     } else {
       ctx.fillStyle = '#657985'; ctx.font = '8px monospace';
       ctx.fillText('GREEN: ANALYTIC TRUTH · AMBER: MESH · NOT MATTER AUTHORITY', left + 14, height - 16);
@@ -353,7 +385,7 @@ export class EvidenceViewport {
     const evidence = this.record.evidence;
     const metadata = evidence.metadata;
     const extent = metadata.halfExtent;
-    const section = evidence.section;
+    const section = this.sectionView;
     const meshWidth = section ? Math.floor(width * 0.53) : width;
     const ctx = this.ctx;
 
