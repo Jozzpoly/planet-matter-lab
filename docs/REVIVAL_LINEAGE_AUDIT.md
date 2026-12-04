@@ -49,7 +49,13 @@ This is not a safe fast-forward and must not be resolved by blindly choosing one
 
 The branch API returned these 20 refs. No later branch head was found in the repository at audit time. The newest observed commit date is 2026-09-13; no branch head shown by the audit contains a later commit.
 
-## 3. Why `main` is misleading
+## 3. Current revival branch relationship to main
+
+After the first campaign and boot/navigation commits, `revival/boot-to-planet-v0` is **156 commits ahead and 19 commits behind** the current `main` head. Their merge base is still `3150013aa9def4dd6be966bdca4c1f5752e07b6a`.
+
+This confirms that the revival branch is a controlled research workspace, not a merge-ready replacement for `main`. Its ancestry carries the older application and feature-constrained projection line plus new campaign commits; the 19 commits unique to `main` remain a required research donor. Do not fast-forward or merge merely to make the branch graph appear tidy.
+
+## 4. Why `main` is misleading
 
 The repository metadata correctly identifies `main` as the default branch. That only identifies the default integration ref; it does not prove that every later or unmerged experiment is contained there.
 
