@@ -46,7 +46,7 @@ export class LabApp {
       </header>
       <div class="workspace">
         <aside class="rail left"><div id="manifest-controls"></div><section><h2>Evidence layers</h2><div id="layer-controls"></div></section><section id="invalid" class="invalid" hidden></section></aside>
-        <section class="viewport"><div class="view-top"><code id="view-kind"></code><code id="candidate-id"></code></div><div id="viewport"></div><div class="view-bottom"><span id="viewport-help"></span><span><i class="dot truth"></i>analytic truth</span><span><i class="dot candidate"></i>candidate evidence</span></div></section>
+        <section class="viewport"><div class="view-top"><code id="view-kind"></code><code id="candidate-id"></code></div><div id="viewport"></div><div id="section-controls" class="section-controls" hidden></div><div class="view-bottom"><span id="viewport-help"></span><span><i class="dot truth"></i>analytic truth</span><span><i class="dot candidate"></i>candidate evidence</span></div></section>
         <aside class="rail right">
           <section class="verdict-grid"><div><small>RUN INTEGRITY</small><strong id="integrity"></strong><i id="integrity-bar"></i></div><div><small>CANDIDATE SIGNAL</small><strong id="assessment"></strong><i id="assessment-bar"></i></div></section>
           <section><h2>Metrics</h2><div id="metrics"></div></section>
@@ -189,6 +189,35 @@ export class LabApp {
     const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `${this.record.reportId}.json`; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 0);
   }
 
+  renderSectionControls() {
+    const host = $('section-controls');
+    const section = this.record.evidence?.section;
+    if (!section?.truthPrimitives?.length || !this.record.evidence?.trianglePositions) {
+      host.hidden = true;
+      host.replaceChildren();
+      return;
+    }
+    const halfRange = section.extent;
+    const step = Math.max(section.tolerance * 100, this.record.evidence.metadata.cellSize / 10);
+    host.innerHTML = `
+      <label for="section-position">
+        <span>SECTION POSITION · ${section.axis.toUpperCase()}</span>
+        <output id="section-position-value"></output>
+      </label>
+      <input id="section-position" type="range"
+        min="${-halfRange}" max="${halfRange}" step="${step}" value="${section.coordinate}">
+    `;
+    const slider = /** @type {HTMLInputElement} */ ($('section-position'));
+    const output = $('section-position-value');
+    const display = (value) => `${section.axis.toUpperCase()} = ${Number(value).toFixed(3)} wu`;
+    output.textContent = display(section.coordinate);
+    slider.addEventListener('input', () => {
+      const coordinate = this.viewport.setSectionCoordinate(Number(slider.value));
+      output.textContent = display(coordinate);
+    });
+    host.hidden = false;
+  }
+
   renderRecord() {
     this.renderValidation();
     $('status').textContent = `${this.record.integrityStatus.toUpperCase()} · ${this.record.reportId}`;
@@ -204,5 +233,6 @@ export class LabApp {
     $('timeline').innerHTML = steps.map((step, index) => `<article><code>${String(index + 1).padStart(2, '0')}</code><span><b>${escapeHtml(step.label)}</b><small>${escapeHtml(step.detail ?? '')}</small></span><em>${Number(step.durationMs ?? 0).toFixed(3)} ms</em></article>`).join('');
     $('run').classList.remove('dirty');
     this.viewport.set(this.record, this.layers);
+    this.renderSectionControls();
   }
 }
