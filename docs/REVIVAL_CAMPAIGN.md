@@ -73,7 +73,7 @@ The branch lineage and exact findings are recorded in [REVIVAL_LINEAGE_AUDIT.md]
 
 The first practical blocker is that the Owner could not reliably open the project. This is a product defect until the intended application can be started and observed in the target environment.
 
-The revival branch adds `npm run serve` via a dependency-free Node HTTP server, binds it to loopback, and serves the research index plus existing instrument routes. A focused smoke test of the server logic passed 2/2 against a minimal local fixture on Node 22.16.0. The Owner has now confirmed that the local application starts and opens. I independently inspected the actual local Workbench, Foundation Grounding, Transition Stress, and Feature Projection pages in Opera and captured their rendered states. The initial views and route loading are therefore visually browser-verified; however, no controls were clicked or manipulated during this inspection, and the complete repository test suite remains unexecuted.
+The revival branch adds `npm run serve` via a dependency-free Node HTTP server, binds it to loopback, and serves the research index plus existing instrument routes. A focused smoke test of the server logic passed 2/2 against a minimal local fixture on Node 22.16.0. The Owner has now confirmed that the local application starts and opens. I independently inspected the actual local Workbench, Foundation Grounding, Transition Stress, and Feature Projection pages in Opera and captured their rendered states. The initial views and route loading are therefore visually browser-verified. I then opened all nine registered Workbench experiments through their supported `?experiment=<key>` entry parameter; all nine generated an initial report with `RUN INTEGRITY: Pass`. This was a browser initialization sweep, not an interaction matrix: no controls were clicked or manipulated, and the complete repository test suite remains unexecuted.
 
 - Provide one dependency-light local start command using the Node runtime already required by the repository.
 - Keep a Python static-server fallback.
@@ -225,10 +225,10 @@ This file is the durable campaign checkpoint. At the start of a future work sess
 - Lineage discovery: partial but materially established.
 - Campaign record: this file.
 - Boot repair: `npm run serve` implemented; focused isolated smoke 2/2; Owner confirmed that the local application starts and opens.
-- Browser inspection: Opera loaded and rendered the root Workbench plus Foundation Grounding, Transition Stress, and Feature Projection from the Owner's local server; screenshots and accessibility trees were inspected. No button/select/input/canvas interactions were executed.
+- Browser inspection: Opera loaded and rendered the root Workbench plus Foundation Grounding, Transition Stress, and Feature Projection from the Owner's local server; screenshots and accessibility trees were inspected. All nine Workbench registry entries also loaded by URL and produced initial reports with RUN INTEGRITY Pass. No button/select/input/canvas interactions were executed.
 - Cross-workspace navigation: links and active markers are source-checked; all target pages load directly and render, but link click-through is not yet verified.
 - Whole-repository `npm test`, `npm run check`, full build, browser console review, and interaction regression checks remain open.
-- Main Workbench opens the GEO-001 analytic sphere by default (Canvas 2D 3D-projection view with orbit, samples and analytic reference), with GEO-002/003 global-geometry controls in the experiment registry. This is not a volumetric editable planet viewer.
+- Main Workbench opens the GEO-001 analytic sphere by default (Canvas 2D 3D-projection view with orbit, samples and analytic reference). The full nine-entry registry startup sweep succeeded, including geometry, matter ownership, Cartesian volume, and surface-reconstruction experiments. Candidate Warning/Fail states (for example SUR-002's sharp-feature fidelity warning) are research outcomes, not run-integrity failures. This is not a volumetric editable planet viewer.
 - Real volumetric planet viewer: not yet implemented.
 - Research convergence: pending.
 - `main`: unchanged.
