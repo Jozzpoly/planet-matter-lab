@@ -61,28 +61,28 @@ export class EvidenceViewport {
     this.draw();
   }
 
-  project(x, y, z, radius, width, height) {
+  project(x, y, z, radius, width, height, xOffset = 0) {
     const point = rotate(x, y, z, this.yaw, this.pitch);
     const scale = Math.min(width, height) * 0.41 * this.zoom / radius;
-    return { x: width / 2 + point.x * scale, y: height / 2 - point.y * scale, z: point.z, scale };
+    return { x: xOffset + width / 2 + point.x * scale, y: height / 2 - point.y * scale, z: point.z, scale };
   }
 
-  drawCircle3D(radius, axis, width, height) {
+  drawCircle3D(radius, axis, width, height, xOffset = 0) {
     const ctx = this.ctx;
     ctx.beginPath();
     for (let i = 0; i <= 96; i += 1) {
       const a = i / 96 * Math.PI * 2;
       const c = Math.cos(a) * radius, s = Math.sin(a) * radius;
       const point = axis === 'x' ? [0, c, s] : axis === 'y' ? [c, 0, s] : [c, s, 0];
-      const p = this.project(point[0], point[1], point[2], radius, width, height);
+      const p = this.project(point[0], point[1], point[2], radius, width, height, xOffset);
       if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
     }
     ctx.stroke();
   }
 
-  drawSphereBase(radius, width, height, options = {}) {
+  drawSphereBase(radius, width, height, options = {}, xOffset = 0) {
     const ctx = this.ctx;
-    const centre = this.project(0, 0, 0, radius, width, height);
+    const centre = this.project(0, 0, 0, radius, width, height, xOffset);
     const screenRadius = radius * centre.scale;
     if (options.surface !== false) {
       const gradient = ctx.createRadialGradient(centre.x - screenRadius * 0.35, centre.y - screenRadius * 0.42, screenRadius * 0.05, centre.x, centre.y, screenRadius);
@@ -90,11 +90,11 @@ export class EvidenceViewport {
       ctx.beginPath(); ctx.arc(centre.x, centre.y, screenRadius, 0, Math.PI * 2); ctx.fillStyle = gradient; ctx.fill();
       ctx.strokeStyle = '#4d7387'; ctx.lineWidth = 1.2; ctx.stroke();
       ctx.strokeStyle = 'rgba(105,165,190,.2)'; ctx.lineWidth = 0.8;
-      this.drawCircle3D(radius, 'x', width, height); this.drawCircle3D(radius, 'y', width, height); this.drawCircle3D(radius, 'z', width, height);
+      this.drawCircle3D(radius, 'x', width, height, xOffset); this.drawCircle3D(radius, 'y', width, height, xOffset); this.drawCircle3D(radius, 'z', width, height, xOffset);
     }
     if (options.axes) {
       for (const [x, y, z, color, label] of [[radius * 1.35, 0, 0, '#e87777', 'X'], [0, radius * 1.35, 0, '#71d5b3', 'Y'], [0, 0, radius * 1.35, '#70b9f2', 'Z']]) {
-        const end = this.project(Number(x), Number(y), Number(z), radius, width, height);
+        const end = this.project(Number(x), Number(y), Number(z), radius, width, height, xOffset);
         ctx.beginPath(); ctx.moveTo(centre.x, centre.y); ctx.lineTo(end.x, end.y); ctx.strokeStyle = String(color); ctx.lineWidth = 1; ctx.stroke();
         ctx.fillStyle = String(color); ctx.font = '11px monospace'; ctx.fillText(String(label), end.x + 4, end.y - 4);
       }
@@ -241,7 +241,7 @@ export class EvidenceViewport {
     ctx.fillText(`${n}×${n} SLICE · CELL ${meta.cellSize.toPrecision(4)} WU · ${meta.sliceAxis.toUpperCase()}=${meta.sliceCoordinate.toPrecision(4)}`, left, top - 12);
   }
 
-  drawTruthBox(metadata, width, height) {
+  drawTruthBox(metadata, width, height, xOffset = 0) {
     const half = metadata.sideLength / 2;
     const yaw = metadata.evidenceAngleDegrees * Math.PI / 180;
     const pitch = yaw * 0.37;
@@ -255,20 +255,107 @@ export class EvidenceViewport {
     const edges = [[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
     this.ctx.strokeStyle = '#71d5b3'; this.ctx.lineWidth = 1.5;
     for (const [aIndex, bIndex] of edges) {
-      const a = this.project(corners[aIndex].x, corners[aIndex].y, corners[aIndex].z, metadata.halfExtent, width, height);
-      const b = this.project(corners[bIndex].x, corners[bIndex].y, corners[bIndex].z, metadata.halfExtent, width, height);
+      const a = this.project(corners[aIndex].x, corners[aIndex].y, corners[aIndex].z, metadata.halfExtent, width, height, xOffset);
+      const b = this.project(corners[bIndex].x, corners[bIndex].y, corners[bIndex].z, metadata.halfExtent, width, height, xOffset);
       this.ctx.beginPath(); this.ctx.moveTo(a.x, a.y); this.ctx.lineTo(b.x, b.y); this.ctx.stroke();
     }
+  }
+
+  drawSectionPanel(section, left, width, height) {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(left, 0, width, height); ctx.clip();
+    ctx.fillStyle = '#0b131b'; ctx.fillRect(left, 0, width, height);
+
+    const plotSize = Math.max(24, Math.min(width - 54, height - 94));
+    const centreX = left + width / 2;
+    const centreY = height / 2 + 5;
+    const scale = plotSize / (section.extent * 2);
+    const mapPoint = (u, v) => ({ x: centreX + u * scale, y: centreY - v * scale });
+
+    ctx.fillStyle = '#8fa1ad'; ctx.font = '600 10px monospace';
+    ctx.fillText(`SECTION ${section.axis.toUpperCase()} = ${section.coordinate.toPrecision(5)}`, left + 14, 21);
+    ctx.fillStyle = '#657985'; ctx.font = '9px monospace';
+    ctx.fillText(`${section.uAxis.toUpperCase()} / ${section.vAxis.toUpperCase()} PLANE · WORLD UNITS`, left + 14, 36);
+
+    ctx.strokeStyle = 'rgba(107,132,147,.17)'; ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    for (let index = -2; index <= 2; index += 1) {
+      const offset = index * section.extent * 0.25;
+      const vertical = mapPoint(offset, 0);
+      const horizontal = mapPoint(0, offset);
+      ctx.moveTo(vertical.x, centreY - plotSize / 2); ctx.lineTo(vertical.x, centreY + plotSize / 2);
+      ctx.moveTo(centreX - plotSize / 2, horizontal.y); ctx.lineTo(centreX + plotSize / 2, horizontal.y);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(126,149,162,.45)'; ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(centreX - plotSize / 2, centreY); ctx.lineTo(centreX + plotSize / 2, centreY);
+    ctx.moveTo(centreX, centreY - plotSize / 2); ctx.lineTo(centreX, centreY + plotSize / 2);
+    ctx.stroke();
+
+    if (this.layers.sectionTruth) {
+      ctx.beginPath();
+      for (const contour of section.truthContours) {
+        const points = contour.points;
+        if (!points || points.length < 6) continue;
+        const first = mapPoint(points[0], points[1]);
+        ctx.moveTo(first.x, first.y);
+        for (let index = 2; index < points.length; index += 2) {
+          const point = mapPoint(points[index], points[index + 1]);
+          ctx.lineTo(point.x, point.y);
+        }
+        if (contour.closed) ctx.closePath();
+      }
+      ctx.fillStyle = 'rgba(113,213,179,.12)';
+      ctx.fill('evenodd');
+      ctx.strokeStyle = '#71d5b3'; ctx.lineWidth = 1.35;
+      ctx.stroke();
+    }
+
+    if (this.layers.sectionCandidate && section.candidateSegments?.length) {
+      const segments = section.candidateSegments;
+      ctx.beginPath();
+      for (let index = 0; index < segments.length; index += 4) {
+        const a = mapPoint(segments[index], segments[index + 1]);
+        const b = mapPoint(segments[index + 2], segments[index + 3]);
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      }
+      ctx.strokeStyle = '#e2a45f'; ctx.lineWidth = 1.1; ctx.stroke();
+    }
+
+    ctx.strokeStyle = '#334957'; ctx.lineWidth = 1;
+    ctx.strokeRect(centreX - plotSize / 2, centreY - plotSize / 2, plotSize, plotSize);
+    ctx.fillStyle = '#8ea2ae'; ctx.font = '9px monospace';
+    ctx.fillText(`MESH ∩ PLANE · ${section.candidateSegmentCount} SEGMENTS`, left + 14, height - 31);
+    if (section.partitionComparison && this.layers.sectionPartitions !== false) {
+      const p = section.partitionComparison;
+      ctx.fillStyle = p.mismatchCount === 0 ? '#71d5b3' : '#f2be6b';
+      ctx.fillText(`WHOLE / ALIGNED / SHIFTED · Δ ${p.mismatchCount}`, left + 14, height - 16);
+      ctx.fillStyle = '#657985';
+      ctx.fillText(`${p.wholeSegmentCount} / ${p.alignedSegmentCount} / ${p.shiftedSegmentCount} SEGMENTS`, left + 14, height - 47);
+    } else {
+      ctx.fillText('GREEN: ANALYTIC TRUTH · AMBER: EXTRACTED MESH', left + 14, height - 16);
+    }
+    ctx.restore();
   }
 
   drawTriangleMesh(width, height) {
     const evidence = this.record.evidence;
     const metadata = evidence.metadata;
     const extent = metadata.halfExtent;
+    const section = evidence.section;
+    const meshWidth = section ? Math.floor(width * 0.53) : width;
+    const ctx = this.ctx;
+
+    ctx.save();
+    if (section) {
+      ctx.beginPath(); ctx.rect(0, 0, meshWidth, height); ctx.clip();
+    }
     if (this.layers.truthSurface) {
-      if (metadata.truthType === 'sphere') this.drawSphereBase(metadata.radius, width, height, { surface: true, axes: this.layers.axes });
-      else if (metadata.truthType === 'oriented-box') this.drawTruthBox(metadata, width, height);
-    } else if (this.layers.axes) this.drawSphereBase(extent, width, height, { surface: false, axes: true });
+      if (metadata.truthType === 'sphere') this.drawSphereBase(metadata.radius, meshWidth, height, { surface: true, axes: this.layers.axes });
+      else if (metadata.truthType === 'oriented-box') this.drawTruthBox(metadata, meshWidth, height);
+    } else if (this.layers.axes) this.drawSphereBase(extent, meshWidth, height, { surface: false, axes: true });
 
     const positions = evidence.trianglePositions;
     const triangleCount = positions.length / 9;
@@ -276,19 +363,26 @@ export class EvidenceViewport {
     const triangles = [];
     for (let triangle = 0; triangle < triangleCount; triangle += stride) {
       const offset = triangle * 9;
-      const a = this.project(positions[offset], positions[offset + 1], positions[offset + 2], extent, width, height);
-      const b = this.project(positions[offset + 3], positions[offset + 4], positions[offset + 5], extent, width, height);
-      const c = this.project(positions[offset + 6], positions[offset + 7], positions[offset + 8], extent, width, height);
+      const a = this.project(positions[offset], positions[offset + 1], positions[offset + 2], extent, meshWidth, height);
+      const b = this.project(positions[offset + 3], positions[offset + 4], positions[offset + 5], extent, meshWidth, height);
+      const c = this.project(positions[offset + 6], positions[offset + 7], positions[offset + 8], extent, meshWidth, height);
       triangles.push({ a, b, c, z: (a.z + b.z + c.z) / 3 });
     }
     triangles.sort((a, b) => a.z - b.z);
     for (const triangle of triangles) {
-      this.ctx.beginPath(); this.ctx.moveTo(triangle.a.x, triangle.a.y); this.ctx.lineTo(triangle.b.x, triangle.b.y); this.ctx.lineTo(triangle.c.x, triangle.c.y); this.ctx.closePath();
-      if (this.layers.meshFill) { this.ctx.fillStyle = triangle.z < 0 ? 'rgba(50,104,133,.16)' : 'rgba(226,164,95,.18)'; this.ctx.fill(); }
-      if (this.layers.meshWireframe) { this.ctx.strokeStyle = triangle.z < 0 ? 'rgba(78,127,151,.20)' : 'rgba(226,164,95,.48)'; this.ctx.lineWidth = 0.55; this.ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(triangle.a.x, triangle.a.y); ctx.lineTo(triangle.b.x, triangle.b.y); ctx.lineTo(triangle.c.x, triangle.c.y); ctx.closePath();
+      if (this.layers.meshFill) { ctx.fillStyle = triangle.z < 0 ? 'rgba(50,104,133,.16)' : 'rgba(226,164,95,.18)'; ctx.fill(); }
+      if (this.layers.meshWireframe) { ctx.strokeStyle = triangle.z < 0 ? 'rgba(78,127,151,.20)' : 'rgba(226,164,95,.48)'; ctx.lineWidth = 0.55; ctx.stroke(); }
     }
-    this.ctx.fillStyle = '#80939f'; this.ctx.font = '10px monospace';
-    this.ctx.fillText(`${triangleCount.toLocaleString()} TRIANGLES · DISPLAY STRIDE ${stride} · NON-AUTHORITATIVE`, 14, 25);
+    ctx.fillStyle = '#80939f'; ctx.font = '10px monospace';
+    ctx.fillText(`${triangleCount.toLocaleString()} TRIANGLES · DISPLAY STRIDE ${stride} · NON-AUTHORITATIVE`, 14, 25);
+    ctx.restore();
+
+    if (section) {
+      ctx.strokeStyle = '#263843'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(meshWidth, 0); ctx.lineTo(meshWidth, height); ctx.stroke();
+      this.drawSectionPanel(section, meshWidth, width - meshWidth, height);
+    }
   }
 
   wrapText(text, x, y, maxWidth, lineHeight) {
