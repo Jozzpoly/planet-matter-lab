@@ -2,6 +2,7 @@
 
 **Status:** active; lineage audit recorded; first boot-path improvement implemented; full-repository and Owner verification remain open  
 **Campaign branch:** `revival/boot-to-planet-v0`  
+**Tracker:** https://github.com/Jozzpoly/planet-matter-lab/issues/18  
 **Created:** 2026-12-04  
 **Base:** `archive/first-research-run-2026-08-03` at `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`  
 **Authority:** GitHub source and frozen evidence; Owner-observed product behavior remains the final delivery authority.
@@ -86,6 +87,11 @@ The revival branch now adds `npm run serve` via a dependency-free Node HTTP serv
 
 ### Phase 2 — Establish one trustworthy front door and viewport
 
+**Status: first navigation slice implemented; visual/browser verification remains open.**
+
+- The main Workbench and the Grounding, Transition Stress, and Feature Projection pages now contain reciprocal workspace links with an active-page marker.
+- Static navigation contract tests were added; they are source-level checks, not rendered browser evidence.
+- This is navigation convergence only. The instruments remain separate runtime/evidence contexts.
 - Turn the repository root into an unambiguous entry point to the current research workspace.
 - Unify navigation and build identity across experiments without forcing one page or one UI component to own scientific state.
 - Preserve Foundation Grounding: draft, validation, queued/computing work, committed run, immutable evidence, and view state remain distinct.
@@ -219,6 +225,7 @@ This file is the durable campaign checkpoint. At the start of a future work sess
 - Campaign record: this file.
 - Boot repair: `npm run serve` implemented on this branch; focused isolated smoke 2/2; whole-repository test suite and Owner Windows launch remain unverified.
 - Browser launch: not independently tested against the complete branch in this execution.
+- Cross-workspace navigation: implemented in source and covered by static route tests; rendered layout remains unverified.
 - Real planet viewer: not yet implemented.
 - Research convergence: pending.
 - `main`: unchanged.
