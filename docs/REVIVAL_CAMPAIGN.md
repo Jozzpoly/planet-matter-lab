@@ -1,6 +1,6 @@
 # Planet Matter Lab — Revival Campaign
 
-**Status:** active; lineage audit recorded; boot path and reciprocal workspace navigation implemented; whole-repository/browser/Owner verification remains open  
+**Status:** active; Owner confirmed local boot; four workspace routes visually inspected in Opera; full runtime interaction and whole-repository verification remain open  
 **Campaign branch:** `revival/boot-to-planet-v0`  
 **Tracker:** https://github.com/Jozzpoly/planet-matter-lab/issues/18  
 **Created:** 2026-12-04  
@@ -69,11 +69,11 @@ The branch lineage and exact findings are recorded in [REVIVAL_LINEAGE_AUDIT.md]
 
 ### Phase 1 — Make the laboratory reliably start
 
-**Status: in progress — first boot improvement implemented, not yet Owner-verified.**
+**Status: local boot Owner-verified; initial visual browser inspection complete; interaction and full-suite verification remain open.**
 
 The first practical blocker is that the Owner could not reliably open the project. This is a product defect until the intended application can be started and observed in the target environment.
 
-The revival branch now adds `npm run serve` via a dependency-free Node HTTP server, binds it to loopback, and serves the research index plus existing instrument routes. A focused smoke test of the server logic passed 2/2 against a minimal local fixture on Node 22.16.0. The new repository test file is committed, but the complete repository test suite and a real browser run of this branch have not yet been executed.
+The revival branch adds `npm run serve` via a dependency-free Node HTTP server, binds it to loopback, and serves the research index plus existing instrument routes. A focused smoke test of the server logic passed 2/2 against a minimal local fixture on Node 22.16.0. The Owner has now confirmed that the local application starts and opens. I independently inspected the actual local Workbench, Foundation Grounding, Transition Stress, and Feature Projection pages in Opera and captured their rendered states. The initial views and route loading are therefore visually browser-verified; however, no controls were clicked or manipulated during this inspection, and the complete repository test suite remains unexecuted.
 
 - Provide one dependency-light local start command using the Node runtime already required by the repository.
 - Keep a Python static-server fallback.
@@ -83,14 +83,15 @@ The revival branch now adds `npm run serve` via a dependency-free Node HTTP serv
 - Make server errors, missing modules, and runtime exceptions observable rather than leaving a blank or stale page.
 - Do not require GitHub Actions to run. The historic workflow is manual-only because repeated Actions runs previously consumed the Owner's included allowance.
 
-**Exit condition:** the source tree serves locally through one documented command, all intended entry pages resolve, and browser/runtime behavior is checked. Owner verification on Windows is still required before claiming that the original start problem is solved.
+**Exit condition:** the Owner-confirmed start and four route loads are now achieved. The gate remains open for whole-repository tests, browser interaction/console checks, and repeatable recovery after reset or changed parameters.
 
 ### Phase 2 — Establish one trustworthy front door and viewport
 
-**Status: first navigation slice implemented; visual/browser verification remains open.**
+**Status: navigation slice implemented; all four initial page views visually inspected; click-through and interaction consistency remain open.**
 
 - The main Workbench and the Grounding, Transition Stress, and Feature Projection pages now contain reciprocal workspace links with an active-page marker.
-- Static navigation contract tests were added; five tests passed in a local fixture smoke test, and the actual branch files were checked for all routes and active-page markers. This is not a rendered browser test.
+- The four pages were opened from the Owner's local server in Opera; rendered screenshots and accessibility trees confirmed their initial layouts, titles, navigation, controls, and visible result panels. This verifies initial route loading and rendering, not click-through or state-changing interactions.
+- Static navigation contract tests were added; five tests passed in a local fixture smoke test, and the actual branch files were checked for all routes and active-page markers.
 - This is navigation convergence only. The instruments remain separate runtime/evidence contexts.
 - Turn the repository root into an unambiguous entry point to the current research workspace.
 - Unify navigation and build identity across experiments without forcing one page or one UI component to own scientific state.
@@ -99,7 +100,7 @@ The revival branch now adds `npm run serve` via a dependency-free Node HTTP serv
 - Retain the existing custom Canvas-based 3D diagnostic view as a donor, not as the assumed final renderer.
 - Evaluate a real WebGL/WebGPU-capable viewport only after confirming the data contracts it must display. The renderer must consume immutable evidence snapshots and never become matter authority.
 
-**Exit condition:** one obvious entry route opens the correct current workspace; orbit, zoom, layers, reset, invalid drafts, export, and committed-run identity behave consistently.
+**Exit condition:** one obvious entry route opens the correct current workspace; orbit, zoom, layers, reset, invalid drafts, export, and committed-run identity are exercised across the instruments and shown to behave consistently. Only the initial rendered states are presently verified.
 
 ### Phase 3 — Build the first real planet experience
 
@@ -223,9 +224,10 @@ This file is the durable campaign checkpoint. At the start of a future work sess
 - Branch created: yes.
 - Lineage discovery: partial but materially established.
 - Campaign record: this file.
-- Boot repair: `npm run serve` implemented on this branch; focused isolated smoke 2/2; whole-repository test suite and Owner Windows launch remain unverified.
-- Browser launch: not independently tested against the complete branch in this execution.
-- Cross-workspace navigation: implemented in source and covered by static route tests; rendered layout remains unverified.
+- Boot repair: `npm run serve` implemented; focused isolated smoke 2/2; Owner confirmed that the local application starts and opens.
+- Browser inspection: Opera loaded and rendered the root Workbench plus Foundation Grounding, Transition Stress, and Feature Projection from the Owner's local server; screenshots and accessibility trees were inspected. No button/select/input/canvas interactions were executed.
+- Cross-workspace navigation: links and active markers are source-checked; all target pages load directly and render, but link click-through is not yet verified.
+- Whole-repository `npm test`, `npm run check`, full build, browser console review, and interaction regression checks remain open.
 - Main Workbench opens the GEO-001 analytic sphere by default (Canvas 2D 3D-projection view with orbit, samples and analytic reference), with GEO-002/003 global-geometry controls in the experiment registry. This is not a volumetric editable planet viewer.
 - Real volumetric planet viewer: not yet implemented.
 - Research convergence: pending.
