@@ -1,0 +1,182 @@
+# Planet Matter Lab — Branch Lineage and Evidence Audit
+
+**Audit date:** 2026-12-04  
+**Repository:** `Jozzpoly/planet-matter-lab` (private)  
+**Branch count observed:** 20  
+**Default branch:** `main`  
+**Audit purpose:** prevent the revival campaign from mistaking the default branch for the complete project or discarding useful divergent research.
+
+## 1. Executive finding
+
+There is no single branch that contains the complete and latest body of work.
+
+The repository split into two substantial lines:
+
+- **Research Reset v2 / Track C:** the newer neutral experiment core and deeper trilinear-topology research. This line is the direct descendant of current `main`.
+- **First research/application line:** the richer browser laboratory, user-verified Foundation Grounding, adaptive-transition experiments, and the later Feature Certificate / Feature Projection implementation.
+
+These lines diverged. The comparison between `research/track-c-c0` and `archive/first-research-run-2026-08-03` reports:
+- 138 commits present only on the archive/feature line;
+- 23 commits present only on the Research Reset v2 line;
+- merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`.
+
+This is not a safe fast-forward and must not be resolved by blindly choosing one head. The revival branch starts from the richer application/feature line while explicitly retaining the newer Track C line as a donor whose knowledge and tests must be ported with controlled compatibility work.
+
+## 2. Important refs and their actual meaning
+
+| Ref | Observed head | Meaning |
+|---|---|---|
+| `main` | `12eb5ec9` | Default branch; accepted Tournament 0 core and Track C reference-gate documentation |
+| `research/track-c-c0` | `bd413f90` | Newer Research Reset v2 / Track C R2 state; 4 commits ahead of `main`, 0 behind |
+| `archive/first-research-run-2026-08-03` | `3fae5b4a` | Despite its name, contains the long first application line and Feature Projection work |
+| `feature/plane-crease-certificate-v0` | `3fae5b4a` | Same head as the preceding ref; duplicate pointer, not a separate newer implementation |
+| `lab/transition-stress-v0` | `f47fbad3` | Interactive transition laboratory and Foundation Grounding v0 lineage |
+| `foundation/grounding-v0` | `f029b330` | Foundation Grounding implementation head before its merge into the transition line |
+| `research/foundation-v0` | `df4ad586` | Original browser-lab research architecture specification |
+| `research/tournament-0-foundation` | `53001c19` | Research Reset v2 Tournament 0 foundation predecessor |
+| `lab/scaffold-v0` | `ab89c2aa` | Early browser application scaffold |
+| `lab/transition-slab-v0` | `c40fc18e` | Bounded smooth 2:1 transition-slab research |
+| `lab/coarse-fine-strategies-v0` | `e4fbbac7` | Negative controls for planar cover/refinement retreat |
+| `lab/coarse-fine-baseline-v0` | `b6a9f388` | Naive coarse/fine failure baseline |
+| `lab/chunk-revision-race-v0` | `f421c7ff` | Chunk revision, stale-result and content-signature contracts |
+| `lab/chunk-publication-v0` | `d4b89f61` | Deterministic chunk publication |
+| `lab/partial-publication-v0` | `be25c3f4` | Target-scoped partial publication |
+| `lab/independent-chunks-v0` | `f5fd677e` | Independent chunk addressing/edit controls |
+| `lab/sdf-locality-v0` | `6ac32756` | Narrow-band SDF locality and invalidation |
+| `lab/surface-reconstruction-v0` | `a514bd43` | Non-authoritative surface reconstruction baseline |
+| `lab/topology-boundaries-v0` | `33b5d63b` | Topology preservation and extraction boundaries |
+| `lab/cartesian-baseline-v0` | `dede6ac2` | Cartesian volumetric baseline |
+
+The branch API returned these 20 refs. No later branch head was found in the repository at audit time. The newest observed commit date is 2026-09-13; no branch head shown by the audit contains a later commit.
+
+## 3. Why `main` is misleading
+
+The repository metadata correctly identifies `main` as the default branch. That only identifies the default integration ref; it does not prove that every later or unmerged experiment is contained there.
+
+- `research/track-c-c0` is a strict fast-forward from `main`: 4 commits ahead and 0 behind.
+- The Feature Certificate / Feature Projection line is not in `main`.
+- The first application line and the Track C reset line have diverged substantially.
+
+The safe rule is: **use `main` as the accepted v2 integration point, not as the only source of project knowledge.**
+
+## 4. What the first application line already achieved
+
+### 4.1 Browser laboratory and delivery grounding
+
+The older line contains:
+- a dependency-light browser application and computational core;
+- analytic truth scenes, transforms, reproducible runs, and evidence reports;
+- Foundation Grounding state ownership: draft, validation, queued/computing work, committed run, evidence, and view state;
+- explicit frozen-last-valid-result behavior for invalid drafts;
+- transition stress and feature-projection instruments;
+- browser interaction test harnesses and immutable result reports.
+
+PR #15 records 134 syntax-checked modules, 138/138 tests, regenerated historical evidence, a successful browser grounding matrix, manual screenshot review, and Owner verification of the central frozen-evidence contract in the Owner's Windows environment on 2026-08-03. That Owner verification is scoped to the central contract shown in the supplied screenshot, not every route or device.
+
+### 4.2 Adaptive transition research
+
+The finite tetrahedral 2:1 transition slab remains a bounded candidate:
+- first smooth/topology battery: 32/32 expected topology and exact fine/coarse exits;
+- movable sharp-feature stress: 36/36 exact exits and duplicate-free output;
+- sharp-feature fidelity failed in all 36 stress cases under the stated 7.5-degree contract;
+- one topology failure was reproduced by the full-fine control, so it was attributed to scalar-only feature handling, not the transition exit itself.
+
+Interpretation: the finite slab is promising for the tested smooth transition contract. It is not a general adaptive planetary solution and does not repair exact sharp features.
+
+### 4.3 Feature Certificate Foundation v0
+
+The certificate stores semantic identity independently of samples and meshes:
+- operation, host-field and host-surface ownership;
+- plane half-spaces and material side;
+- stable surface IDs and host-boundary incidence IDs;
+- exact canonical two-plane crease line and stable crease ID;
+- bounded query support, revision, and deterministic signature.
+
+Its foundation battery reports 36/36 across plane/crease, rigid transforms, three resolutions, two phases, and forward/reversed partition derivation.
+
+Assessment: `data-contract-pass-extractor-unproven`. It proves the bounded feature-data contract, not feature-preserving adaptive extraction, exact curved-host clipping, destruction/lifecycle, collision, or structure contact.
+
+### 4.4 Feature-Constrained Full-Fine Projection v0
+
+The same certificate was sent through:
+1. scalar-only Marching Tetrahedra control;
+2. a feature-constrained full-fine tetrahedral projection.
+
+The frozen report states:
+- 36/36 complete candidate scenarios passed;
+- 36/36 candidate topology passed;
+- 36/36 exact labelled feature checks passed;
+- 36/36 processing-order checks passed;
+- scalar control exposed feature loss in 36/36;
+- candidate maximum feature-equation error: (4.7175\times10^{-7}h);
+- candidate failing feature area: 0%;
+- scalar maximum failing feature area: 39.3842%;
+- candidate maximum truth distance: 0.066235 h versus 0.580023 h for scalar control.
+
+Assessment: `full-fine-projection-pass-adaptive-unproven`. This is a substantial foothold, but it does not demonstrate transition-slab compatibility or planetary-scale behavior.
+
+The `feature-projection.html` page and browser test scripts exist on this line. Their mere existence is not proof that this page was Owner-verified. The root README was not fully updated to reflect that page, which is an example of documentation drift.
+
+## 5. What the newer Research Reset v2 line contributes
+
+The Track C line should not be discarded. It added:
+- a representation-neutral Tournament 0 evidence kernel;
+- explicit experiment identity, truth scenes, transforms, and draft/committed/view separation;
+- scalar information-contract and pre-extractor sampling audits;
+- independent MC33 reference decision and connectivity fixtures;
+- table-independent face-boundary topology resolution;
+- numerical trilinear refinement pressure at 17³, 33³, and 65³;
+- eight frozen one-cell cases where the tested contemporary scikit-image Lewiner implementation disagreed with the refinement topology (five false splits and three false joins).
+
+Its R2 report is careful about limitations: refinement is numerical pressure evidence, not symbolic proof; there is no complete project-owned S0b whole-grid extractor, no cross-cell manifold guarantee, no production-performance result, and no browser-delivered Track C playground.
+
+The right synthesis is to bring R0/R1/R2 fixtures and information provenance into the feature-projection line, then test the certificate-constrained candidate against them. Do not copy an old algorithm and silently rename it correct.
+
+## 6. Important implementation and launch discrepancy
+
+The Feature Projection viewport is an interactive custom Canvas 2D renderer. It transforms 3D triangle positions into a 2D canvas using camera rotation, depth sorting, drag orbit, and wheel zoom. It is useful for bounded diagnostic geometry, but it is not the Three.js/WebGL viewport described by the original Browser Laboratory Specification and it is not yet a full spherical-planet renderer.
+
+The Track C v2 app is a separate, smaller Canvas-based slice instrument, not the missing full planet viewer.
+
+The first line's README documents Python's static server command. The package has Node >=22.12 as its declared engine and a dependency-light build, but the audited package did not expose a simple `npm run serve` command. The revival branch is therefore adding a single local Node start command rather than requiring the Owner to remember a separate server procedure.
+
+Opening HTML directly as a `file://` URL is not the supported launch path for ES modules. A local HTTP server is required.
+
+## 7. Automation and verification restriction
+
+The historical CI workflow is explicitly manual-only:
+- it was changed after repeated GitHub Actions usage consumed the Owner's included allowance;
+- it must not be restored to push/pull-request triggers without explicit approval;
+- this campaign must not spend that allowance to create the appearance of progress.
+
+Use local deterministic checks and browser inspection where possible. Any local result is labelled as such. Windows Owner verification remains a separate gate.
+
+## 8. Convergence recommendation
+
+The revival branch is based on `archive/first-research-run-2026-08-03` because that ref contains the richer usable application, the Owner-verified Foundation Grounding base, and the Feature Certificate / Projection implementation.
+
+This does **not** make the archive branch the new canonical mainline. The branch is a temporary convergence workspace. The Track C v2 line remains a mandatory research donor.
+
+Convergence order:
+1. restore one reliable local boot command and update launch documentation;
+2. make all existing instruments discoverable from one front door;
+3. inspect the current 3D diagnostic renderer and define the data-to-viewport contract;
+4. build the first true spherical volumetric specimen;
+5. port Track C R0/R1/R2 fixtures and information-provenance rules;
+6. extend feature-constrained projection beyond full-fine and test transition exits, cross-cell topology, local publication, and host clipping;
+7. only then widen into active matter, structures, materials, physics, and planetary scale.
+
+## 9. Sources within this repository
+
+- `docs/00_RESEARCH_CHARTER.md`
+- `docs/01_VISION_CONTRACT.md`
+- `docs/06_PLANET_GEOMETRY_MODEL.md`
+- `docs/07_EXPERIMENT_PROTOCOL.md`
+- `docs/09_WEB_LAB_SPEC.md`
+- `docs/23_INTERACTION_DELIVERY_REVIEW.md`
+- `docs/24_FOUNDATION_GROUNDING_REVIEW.md`
+- `docs/25_FOUNDATION_GROUNDING_OUTCOME.md`
+- `docs/26_FEATURE_CERTIFICATE_FOUNDATION.md`
+- `docs/TRACK_C_C0_R0_OUTCOME.md` on `research/track-c-c0`
+- `docs/TRACK_C_C0_R1_OUTCOME.md` on `research/track-c-c0`
+- `docs/TRACK_C_C0_R2_OUTCOME.md` on `research/track-c-c0`
