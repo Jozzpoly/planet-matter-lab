@@ -326,16 +326,25 @@ export class EvidenceViewport {
 
     ctx.strokeStyle = '#334957'; ctx.lineWidth = 1;
     ctx.strokeRect(centreX - plotSize / 2, centreY - plotSize / 2, plotSize, plotSize);
+    const contour = section.candidateTopology ?? {};
+    const contourClean = contour.openComponentCount === 0 && contour.branchPointCount === 0;
+    ctx.fillStyle = contourClean ? '#71d5b3' : '#f2be6b'; ctx.font = '8px monospace';
+    ctx.fillText(`LOOPS ${contour.closedLoopCount ?? 0} · OPEN ${contour.openComponentCount ?? 0} · BRANCH ${contour.branchPointCount ?? 0}`, left + 14, height - 63);
     ctx.fillStyle = '#8ea2ae'; ctx.font = '9px monospace';
-    ctx.fillText(`MESH ∩ PLANE · ${section.candidateSegmentCount} SEGMENTS`, left + 14, height - 31);
+    ctx.fillText(`MESH ∩ PLANE · ${section.candidateSegmentCount} SEGMENTS · DIAGNOSTIC ONLY`, left + 14, height - 47);
+    if (section.coplanarTriangleCount > 0) {
+      ctx.fillStyle = '#f2be6b'; ctx.font = '8px monospace';
+      ctx.fillText(`COPLANAR FACETS SKIPPED: ${section.coplanarTriangleCount}`, left + 14, 53);
+    }
     if (section.partitionComparison && this.layers.sectionPartitions !== false) {
       const p = section.partitionComparison;
+      ctx.fillStyle = '#657985'; ctx.font = '8px monospace';
+      ctx.fillText(`${p.wholeSegmentCount} / ${p.alignedSegmentCount} / ${p.shiftedSegmentCount} SEGMENTS`, left + 14, height - 31);
       ctx.fillStyle = p.mismatchCount === 0 ? '#71d5b3' : '#f2be6b';
       ctx.fillText(`WHOLE / ALIGNED / SHIFTED · Δ ${p.mismatchCount}`, left + 14, height - 16);
-      ctx.fillStyle = '#657985';
-      ctx.fillText(`${p.wholeSegmentCount} / ${p.alignedSegmentCount} / ${p.shiftedSegmentCount} SEGMENTS`, left + 14, height - 47);
     } else {
-      ctx.fillText('GREEN: ANALYTIC TRUTH · AMBER: EXTRACTED MESH', left + 14, height - 16);
+      ctx.fillStyle = '#657985'; ctx.font = '8px monospace';
+      ctx.fillText('GREEN: ANALYTIC TRUTH · AMBER: MESH · NOT MATTER AUTHORITY', left + 14, height - 16);
     }
     ctx.restore();
   }
