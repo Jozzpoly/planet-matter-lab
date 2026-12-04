@@ -180,7 +180,7 @@ export const experimentRegistry = new ExperimentRegistry()
     ],
   })
   .register({
-    ...common('TOP-001', 1, 'Thin spherical shell topology', 'Volumetric topology', 100, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
+    ...common('TOP-001', 2, 'Thin spherical shell topology', 'Volumetric topology', 100, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
     summary: 'Tests whether a discretized thin spherical shell preserves two closed surface components. The extracted triangle mesh is evidence only, not authoritative matter.',
     createManifest: () => cloneTop001Manifest(DEFAULT_TOP001_MANIFEST), validateManifest: validateTop001Manifest, run: runTop001,
     controls: [
@@ -212,7 +212,7 @@ export const experimentRegistry = new ExperimentRegistry()
     ],
   })
   .register({
-    ...common('TOP-002', 1, 'Narrow tunnel topology', 'Volumetric topology', 110, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
+    ...common('TOP-002', 2, 'Narrow tunnel topology', 'Volumetric topology', 110, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
     summary: 'Cuts a through-tunnel across a spherical host and measures whether its closed surface retains one connected component and genus one. Surface triangles remain non-authoritative.',
     createManifest: () => cloneTop002Manifest(DEFAULT_TOP002_MANIFEST), validateManifest: validateTop002Manifest, run: runTop002,
     controls: [
@@ -244,7 +244,7 @@ export const experimentRegistry = new ExperimentRegistry()
     ],
   })
   .register({
-    ...common('TOP-003', 1, 'Disconnected cavity topology', 'Volumetric topology', 120, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
+    ...common('TOP-003', 2, 'Disconnected cavity topology', 'Volumetric topology', 120, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
     summary: 'Subtracts two enclosed spherical cavities from one spherical host and checks the resulting three disconnected boundary surfaces. The volume itself remains one connected solid.',
     createManifest: () => cloneTop003Manifest(DEFAULT_TOP003_MANIFEST), validateManifest: validateTop003Manifest, run: runTop003,
     controls: [
@@ -276,7 +276,7 @@ export const experimentRegistry = new ExperimentRegistry()
     ],
   })
   .register({
-    ...common('TOP-004', 1, 'Extraction partition independence', 'Volumetric topology', 130, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
+    ...common('TOP-004', 2, 'Extraction partition independence', 'Volumetric topology', 130, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
     summary: 'Compares whole-grid extraction with aligned and shifted extraction regions. Equal canonical hashes test partition-independent output on one shared scalar grid; this is not yet a multi-owner or independently sampled chunk test.',
     createManifest: () => cloneTop004Manifest(DEFAULT_TOP004_MANIFEST), validateManifest: validateTop004Manifest, run: runTop004,
     controls: [
