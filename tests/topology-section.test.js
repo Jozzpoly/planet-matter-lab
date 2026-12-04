@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  analyzeSectionTopology,
   canonicalSectionSegmentKeys,
   compareSectionSegments,
   createCircleContour,
@@ -45,6 +46,36 @@ test('section comparison ignores segment order and endpoint direction', () => {
   const changed = new Float32Array([0, 0, 1, 0,  2, 0, 4, 0]);
   assert.equal(compareSectionSegments(first, reordered, 1e-5), 0);
   assert.equal(compareSectionSegments(first, changed, 1e-5), 2);
+});
+
+test('section topology distinguishes one closed contour from an open chain', () => {
+  const tetrahedron = new Float32Array([
+    0, 0, -1,  1, 0, -1,  0, 0, 1,
+    1, 0, -1,  0, 1, -1,  0, 0, 1,
+    0, 1, -1,  0, 0, -1,  0, 0, 1,
+    0, 0, -1,  0, 1, -1,  1, 0, -1,
+  ]);
+  const closed = extractTrianglePlaneSegments(tetrahedron, { axis: 'z', coordinate: 0 });
+  const closedTopology = analyzeSectionTopology(closed.segments, 1e-6);
+  assert.equal(closedTopology.closedLoopCount, 1);
+  assert.equal(closedTopology.openComponentCount, 0);
+  assert.equal(closedTopology.endpointCount, 0);
+  assert.equal(closedTopology.branchPointCount, 0);
+
+  const open = analyzeSectionTopology(new Float32Array([0, 0, 1, 0,  1, 0, 2, 0]), 1e-6);
+  assert.equal(open.closedLoopCount, 0);
+  assert.equal(open.openComponentCount, 1);
+  assert.equal(open.endpointCount, 2);
+});
+
+test('section topology detects contour branch points', () => {
+  const topology = analyzeSectionTopology(new Float32Array([
+    0, 0, 1, 0,
+    0, 0, -1, 0,
+    0, 0, 0, 1,
+  ]), 1e-6);
+  assert.equal(topology.branchPointCount, 1);
+  assert.equal(topology.closedLoopCount, 0);
 });
 
 test('analytic circle contour is closed and deterministically sampled', () => {
