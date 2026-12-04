@@ -4,6 +4,28 @@ A web-first research laboratory for globally curved, adaptive, editable planetar
 
 The project is not a spherical Minecraft clone. It investigates one real three-dimensional planet whose matter may change geometry and computational representation without exposing seams or implementation partitions.
 
+## Revival campaign
+
+The project has several divergent research lines. Do not treat the default branch as the complete project history. The controlled convergence work is recorded in [`docs/REVIVAL_CAMPAIGN.md`](docs/REVIVAL_CAMPAIGN.md) and [`docs/REVIVAL_LINEAGE_AUDIT.md`](docs/REVIVAL_LINEAGE_AUDIT.md) on branch `revival/boot-to-planet-v0`. The campaign branch is not yet a replacement for `main`.
+
+## Start locally
+
+Requirements: Node.js `>=22.12.0`. From the repository root:
+
+```bash
+npm run serve
+```
+
+Then open `http://127.0.0.1:8123/`. No package installation is required for the local static server. To select another port, use `npm run serve -- --port 8000`.
+
+Python's static server remains an alternative:
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://127.0.0.1:8000/`.
+
 ## Current research chain
 
 PRs #1–#10 establish the formal method, analytic controls, Cartesian field baseline, reconstruction limits, topology evidence, independent chunks, bounded publication, narrow-band locality, and per-chunk revision correctness.
@@ -114,28 +136,16 @@ See:
 
 ## Hands-on laboratories
 
-Serve the repository through a local static server:
+With `npm run serve` running on the default port, the current source tree exposes these instruments:
 
-```bash
-python -m http.server 8000
-```
+- `http://127.0.0.1:8123/` — main research index;
+- `http://127.0.0.1:8123/foundation-grounding.html` — Foundation Grounding, whose central draft/committed/frozen contract was Owner-verified on Windows in 2026-08;
+- `http://127.0.0.1:8123/feature-projection.html` — scalar-only versus feature-constrained full-fine projection;
+- `http://127.0.0.1:8123/transition-stress.html` — movable transition stress lab;
+- `http://127.0.0.1:8123/transition-slab.html` — canonical transition-slab route;
+- `http://127.0.0.1:8123/transition-slab-control.html` — archived smooth positive control.
 
-Current user-verified grounding instrument:
-
-```text
-http://localhost:8000/foundation-grounding.html
-```
-
-Previous instruments remain available for regression and comparison:
-
-```text
-http://localhost:8000/transition-slab.html
-http://localhost:8000/transition-stress.html
-http://localhost:8000/transition-slab-control.html
-http://localhost:8000/index.html
-```
-
-The next hands-on instrument will compare the same authoritative certificate through scalar-only and feature-constrained projections. It does not exist yet and must not be claimed from the data-contract result.
+The Feature Projection instrument and its browser test scripts exist in this branch. Its frozen numerical result is `full-fine-projection-pass-adaptive-unproven`. Do not infer Owner verification or adaptive compatibility from that core result.
 
 ## Main conclusions
 
