@@ -7,7 +7,7 @@ import { serializeReport } from '../src/core/reports/serializeReport.js';
 test('registry exposes unique ordered experiment descriptors', () => {
   const descriptors = experimentRegistry.list();
   assert.equal(new Set(descriptors.map((entry) => entry.key)).size, descriptors.length);
-  assert.deepEqual(descriptors.map((entry) => entry.key), ['GEO-001@1','GEO-002@1','GEO-003@1','MAT-001@1','MAT-002@1','CAR-001@1','CAR-002@1','SUR-001@1','SUR-002@1','TOP-001@1','TOP-002@1','TOP-003@1','TOP-004@1']);
+  assert.deepEqual(descriptors.map((entry) => entry.key), ['GEO-001@1','GEO-002@1','GEO-003@1','MAT-001@1','MAT-002@1','CAR-001@1','CAR-002@1','SUR-001@1','SUR-002@1','TOP-001@2','TOP-002@2','TOP-003@2','TOP-004@2']);
 });
 
 test('registry runs every default manifest through schema v1', () => {
@@ -15,10 +15,10 @@ test('registry runs every default manifest through schema v1', () => {
     const manifest = experimentRegistry.createManifest(descriptor.key);
     if (descriptor.key === 'CAR-001@1') { manifest.parameters.resolution = 24; manifest.parameters.sliceIndex = 12; }
     if (descriptor.key === 'CAR-002@1') manifest.parameters.resolution = 24;
-    if (descriptor.key === 'TOP-001@1') manifest.parameters.cellResolution = 32;
-    if (descriptor.key === 'TOP-002@1') manifest.parameters.cellResolution = 32;
-    if (descriptor.key === 'TOP-003@1') manifest.parameters.cellResolution = 32;
-    if (descriptor.key === 'TOP-004@1') manifest.parameters.cellResolution = 30;
+    if (descriptor.key === 'TOP-001@2') manifest.parameters.cellResolution = 32;
+    if (descriptor.key === 'TOP-002@2') manifest.parameters.cellResolution = 32;
+    if (descriptor.key === 'TOP-003@2') manifest.parameters.cellResolution = 32;
+    if (descriptor.key === 'TOP-004@2') manifest.parameters.cellResolution = 30;
     const record = experimentRegistry.run(descriptor.key, manifest);
     assert.deepEqual(validateRunRecord(record), [], descriptor.key);
     assert.equal(record.experimentKey, descriptor.key);
