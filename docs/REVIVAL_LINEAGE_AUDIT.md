@@ -219,3 +219,23 @@ The Workbench's supported `?experiment=<registry-key>` route was used to open ea
 | SUR-002 | `sur-002-f54de6dc` |
 
 A candidate-level `Fail` or `Warning` is distinct from run integrity and may be the intended scientific finding. For example, SUR-002's initial report remains internally valid but flags 15.216% of reconstructed area as not aligned with an exact cube-face normal, exceeding its 8% threshold. This confirms initialization and initial report generation for all registry entries; it does not exercise parameter editing, run/reset/export controls, pointer interactions, or the full test suite.
+
+
+## 11. Volumetric topology experiments recovered into the Workbench registry — 2026-12-04
+
+The existing TOP-001 through TOP-004 modules and tests were present in the application line but were not registered in `src/core/registry/catalog.js`. They are now added as four separate `triangle-mesh` experiments (orders 100–130) on `revival/boot-to-planet-v0`. The current registry source therefore defines 13 descriptors, not nine. The nine-entry browser initialization sweep recorded above predates this integration and does not verify the new entries.
+
+### Integrated specimens
+
+- **TOP-001 — thin spherical shell:** implicit shell truth sampled on a scalar vertex grid; evaluates two closed boundary components, Euler characteristic, reconstructed volume, and truth distance.
+- **TOP-002 — narrow through-tunnel:** spherical host minus an X-axis cylinder; evaluates one connected closed surface with genus one.
+- **TOP-003 — enclosed cavities:** one spherical host with two internal spherical cavities; the solid region remains connected, while the extracted boundary has three components.
+- **TOP-004 — extraction partition independence:** compares whole-grid extraction against aligned and shifted extraction regions while reading one shared global scalar grid. Exact triangle count/hash equality here is not evidence of independent sample ownership, streaming, or LOD continuity.
+
+Parameter validation was strengthened for finite positive radii, grid resolution and padding, bounded phase offsets, shell thickness, tunnel/host ratios, non-overlapping enclosed cavities, and the shifted partition boundary. TOP-004 now validates both through the registry and when its runner is called directly. Regression tests cover invalid geometry, topology defaults, partition invariance, registry order, run-record schema, and serialization.
+
+### Scope limitations and verification state
+
+These are analytic implicit truth functions sampled into a Cartesian scalar-vertex grid and reconstructed as triangle soups. The mesh remains non-authoritative. CSG combinations are sign-correct implicit constructions; they are not described as exact Euclidean signed-distance functions at every intersection. There is no editable material-cell representation, material composition slice, mass ownership for these shapes, internal cross-section UI, multi-region independently owned samples, adaptive LOD, curved-host feature clipping, or complete planet navigation. The current Canvas 2D painter can display the resulting triangle mesh as a diagnostic projection, but its painter's depth ordering is not a substitute for a depth-buffered 3D renderer.
+
+The implementation and test edits are committed but **not yet run** through `npm test`, `npm run check`, `npm run build`, or live browser initialization of TOP-001..004. No CI workflow was triggered. The Owner must retest the refreshed branch after downloading it; a browser refresh also requires the local `npm run serve` process to remain alive.
