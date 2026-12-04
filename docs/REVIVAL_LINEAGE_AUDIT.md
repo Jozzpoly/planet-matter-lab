@@ -259,3 +259,8 @@ All four pages displayed `RUN INTEGRITY: Pass` and `CANDIDATE SIGNAL: Pass`. Scr
 **Important visual limitation:** the current Canvas 2D renderer draws a depth-sorted, sampled exterior triangle soup (display stride keeps roughly 7,000 triangles). It does not currently expose a clipping plane or volume cross-section. Therefore the TOP-003 internal cavities are confirmed by topology metrics but cannot yet be seen inside the outer shell. This is a genuine next product gap, not a failed topology run.
 
 No GitHub Actions workflow was triggered.
+
+
+### Chrome cross-check — 2026-12-04
+
+The connected Chrome browser's existing `http://127.0.0.1:8123/` Workbench tab was read independently. Its document rendered the root Workbench, a passing initial GEO-001 report, the manifest and evidence controls, and an experiment selector containing all 13 registry keys, including TOP-001 through TOP-004. The Opera browser was used for the dedicated initial runs and screenshots of all four TOP entries. Chrome was not driven through the TOP entries because its connector exposes read-only page context only; therefore this is a cross-browser front-door/registry check, not a second TOP execution sweep.
