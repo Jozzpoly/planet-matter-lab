@@ -10,7 +10,7 @@
 
 There is no single branch that contains the complete and latest body of work.
 
-The repository split into two substantial lines:
+The repository split into two substantial lines. A new isolated campaign branch, `revival/boot-to-planet-v0`, was created from the Feature Certificate / Projection line after the initial 20-branch inventory:
 
 - **Research Reset v2 / Track C:** the newer neutral experiment core and deeper trilinear-topology research. This line is the direct descendant of current `main`.
 - **First research/application line:** the richer browser laboratory, user-verified Foundation Grounding, adaptive-transition experiments, and the later Feature Certificate / Feature Projection implementation.
@@ -51,7 +51,7 @@ The branch API returned these 20 refs. No later branch head was found in the rep
 
 ## 3. Current revival branch relationship to main
 
-After the first campaign and boot/navigation commits, `revival/boot-to-planet-v0` is **156 commits ahead and 19 commits behind** the current `main` head. Their merge base is still `3150013aa9def4dd6be966bdca4c1f5752e07b6a`.
+After the campaign, boot, navigation, and audit updates, `revival/boot-to-planet-v0` is **158 commits ahead and 19 commits behind** the current `main` head. Their merge base is still `3150013aa9def4dd6be966bdca4c1f5752e07b6a`.
 
 This confirms that the revival branch is a controlled research workspace, not a merge-ready replacement for `main`. Its ancestry carries the older application and feature-constrained projection line plus new campaign commits; the 19 commits unique to `main` remain a required research donor. Do not fast-forward or merge merely to make the branch graph appear tidy.
 
