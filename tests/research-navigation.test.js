@@ -29,7 +29,7 @@ for (const [currentRoute, currentLabel] of routes.slice(1)) {
     for (const [href] of routes) {
       assert.ok(html.includes(`href="${href}"`), `missing route ${href} in ${path}`);
     }
-    assert.match(html, new RegExp(`href="\\.\\/${path.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}" aria-current="page"`));
+    assert.ok(html.includes(`href="./${path}" aria-current="page"`), `wrong current-page marker in ${path}`);
   });
 }
 
