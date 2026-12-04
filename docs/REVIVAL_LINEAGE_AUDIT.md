@@ -236,7 +236,7 @@ Parameter validation was strengthened for finite positive radii, grid resolution
 
 ### Scope limitations and verification state
 
-These are analytic implicit truth functions sampled into a Cartesian scalar-vertex grid and reconstructed as triangle soups. The mesh remains non-authoritative. CSG combinations are sign-correct implicit constructions; they are not described as exact Euclidean signed-distance functions at every intersection. There is no editable material-cell representation, material composition slice, mass ownership for these shapes, internal cross-section UI, multi-region independently owned samples, adaptive LOD, curved-host feature clipping, or complete planet navigation. The current Canvas 2D painter can display the resulting triangle mesh as a diagnostic projection, but its painter's depth ordering is not a substitute for a depth-buffered 3D renderer.
+These are analytic implicit truth functions sampled into a Cartesian scalar-vertex grid and reconstructed as triangle soups. The mesh remains non-authoritative. CSG combinations are sign-correct implicit constructions; they are not described as exact Euclidean signed-distance functions at every intersection. There is no editable material-cell representation, material-composition slice, mass ownership for these shapes, movable arbitrary cross-section, multi-region independently owned samples, adaptive LOD, curved-host feature clipping, or complete planet navigation. A fixed canonical diagnostic section for TOP-001..004 has since been implemented; see `docs/TOPOLOGY_SECTION_V0.md`. Its validation is pending. The current Canvas 2D painter can display the resulting triangle mesh as a diagnostic projection, but its painter's depth ordering is not a substitute for a depth-buffered 3D renderer.
 
 The Owner subsequently verified the full integration on Windows on 2026-12-04:
 
@@ -260,6 +260,22 @@ All four pages displayed `RUN INTEGRITY: Pass` and `CANDIDATE SIGNAL: Pass`. Scr
 
 No GitHub Actions workflow was triggered.
 
+
+### TOP fixed-section implementation — verification pending
+
+After the recorded Owner/browser checkpoint, `revival/boot-to-planet-v0` gained `src/core/surface/topologySection.js`, same-run section evidence in TOP-001..004, a split Canvas2D view, contour-graph checks, and TOP-004 partition section-set comparison.
+
+The canonical cuts are:
+- TOP-001: (z=s), exposing outer and inner shell boundaries;
+- TOP-002: (x=s), perpendicular to the X-axis tunnel;
+- TOP-003: (y=s), crossing the two cavity centres;
+- TOP-004: (x=s), comparing whole/aligned/shifted extraction sections.
+
+The candidate line segments are extracted from the run's actual triangle soup, not from a second evaluation of the analytic truth field. Analytic circle contours are a reference on the same plane. The section graph checks expected closed-loop counts of 2/2/3/2 and zero open components/branch points. TOP-004 separately requires zero canonical section-segment mismatches across its three extraction modes.
+
+**Verification boundary:** the earlier Owner 178/178 test run and Opera TOP snapshots predate this section implementation and its updated manifests. Those report IDs are therefore historical baseline IDs, not identifiers for the new default runs. The section code and regression tests are committed, but `npm test`, `npm run check`, `npm run build`, browser rendering, and Owner acceptance are still pending. No Actions workflow was triggered.
+
+This remains a fixed diagnostic section over a non-authoritative triangle mesh. It does not supply a movable clipping plane, editable material slice, independent chunk stores, LOD continuity, or a full 3D planet viewer. Full design and limitations are in `docs/TOPOLOGY_SECTION_V0.md`.
 
 ### Chrome cross-check — 2026-12-04
 
