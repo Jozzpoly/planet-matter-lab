@@ -289,6 +289,17 @@ export const createTruthContoursForPlane = (primitives, axis, coordinate, pointC
       if (primitive.axis !== axis) {
         throw new Error('A section plane can slide only perpendicular to the cylinder axis in this section view.');
       }
+      if (primitive.clipRadius !== undefined) {
+        if (!(primitive.clipRadius > 0) || !Number.isFinite(primitive.clipRadius)) {
+          throw new Error('Cylinder clip radius must be finite and positive.');
+        }
+        const clipCentre = primitive.clipCentre ?? [0, 0, 0];
+        if (!Array.isArray(clipCentre) || clipCentre.length !== 3 || !clipCentre.every(Number.isFinite)) {
+          throw new Error('Cylinder clip centre must contain three finite coordinates.');
+        }
+        const clipOffset = coordinate - clipCentre[axes.normal];
+        if (clipOffset ** 2 >= primitive.clipRadius ** 2) continue;
+      }
       contours.push(createCircleContour(
         primitive.id,
         primitive.centre[axes.u],
