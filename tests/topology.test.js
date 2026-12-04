@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { analyzeSectionTopology, extractTrianglePlaneSegments } from '../src/core/surface/topologySection.js';
 import assert from 'node:assert/strict';
 import {
   runTop001,
@@ -107,6 +108,28 @@ test('partitioned extraction matches the whole-grid canonical mesh', () => {
   assert.equal(report.metrics.triangleCountDelta, 0);
   assert.equal(report.metrics.boundaryEdgeCount, 0);
   assert.equal(report.metrics.nonManifoldEdgeCount, 0);
+});
+
+test('axial section topology follows the shell, tunnel, and cavity features', () => {
+  const inspect = (report, axis, coordinates) => coordinates.map(([coordinate, expectedLoops]) => {
+    const tolerance = report.metrics.cellSize * 1e-5;
+    const cut = extractTrianglePlaneSegments(report.evidence.trianglePositions, { axis, coordinate, tolerance });
+    const topology = analyzeSectionTopology(cut.segments, tolerance);
+    assert.ok(cut.segmentCount > 0, `Expected section segments at ${axis}=${coordinate}.`);
+    assert.equal(topology.closedLoopCount, expectedLoops, `Unexpected loops at ${axis}=${coordinate}.`);
+    assert.equal(topology.openComponentCount, 0);
+    assert.equal(topology.endpointCount, 0);
+    assert.equal(topology.branchPointCount, 0);
+  });
+
+  const shell = runTop001();
+  inspect(shell, 'z', [[0, 2], [2.5, 2], [-5, 2], [8, 2], [9.5, 1]]);
+
+  const tunnel = runTop002();
+  inspect(tunnel, 'x', [[0, 2], [4, 2], [-4, 2], [8, 2], [9, 2]]);
+
+  const cavities = runTop003();
+  inspect(cavities, 'y', [[0, 3], [0.5, 3], [1, 3], [1.6, 1], [5, 1]]);
 });
 
 test('partitioning rejects a shifted boundary that is not inside the first region', () => {
