@@ -77,6 +77,8 @@ test('partitioned extraction matches the whole-grid canonical mesh', () => {
   const report = runTop004();
   assert.equal(report.status, 'pass');
   assert.equal(report.metrics.hashMismatchCount, 0);
+  assert.equal(report.metrics.sectionSegmentMismatchCount, 0);
+  assert.ok(report.metrics.sectionSegmentCount > 0);
   assert.equal(report.metrics.triangleCountDelta, 0);
   assert.equal(report.metrics.boundaryEdgeCount, 0);
   assert.equal(report.metrics.nonManifoldEdgeCount, 0);
