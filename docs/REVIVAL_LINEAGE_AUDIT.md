@@ -238,4 +238,24 @@ Parameter validation was strengthened for finite positive radii, grid resolution
 
 These are analytic implicit truth functions sampled into a Cartesian scalar-vertex grid and reconstructed as triangle soups. The mesh remains non-authoritative. CSG combinations are sign-correct implicit constructions; they are not described as exact Euclidean signed-distance functions at every intersection. There is no editable material-cell representation, material composition slice, mass ownership for these shapes, internal cross-section UI, multi-region independently owned samples, adaptive LOD, curved-host feature clipping, or complete planet navigation. The current Canvas 2D painter can display the resulting triangle mesh as a diagnostic projection, but its painter's depth ordering is not a substitute for a depth-buffered 3D renderer.
 
-The implementation and test edits are committed but **not yet run** through `npm test`, `npm run check`, `npm run build`, or live browser initialization of TOP-001..004. No CI workflow was triggered. The Owner must retest the refreshed branch after downloading it; a browser refresh also requires the local `npm run serve` process to remain alive.
+The Owner subsequently verified the full integration on Windows on 2026-12-04:
+
+- `npm test`: **178 tests, 178 pass, 0 fail**, duration reported 36.749 seconds;
+- `npm run check`: **160 JavaScript modules** syntax-checked;
+- `npm run build`: successful static laboratory build into `dist/`;
+- `npm run serve`: started and reported `http://127.0.0.1:8123/`.
+
+After the server was restarted, the connected Opera browser opened all four Workbench topology routes. Initial report snapshots:
+
+| Experiment | Report | Verified default metrics |
+|---|---|---|
+| TOP-001 | `top-001-5eff79e4` | 2 components; χ=4; shell-volume error 0.00273432; 41,424 triangles; 0 boundary and non-manifold edges |
+| TOP-002 | `top-002-3527576a` | 1 component; χ=0; genus 1; 25,072 triangles; 0 boundary and non-manifold edges |
+| TOP-003 | `top-003-a61a3684` | 3 boundary components; χ=6; 24,260 triangles; 0 boundary and non-manifold edges |
+| TOP-004 | `top-004-e2e0b343` | triangle delta 0; canonical hash mismatches 0; 0 boundary and non-manifold edges; 125 aligned and 216 shifted regions |
+
+All four pages displayed `RUN INTEGRITY: Pass` and `CANDIDATE SIGNAL: Pass`. Screenshots and accessibility trees were inspected. This verifies default-run initialization, reporting, and initial rendering. The available Opera connector does not expose click/keyboard/pointer control, so Run/Reset/Export, draft edits, invalid draft freeze, layer toggles, orbit/zoom, and browser console were not tested.
+
+**Important visual limitation:** the current Canvas 2D renderer draws a depth-sorted, sampled exterior triangle soup (display stride keeps roughly 7,000 triangles). It does not currently expose a clipping plane or volume cross-section. Therefore the TOP-003 internal cavities are confirmed by topology metrics but cannot yet be seen inside the outer shell. This is a genuine next product gap, not a failed topology run.
+
+No GitHub Actions workflow was triggered.
