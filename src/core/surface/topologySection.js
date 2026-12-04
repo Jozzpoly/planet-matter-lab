@@ -151,7 +151,9 @@ export const analyzeSectionTopology = (segments, tolerance) => {
   if (!(tolerance > 0) || !Number.isFinite(tolerance)) throw new Error('Section tolerance must be finite and positive.');
   const inverseTolerance = 1 / tolerance;
   const adjacency = new Map();
+  const coordinates = new Map();
   const edges = new Set();
+  const edgeLengths = new Map();
 
   const addNeighbour = (key, neighbour) => {
     if (!adjacency.has(key)) adjacency.set(key, new Set());
@@ -167,6 +169,9 @@ export const analyzeSectionTopology = (segments, tolerance) => {
     const edge = aKey < bKey ? `${aKey}|${bKey}` : `${bKey}|${aKey}`;
     if (edges.has(edge)) continue;
     edges.add(edge);
+    coordinates.set(aKey, a);
+    coordinates.set(bKey, b);
+    edgeLengths.set(edge, Math.hypot(a.u - b.u, a.v - b.v));
     addNeighbour(aKey, bKey);
     addNeighbour(bKey, aKey);
   }
@@ -182,14 +187,17 @@ export const analyzeSectionTopology = (segments, tolerance) => {
   let componentCount = 0;
   let closedLoopCount = 0;
   let openComponentCount = 0;
+  const components = [];
   for (const start of adjacency.keys()) {
     if (visited.has(start)) continue;
     componentCount += 1;
     const stack = [start];
+    const componentKeys = [];
     let componentIsClosed = true;
     visited.add(start);
     while (stack.length) {
       const current = stack.pop();
+      componentKeys.push(current);
       const neighbours = adjacency.get(current) ?? new Set();
       if (neighbours.size !== 2) componentIsClosed = false;
       for (const next of neighbours) {
@@ -198,10 +206,38 @@ export const analyzeSectionTopology = (segments, tolerance) => {
         stack.push(next);
       }
     }
+
+    const componentKeySet = new Set(componentKeys);
+    let componentSegmentCount = 0;
+    let perimeter = 0;
+    for (const key of componentKeys) {
+      for (const neighbour of adjacency.get(key) ?? []) {
+        if (key >= neighbour || !componentKeySet.has(neighbour)) continue;
+        const edge = `${key}|${neighbour}`;
+        componentSegmentCount += 1;
+        perimeter += edgeLengths.get(edge) ?? 0;
+      }
+    }
+    const points = componentKeys.map((key) => coordinates.get(key));
+    const uValues = points.map((point) => point.u);
+    const vValues = points.map((point) => point.v);
+    components.push({
+      closed: componentIsClosed,
+      vertexCount: componentKeys.length,
+      segmentCount: componentSegmentCount,
+      perimeter,
+      bounds: {
+        minU: Math.min(...uValues),
+        maxU: Math.max(...uValues),
+        minV: Math.min(...vValues),
+        maxV: Math.max(...vValues),
+      },
+    });
     if (componentIsClosed) closedLoopCount += 1;
     else openComponentCount += 1;
   }
 
+  components.sort((a, b) => a.perimeter - b.perimeter);
   return {
     segmentCount: edges.size,
     vertexCount: adjacency.size,
@@ -210,6 +246,7 @@ export const analyzeSectionTopology = (segments, tolerance) => {
     openComponentCount,
     endpointCount,
     branchPointCount,
+    components,
   };
 };
 
