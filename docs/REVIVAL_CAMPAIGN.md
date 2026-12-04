@@ -1,6 +1,6 @@
 # Planet Matter Lab — Revival Campaign
 
-**Status:** active; the pre-section baseline is Owner-verified (178/178 tests, 160 syntax-checked modules, build, 13 Opera experiment initializations); fixed TOP section evidence is implemented but not yet validated; interaction QA and an editable volumetric planet remain open  
+**Status:** active; fixed TOP sections pass isolated V8 default-run checks (2/2/3/2 closed loops); full npm test/check/build, browser rendering, and Owner review remain pending; interaction QA and an editable volumetric planet remain open  
 **Campaign branch:** `revival/boot-to-planet-v0`  
 **Tracker:** https://github.com/Jozzpoly/planet-matter-lab/issues/18  
 **Created:** 2026-12-04  
@@ -253,6 +253,6 @@ This file is the durable campaign checkpoint. At the start of a future work sess
 - TOP now has a fixed section evidence panel beside the exterior projection. It displays analytic contours and intersections from the same run's full-resolution candidate mesh; TOP-003's two interior cavities should be visible in its canonical section. This source implementation is not yet browser-verified. It is not a movable slice, true 3D clipping, material-volume view, or authoritative matter section.
 - Candidate Warning/Fail states (for example SUR-002's sharp-feature fidelity warning) are research outcomes, not run-integrity failures.
 - A general sliceable, editable, materially authoritative volumetric planet viewer is not yet implemented; current TOP sections are fixed diagnostic planes over derived triangle meshes.
-- New TOP section implementation: source and regression tests committed; validation pending. Previous report IDs predate added manifest tolerances and must not be reused as IDs for the new runs.
+- New TOP section implementation: source-isolated V8 execution passed for all four default specimens (report IDs `top-001-4dd19eb1`, `top-002-bc42a3b7`, `top-003-7ce98bbe`, `top-004-4553f955`); 7 focused section/serialization assertions passed; full repository test/check/build, browser and Owner verification remain pending. Previous report IDs predate added manifest tolerances.
 - Research convergence: pending.
 - `main`: unchanged.
