@@ -1,2 +1,89 @@
-import test from'node:test';import assert from'node:assert/strict';import{runTop001,cloneTop001Manifest}from'../src/core/experiments/top001.js';import{runTop002}from'../src/core/experiments/top002.js';import{runTop003}from'../src/core/experiments/top003.js';import{runTop004}from'../src/core/experiments/top004.js';
-test('shell topology',()=>{const r=runTop001();assert.equal(r.status,'pass');assert.equal(r.metrics.connectedComponentCount,2);assert.equal(r.metrics.eulerCharacteristic,4);});test('thin shell fails',()=>{const m=cloneTop001Manifest();m.parameters.thicknessCells=.55;assert.notEqual(runTop001(m).assessment,'pass');});test('tunnel genus',()=>{const r=runTop002();assert.equal(r.status,'pass');assert.equal(r.metrics.genus,1);});test('cavity components',()=>{const r=runTop003();assert.equal(r.status,'pass');assert.equal(r.metrics.connectedComponentCount,3);});test('partition invariance',()=>{const r=runTop004();assert.equal(r.status,'pass');assert.equal(r.metrics.hashMismatchCount,0);assert.equal(r.metrics.triangleCountDelta,0);});
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  runTop001,
+  cloneTop001Manifest,
+} from '../src/core/experiments/top001.js';
+import {
+  runTop002,
+  cloneTop002Manifest,
+} from '../src/core/experiments/top002.js';
+import {
+  runTop003,
+  cloneTop003Manifest,
+} from '../src/core/experiments/top003.js';
+import {
+  runTop004,
+  cloneTop004Manifest,
+} from '../src/core/experiments/top004.js';
+
+test('shell topology preserves two closed components and Euler characteristic four', () => {
+  const report = runTop001();
+  assert.equal(report.status, 'pass');
+  assert.equal(report.metrics.connectedComponentCount, 2);
+  assert.equal(report.metrics.eulerCharacteristic, 4);
+  assert.equal(report.metrics.boundaryEdgeCount, 0);
+  assert.equal(report.metrics.nonManifoldEdgeCount, 0);
+});
+
+test('thin shell below the tested feature scale loses its topology', () => {
+  const manifest = cloneTop001Manifest();
+  manifest.parameters.thicknessCells = 0.55;
+  assert.notEqual(runTop001(manifest).assessment, 'pass');
+});
+
+test('shell rejects invalid phase offsets and non-finite radii', () => {
+  const invalidOffset = cloneTop001Manifest();
+  invalidOffset.parameters.offsetFractions[0] = 0.5;
+  assert.throws(() => runTop001(invalidOffset), /Grid offsets/);
+
+  const invalidRadius = cloneTop001Manifest();
+  invalidRadius.parameters.radius = Infinity;
+  assert.throws(() => runTop001(invalidRadius), /Radius must be finite/);
+});
+
+test('through-tunnel topology retains one connected genus-one surface', () => {
+  const report = runTop002();
+  assert.equal(report.status, 'pass');
+  assert.equal(report.metrics.connectedComponentCount, 1);
+  assert.equal(report.metrics.eulerCharacteristic, 0);
+  assert.equal(report.metrics.genus, 1);
+  assert.equal(report.metrics.boundaryEdgeCount, 0);
+  assert.equal(report.metrics.nonManifoldEdgeCount, 0);
+});
+
+test('tunnel rejects a bore that consumes the host radius', () => {
+  const manifest = cloneTop002Manifest();
+  manifest.parameters.tunnelRadiusCells = 20;
+  assert.throws(() => runTop002(manifest), /Tunnel radius/);
+});
+
+test('disconnected enclosed cavities produce three boundary components', () => {
+  const report = runTop003();
+  assert.equal(report.status, 'pass');
+  assert.equal(report.metrics.connectedComponentCount, 3);
+  assert.equal(report.metrics.eulerCharacteristic, 6);
+  assert.equal(report.metrics.boundaryEdgeCount, 0);
+  assert.equal(report.metrics.nonManifoldEdgeCount, 0);
+});
+
+test('cavities must remain separate and enclosed inside the host', () => {
+  const manifest = cloneTop003Manifest();
+  manifest.parameters.cavityOffsetFraction = 0.1;
+  assert.throws(() => runTop003(manifest), /remain separate and fully enclosed/);
+});
+
+test('partitioned extraction matches the whole-grid canonical mesh', () => {
+  const report = runTop004();
+  assert.equal(report.status, 'pass');
+  assert.equal(report.metrics.hashMismatchCount, 0);
+  assert.equal(report.metrics.triangleCountDelta, 0);
+  assert.equal(report.metrics.boundaryEdgeCount, 0);
+  assert.equal(report.metrics.nonManifoldEdgeCount, 0);
+});
+
+test('partitioning rejects a shifted boundary that is not inside the first region', () => {
+  const manifest = cloneTop004Manifest();
+  manifest.parameters.shiftedBoundary = manifest.parameters.chunkSize;
+  assert.throws(() => runTop004(manifest), /Shifted boundary/);
+});
