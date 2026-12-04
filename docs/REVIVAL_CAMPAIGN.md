@@ -1,6 +1,6 @@
 # Planet Matter Lab — Revival Campaign
 
-**Status:** active; Owner confirmed local boot; four workspace routes visually inspected in Opera; full runtime interaction and whole-repository verification remain open  
+**Status:** active; Owner confirmed local boot; four routes and nine original experiments browser-inspected; four volumetric topology experiments added to the Workbench registry; full runtime interaction and whole-repository verification remain open  
 **Campaign branch:** `revival/boot-to-planet-v0`  
 **Tracker:** https://github.com/Jozzpoly/planet-matter-lab/issues/18  
 **Created:** 2026-12-04  
@@ -104,7 +104,22 @@ The revival branch adds `npm run serve` via a dependency-free Node HTTP server, 
 
 ### Phase 3 — Build the first real planet experience
 
+**Status: prior volumetric topology evidence recovered into the main Workbench registry; an explorable volumetric specimen is not yet verified.**
+
 This is the first point where the Owner should see an actual planet, not only isolated analytic test patches.
+
+The older application line already contained four useful topology specimens that were missing from the nine-entry Workbench registry. They have now been registered as `TOP-001` through `TOP-004` on this campaign branch:
+
+- `TOP-001`: a thin spherical shell, testing two closed boundary components and shell-volume error;
+- `TOP-002`: a spherical host with a through-tunnel, testing one connected genus-one boundary surface;
+- `TOP-003`: one solid spherical host with two separate enclosed cavities; three boundary components do **not** mean three disconnected solid volumes;
+- `TOP-004`: whole-grid versus aligned/shifted-region extraction hashes on one shared scalar grid.
+
+Their parameter validators were hardened, including explicit checks against impossible shells, tunnels that consume the host radius, overlapping or host-breaking cavities, and invalid shifted partitions. Regression tests were extended for these cases and for registry serialization.
+
+**Scope boundary:** these experiments sample analytic implicit truth functions onto a Cartesian scalar-vertex grid and extract non-authoritative triangle meshes. CSG combinations such as the tunnel/cavity fields are sign-correct implicit constructions, not a claim that the combined field is an exact Euclidean signed-distance function at every intersection. TOP-004 partitions extraction over shared global samples; it does not prove independently sampled chunk ownership, LOD continuity, or cross-region publication. The current Canvas 2D painter is still a projected diagnostic viewport, not a sliceable, editable material-volume viewer.
+
+The integration is committed to the campaign branch but has **not** been run through the full repository suite or inspected in the live browser after the change. The Phase 3 exit condition below is unchanged and remains open.
 
 - Start with a genuinely spherical/ellipsoidal bounded body embedded in global 3D coordinates.
 - Provide orbit, pan, zoom, focus, clipping, and cross-section inspection.
@@ -228,7 +243,11 @@ This file is the durable campaign checkpoint. At the start of a future work sess
 - Browser inspection: Opera loaded and rendered the root Workbench plus Foundation Grounding, Transition Stress, and Feature Projection from the Owner's local server; screenshots and accessibility trees were inspected. All nine Workbench registry entries also loaded by URL and produced initial reports with RUN INTEGRITY Pass. No button/select/input/canvas interactions were executed.
 - Cross-workspace navigation: links and active markers are source-checked; all target pages load directly and render, but link click-through is not yet verified.
 - Whole-repository `npm test`, `npm run check`, full build, browser console review, and interaction regression checks remain open.
-- Main Workbench opens the GEO-001 analytic sphere by default (Canvas 2D 3D-projection view with orbit, samples and analytic reference). The full nine-entry registry startup sweep succeeded, including geometry, matter ownership, Cartesian volume, and surface-reconstruction experiments. Candidate Warning/Fail states (for example SUR-002's sharp-feature fidelity warning) are research outcomes, not run-integrity failures. This is not a volumetric editable planet viewer.
-- Real volumetric planet viewer: not yet implemented.
+- TOP-001..004 are now registered in source, parameter validation is strengthened, and topology/registry regression tests are expanded; none of those code changes has yet been executed in the full repository or browser.
+- A later fresh Opera request to `127.0.0.1:8123` returned `ERR_CONNECTION_REFUSED` after the successful initial inspection. The most likely explanation is that the local server listener was no longer running; an already-rendered page may remain visible after the terminal process exits. Keep the `npm run serve` terminal open for refreshes and route testing.
+- Main Workbench opens the GEO-001 analytic sphere by default (Canvas 2D 3D-projection view with orbit, samples and analytic reference). The browser sweep covered the original nine registry entries only; all nine generated initial reports. The four TOP entries were added afterward and have not yet been browser-tested.
+- Workbench registry source now contains 13 experiment descriptors, including TOP-001..004; this integration is not yet runtime-verified.
+- Candidate Warning/Fail states (for example SUR-002's sharp-feature fidelity warning) are research outcomes, not run-integrity failures.
+- A true sliceable, editable, materially authoritative volumetric planet viewer is not yet implemented.
 - Research convergence: pending.
 - `main`: unchanged.
