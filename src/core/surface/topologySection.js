@@ -139,6 +139,81 @@ export const canonicalSectionSegmentKeys = (segments, tolerance) => {
 };
 
 /**
+ * Analyze the graph induced by section segments.
+ * A closed contour is a connected component in which every vertex has degree two.
+ * @param {Float32Array} segments
+ * @param {number} tolerance
+ */
+export const analyzeSectionTopology = (segments, tolerance) => {
+  if (!(segments instanceof Float32Array) || segments.length % 4 !== 0) {
+    throw new Error('Section segments must be a Float32Array of uv endpoint pairs.');
+  }
+  if (!(tolerance > 0) || !Number.isFinite(tolerance)) throw new Error('Section tolerance must be finite and positive.');
+  const inverseTolerance = 1 / tolerance;
+  const adjacency = new Map();
+  const edges = new Set();
+
+  const addNeighbour = (key, neighbour) => {
+    if (!adjacency.has(key)) adjacency.set(key, new Set());
+    adjacency.get(key).add(neighbour);
+  };
+
+  for (let offset = 0; offset < segments.length; offset += 4) {
+    const a = { u: segments[offset], v: segments[offset + 1] };
+    const b = { u: segments[offset + 2], v: segments[offset + 3] };
+    const aKey = pointKey(a, inverseTolerance);
+    const bKey = pointKey(b, inverseTolerance);
+    if (aKey === bKey) continue;
+    const edge = aKey < bKey ? `${aKey}|${bKey}` : `${bKey}|${aKey}`;
+    if (edges.has(edge)) continue;
+    edges.add(edge);
+    addNeighbour(aKey, bKey);
+    addNeighbour(bKey, aKey);
+  }
+
+  let endpointCount = 0;
+  let branchPointCount = 0;
+  for (const neighbours of adjacency.values()) {
+    if (neighbours.size === 1) endpointCount += 1;
+    else if (neighbours.size > 2) branchPointCount += 1;
+  }
+
+  const visited = new Set();
+  let componentCount = 0;
+  let closedLoopCount = 0;
+  let openComponentCount = 0;
+  for (const start of adjacency.keys()) {
+    if (visited.has(start)) continue;
+    componentCount += 1;
+    const stack = [start];
+    let componentIsClosed = true;
+    visited.add(start);
+    while (stack.length) {
+      const current = stack.pop();
+      const neighbours = adjacency.get(current) ?? new Set();
+      if (neighbours.size !== 2) componentIsClosed = false;
+      for (const next of neighbours) {
+        if (visited.has(next)) continue;
+        visited.add(next);
+        stack.push(next);
+      }
+    }
+    if (componentIsClosed) closedLoopCount += 1;
+    else openComponentCount += 1;
+  }
+
+  return {
+    segmentCount: edges.size,
+    vertexCount: adjacency.size,
+    componentCount,
+    closedLoopCount,
+    openComponentCount,
+    endpointCount,
+    branchPointCount,
+  };
+};
+
+/**
  * Count the symmetric difference between two section segment sets.
  * Zero means the two candidate contours contain the same quantized segments.
  * @param {Float32Array} first
@@ -180,6 +255,7 @@ export const createTopologySection = ({ positions, axis, coordinate, extent, tru
   if (!(extent > 0) || !Number.isFinite(extent)) throw new Error('Section extent must be finite and positive.');
   if (!Array.isArray(truthContours) || truthContours.length === 0) throw new Error('At least one analytic truth contour is required.');
   const intersection = extractTrianglePlaneSegments(positions, { axis, coordinate, tolerance });
+  const candidateTopology = analyzeSectionTopology(intersection.segments, intersection.tolerance);
   return {
     axis,
     coordinate,
@@ -190,6 +266,7 @@ export const createTopologySection = ({ positions, axis, coordinate, extent, tru
     truthContours,
     candidateSegments: intersection.segments,
     candidateSegmentCount: intersection.segmentCount,
+    candidateTopology,
     coplanarTriangleCount: intersection.coplanarTriangleCount,
     source: 'same-run-extracted-triangle-soup',
     authority: 'diagnostic-projection-only',
