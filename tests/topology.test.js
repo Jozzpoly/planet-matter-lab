@@ -138,6 +138,31 @@ test('axial section topology follows the shell, tunnel, and cavity features', ()
   inspect(cavities, 'y', [[0, 3], [0.5, 3], [1, 3], [1.6, 1], [5, 1]]);
 });
 
+test('near-pole tunnel section exposes spurious closed loops in the candidate mesh', () => {
+  const report = runTop002();
+  assert.equal(report.status, 'pass');
+  const section = createTopologySectionAtCoordinate(
+    report.evidence.section,
+    report.evidence.trianglePositions,
+    9.65,
+  );
+  assert.equal(section.truthContours.length, 2);
+  assert.equal(section.candidateTopology.closedLoopCount, 6);
+  assert.equal(section.candidateTopology.openComponentCount, 0);
+  assert.equal(section.candidateTopology.branchPointCount, 0);
+  const smallClosedLoops = section.candidateTopology.components.filter(
+    (component) => component.closed && component.perimeter < 2,
+  );
+  assert.equal(smallClosedLoops.length, 4);
+  const vanished = createTopologySectionAtCoordinate(
+    report.evidence.section,
+    report.evidence.trianglePositions,
+    9.9,
+  );
+  assert.equal(vanished.truthContours.length, 2);
+  assert.equal(vanished.candidateTopology.closedLoopCount, 0);
+});
+
 test('partitioning rejects a shifted boundary that is not inside the first region', () => {
   const manifest = cloneTop004Manifest();
   manifest.parameters.shiftedBoundary = manifest.parameters.chunkSize;
