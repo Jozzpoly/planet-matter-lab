@@ -138,7 +138,7 @@ The Feature Projection viewport is an interactive custom Canvas 2D renderer. It 
 
 The Track C v2 app is a separate, smaller Canvas-based slice instrument, not the missing full planet viewer.
 
-The first line's README documents Python's static server command. The package has Node >=22.12 as its declared engine and a dependency-light build, but the audited package did not expose a simple `npm run serve` command. The revival branch is therefore adding a single local Node start command rather than requiring the Owner to remember a separate server procedure.
+The first line's README documented Python's static server command. The package has Node >=22.12 as its declared engine and a dependency-light build, but the audited package did not expose a simple `npm run serve` command. The revival branch has now added `scripts/serve.mjs`, the `npm run serve` script, and two focused server tests. The server logic passed an isolated two-test smoke run on Node 22.16.0 using a minimal local fixture; the complete repository suite and the actual Owner Windows browser launch remain unverified.
 
 Opening HTML directly as a `file://` URL is not the supported launch path for ES modules. A local HTTP server is required.
 
