@@ -198,6 +198,10 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'sectionCandidate', label: 'reconstructed section', default: true },
     ],
     metrics: [
+      { id: 'sectionClosedLoopCount', label: 'Closed section contours', unit: 'loops', tolerancePath: 'manifest.tolerances.sectionClosedLoopCount', comparison: 'equal' },
+      { id: 'sectionOpenComponentCount', label: 'Open section components', unit: 'components', tolerancePath: 'manifest.tolerances.sectionOpenComponentCount', comparison: 'equal' },
+      { id: 'sectionBranchPointCount', label: 'Section branch points', unit: 'points', tolerancePath: 'manifest.tolerances.sectionBranchPointCount', comparison: 'equal' },
+
       { id: 'connectedComponentCount', label: 'Surface components', unit: 'components', tolerancePath: 'manifest.tolerances.componentCount', comparison: 'equal' },
       { id: 'eulerCharacteristic', label: 'Total Euler characteristic', unit: 'χ', tolerancePath: 'manifest.tolerances.eulerCharacteristic', comparison: 'equal' },
       { id: 'relativeVolumeError', label: 'Relative shell-volume error', unit: 'ratio', tolerancePath: 'manifest.tolerances.relativeVolumeError' },
@@ -226,6 +230,10 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'sectionCandidate', label: 'reconstructed section', default: true },
     ],
     metrics: [
+      { id: 'sectionClosedLoopCount', label: 'Closed section contours', unit: 'loops', tolerancePath: 'manifest.tolerances.sectionClosedLoopCount', comparison: 'equal' },
+      { id: 'sectionOpenComponentCount', label: 'Open section components', unit: 'components', tolerancePath: 'manifest.tolerances.sectionOpenComponentCount', comparison: 'equal' },
+      { id: 'sectionBranchPointCount', label: 'Section branch points', unit: 'points', tolerancePath: 'manifest.tolerances.sectionBranchPointCount', comparison: 'equal' },
+
       { id: 'connectedComponentCount', label: 'Surface components', unit: 'components', tolerancePath: 'manifest.tolerances.componentCount', comparison: 'equal' },
       { id: 'eulerCharacteristic', label: 'Euler characteristic', unit: 'χ', tolerancePath: 'manifest.tolerances.eulerCharacteristic', comparison: 'equal' },
       { id: 'genus', label: 'Surface genus', unit: 'genus', tolerancePath: 'manifest.tolerances.genus', comparison: 'equal' },
@@ -255,6 +263,10 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'sectionCandidate', label: 'reconstructed section', default: true },
     ],
     metrics: [
+      { id: 'sectionClosedLoopCount', label: 'Closed section contours', unit: 'loops', tolerancePath: 'manifest.tolerances.sectionClosedLoopCount', comparison: 'equal' },
+      { id: 'sectionOpenComponentCount', label: 'Open section components', unit: 'components', tolerancePath: 'manifest.tolerances.sectionOpenComponentCount', comparison: 'equal' },
+      { id: 'sectionBranchPointCount', label: 'Section branch points', unit: 'points', tolerancePath: 'manifest.tolerances.sectionBranchPointCount', comparison: 'equal' },
+
       { id: 'connectedComponentCount', label: 'Surface components', unit: 'components', tolerancePath: 'manifest.tolerances.componentCount', comparison: 'equal' },
       { id: 'eulerCharacteristic', label: 'Euler characteristic', unit: 'χ', tolerancePath: 'manifest.tolerances.eulerCharacteristic', comparison: 'equal' },
       { id: 'cavityRadiusCells', label: 'Cavity radius', unit: 'cells' },
@@ -284,6 +296,10 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'sectionPartitions', label: 'partition section comparison', default: true },
     ],
     metrics: [
+      { id: 'sectionClosedLoopCount', label: 'Closed section contours', unit: 'loops', tolerancePath: 'manifest.tolerances.sectionClosedLoopCount', comparison: 'equal' },
+      { id: 'sectionOpenComponentCount', label: 'Open section components', unit: 'components', tolerancePath: 'manifest.tolerances.sectionOpenComponentCount', comparison: 'equal' },
+      { id: 'sectionBranchPointCount', label: 'Section branch points', unit: 'points', tolerancePath: 'manifest.tolerances.sectionBranchPointCount', comparison: 'equal' },
+
       { id: 'triangleCountDelta', label: 'Triangle-count delta', unit: 'triangles', tolerancePath: 'manifest.tolerances.triangleCountDelta', comparison: 'equal' },
       { id: 'hashMismatchCount', label: 'Canonical hash mismatches', unit: 'mismatches', tolerancePath: 'manifest.tolerances.hashMismatchCount', comparison: 'equal' },
       { id: 'sectionSegmentMismatchCount', label: 'Section contour mismatches', unit: 'segments', tolerancePath: 'manifest.tolerances.sectionSegmentMismatchCount', comparison: 'equal' },
