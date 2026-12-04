@@ -89,6 +89,19 @@ The section is a reproducible diagnostic observation attached to a specific run 
 
 ## Verification state
 
-The Owner's 178/178 Windows test run, 160-module syntax check, build, and the previous Opera TOP browser run all happened **before** this section implementation. They remain valid evidence for the earlier TOP registry and boot checkpoint; they do not verify this revision.
+**Source-isolated V8 checks — passed (2026-12-04):**
 
-The section implementation has not yet been run through `npm test`, `npm run check`, `npm run build`, or browser/Owner review. No GitHub Actions workflow was triggered. Do not mark this slice complete until the updated branch is tested and its four rendered sections are inspected.
+| Specimen | Default report ID | Candidate section evidence |
+|---|---|---|
+| TOP-001 | `top-001-4dd19eb1` | 2 closed loops; 0 open components; 0 branch points |
+| TOP-002 | `top-002-bc42a3b7` | 2 closed loops; 0 open components; 0 branch points |
+| TOP-003 | `top-003-7ce98bbe` | 3 closed loops; 0 open components; 0 branch points |
+| TOP-004 | `top-004-4553f955` | 2 closed loops; 342 segments in each of whole/aligned/shifted sections; 0 symmetric-difference mismatches |
+
+All four source runners were executed with the exact branch versions of their geometry, scalar-grid, extractor, topology, and section dependencies wired into an isolated V8 runtime. All four returned `status=pass` and `assessment=pass`; all had zero boundary and non-manifold edges. This is direct core execution of the default manifests, not a reconstruction of the expected result by hand.
+
+Seven direct V8 assertions also passed for plane intersection, shared-edge de-duplication, axis mapping, canonical segment comparison, closed/open/branched graph analysis, deterministic circle contours, and RunRecord/JSON evidence preservation. The TOP-001 report round-tripped all 3,044 candidate-section coordinate values through the serializer.
+
+The Owner's 178/178 Windows test run, 160-module syntax check, build, and previous Opera TOP browser run all happened **before** this section implementation. They remain valid evidence for the earlier TOP registry and boot checkpoint; they do not verify this revision.
+
+**Still pending:** the repository's actual `npm test`, `npm run check`, `npm run build`, browser rendering/interaction, and Owner review. The previous report IDs in the campaign's initial TOP table belong to the older manifests; the IDs in the table above are the current default section-run identities. No GitHub Actions workflow was triggered. Do not mark this slice fully delivered until the updated application is loaded in the Owner's browser and the four section panels are inspected.
