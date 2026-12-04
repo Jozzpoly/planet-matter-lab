@@ -1,6 +1,6 @@
 # Planet Matter Lab — Revival Campaign
 
-**Status:** active; Owner confirmed local boot; four routes and nine original experiments browser-inspected; four volumetric topology experiments added to the Workbench registry; full runtime interaction and whole-repository verification remain open  
+**Status:** active; Owner verified 178/178 tests, 160 syntax-checked modules, and the production build; all 13 Workbench experiments were initialized and rendered in Opera; interaction QA and a sliceable volumetric planet remain open  
 **Campaign branch:** `revival/boot-to-planet-v0`  
 **Tracker:** https://github.com/Jozzpoly/planet-matter-lab/issues/18  
 **Created:** 2026-12-04  
@@ -69,11 +69,11 @@ The branch lineage and exact findings are recorded in [REVIVAL_LINEAGE_AUDIT.md]
 
 ### Phase 1 — Make the laboratory reliably start
 
-**Status: local boot Owner-verified; initial visual browser inspection complete; interaction and full-suite verification remain open.**
+**Status: complete for the documented local boot path; Owner-verified on Windows.**
 
 The first practical blocker is that the Owner could not reliably open the project. This is a product defect until the intended application can be started and observed in the target environment.
 
-The revival branch adds `npm run serve` via a dependency-free Node HTTP server, binds it to loopback, and serves the research index plus existing instrument routes. A focused smoke test of the server logic passed 2/2 against a minimal local fixture on Node 22.16.0. The Owner has now confirmed that the local application starts and opens. I independently inspected the actual local Workbench, Foundation Grounding, Transition Stress, and Feature Projection pages in Opera and captured their rendered states. The initial views and route loading are therefore visually browser-verified. I then opened all nine registered Workbench experiments through their supported `?experiment=<key>` entry parameter; all nine generated an initial report with `RUN INTEGRITY: Pass`. This was a browser initialization sweep, not an interaction matrix: no controls were clicked or manipulated, and the complete repository test suite remains unexecuted.
+The revival branch adds `npm run serve` via a dependency-free Node HTTP server, binds it to loopback, and serves the research index plus instrument routes. On 2026-12-04 the Owner confirmed a successful Windows launch and supplied the complete local verification output: `npm test` passed **178/178** with zero failures; `npm run check` syntax-checked **160 JavaScript modules**; and `npm run build` successfully generated `dist/`. The Owner then restarted `npm run serve` and confirmed the local listener at `127.0.0.1:8123`. In Opera I independently opened the root Workbench, the three existing stand-alone instruments, and all 13 Workbench experiment keys. The four newly registered topology experiments each produced a report with `RUN INTEGRITY: Pass` and `CANDIDATE SIGNAL: Pass`. This verifies the documented boot path, build, tests, and initial browser rendering. It does not claim that every control or pointer interaction has passed.
 
 - Provide one dependency-light local start command using the Node runtime already required by the repository.
 - Keep a Python static-server fallback.
@@ -83,15 +83,18 @@ The revival branch adds `npm run serve` via a dependency-free Node HTTP server, 
 - Make server errors, missing modules, and runtime exceptions observable rather than leaving a blank or stale page.
 - Do not require GitHub Actions to run. The historic workflow is manual-only because repeated Actions runs previously consumed the Owner's included allowance.
 
-**Exit condition:** the Owner-confirmed start and four route loads are now achieved. The gate remains open for whole-repository tests, browser interaction/console checks, and repeatable recovery after reset or changed parameters.
+**Exit condition: achieved for the documented local boot path.** The Owner-confirmed Windows start, full test suite, syntax check, build, and the initial rendering of the research workspace are all verified. Interaction QA and browser console review remain Phase 2 work.
 
 ### Phase 2 — Establish one trustworthy front door and viewport
 
-**Status: navigation slice implemented; all four initial page views visually inspected; click-through and interaction consistency remain open.**
+**Status: 13/13 registry entries and four workspace pages visually browser-verified; control-level interaction matrix remains open.**
 
 - The main Workbench and the Grounding, Transition Stress, and Feature Projection pages now contain reciprocal workspace links with an active-page marker.
 - The four pages were opened from the Owner's local server in Opera; rendered screenshots and accessibility trees confirmed their initial layouts, titles, navigation, controls, and visible result panels. This verifies initial route loading and rendering, not click-through or state-changing interactions.
-- Static navigation contract tests were added; five tests passed in a local fixture smoke test, and the actual branch files were checked for all routes and active-page markers.
+- The Workbench registry exposes all 13 experiments. Each of the four TOP entries opened in Opera and produced a complete initial report with both run integrity and candidate signal passing.
+- Browser report snapshots: TOP-001 `top-001-5eff79e4` — 2 boundary components, Euler χ=4, zero boundary/non-manifold edges, shell-volume error 0.00273432; TOP-002 `top-002-3527576a` — one component, χ=0, genus 1, zero boundary/non-manifold edges; TOP-003 `top-003-a61a3684` — three boundary components, χ=6, zero boundary/non-manifold edges; TOP-004 `top-004-e2e0b343` — zero triangle-count delta, zero canonical-hash mismatches, zero boundary/non-manifold edges, 125 aligned and 216 shifted regions.
+- The complete test suite now passes 178/178, `npm run check` reports 160 syntax-checked modules, and `npm run build` completes on the Owner's Windows environment.
+- Static navigation contract tests were added; five tests passed in the local fixture smoke test, and the actual branch files were checked for all routes and active-page markers.
 - This is navigation convergence only. The instruments remain separate runtime/evidence contexts.
 - Turn the repository root into an unambiguous entry point to the current research workspace.
 - Unify navigation and build identity across experiments without forcing one page or one UI component to own scientific state.
@@ -119,7 +122,7 @@ Their parameter validators were hardened, including explicit checks against impo
 
 **Scope boundary:** these experiments sample analytic implicit truth functions onto a Cartesian scalar-vertex grid and extract non-authoritative triangle meshes. CSG combinations such as the tunnel/cavity fields are sign-correct implicit constructions, not a claim that the combined field is an exact Euclidean signed-distance function at every intersection. TOP-004 partitions extraction over shared global samples; it does not prove independently sampled chunk ownership, LOD continuity, or cross-region publication. The current Canvas 2D painter is still a projected diagnostic viewport, not a sliceable, editable material-volume viewer.
 
-The integration is committed to the campaign branch but has **not** been run through the full repository suite or inspected in the live browser after the change. The Phase 3 exit condition below is unchanged and remains open.
+The TOP integration is now Owner-verified by the full 178-test suite and independently browser-initialized in Opera. All four initial reports show passing integrity and candidate status for their default manifests. The Phase 3 exit condition remains open: these are scalar-field experiments with derived triangle meshes, not a single explorable material planet. In particular, the current viewport only paints the exterior triangle soup; internal cavities are not exposed by a section plane or cutaway.
 
 - Start with a genuinely spherical/ellipsoidal bounded body embedded in global 3D coordinates.
 - Provide orbit, pan, zoom, focus, clipping, and cross-section inspection.
@@ -239,14 +242,15 @@ This file is the durable campaign checkpoint. At the start of a future work sess
 - Branch created: yes.
 - Lineage discovery: partial but materially established.
 - Campaign record: this file.
-- Boot repair: `npm run serve` implemented; focused isolated smoke 2/2; Owner confirmed that the local application starts and opens.
-- Browser inspection: Opera loaded and rendered the root Workbench plus Foundation Grounding, Transition Stress, and Feature Projection from the Owner's local server; screenshots and accessibility trees were inspected. All nine Workbench registry entries also loaded by URL and produced initial reports with RUN INTEGRITY Pass. No button/select/input/canvas interactions were executed.
+- Boot repair and local verification: Owner-confirmed Windows launch; `npm test` 178/178 pass, `npm run check` 160 modules, `npm run build` succeeds, and `npm run serve` reports `127.0.0.1:8123`.
+- Browser inspection: Opera loaded the root Workbench and the Grounding, Transition Stress, and Feature Projection instruments. All 13 registry entries (the original nine plus TOP-001..004) initialized and rendered; all four new TOP default reports show RUN INTEGRITY Pass and CANDIDATE SIGNAL Pass. Screenshots and accessibility trees were inspected.
+- Interaction boundary: no Run/Reset/Export clicks, field edits, invalid-draft transitions, viewport drag/zoom, or layer toggles were executed through the available browser connector; no browser console inspection was available.
 - Cross-workspace navigation: links and active markers are source-checked; all target pages load directly and render, but link click-through is not yet verified.
-- Whole-repository `npm test`, `npm run check`, full build, browser console review, and interaction regression checks remain open.
-- TOP-001..004 are now registered in source, parameter validation is strengthened, and topology/registry regression tests are expanded; none of those code changes has yet been executed in the full repository or browser.
-- A later fresh Opera request to `127.0.0.1:8123` returned `ERR_CONNECTION_REFUSED` after the successful initial inspection. The most likely explanation is that the local server listener was no longer running; an already-rendered page may remain visible after the terminal process exits. Keep the `npm run serve` terminal open for refreshes and route testing.
-- Main Workbench opens the GEO-001 analytic sphere by default (Canvas 2D 3D-projection view with orbit, samples and analytic reference). The browser sweep covered the original nine registry entries only; all nine generated initial reports. The four TOP entries were added afterward and have not yet been browser-tested.
-- Workbench registry source now contains 13 experiment descriptors, including TOP-001..004; this integration is not yet runtime-verified.
+- Full repository checks are complete for this checkpoint: 178/178 tests pass, 160 JavaScript modules pass syntax check, and the build succeeds. Browser console and control-level interaction tests remain open.
+- TOP-001..004 are integrated, validated, included in the test suite, and browser-initialized successfully. Their default reports and metrics are recorded above.
+- The earlier `ERR_CONNECTION_REFUSED` was the Owner intentionally stopping the local server before restarting it; it was not evidence of an application defect. The server is currently confirmed running by the Owner and has served all 13 experiment pages during this inspection.
+- Main Workbench opens the GEO-001 analytic sphere by default (Canvas 2D 3D-projection view with orbit, samples and analytic reference). The current registry has 13 experiment descriptors and all 13 have now been browser-initialized.
+- The TOP viewport paints a sampled exterior triangle mesh with a display stride capped near 7,000 triangles, not a true volume section. TOP-003's internal cavities remain hidden behind the outer shell in the current exterior view. The metrics are verified; visual inspection of internal topology is still unavailable without clipping or section rendering.
 - Candidate Warning/Fail states (for example SUR-002's sharp-feature fidelity warning) are research outcomes, not run-integrity failures.
 - A true sliceable, editable, materially authoritative volumetric planet viewer is not yet implemented.
 - Research convergence: pending.
