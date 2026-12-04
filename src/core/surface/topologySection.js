@@ -298,7 +298,11 @@ export const createTruthContoursForPlane = (primitives, axis, coordinate, pointC
           throw new Error('Cylinder clip centre must contain three finite coordinates.');
         }
         const clipOffset = coordinate - clipCentre[axes.normal];
-        if (clipOffset ** 2 >= primitive.clipRadius ** 2) continue;
+        const hostSectionRadiusSquared = primitive.clipRadius ** 2 - clipOffset ** 2;
+        const centreOffsetU = primitive.centre[axes.u] - clipCentre[axes.u];
+        const centreOffsetV = primitive.centre[axes.v] - clipCentre[axes.v];
+        const hostToCylinderOffset = Math.hypot(centreOffsetU, centreOffsetV);
+        if (hostSectionRadiusSquared <= (primitive.radius + hostToCylinderOffset) ** 2) continue;
       }
       contours.push(createCircleContour(
         primitive.id,
