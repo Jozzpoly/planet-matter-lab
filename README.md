@@ -166,10 +166,10 @@ These are scalar-field/topology experiments, not an authoritative editable matte
 
 Workbench entry points:
 
-- `/?experiment=TOP-001%401` — thin shell;
-- `/?experiment=TOP-002%401` — through-tunnel;
-- `/?experiment=TOP-003%401` — internal cavities;
-- `/?experiment=TOP-004%401` — extraction partition invariance.
+- `/?experiment=TOP-001%402` — thin shell;
+- `/?experiment=TOP-002%402` — through-tunnel;
+- `/?experiment=TOP-003%402` — internal cavities;
+- `/?experiment=TOP-004%402` — extraction partition invariance.
 
 ## Main conclusions
 
