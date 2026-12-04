@@ -1,6 +1,6 @@
 # Planet Matter Lab — Revival Campaign
 
-**Status:** active; discovery checkpoint recorded; boot/recovery work in progress  
+**Status:** active; lineage audit recorded; first boot-path improvement implemented; full-repository and Owner verification remain open  
 **Campaign branch:** `revival/boot-to-planet-v0`  
 **Created:** 2026-12-04  
 **Base:** `archive/first-research-run-2026-08-03` at `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`  
@@ -68,9 +68,11 @@ The branch lineage and exact findings are recorded in [REVIVAL_LINEAGE_AUDIT.md]
 
 ### Phase 1 — Make the laboratory reliably start
 
-**Status: in progress.**
+**Status: in progress — first boot improvement implemented, not yet Owner-verified.**
 
 The first practical blocker is that the Owner could not reliably open the project. This is a product defect until the intended application can be started and observed in the target environment.
+
+The revival branch now adds `npm run serve` via a dependency-free Node HTTP server, binds it to loopback, and serves the research index plus existing instrument routes. A focused smoke test of the server logic passed 2/2 against a minimal local fixture on Node 22.16.0. The new repository test file is committed, but the complete repository test suite and a real browser run of this branch have not yet been executed.
 
 - Provide one dependency-light local start command using the Node runtime already required by the repository.
 - Keep a Python static-server fallback.
@@ -215,8 +217,8 @@ This file is the durable campaign checkpoint. At the start of a future work sess
 - Branch created: yes.
 - Lineage discovery: partial but materially established.
 - Campaign record: this file.
-- Boot repair: pending implementation/verification.
-- Browser launch: not independently tested in this execution.
+- Boot repair: `npm run serve` implemented on this branch; focused isolated smoke 2/2; whole-repository test suite and Owner Windows launch remain unverified.
+- Browser launch: not independently tested against the complete branch in this execution.
 - Real planet viewer: not yet implemented.
 - Research convergence: pending.
 - `main`: unchanged.
