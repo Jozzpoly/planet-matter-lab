@@ -24,6 +24,9 @@ test('shell topology preserves two closed components and Euler characteristic fo
   assert.equal(report.metrics.eulerCharacteristic, 4);
   assert.equal(report.metrics.boundaryEdgeCount, 0);
   assert.equal(report.metrics.nonManifoldEdgeCount, 0);
+  assert.equal(report.evidence.section.axis, 'z');
+  assert.equal(report.evidence.section.truthContours.length, 2);
+  assert.ok(report.evidence.section.candidateSegmentCount > 0);
 });
 
 test('thin shell below the tested feature scale loses its topology', () => {
@@ -50,6 +53,9 @@ test('through-tunnel topology retains one connected genus-one surface', () => {
   assert.equal(report.metrics.genus, 1);
   assert.equal(report.metrics.boundaryEdgeCount, 0);
   assert.equal(report.metrics.nonManifoldEdgeCount, 0);
+  assert.equal(report.evidence.section.axis, 'x');
+  assert.equal(report.evidence.section.truthContours.length, 2);
+  assert.ok(report.evidence.section.candidateSegmentCount > 0);
 });
 
 test('tunnel rejects a bore that consumes the host radius', () => {
@@ -65,6 +71,9 @@ test('disconnected enclosed cavities produce three boundary components', () => {
   assert.equal(report.metrics.eulerCharacteristic, 6);
   assert.equal(report.metrics.boundaryEdgeCount, 0);
   assert.equal(report.metrics.nonManifoldEdgeCount, 0);
+  assert.equal(report.evidence.section.axis, 'y');
+  assert.equal(report.evidence.section.truthContours.length, 3);
+  assert.ok(report.evidence.section.candidateSegmentCount > 0);
 });
 
 test('cavities must remain separate and enclosed inside the host', () => {
@@ -79,6 +88,10 @@ test('partitioned extraction matches the whole-grid canonical mesh', () => {
   assert.equal(report.metrics.hashMismatchCount, 0);
   assert.equal(report.metrics.sectionSegmentMismatchCount, 0);
   assert.ok(report.metrics.sectionSegmentCount > 0);
+  assert.equal(report.evidence.section.axis, 'x');
+  assert.equal(report.evidence.section.truthContours.length, 2);
+  assert.ok(report.evidence.section.candidateSegmentCount > 0);
+  assert.equal(report.evidence.section.partitionComparison.mismatchCount, 0);
   assert.equal(report.metrics.triangleCountDelta, 0);
   assert.equal(report.metrics.boundaryEdgeCount, 0);
   assert.equal(report.metrics.nonManifoldEdgeCount, 0);
