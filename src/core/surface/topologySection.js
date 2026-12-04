@@ -247,28 +247,121 @@ export const createCircleContour = (id, centreU, centreV, radius, pointCount = 1
 };
 
 /**
+ * Build exact circle contours from analytic sphere/cylinder primitives.
+ * The input plane's normal axis is also the only supported slider direction.
+ *
+ * Primitive schema:
+ * - sphere: { id, type: 'sphere', centre: [x,y,z], radius }
+ * - cylinder: { id, type: 'cylinder', axis, centre: [x,y,z], radius }
+ *
+ * @param {Array<object>} primitives
+ * @param {'x'|'y'|'z'} axis
+ * @param {number} coordinate
+ * @param {number} pointCount
+ */
+export const createTruthContoursForPlane = (primitives, axis, coordinate, pointCount = 192) => {
+  const axes = PLANE_AXES[axis];
+  if (!axes) throw new Error('Section axis must be x, y, or z.');
+  if (!Number.isFinite(coordinate)) throw new Error('Section coordinate must be finite.');
+  if (!Array.isArray(primitives)) throw new Error('Truth primitives must be an array.');
+
+  const contours = [];
+  for (const primitive of primitives) {
+    if (!primitive || typeof primitive.id !== 'string' || !primitive.id
+      || !Array.isArray(primitive.centre) || primitive.centre.length !== 3
+      || !primitive.centre.every(Number.isFinite)
+      || !(primitive.radius > 0) || !Number.isFinite(primitive.radius)) {
+      throw new Error('Truth primitive identity, centre, and radius must be valid.');
+    }
+
+    if (primitive.type === 'sphere') {
+      const offset = coordinate - primitive.centre[axes.normal];
+      const radiusSquared = primitive.radius ** 2 - offset ** 2;
+      if (radiusSquared <= 0) continue;
+      contours.push(createCircleContour(
+        primitive.id,
+        primitive.centre[axes.u],
+        primitive.centre[axes.v],
+        Math.sqrt(radiusSquared),
+        pointCount,
+      ));
+    } else if (primitive.type === 'cylinder') {
+      if (primitive.axis !== axis) {
+        throw new Error('A section plane can slide only perpendicular to the cylinder axis in this section view.');
+      }
+      contours.push(createCircleContour(
+        primitive.id,
+        primitive.centre[axes.u],
+        primitive.centre[axes.v],
+        primitive.radius,
+        pointCount,
+      ));
+    } else {
+      throw new Error(`Unsupported truth primitive type: ${String(primitive.type)}.`);
+    }
+  }
+  return contours;
+};
+
+/**
  * Attach a reproducible view-plane observation to the exact mesh from this run.
  * The truth contours are references; candidateSegments are intersected from
  * the actual extracted triangle soup.
  */
-export const createTopologySection = ({ positions, axis, coordinate, extent, truthContours, tolerance }) => {
+export const createTopologySection = ({ positions, axis, coordinate, extent, truthContours, truthPrimitives, tolerance }) => {
   if (!(extent > 0) || !Number.isFinite(extent)) throw new Error('Section extent must be finite and positive.');
-  if (!Array.isArray(truthContours) || truthContours.length === 0) throw new Error('At least one analytic truth contour is required.');
+  const analyticContours = truthContours ?? createTruthContoursForPlane(truthPrimitives, axis, coordinate);
+  if (!Array.isArray(analyticContours)) throw new Error('Analytic truth contours must be an array.');
   const intersection = extractTrianglePlaneSegments(positions, { axis, coordinate, tolerance });
   const candidateTopology = analyzeSectionTopology(intersection.segments, intersection.tolerance);
+  const primitiveSnapshot = truthPrimitives?.map((primitive) => ({ ...primitive, centre: [...primitive.centre] }));
   return {
     axis,
     coordinate,
+    reportCoordinate: coordinate,
     uAxis: intersection.uAxis,
     vAxis: intersection.vAxis,
     extent,
     tolerance: intersection.tolerance,
-    truthContours,
+    truthContours: analyticContours,
+    ...(primitiveSnapshot ? { truthPrimitives: primitiveSnapshot } : {}),
     candidateSegments: intersection.segments,
     candidateSegmentCount: intersection.segmentCount,
     candidateTopology,
     coplanarTriangleCount: intersection.coplanarTriangleCount,
     source: 'same-run-extracted-triangle-soup',
     authority: 'diagnostic-projection-only',
+  };
+};
+
+/**
+ * Rebuild a section as view state, using the same immutable report mesh and
+ * analytic truth primitives. The saved run's manifest and report remain unchanged.
+ * @param {ReturnType<typeof createTopologySection>} source
+ * @param {Float32Array} positions
+ * @param {number} coordinate
+ */
+export const createTopologySectionAtCoordinate = (source, positions, coordinate) => {
+  if (!Array.isArray(source?.truthPrimitives)) {
+    throw new Error('This section does not carry reusable analytic truth primitives.');
+  }
+  const next = createTopologySection({
+    positions,
+    axis: source.axis,
+    coordinate,
+    extent: source.extent,
+    truthPrimitives: source.truthPrimitives,
+    tolerance: source.tolerance,
+  });
+  const partitionComparisonIsCurrent = source.partitionComparison
+    && source.partitionComparisonCoordinate !== undefined
+    && Math.abs(coordinate - source.partitionComparisonCoordinate) <= source.tolerance;
+  return {
+    ...next,
+    reportCoordinate: source.reportCoordinate ?? source.coordinate,
+    ...(source.partitionComparisonCoordinate === undefined
+      ? {}
+      : { partitionComparisonCoordinate: source.partitionComparisonCoordinate }),
+    ...(partitionComparisonIsCurrent ? { partitionComparison: source.partitionComparison } : {}),
   };
 };
