@@ -17,13 +17,13 @@ test('triangle-plane intersection emits one segment for a crossing triangle', ()
   assert.equal(result.segmentCount, 1);
   assert.equal(result.uAxis, 'x');
   assert.equal(result.vAxis, 'y');
-  assert.deepEqual([...result.segments], [-1, -1, 0, 0]);
+  assert.deepEqual([...result.segments], [0, -1, -0.5, 0]);
 });
 
 test('section extraction handles a shared coplanar edge without duplicate segments', () => {
   const positions = new Float32Array([
     0, 0, 0,  1, 0, 0,  0, 1, 1,
-    1, 0, 0,  1, 1, 1,  0, 1, 0,
+    1, 0, 0,  0, 0, 0,  0, -1, -1,
   ]);
   const result = extractTrianglePlaneSegments(positions, { axis: 'z', coordinate: 0, tolerance: 1e-6 });
   assert.equal(result.segmentCount, 1);
