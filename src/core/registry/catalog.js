@@ -227,8 +227,8 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'genus', label: 'Surface genus', unit: 'genus', tolerancePath: 'manifest.tolerances.genus', comparison: 'equal' },
       { id: 'tunnelRadiusCells', label: 'Tunnel radius', unit: 'cells' },
       { id: 'triangleCount', label: 'Extracted triangles', unit: 'triangles' },
-      { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'edges' },
-      { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'edges' },
+      { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'edges', tolerancePath: 'manifest.tolerances.boundaryEdgeCount', comparison: 'equal' },
+      { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'edges', tolerancePath: 'manifest.tolerances.nonManifoldEdgeCount', comparison: 'equal' },
     ],
   })
   .register({
@@ -253,8 +253,8 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'eulerCharacteristic', label: 'Euler characteristic', unit: 'χ', tolerancePath: 'manifest.tolerances.eulerCharacteristic', comparison: 'equal' },
       { id: 'cavityRadiusCells', label: 'Cavity radius', unit: 'cells' },
       { id: 'triangleCount', label: 'Extracted triangles', unit: 'triangles' },
-      { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'edges' },
-      { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'edges' },
+      { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'edges', tolerancePath: 'manifest.tolerances.boundaryEdgeCount', comparison: 'equal' },
+      { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'edges', tolerancePath: 'manifest.tolerances.nonManifoldEdgeCount', comparison: 'equal' },
     ],
   })
   .register({
