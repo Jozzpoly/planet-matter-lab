@@ -106,13 +106,18 @@ test('analytic section primitives move on the plane without changing their sourc
 });
 
 test('host-clipped cylinder sections disappear outside the host', () => {
-  const primitive = {
+  const bore = {
     id: 'bore', type: 'cylinder', axis: 'x', centre: [0, 0, 0],
     radius: 2, clipRadius: 10, clipCentre: [0, 0, 0],
   };
-  assert.equal(createTruthContoursForPlane([primitive], 'x', 9.9).length, 1);
-  assert.equal(createTruthContoursForPlane([primitive], 'x', 10).length, 0);
-  assert.equal(createTruthContoursForPlane([primitive], 'x', 12).length, 0);
+  const host = {
+    id: 'host', type: 'sphere', centre: [0, 0, 0], radius: 10,
+    excludeCylinders: [{ axis: 'x', centre: [0, 0, 0], radius: 2 }],
+  };
+  assert.equal(createTruthContoursForPlane([host, bore], 'x', 9).length, 2);
+  assert.equal(createTruthContoursForPlane([host, bore], 'x', 9.9).length, 0);
+  assert.equal(createTruthContoursForPlane([host, bore], 'x', 10).length, 0);
+  assert.equal(createTruthContoursForPlane([host, bore], 'x', 12).length, 0);
 });
 
 test('a moved section is view state and preserves the saved report section', () => {
