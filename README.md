@@ -8,6 +8,12 @@ The project is not a spherical Minecraft clone. It investigates one real three-d
 
 The project has several divergent research lines. Do not treat the default branch as the complete project history. The controlled convergence work is recorded in [`docs/REVIVAL_CAMPAIGN.md`](docs/REVIVAL_CAMPAIGN.md) and [`docs/REVIVAL_LINEAGE_AUDIT.md`](docs/REVIVAL_LINEAGE_AUDIT.md) on branch `revival/boot-to-planet-v0`. The campaign branch is not yet a replacement for `main`.
 
+Campaign tracker: https://github.com/Jozzpoly/planet-matter-lab/issues/18
+
+## Research workspace navigation
+
+The main Workbench and the Grounding, Transition Stress, and Feature Projection instruments link to one another. Each remains a separate research instrument with independent state and explicit scope; the links are navigation, not a claim that the tools share one runtime or scientific authority.
+
 ## Start locally
 
 Requirements: Node.js `>=22.12.0`. From the repository root:
