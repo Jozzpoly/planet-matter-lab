@@ -144,7 +144,7 @@ The Feature Projection viewport is an interactive custom Canvas 2D renderer. It 
 
 The Track C v2 app is a separate, smaller Canvas-based slice instrument, not the missing full planet viewer.
 
-The first line's README documented Python's static server command. The package has Node >=22.12 as its declared engine and a dependency-light build, but the audited package did not expose a simple `npm run serve` command. The revival branch has now added `scripts/serve.mjs`, the `npm run serve` script, and two focused server tests. The server logic passed an isolated two-test smoke run on Node 22.16.0 using a minimal local fixture; the complete repository suite and the actual Owner Windows browser launch remain unverified.
+The first line's README documented Python's static server command. The package has Node >=22.12 as its declared engine and a dependency-light build, but the audited package did not expose a simple `npm run serve` command. The revival branch has now added `scripts/serve.mjs`, the `npm run serve` script, and two focused server tests. The server logic passed an isolated two-test smoke run on Node 22.16.0 using a minimal local fixture. The Owner subsequently confirmed that the local application starts and opens; the root Workbench and all three standalone instrument routes were independently inspected in Opera on 2026-12-04. The complete repository suite and interaction-level browser QA remain unverified.
 
 Opening HTML directly as a `file://` URL is not the supported launch path for ES modules. A local HTTP server is required.
 
@@ -155,7 +155,7 @@ The historical CI workflow is explicitly manual-only:
 - it must not be restored to push/pull-request triggers without explicit approval;
 - this campaign must not spend that allowance to create the appearance of progress.
 
-Use local deterministic checks and browser inspection where possible. Any local result is labelled as such. Windows Owner verification remains a separate gate.
+Use local deterministic checks and browser inspection where possible. Any local result is labelled as such. The Owner has confirmed the local boot path; interaction-level browser verification and full-suite checks remain separate gates.
 
 ## 8. Convergence recommendation
 
@@ -186,3 +186,17 @@ Convergence order:
 - `docs/TRACK_C_C0_R0_OUTCOME.md` on `research/track-c-c0`
 - `docs/TRACK_C_C0_R1_OUTCOME.md` on `research/track-c-c0`
 - `docs/TRACK_C_C0_R2_OUTCOME.md` on `research/track-c-c0`
+
+
+## 10. Live launch checkpoint — 2026-12-04
+
+The Owner confirmed that the local application starts and opens. Using the connected Opera browser against the Owner's running local server, I opened and visually inspected:
+
+- `/` — Workbench, default `GEO-001 · Analytic sphere sampling`;
+- `/foundation-grounding.html` — Foundation Grounding Lab;
+- `/transition-stress.html` — Transition Stress Lab;
+- `/feature-projection.html` — Feature Projection Lab.
+
+All four routes returned rendered application views rather than a blank/error document. The Workbench showed the analytic sphere, 768 deterministic samples, and its initial metric/result panel. Grounding showed a committed transition-slab run with topology and interface exits passing while feature fidelity was reported as LOSS (18.980% area beyond 7.5°). Transition Stress displayed the corresponding red feature-loss evidence, with topology PASS and the warning that scalar-only sharp-feature handling is not repaired by the transition slab. Feature Projection displayed scalar-control feature loss (27.207% beyond 7.5°) against a constrained candidate with 0.000% failing area in its bounded full-fine case.
+
+This is visual evidence of page boot/rendering and the initial committed result states only. The browser connector used here exposed page navigation, accessibility trees, and screenshots, but not click/keyboard/pointer control. Therefore no Run, Reset, Export, selector, draft-validation, orbit, zoom, or view-layer interaction was executed. No browser console was available through that connector. The full repository test/build suite also remains unrun. These limitations must remain explicit in future status claims.
