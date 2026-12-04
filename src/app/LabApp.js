@@ -40,7 +40,7 @@ export class LabApp {
     this.root.className = 'lab-shell';
     this.root.innerHTML = `
       <header class="top-bar">
-        <div class="brand"><b>PML</b><span><strong>Planet Matter Lab</strong><small>Deterministic research instrument</small></span></div>
+        <div class="brand"><b>PML</b><span><strong>Planet Matter Lab</strong><small>Deterministic research instrument</small><nav class="lab-links" aria-label="Research workspaces"><a href="./index.html" aria-current="page">Workbench</a><a href="./foundation-grounding.html">Grounding</a><a href="./transition-stress.html">Transitions</a><a href="./feature-projection.html">Features</a></nav></span></div>
         <div class="experiment-switch"><label for="experiment-select">ACTIVE EXPERIMENT</label><select id="experiment-select"></select><small id="experiment-summary"></small></div>
         <div class="commands"><span id="status" class="status"></span><button id="reset">Reset</button><button id="export">Export JSON</button><button id="cancel" disabled>Cancel</button><button id="run" class="primary">Run experiment</button></div>
       </header>
