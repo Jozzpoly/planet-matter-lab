@@ -100,7 +100,7 @@ The section is a reproducible diagnostic observation attached to a specific run 
 
 All four source runners were executed with the exact branch versions of their geometry, scalar-grid, extractor, topology, and section dependencies wired into an isolated V8 runtime. All four returned `status=pass` and `assessment=pass`; all had zero boundary and non-manifold edges. This is direct core execution of the default manifests, not a reconstruction of the expected result by hand.
 
-Seven focused direct V8 checks also passed for plane intersection, shared-edge de-duplication, axis mapping, canonical segment comparison, closed/open/branched graph analysis, deterministic circle contours, and RunRecord/JSON evidence preservation. The TOP-001 report round-tripped all 3,044 candidate-section coordinate values through the serializer.
+The exact test bodies in `tests/topology.test.js` and `tests/topology-section.test.js` were executed against the exact branch source modules in an isolated V8 harness: **17/17 passed**. This covered intersection, shared-edge de-duplication, all three plane axes, canonical segment comparison, closed/open/branched graph analysis, deterministic circle contours, invalid geometry, thin-shell failure behavior, all four TOP default reports, and the moved-plane regression. This harness is not Node's `node:test` runner and does not replace the repository-wide command. Separately, a TOP-001 report passed through `createRunRecord` and `serializeReport`; all 3,044 candidate-section coordinate values survived JSON export.
 
 **Additional source-isolated robustness checks:**
 
