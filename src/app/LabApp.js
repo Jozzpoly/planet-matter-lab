@@ -201,7 +201,7 @@ export class LabApp {
     const step = Math.max(section.tolerance * 100, this.record.evidence.metadata.cellSize / 10);
     host.innerHTML = `
       <label for="section-position">
-        <span>SECTION POSITION · ${section.axis.toUpperCase()}</span>
+        <span>SECTION POSITION · ${section.axis.toUpperCase()} · RELEASE TO UPDATE</span>
         <output id="section-position-value"></output>
       </label>
       <input id="section-position" type="range"
@@ -212,6 +212,9 @@ export class LabApp {
     const display = (value) => `${section.axis.toUpperCase()} = ${Number(value).toFixed(3)} wu`;
     output.textContent = display(section.coordinate);
     slider.addEventListener('input', () => {
+      output.textContent = display(slider.value);
+    });
+    slider.addEventListener('change', () => {
       const coordinate = this.viewport.setSectionCoordinate(Number(slider.value));
       output.textContent = display(coordinate);
     });
