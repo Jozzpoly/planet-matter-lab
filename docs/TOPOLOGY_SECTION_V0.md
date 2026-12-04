@@ -100,7 +100,15 @@ The section is a reproducible diagnostic observation attached to a specific run 
 
 All four source runners were executed with the exact branch versions of their geometry, scalar-grid, extractor, topology, and section dependencies wired into an isolated V8 runtime. All four returned `status=pass` and `assessment=pass`; all had zero boundary and non-manifold edges. This is direct core execution of the default manifests, not a reconstruction of the expected result by hand.
 
-Seven direct V8 assertions also passed for plane intersection, shared-edge de-duplication, axis mapping, canonical segment comparison, closed/open/branched graph analysis, deterministic circle contours, and RunRecord/JSON evidence preservation. The TOP-001 report round-tripped all 3,044 candidate-section coordinate values through the serializer.
+Seven focused direct V8 checks also passed for plane intersection, shared-edge de-duplication, axis mapping, canonical segment comparison, closed/open/branched graph analysis, deterministic circle contours, and RunRecord/JSON evidence preservation. The TOP-001 report round-tripped all 3,044 candidate-section coordinate values through the serializer.
+
+**Additional source-isolated robustness checks:**
+
+- Four scalar-grid phase configurations were executed for each of TOP-001, TOP-002, and TOP-003 (12 runs total), including offsets close to the allowed ([-0.49,0.49]) bounds. All 12 preserved the expected whole-mesh topology and their canonical section loops.
+- TOP-004 was executed with three additional `(chunkSize, shiftedBoundary)` pairs: `(5,2)`, `(7,4)`, and `(8,3)`. All three retained 2 closed loops, 342 segments in whole/aligned/shifted sections, and zero section mismatches.
+- The same default meshes were sliced again at multiple coordinates along their canonical axes. TOP-001 produced 2 loops at (z=0, 2.5, -5, 8), then 1 at (z=9.5) after the inner void no longer intersects the plane. TOP-002 retained 2 loops at (x=0, ±4, 8, 9). TOP-003 produced 3 loops at (y=0, 0.5, 1), then 1 at (y=1.6, 5) after both cavities left the section. Every sampled cut had zero open components, endpoints, and branch points.
+
+These are still axis-aligned source-level experiments; they do not imply an interactive UI or oblique-plane support. The changing-coordinate sweep is now represented by a regression test in `tests/topology.test.js`.
 
 The Owner's 178/178 Windows test run, 160-module syntax check, build, and previous Opera TOP browser run all happened **before** this section implementation. They remain valid evidence for the earlier TOP registry and boot checkpoint; they do not verify this revision.
 
