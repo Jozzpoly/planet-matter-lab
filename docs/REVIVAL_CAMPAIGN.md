@@ -1,0 +1,222 @@
+# Planet Matter Lab — Revival Campaign
+
+**Status:** active; discovery checkpoint recorded; boot/recovery work in progress  
+**Campaign branch:** `revival/boot-to-planet-v0`  
+**Created:** 2026-12-04  
+**Base:** `archive/first-research-run-2026-08-03` at `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`  
+**Authority:** GitHub source and frozen evidence; Owner-observed product behavior remains the final delivery authority.
+
+## Mission
+
+Recover and advance the full Planet Matter Lab vision: one genuinely continuous, globally curved, three-dimensional planet whose volumetric matter can be inspected, edited, removed, added, reshaped, extracted, fractured, transported, settled, and represented at different scales without exposing implementation seams or changing the meaning of matter.
+
+This is not a plan to build a spherical voxel game or a visually attractive sphere demo. It is a staged research-and-product campaign. The laboratory must become reliably usable so that its experiments can be seen, manipulated, falsified, and eventually composed into one coherent world.
+
+The campaign is deliberately incremental. No phase may silently claim the capabilities of a later phase.
+
+## Non-negotiable meaning
+
+The campaign preserves the existing Vision Contract and Research Charter. In practical terms:
+
+1. One planet exists in continuous global 3D space. Local frames, chunks, sectors, LOD regions, workers, caches, and render tiles are computational tools, never separate worlds.
+2. The authoritative matter model is volumetric. Heightmaps and surface meshes are insufficient as the world authority.
+3. Smooth natural matter and exact sharp/thin features must coexist.
+4. Buildings, machines, vehicles, foundations, beams, joints, and mechanisms must not inherit terrain discretization.
+5. Rendering and collision geometry are rebuildable projections, not the source of truth.
+6. Matter amount, composition, ownership, relevant topology, persistent features, and provenance must survive representation changes.
+7. Only one authoritative owner may account for a given matter portion at a time. Transfers are explicit, versioned, recoverable transactions.
+8. Untouched planetary volume must remain sparse/procedural/coarse; local edits must remain local.
+9. Small-planet tests amplify global topology and orientation defects. Realistic-scale tests judge local construction and ordinary use. Neither scale substitutes for the other.
+10. A visible result is not accepted merely because a unit test, build, document, or CI job says PASS.
+
+## Evidence language
+
+Every claim is labelled at the correct level:
+
+- **implemented** — source exists;
+- **core-verified** — deterministic tests or numerical evidence passed within an explicit scope;
+- **browser-verified** — the intended real browser interaction was executed and inspected;
+- **Owner-verified** — the Owner observed and accepted the relevant behavior in the target environment.
+
+A higher level is never inferred from a lower one. Historic reports are valuable evidence, but they are not automatically fresh verification of a new branch or a new runtime.
+
+## Why this campaign exists
+
+The repository has several valuable but divergent lines:
+
+- a broad first research/application line with a user-verified grounding contract, adaptive-transition experiments, and the later Feature Certificate / Feature Projection work;
+- a newer Research Reset v2 line with a cleaner neutral evidence kernel and further Track C topology research;
+- multiple narrow experiment branches that contain useful controls and failure cases.
+
+The default branch `main` is not a complete representation of all this work. Neither is any one historical branch. The campaign therefore uses a controlled convergence branch rather than force-merging divergent histories or discarding a line.
+
+The branch lineage and exact findings are recorded in [REVIVAL_LINEAGE_AUDIT.md](./REVIVAL_LINEAGE_AUDIT.md).
+
+## Campaign phases
+
+### Phase 0 — Recover the project's actual state
+
+**Status: discovery checkpoint recorded; synthesis still in progress.**
+
+- Enumerate all repository branches and identify duplicate refs, divergent lines, and newer heads.
+- Read the original Research Charter, Vision Contract, Geometry Model, Experiment Protocol, Failure Atlas, Decision Log, AI Project Memory, and later outcome reports.
+- Separate user-confirmed requirements from hypotheses and experimental results.
+- Identify which results are core-only, browser-verified, or Owner-verified.
+- Preserve all historical lines; do not delete, rename, or force-move branches during archaeology.
+
+**Exit condition:** the campaign can explain what each important line contributes and what is still unproven.
+
+### Phase 1 — Make the laboratory reliably start
+
+**Status: in progress.**
+
+The first practical blocker is that the Owner could not reliably open the project. This is a product defect until the intended application can be started and observed in the target environment.
+
+- Provide one dependency-light local start command using the Node runtime already required by the repository.
+- Keep a Python static-server fallback.
+- Publish exact browser URLs for the actual instruments; avoid ambiguous look-alike pages.
+- Make the selected instrument, build identity, and run status visible.
+- Keep the existing experiments reachable: Foundation Grounding, Transition Stress, Feature Projection, and the reference index.
+- Make server errors, missing modules, and runtime exceptions observable rather than leaving a blank or stale page.
+- Do not require GitHub Actions to run. The historic workflow is manual-only because repeated Actions runs previously consumed the Owner's included allowance.
+
+**Exit condition:** the source tree serves locally through one documented command, all intended entry pages resolve, and browser/runtime behavior is checked. Owner verification on Windows is still required before claiming that the original start problem is solved.
+
+### Phase 2 — Establish one trustworthy front door and viewport
+
+- Turn the repository root into an unambiguous entry point to the current research workspace.
+- Unify navigation and build identity across experiments without forcing one page or one UI component to own scientific state.
+- Preserve Foundation Grounding: draft, validation, queued/computing work, committed run, immutable evidence, and view state remain distinct.
+- Preserve raw evidence views next to final visualizations.
+- Retain the existing custom Canvas-based 3D diagnostic view as a donor, not as the assumed final renderer.
+- Evaluate a real WebGL/WebGPU-capable viewport only after confirming the data contracts it must display. The renderer must consume immutable evidence snapshots and never become matter authority.
+
+**Exit condition:** one obvious entry route opens the correct current workspace; orbit, zoom, layers, reset, invalid drafts, export, and committed-run identity behave consistently.
+
+### Phase 3 — Build the first real planet experience
+
+This is the first point where the Owner should see an actual planet, not only isolated analytic test patches.
+
+- Start with a genuinely spherical/ellipsoidal bounded body embedded in global 3D coordinates.
+- Provide orbit, pan, zoom, focus, clipping, and cross-section inspection.
+- Show a material volume and its derived surface together with raw addressing/sampling evidence.
+- Support a through-tunnel, internal cavity, overhang, thin shell, exact cut, and a sharp wedge as explicit truth scenes.
+- Include both topology-amplifying small radii and realistic effective radii.
+- Make the planet continuous across coordinate, storage, and rendering regions; do not hide poles or seams behind a texture.
+
+**Exit condition:** a browser-visible spherical volumetric specimen can be explored from outside and inside, sliced, and compared against its analytic truth with reproducible evidence.
+
+### Phase 4 — Reconcile matter authority and representations
+
+Do not choose a universal cell or mesh. Maintain a semantic matter contract above bounded representations.
+
+Investigate the roles of:
+
+- procedural base matter plus sparse persistent operations;
+- hidden Cartesian scalar/material fields for smooth natural matter;
+- exact analytic solids and persistent feature certificates;
+- adaptive Cartesian, BCC, tetrahedral, and other bounded candidates;
+- sparse blocks, chunk addressing, versioned snapshots, and local invalidation;
+- particles, fragments, granular matter, fluids, and settling states for active matter.
+
+Every candidate must declare capabilities and limitations. The shared harness must not force a candidate to invent voxels, chunks, meshes, SDF values, or LOD data it does not own.
+
+**Exit condition:** authoritative ownership, local edit scope, persistence, topology, composition, and derived projection contracts are explicit and tested for at least one bounded end-to-end edit.
+
+### Phase 5 — Reconcile exact features with topology-preserving projection
+
+This phase joins two important research lines without treating either as complete:
+
+- Track C C0-R0/R1/R2: scalar information loss, trilinear boundary topology, interior connectivity, and adversarial topology fixtures;
+- Feature Certificate v0 and Feature-Constrained Full-Fine Projection v0: persistent plane/crease identity, exact analytic half-spaces, labelled projection, and a bounded full-fine comparison.
+
+The next tests must combine these results, not merely copy one implementation:
+
+- preserve the R0/R1/R2 reference and kill fixtures;
+- preserve stable certificate/surface/crease IDs independently of sampling;
+- arbitrate finite feature patches against curved host geometry;
+- compare scalar-only and feature-constrained projections using the same committed truth and run identity;
+- test paired neighboring cells and whole-grid topology;
+- preserve thin tunnels, cavities, material regions, and exact authored cuts;
+- distinguish numeric refinement pressure evidence from exact proof.
+
+**Exit condition:** a project-owned projection survives the adversarial cell and whole-scene tests, with explicit limitations and no claim of general correctness beyond tested cases.
+
+### Phase 6 — Make regions, edits, and LOD truly continuous
+
+Use the existing chunk and transition experiments as bounded foundations, not as a global solution.
+
+- preserve integer global addressing and half-open ownership;
+- preserve dependency-scoped invalidation and per-region revisions;
+- reject stale, duplicate, or out-of-order published work;
+- make save/load and interrupted publication recoverable;
+- preserve fine/coarse interface contracts;
+- extend beyond the tested planar transition to orientations, edges, corners, and multiple meeting regions;
+- test that edits near a boundary do not require global reconstruction.
+
+**Exit condition:** local editing and refinement remain semantically invariant while regions stream, unload, reload, and change resolution.
+
+### Phase 7 — Bring matter to life
+
+Only after static ownership and projections are reliable:
+
+- define transitions from static matter to stressed/coherent fragments;
+- test fragmentation, granularization, fluidization, settling, and reintegration;
+- conserve mass and composition across every transfer;
+- separate transient projections from persistent ownership;
+- add material constitutive behavior, collision, contact, and load transfer;
+- connect exact structures to natural terrain through explicit support/contact semantics.
+
+**Exit condition:** one bounded scenario completes an edit or physical-state transition and can be saved, unloaded, reloaded, replayed, and checked for conservation and ownership integrity.
+
+### Phase 8 — Scale, harden, and promote
+
+- measure memory, compute time, publication latency, and edit footprint as scene complexity grows;
+- test increasingly large regions and realistic planet radii;
+- test precision and coordinate stability at global distances;
+- add worker/GPU backends only behind a deterministic reference contract;
+- repeat browser and Owner verification after delivery-relevant changes;
+- promote only independently verified work into the canonical line.
+
+**Exit condition:** the candidate has reproducible scale evidence and survives all earlier semantic, topological, interface, and ownership gates.
+
+## Immediate execution order
+
+1. Complete the branch-lineage audit and establish this revival branch without altering `main`.
+2. Repair the local boot path and document it in the root README.
+3. Inspect the actual browser experience, route ownership, and current renderer limitations.
+4. Build a single front door linking the current experiments with explicit build/run identity.
+5. Create the first explorable spherical volumetric specimen.
+6. Port Track C topology findings and feature-certificate work through explicit compatibility tests.
+7. Continue toward the complete matter/scale lifecycle only when each preceding gate is evidenced.
+
+## Operating guardrails
+
+- The Owner's observed failure overrides internal PASS. A product remains FAIL for the relevant behavior until the Owner retests and accepts it.
+- Never claim to have run a test, browser, build, or screenshot review unless it was actually executed in the relevant environment.
+- Do not trigger GitHub Actions, restore automatic push/PR workflows, or spend included CI allowance without explicit Owner approval.
+- Do not modify `main`, force-push, or erase historical branches as part of this campaign.
+- Do not choose Three.js, WebGPU, a grid, or a mesher as world truth. Renderer/backend decisions remain replaceable.
+- Keep research experiments reproducible and preserve raw evidence, seeds, versions, tolerances, and failure cases.
+- Preserve the original project vocabulary and intent; improve the architecture rather than shrinking the vision to fit a demo.
+- Work in reviewable slices. Each slice must leave the repository in a more understandable and recoverable state.
+
+## Session resume
+
+This file is the durable campaign checkpoint. At the start of a future work session:
+
+1. read this file and [REVIVAL_LINEAGE_AUDIT.md](./REVIVAL_LINEAGE_AUDIT.md);
+2. inspect the current head of `revival/boot-to-planet-v0`;
+3. inspect the latest user-visible/Owner-verified state before treating any phase as complete;
+4. continue from the first open exit condition, not from a generic project summary.
+
+## Current honest status
+
+- Branch created: yes.
+- Lineage discovery: partial but materially established.
+- Campaign record: this file.
+- Boot repair: pending implementation/verification.
+- Browser launch: not independently tested in this execution.
+- Real planet viewer: not yet implemented.
+- Research convergence: pending.
+- `main`: unchanged.
