@@ -281,6 +281,7 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'axes', label: 'global axes', default: true },
       { id: 'sectionTruth', label: 'analytic section', default: true },
       { id: 'sectionCandidate', label: 'reconstructed section', default: true },
+      { id: 'sectionPartitions', label: 'partition section comparison', default: true },
     ],
     metrics: [
       { id: 'triangleCountDelta', label: 'Triangle-count delta', unit: 'triangles', tolerancePath: 'manifest.tolerances.triangleCountDelta', comparison: 'equal' },
