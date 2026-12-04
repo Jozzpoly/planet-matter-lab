@@ -1,6 +1,6 @@
 # Planet Matter Lab — Revival Campaign
 
-**Status:** active; Owner verified 178/178 tests, 160 syntax-checked modules, and the production build; all 13 Workbench experiments were initialized and rendered in Opera; interaction QA and a sliceable volumetric planet remain open  
+**Status:** active; the pre-section baseline is Owner-verified (178/178 tests, 160 syntax-checked modules, build, 13 Opera experiment initializations); fixed TOP section evidence is implemented but not yet validated; interaction QA and an editable volumetric planet remain open  
 **Campaign branch:** `revival/boot-to-planet-v0`  
 **Tracker:** https://github.com/Jozzpoly/planet-matter-lab/issues/18  
 **Created:** 2026-12-04  
