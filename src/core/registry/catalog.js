@@ -194,6 +194,8 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'meshFill', label: 'reconstructed shell', default: true },
       { id: 'meshWireframe', label: 'triangle edges', default: false },
       { id: 'axes', label: 'global axes', default: true },
+      { id: 'sectionTruth', label: 'analytic section', default: true },
+      { id: 'sectionCandidate', label: 'reconstructed section', default: true },
     ],
     metrics: [
       { id: 'connectedComponentCount', label: 'Surface components', unit: 'components', tolerancePath: 'manifest.tolerances.componentCount', comparison: 'equal' },
@@ -220,6 +222,8 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'meshFill', label: 'reconstructed host boundary', default: true },
       { id: 'meshWireframe', label: 'triangle edges', default: false },
       { id: 'axes', label: 'global axes', default: true },
+      { id: 'sectionTruth', label: 'analytic section', default: true },
+      { id: 'sectionCandidate', label: 'reconstructed section', default: true },
     ],
     metrics: [
       { id: 'connectedComponentCount', label: 'Surface components', unit: 'components', tolerancePath: 'manifest.tolerances.componentCount', comparison: 'equal' },
@@ -247,6 +251,8 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'meshFill', label: 'reconstructed boundary surfaces', default: true },
       { id: 'meshWireframe', label: 'triangle edges', default: false },
       { id: 'axes', label: 'global axes', default: true },
+      { id: 'sectionTruth', label: 'analytic section', default: true },
+      { id: 'sectionCandidate', label: 'reconstructed section', default: true },
     ],
     metrics: [
       { id: 'connectedComponentCount', label: 'Surface components', unit: 'components', tolerancePath: 'manifest.tolerances.componentCount', comparison: 'equal' },
@@ -273,10 +279,13 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'meshFill', label: 'partitioned mesh', default: true },
       { id: 'meshWireframe', label: 'triangle edges', default: false },
       { id: 'axes', label: 'global axes', default: true },
+      { id: 'sectionTruth', label: 'analytic section', default: true },
+      { id: 'sectionCandidate', label: 'reconstructed section', default: true },
     ],
     metrics: [
       { id: 'triangleCountDelta', label: 'Triangle-count delta', unit: 'triangles', tolerancePath: 'manifest.tolerances.triangleCountDelta', comparison: 'equal' },
       { id: 'hashMismatchCount', label: 'Canonical hash mismatches', unit: 'mismatches', tolerancePath: 'manifest.tolerances.hashMismatchCount', comparison: 'equal' },
+      { id: 'sectionSegmentMismatchCount', label: 'Section contour mismatches', unit: 'segments', tolerancePath: 'manifest.tolerances.sectionSegmentMismatchCount', comparison: 'equal' },
       { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'edges', tolerancePath: 'manifest.tolerances.boundaryEdgeCount', comparison: 'equal' },
       { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'edges', tolerancePath: 'manifest.tolerances.nonManifoldEdgeCount', comparison: 'equal' },
       { id: 'wholeTriangleCount', label: 'Whole-grid triangles', unit: 'triangles' },
