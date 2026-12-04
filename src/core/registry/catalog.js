@@ -9,6 +9,10 @@ import { DEFAULT_CAR001_MANIFEST, cloneCar001Manifest, runCar001, validateCar001
 import { DEFAULT_CAR002_MANIFEST, cloneCar002Manifest, runCar002, validateCar002Manifest } from '../experiments/car002.js';
 import { DEFAULT_SUR001_MANIFEST, cloneSur001Manifest, runSur001, validateSur001Manifest } from '../experiments/sur001.js';
 import { DEFAULT_SUR002_MANIFEST, cloneSur002Manifest, runSur002, validateSur002Manifest } from '../experiments/sur002.js';
+import { DEFAULT_TOP001_MANIFEST, cloneTop001Manifest, runTop001, validateTop001Manifest } from '../experiments/top001.js';
+import { DEFAULT_TOP002_MANIFEST, cloneTop002Manifest, runTop002, validateTop002Manifest } from '../experiments/top002.js';
+import { DEFAULT_TOP003_MANIFEST, cloneTop003Manifest, runTop003, validateTop003Manifest } from '../experiments/top003.js';
+import { DEFAULT_TOP004_MANIFEST, cloneTop004Manifest, runTop004, validateTop004Manifest } from '../experiments/top004.js';
 
 const cloneManifest = (manifest) => ({ ...manifest, parameters: { ...manifest.parameters }, tolerances: { ...manifest.tolerances } });
 const numberControl = (section, label, path, options = {}) => ({ section, label, path, type: 'number', ...options });
@@ -173,5 +177,110 @@ export const experimentRegistry = new ExperimentRegistry()
       { id: 'maximumTruthDistanceCells', label: 'Maximum truth distance', unit: 'cells' },
       { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'count' },
       { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'count' },
+    ],
+
+  .register({
+    ...common('TOP-001', 1, 'Thin spherical shell topology', 'Volumetric topology', 100, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
+    summary: 'Tests whether a discretized thin spherical shell preserves two closed surface components. The extracted triangle mesh is evidence only, not authoritative matter.',
+    createManifest: () => cloneTop001Manifest(DEFAULT_TOP001_MANIFEST), validateManifest: validateTop001Manifest, run: runTop001,
+    controls: [
+      numberControl('Truth geometry', 'Sphere radius', 'parameters.radius', { min: 0.1, step: 0.5, unit: 'wu' }),
+      numberControl('Scalar grid', 'Cells per axis', 'parameters.cellResolution', { min: 16, max: 96, step: 2, integer: true }),
+      numberControl('Scalar grid', 'Padding cells', 'parameters.paddingCells', { min: 2, step: 1, integer: true }),
+      { section: 'Scalar grid', label: 'Grid offset', path: 'parameters.offsetFractions', type: 'vector3', min: -0.49, max: 0.49, step: 0.05 },
+      numberControl('Shell geometry', 'Thickness', 'parameters.thicknessCells', { min: 0.3, max: 8, step: 0.1, unit: 'cells' }),
+    ],
+    layers: [
+      { id: 'meshFill', label: 'reconstructed shell', default: true },
+      { id: 'meshWireframe', label: 'triangle edges', default: false },
+      { id: 'axes', label: 'global axes', default: true },
+    ],
+    metrics: [
+      { id: 'connectedComponentCount', label: 'Surface components', unit: 'components', tolerancePath: 'manifest.tolerances.componentCount', comparison: 'equal' },
+      { id: 'eulerCharacteristic', label: 'Total Euler characteristic', unit: 'χ', tolerancePath: 'manifest.tolerances.eulerCharacteristic', comparison: 'equal' },
+      { id: 'relativeVolumeError', label: 'Relative shell-volume error', unit: 'ratio', tolerancePath: 'manifest.tolerances.relativeVolumeError' },
+      { id: 'maxTruthDistanceCells', label: 'Maximum truth distance', unit: 'cells' },
+      { id: 'triangleCount', label: 'Extracted triangles', unit: 'triangles' },
+      { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'edges', tolerancePath: 'manifest.tolerances.boundaryEdgeCount', comparison: 'equal' },
+      { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'edges', tolerancePath: 'manifest.tolerances.nonManifoldEdgeCount', comparison: 'equal' },
+    ],
+  })
+  .register({
+    ...common('TOP-002', 1, 'Narrow tunnel topology', 'Volumetric topology', 110, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
+    summary: 'Cuts a through-tunnel across a spherical host and measures whether its closed surface retains one connected component and genus one. Surface triangles remain non-authoritative.',
+    createManifest: () => cloneTop002Manifest(DEFAULT_TOP002_MANIFEST), validateManifest: validateTop002Manifest, run: runTop002,
+    controls: [
+      numberControl('Truth geometry', 'Sphere radius', 'parameters.radius', { min: 0.1, step: 0.5, unit: 'wu' }),
+      numberControl('Scalar grid', 'Cells per axis', 'parameters.cellResolution', { min: 16, max: 96, step: 2, integer: true }),
+      numberControl('Scalar grid', 'Padding cells', 'parameters.paddingCells', { min: 2, step: 1, integer: true }),
+      { section: 'Scalar grid', label: 'Grid offset', path: 'parameters.offsetFractions', type: 'vector3', min: -0.49, max: 0.49, step: 0.05 },
+      numberControl('Tunnel geometry', 'Tunnel radius', 'parameters.tunnelRadiusCells', { min: 0.3, step: 0.1, unit: 'cells' }),
+    ],
+    layers: [
+      { id: 'meshFill', label: 'reconstructed host boundary', default: true },
+      { id: 'meshWireframe', label: 'triangle edges', default: false },
+      { id: 'axes', label: 'global axes', default: true },
+    ],
+    metrics: [
+      { id: 'connectedComponentCount', label: 'Surface components', unit: 'components', tolerancePath: 'manifest.tolerances.componentCount', comparison: 'equal' },
+      { id: 'eulerCharacteristic', label: 'Euler characteristic', unit: 'χ', tolerancePath: 'manifest.tolerances.eulerCharacteristic', comparison: 'equal' },
+      { id: 'genus', label: 'Surface genus', unit: 'genus', tolerancePath: 'manifest.tolerances.genus', comparison: 'equal' },
+      { id: 'tunnelRadiusCells', label: 'Tunnel radius', unit: 'cells' },
+      { id: 'triangleCount', label: 'Extracted triangles', unit: 'triangles' },
+      { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'edges' },
+      { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'edges' },
+    ],
+  })
+  .register({
+    ...common('TOP-003', 1, 'Disconnected cavity topology', 'Volumetric topology', 120, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
+    summary: 'Subtracts two enclosed spherical cavities from one spherical host and checks the resulting three disconnected boundary surfaces. The volume itself remains one connected solid.',
+    createManifest: () => cloneTop003Manifest(DEFAULT_TOP003_MANIFEST), validateManifest: validateTop003Manifest, run: runTop003,
+    controls: [
+      numberControl('Truth geometry', 'Sphere radius', 'parameters.radius', { min: 0.1, step: 0.5, unit: 'wu' }),
+      numberControl('Scalar grid', 'Cells per axis', 'parameters.cellResolution', { min: 16, max: 96, step: 2, integer: true }),
+      numberControl('Scalar grid', 'Padding cells', 'parameters.paddingCells', { min: 2, step: 1, integer: true }),
+      { section: 'Scalar grid', label: 'Grid offset', path: 'parameters.offsetFractions', type: 'vector3', min: -0.49, max: 0.49, step: 0.05 },
+      numberControl('Cavity geometry', 'Cavity radius', 'parameters.cavityRadiusCells', { min: 0.6, step: 0.1, unit: 'cells' }),
+      numberControl('Cavity geometry', 'Centre offset fraction', 'parameters.cavityOffsetFraction', { min: 0.01, max: 0.9, step: 0.01 }),
+    ],
+    layers: [
+      { id: 'meshFill', label: 'reconstructed boundary surfaces', default: true },
+      { id: 'meshWireframe', label: 'triangle edges', default: false },
+      { id: 'axes', label: 'global axes', default: true },
+    ],
+    metrics: [
+      { id: 'connectedComponentCount', label: 'Surface components', unit: 'components', tolerancePath: 'manifest.tolerances.componentCount', comparison: 'equal' },
+      { id: 'eulerCharacteristic', label: 'Euler characteristic', unit: 'χ', tolerancePath: 'manifest.tolerances.eulerCharacteristic', comparison: 'equal' },
+      { id: 'cavityRadiusCells', label: 'Cavity radius', unit: 'cells' },
+      { id: 'triangleCount', label: 'Extracted triangles', unit: 'triangles' },
+      { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'edges' },
+      { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'edges' },
+    ],
+  })
+  .register({
+    ...common('TOP-004', 1, 'Extraction partition independence', 'Volumetric topology', 130, 'cartesian-marching-tetrahedra', 'triangle-mesh'),
+    summary: 'Compares whole-grid extraction with aligned and shifted extraction regions. Equal canonical hashes test partition-independent output on one shared scalar grid; this is not yet a multi-owner or independently sampled chunk test.',
+    createManifest: () => cloneTop004Manifest(DEFAULT_TOP004_MANIFEST), validateManifest: validateTop004Manifest, run: runTop004,
+    controls: [
+      numberControl('Truth geometry', 'Sphere radius', 'parameters.radius', { min: 0.1, step: 0.5, unit: 'wu' }),
+      numberControl('Scalar grid', 'Cells per axis', 'parameters.cellResolution', { min: 16, max: 96, step: 2, integer: true }),
+      numberControl('Scalar grid', 'Padding cells', 'parameters.paddingCells', { min: 2, step: 1, integer: true }),
+      numberControl('Tunnel geometry', 'Tunnel radius', 'parameters.tunnelRadiusCells', { min: 0.3, step: 0.1, unit: 'cells' }),
+      numberControl('Partitioning', 'Region size', 'parameters.chunkSize', { min: 2, step: 1, integer: true }),
+      numberControl('Partitioning', 'Shifted boundary', 'parameters.shiftedBoundary', { min: 1, step: 1, integer: true }),
+    ],
+    layers: [
+      { id: 'meshFill', label: 'partitioned mesh', default: true },
+      { id: 'meshWireframe', label: 'triangle edges', default: false },
+      { id: 'axes', label: 'global axes', default: true },
+    ],
+    metrics: [
+      { id: 'triangleCountDelta', label: 'Triangle-count delta', unit: 'triangles', tolerancePath: 'manifest.tolerances.triangleCountDelta', comparison: 'equal' },
+      { id: 'hashMismatchCount', label: 'Canonical hash mismatches', unit: 'mismatches', tolerancePath: 'manifest.tolerances.hashMismatchCount', comparison: 'equal' },
+      { id: 'boundaryEdgeCount', label: 'Boundary edges', unit: 'edges', tolerancePath: 'manifest.tolerances.boundaryEdgeCount', comparison: 'equal' },
+      { id: 'nonManifoldEdgeCount', label: 'Non-manifold edges', unit: 'edges', tolerancePath: 'manifest.tolerances.nonManifoldEdgeCount', comparison: 'equal' },
+      { id: 'wholeTriangleCount', label: 'Whole-grid triangles', unit: 'triangles' },
+      { id: 'alignedRegionCount', label: 'Aligned regions', unit: 'regions' },
+      { id: 'shiftedRegionCount', label: 'Shifted regions', unit: 'regions' },
     ],
   });
