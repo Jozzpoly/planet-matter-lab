@@ -162,7 +162,7 @@ The revival Workbench registry now includes four pre-existing topology experimen
 - `TOP-003` — two enclosed cavities; the host remains one connected solid, while its boundary mesh has three connected components;
 - `TOP-004` — compares whole-grid extraction with aligned and shifted extraction regions on one shared scalar grid.
 
-These are scalar-field/topology experiments, not yet an authoritative editable matter volume, independent chunk ownership, LOD continuity, or a full planet viewer. The triangles are explicitly non-authoritative. The new registry integration and stronger parameter validators are on `revival/boot-to-planet-v0`. On 2026-12-04 the Owner verified 178/178 tests, 160 syntax-checked modules, and a successful build; all four TOP default runs also rendered in Opera with passing integrity and candidate signals. Control-level interaction and volume-section viewing remain open.
+These are scalar-field/topology experiments, not an authoritative editable matter volume, independent chunk ownership, LOD continuity, or a full planet viewer. The triangles are explicitly non-authoritative. On `revival/boot-to-planet-v0`, fixed diagnostic sections are now attached to the four TOP reports: shell, tunnel, cavities, and a whole/aligned/shifted partition comparison. They compare analytic contours with intersections from the same run's full-resolution triangle mesh and check closed-loop topology. See `docs/TOPOLOGY_SECTION_V0.md`. The Owner's 178/178 tests, 160 syntax-checked modules, build, and the four Opera TOP runs verify the preceding registry baseline, not this new section revision. The section changes still need local test/check/build and browser/Owner verification.
 
 Workbench entry points:
 
