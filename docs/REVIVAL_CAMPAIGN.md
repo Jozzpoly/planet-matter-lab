@@ -107,7 +107,7 @@ The revival branch adds `npm run serve` via a dependency-free Node HTTP server, 
 
 ### Phase 3 — Build the first real planet experience
 
-**Status: prior volumetric topology evidence recovered into the main Workbench registry; an explorable volumetric specimen is not yet verified.**
+**Status: fixed diagnostic cross-sections are implemented for TOP-001..004; this new slice is not yet locally tested, browser-verified, or Owner-verified. An explorable, materially authoritative planet remains open.**
 
 This is the first point where the Owner should see an actual planet, not only isolated analytic test patches.
 
@@ -122,7 +122,7 @@ Their parameter validators were hardened, including explicit checks against impo
 
 **Scope boundary:** these experiments sample analytic implicit truth functions onto a Cartesian scalar-vertex grid and extract non-authoritative triangle meshes. CSG combinations such as the tunnel/cavity fields are sign-correct implicit constructions, not a claim that the combined field is an exact Euclidean signed-distance function at every intersection. TOP-004 partitions extraction over shared global samples; it does not prove independently sampled chunk ownership, LOD continuity, or cross-region publication. The current Canvas 2D painter is still a projected diagnostic viewport, not a sliceable, editable material-volume viewer.
 
-The TOP integration is now Owner-verified by the full 178-test suite and independently browser-initialized in Opera. All four initial reports show passing integrity and candidate status for their default manifests. The Phase 3 exit condition remains open: these are scalar-field experiments with derived triangle meshes, not a single explorable material planet. In particular, the current viewport only paints the exterior triangle soup; internal cavities are not exposed by a section plane or cutaway.
+The earlier TOP registry integration was Owner-verified by the 178-test suite and independently browser-initialized in Opera. That evidence predates the new section implementation and its changed manifests. A fixed diagnostic section is now attached to each TOP report: shell (z-plane), tunnel (x-plane), cavities (y-plane), and TOP-004 partition comparison (x-plane). Each candidate section is intersected from the same run's full-resolution triangle soup and compared with analytic truth contours. Section graph checks require 2/2/3/2 closed loops with no open components or branch points. See [TOPOLOGY_SECTION_V0.md](./TOPOLOGY_SECTION_V0.md). The new implementation has not yet been run through the local test/check/build commands or inspected in a browser. The Phase 3 exit condition remains open: these are scalar-field experiments with derived triangle meshes, not a single explorable material planet.
 
 - Start with a genuinely spherical/ellipsoidal bounded body embedded in global 3D coordinates.
 - Provide orbit, pan, zoom, focus, clipping, and cross-section inspection.
@@ -246,12 +246,13 @@ This file is the durable campaign checkpoint. At the start of a future work sess
 - Browser inspection: Opera loaded the root Workbench and the Grounding, Transition Stress, and Feature Projection instruments. All 13 registry entries (the original nine plus TOP-001..004) initialized and rendered; all four new TOP default reports show RUN INTEGRITY Pass and CANDIDATE SIGNAL Pass. Screenshots and accessibility trees were inspected. Chrome also loads the root Workbench, renders GEO-001, and exposes all 13 entries in its experiment selector.
 - Interaction boundary: no Run/Reset/Export clicks, field edits, invalid-draft transitions, viewport drag/zoom, or layer toggles were executed through the available browser connector; no browser console inspection was available.
 - Cross-workspace navigation: links and active markers are source-checked; all target pages load directly and render, but link click-through is not yet verified.
-- Full repository checks are complete for this checkpoint: 178/178 tests pass, 160 JavaScript modules pass syntax check, and the build succeeds. Browser console and control-level interaction tests remain open.
+- Owner Windows checks (178/178 tests, 160 syntax-checked modules, build) apply to the pre-section baseline. The newly committed section changes have not yet been run through `npm test`, `npm run check`, or `npm run build`.
 - TOP-001..004 are integrated, validated, included in the test suite, and browser-initialized successfully. Their default reports and metrics are recorded above.
 - The earlier `ERR_CONNECTION_REFUSED` was the Owner intentionally stopping the local server before restarting it; it was not evidence of an application defect. The server is currently confirmed running by the Owner and has served all 13 experiment pages during this inspection.
 - Main Workbench opens the GEO-001 analytic sphere by default (Canvas 2D 3D-projection view with orbit, samples and analytic reference). The current registry has 13 experiment descriptors and all 13 have now been browser-initialized.
-- The TOP viewport paints a sampled exterior triangle mesh with a display stride capped near 7,000 triangles, not a true volume section. TOP-003's internal cavities remain hidden behind the outer shell in the current exterior view. The metrics are verified; visual inspection of internal topology is still unavailable without clipping or section rendering.
+- TOP now has a fixed section evidence panel beside the exterior projection. It displays analytic contours and intersections from the same run's full-resolution candidate mesh; TOP-003's two interior cavities should be visible in its canonical section. This source implementation is not yet browser-verified. It is not a movable slice, true 3D clipping, material-volume view, or authoritative matter section.
 - Candidate Warning/Fail states (for example SUR-002's sharp-feature fidelity warning) are research outcomes, not run-integrity failures.
-- A true sliceable, editable, materially authoritative volumetric planet viewer is not yet implemented.
+- A general sliceable, editable, materially authoritative volumetric planet viewer is not yet implemented; current TOP sections are fixed diagnostic planes over derived triangle meshes.
+- New TOP section implementation: source and regression tests committed; validation pending. Previous report IDs predate added manifest tolerances and must not be reused as IDs for the new runs.
 - Research convergence: pending.
 - `main`: unchanged.
