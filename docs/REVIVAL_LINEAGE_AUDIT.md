@@ -200,3 +200,22 @@ The Owner confirmed that the local application starts and opens. Using the conne
 All four routes returned rendered application views rather than a blank/error document. The Workbench showed the analytic sphere, 768 deterministic samples, and its initial metric/result panel. Grounding showed a committed transition-slab run with topology and interface exits passing while feature fidelity was reported as LOSS (18.980% area beyond 7.5°). Transition Stress displayed the corresponding red feature-loss evidence, with topology PASS and the warning that scalar-only sharp-feature handling is not repaired by the transition slab. Feature Projection displayed scalar-control feature loss (27.207% beyond 7.5°) against a constrained candidate with 0.000% failing area in its bounded full-fine case.
 
 This is visual evidence of page boot/rendering and the initial committed result states only. The browser connector used here exposed page navigation, accessibility trees, and screenshots, but not click/keyboard/pointer control. Therefore no Run, Reset, Export, selector, draft-validation, orbit, zoom, or view-layer interaction was executed. No browser console was available through that connector. The full repository test/build suite also remains unrun. These limitations must remain explicit in future status claims.
+
+
+### Workbench experiment initialization sweep
+
+The Workbench's supported `?experiment=<registry-key>` route was used to open each registered experiment in the connected Opera browser. All nine initializations produced a report and showed `RUN INTEGRITY: Pass`:
+
+| Experiment | Initial report |
+|---|---|
+| GEO-001 | `geo-001-f038bb19` |
+| GEO-002 | `geo-002-035ace18` |
+| GEO-003 | `geo-003-52c00b60` |
+| MAT-001 | `mat-001-89dfe2a7` |
+| MAT-002 | `mat-002-693d7b44` |
+| CAR-001 | `car-001-3e5dc8f0` |
+| CAR-002 | `car-002-761ea13a` |
+| SUR-001 | `sur-001-c3f8e4b3` |
+| SUR-002 | `sur-002-f54de6dc` |
+
+A candidate-level `Fail` or `Warning` is distinct from run integrity and may be the intended scientific finding. For example, SUR-002's initial report remains internally valid but flags 15.216% of reconstructed area as not aligned with an exact cube-face normal, exceeding its 8% threshold. This confirms initialization and initial report generation for all registry entries; it does not exercise parameter editing, run/reset/export controls, pointer interactions, or the full test suite.
