@@ -30,38 +30,50 @@ const subtract = (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
 const cross = (a, b) => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
 const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
 
-const gradient = (sampler, point, epsilon) => ({
-  x: sampler({ x: point.x + epsilon, y: point.y, z: point.z }) - sampler({ x: point.x - epsilon, y: point.y, z: point.z }),
-  y: sampler({ x: point.x, y: point.y + epsilon, z: point.z }) - sampler({ x: point.x, y: point.y - epsilon, z: point.z }),
-  z: sampler({ x: point.x, y: point.y, z: point.z + epsilon }) - sampler({ x: point.x, y: point.y, z: point.z - epsilon }),
-});
+const centroid = (points) => points.reduce(
+  (sum, point) => ({
+    x: sum.x + point.x / points.length,
+    y: sum.y + point.y / points.length,
+    z: sum.z + point.z / points.length,
+  }),
+  { x: 0, y: 0, z: 0 },
+);
 
-const orientAndAppend = (output, a, b, c, sampler, epsilon) => {
+// The affine scalar interpolant inside one tetrahedron has a constant
+// gradient. The vector from the inside-vertex centroid to the
+// outside-vertex centroid has a strictly positive projection onto that
+// gradient, so it is a stored-sample-only outward orientation witness.
+const orientAndAppend = (output, a, b, c, insidePositions, outsidePositions, epsilon) => {
   const minimumEdge = epsilon * 1e-7;
   if (Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) <= minimumEdge
     || Math.hypot(b.x - c.x, b.y - c.y, b.z - c.z) <= minimumEdge
     || Math.hypot(c.x - a.x, c.y - a.y, c.z - a.z) <= minimumEdge) return;
+
   const rawNormal = cross(subtract(b, a), subtract(c, a));
   if (Math.hypot(rawNormal.x, rawNormal.y, rawNormal.z) <= epsilon * epsilon * 1e-10) return;
-  const centre = { x: (a.x + b.x + c.x) / 3, y: (a.y + b.y + c.y) / 3, z: (a.z + b.z + c.z) / 3 };
-  const normal = rawNormal;
-  const outward = gradient(sampler, centre, epsilon);
-  const second = dot(normal, outward) >= 0 ? b : c;
-  const third = dot(normal, outward) >= 0 ? c : b;
+
+  const insideCentre = centroid(insidePositions);
+  const outsideCentre = centroid(outsidePositions);
+  const insideToOutside = subtract(outsideCentre, insideCentre);
+  const second = dot(rawNormal, insideToOutside) >= 0 ? b : c;
+  const third = dot(rawNormal, insideToOutside) >= 0 ? c : b;
   output.push(a.x, a.y, a.z, second.x, second.y, second.z, third.x, third.y, third.z);
 };
 
-const polygoniseTetrahedron = (positions, values, output, sampler, epsilon) => {
+const polygoniseTetrahedron = (positions, values, output, epsilon) => {
   const inside = [], outside = [];
   for (let index = 0; index < 4; index += 1) (values[index] <= 0 ? inside : outside).push(index);
   if (inside.length === 0 || inside.length === 4) return;
+
+  const insidePositions = inside.map((index) => positions[index]);
+  const outsidePositions = outside.map((index) => positions[index]);
 
   if (inside.length === 1 || inside.length === 3) {
     const oddIsInside = inside.length === 1;
     const odd = (oddIsInside ? inside : outside)[0];
     const others = oddIsInside ? outside : inside;
     const points = others.map((other) => interpolate(positions[odd], positions[other], values[odd], values[other]));
-    orientAndAppend(output, points[0], points[1], points[2], sampler, epsilon);
+    orientAndAppend(output, points[0], points[1], points[2], insidePositions, outsidePositions, epsilon);
     return;
   }
 
@@ -71,8 +83,8 @@ const polygoniseTetrahedron = (positions, values, output, sampler, epsilon) => {
   const p01 = interpolate(positions[i0], positions[o1], values[i0], values[o1]);
   const p10 = interpolate(positions[i1], positions[o0], values[i1], values[o0]);
   const p11 = interpolate(positions[i1], positions[o1], values[i1], values[o1]);
-  orientAndAppend(output, p00, p01, p11, sampler, epsilon);
-  orientAndAppend(output, p00, p11, p10, sampler, epsilon);
+  orientAndAppend(output, p00, p01, p11, insidePositions, outsidePositions, epsilon);
+  orientAndAppend(output, p00, p11, p10, insidePositions, outsidePositions, epsilon);
 };
 
 export const extractMarchingTetrahedra = (grid) => {
@@ -93,7 +105,6 @@ export const extractMarchingTetrahedra = (grid) => {
             tetrahedron.map((index) => positions[index]),
             tetrahedron.map((index) => values[index]),
             output,
-            grid.sampler,
             epsilon,
           );
         }
@@ -103,6 +114,11 @@ export const extractMarchingTetrahedra = (grid) => {
   return {
     positions: new Float32Array(output),
     triangleCount: output.length / 9,
-    metadata: { method: 'marching-tetrahedra', cellResolution: n, cellSize: grid.cellSize },
+    metadata: {
+      method: 'marching-tetrahedra',
+      cellResolution: n,
+      cellSize: grid.cellSize,
+      orientation: 'stored-tetrahedral-inside-outside-centroids',
+    },
   };
 };
