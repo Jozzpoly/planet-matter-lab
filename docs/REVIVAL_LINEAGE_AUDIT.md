@@ -341,6 +341,12 @@ Track C R0/R1/R2/S0a on `research/track-c-c0` is a valuable and distinct referen
 
 These are documented historical test results from the Track C branch, not tests run in this audit. No complete project-owned corrected-MC33 whole-grid extractor, component-aware uniform Dual Contouring candidate, or browser-delivered Track C lab was established by the material reviewed.
 
+### Track C implementation qualification
+
+The code tree contains a bounded S0a whole-grid Marching Tetrahedra extractor. It uses stored lattice samples, a fixed six-tet split around the 000→111 body diagonal and inside/outside centroid orientation. Its declared field is tetrahedral piecewise-linear. This differs from the older revival MT implementation implicated in F-029, where winding depends on the live sampler.
+
+The Track C MC33 files are reference utilities, boundary-loop construction and single-cell connectivity fixtures, not a complete project-owned MC33 triangle extractor. The inspected information-contract module currently constructs C0-S only; C0-H/C0-E remain planned lanes in the research design, not implemented candidate adapters.
+
 ### Cross-line evidence identity gap
 
 Both the v2 T0 implementation and the older application currently use deterministic 32-bit FNV-1a hashes, but their experiment identity does not mechanically bind results to the exact source/build and all relevant method versions.
