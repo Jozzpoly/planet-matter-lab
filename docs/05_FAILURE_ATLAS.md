@@ -337,17 +337,23 @@ Severity:
 - Status: **measurement gap exposed in TOP-006**. This records an acceptance-method limitation; it does not assert that every topology-matching section is already known to be geometrically wrong.
 - Guardrail: never use loop-count agreement as a substitute for contour geometry. Report topology and geometry independently.
 
-## F-029 — Triangle winding depends on a live, non-stored sampler
+## F-029 — Triangle winding depended on a live, non-stored sampler
 
-- Severity: major — oriented surface provenance is not reproducible from the stored scalar samples alone.
-- Mechanism observed: Marching Tetrahedra computes triangle positions from `grid.values`, but `orientAndAppend` evaluates finite-difference gradients through `grid.sampler` to choose triangle winding.
-- Smallest reproduction: populate one sphere grid; extract a mesh; replace only the sampler with its negation while leaving every stored grid value and vertex position unchanged; extract again.
-- Observed consequence: the unordered triangle vertex sets remain identical, but the second and third vertex of oriented triangles swap when the sampled gradient reverses, reversing the triangle normals/winding.
-- Scope boundary: this does not move the mesh surface or explain TOP-006's section-position differences. It affects oriented-surface provenance, normals, back-face behavior, signed-volume interpretation, and downstream normal-dependent operations.
-- Status: **source-level dependency identified / diagnostic regression committed / native test pending**. Reproduction source: `tests/marching-tetrahedra-orientation.test.js`; explanation: `docs/MARCHING_TETRAHEDRA_ORIENTATION_PROVENANCE.md`.
-- Preferred correction: orient triangles from the affine gradient of the tetrahedral piecewise-linear interpolant computed from the four stored vertex values, or another orientation witness derived only from those values. Do not query the procedural sampler after grid population.
-- Next falsification work: after a stored-field-only orientation implementation exists, remove or mutate the sampler and assert that positions, winding, normals, and signed volume remain unchanged; then test rotated tunnels and alternate conforming tetrahedral decompositions.
-- Guardrail: do not confuse this provenance issue with F-027's contour geometry, and do not treat serializing a callback as a substitute for deriving orientation from the stored field.
+- Severity: major — oriented surface provenance must be reproducible from the stored scalar samples.
+- Historical mechanism: Marching Tetrahedra computed triangle positions from `grid.values`, but `orientAndAppend` used finite-difference gradients from `grid.sampler` to choose winding. Mutating only the callback reversed some face normals while leaving samples and undirected geometry unchanged.
+- Scope boundary: this did not move the mesh surface or explain TOP-006's section-position differences. It affected oriented-surface provenance, normals, back-face behavior, signed-volume interpretation, and downstream normal-dependent operations.
+- Historical reproduction: populate one sphere grid; extract a mesh; replace only the sampler with its negation while leaving every stored grid value and vertex position unchanged; the former implementation reversed the second and third vertices of affected triangles.
+- Correction implemented on `revival/boot-to-planet-v0`:
+  - For each tetrahedron, classify its four vertices from the stored scalar values.
+  - Compute the centroid of its non-positive vertices and the centroid of its positive vertices.
+  - Orient each emitted triangle so its normal points from the inside centroid toward the outside centroid.
+  - Do not query `grid.sampler` during regular Marching Tetrahedra extraction.
+  - The mesh metadata now declares `stored-tetrahedral-inside-outside-centroids`.
+- Regression changed from demonstrating the defect to requiring that inverting or removing the sampler after grid population leaves all emitted positions and winding unchanged. It also checks outward normals on the bounded sphere fixture.
+- Implementation commits: source `416486679776682c130a4f0cd9ab6d2945a9e171`; regression `1b8e88990e8f3f71f0428d1c7d0dc115a7c20363`.
+- Status: **source correction implemented / regression authored / native test, full suite, build and browser consumers not yet verified**. Do not mark fixed or core-verified until those checks run.
+- Next falsification work: run the focused regression and full native suite; then test rotated tunnels, alternative grid phases, face-normal consistency, and signed-volume orientation.
+- Guardrail: this correction applies only to the regular cube/tetrahedron extractor. It does not repair the separate transition-path provenance gap F-030, and it does not address F-027's trilinear-versus-tetrahedral contour geometry.
 
 ## F-030 — Transition tetrahedral extraction bypasses stored field samples
 
