@@ -189,17 +189,20 @@ Every recorded claim must be labelled as one of:
 
 For every test, name the exact commit, command or harness, scope, result and date. Never copy a previous PASS forward to newer code.
 
-## 7. New-session bootstrap checklist for the agent
+## 7. Token-efficient new-session bootstrap
 
-1. Read this file first.
-2. Read the current AI_PROJECT_MEMORY and the linked canonical vision/decision/failure documents.
-3. Read the newest Issue #18 comments and current campaign/lineage documents.
-4. Re-query GitHub for default branch, campaign branch HEAD, comparison and recent commits.
-5. Inspect exact source/tests for the open technical issue; do not trust a prior assistant summary alone.
-6. Identify what the Owner has actually seen and tested. Never infer Owner acceptance from CI, source code or a page merely being available.
-7. Choose one useful next action and carry it through to a verifiable result.
-8. Before asking the Owner to test, deliver the runnable lab and precise launch/inspection instructions.
+Do not re-read every branch, every historical comment or every project document on every conversation. Recover the whole map once, then retrieve only evidence relevant to the task.
 
+1. **Always:** read this file, then re-query the `revival` HEAD and confirm `main` remains untouched. Use the date/HEAD rather than assuming old numbers are current.
+2. **When selecting a research direction or crossing lineages:** read `docs/RESEARCH_CONVERGENCE_MAP.md`; consult `docs/REVIVAL_LINEAGE_AUDIT.md` only for exact ancestry, PR state or ref details.
+3. **When touching first-run code:** read only the relevant section of `AI_PROJECT_MEMORY.md`, its cited experiment note, canonical result and exact source/tests at the recorded commit. This memory is a historical donor, not a global architecture mandate.
+4. **When touching v2/Track C work:** read the specific T0 or R0/R1/R2/S0a source/report on its read-only branch. Do not copy whole branch trees or import all files as a prerequisite.
+5. **Session history:** read the newest dated session note only when it contains work after the current handoff checkpoint or the task refers to it. Do not replay all Issue #18 comments; use the handoff links and retrieve the relevant comment if needed.
+6. **Before making a claim:** inspect the exact source and tests that support it. Use a summary as a locator, never as proof. Keep historical test results separate from current source verification.
+7. Choose one high-value next action and carry it through to a verifiable result.
+8. Before asking the Owner to test, deliver the runnable, version-labelled lab and precise one-step Windows launch/inspection instructions.
+
+**Minimum context cost:** handoff first; convergence map only when needed; exact subsystem documents and source only for the active task. Do not spend tokens rereading unchanged material just to demonstrate continuity.
 ## 8. Owner-facing delivery checklist
 
 Every new lab delivery must state:
