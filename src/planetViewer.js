@@ -64,7 +64,7 @@ const showProbeResult=(result)=>{
   probeOutputs['probe-upload'].textContent=`${result.nearestVertex.uploadFloat32.toExponential(8)} · Δ ${result.nearestVertex.uploadDelta.toExponential(2)}`;
   probeCorners.textContent=result.corners.map((corner,index)=>
     `${index} [${corner.address.join(',')}] ${corner.value.toExponential(6)}  f32 ${corner.uploadFloat32.toExponential(6)}  Δ ${corner.uploadDelta.toExponential(2)}`
-  ).join('\\n');
+  ).join('\n');
   probeStatus.textContent=result.signsAgree
     ? `Sign agreement: ${result.fieldClass} · field − truth = ${format(result.delta,8)}`
     : `SIGN MISMATCH: field is ${result.fieldClass}, analytic truth is ${result.truthClass}.`;
