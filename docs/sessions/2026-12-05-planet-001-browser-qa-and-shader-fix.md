@@ -123,3 +123,67 @@ A small Windows-friendly overlay package is prepared outside the repository as a
 **Package self-test:** on a synthetic, isolated project fixture under Node v22.16.0, first apply passed the focused regression 1/1; second apply detected the already-patched state and passed 1/1; a negative control with the RAY precision declaration removed failed as expected. This verifies the overlay logic and its focused contract test against representative shader blocks. It does not run the script against the Owner's checkout, does not compile WebGL GLSL, and does not replace full repository tests/check/build or browser QA.
 
 **Owner-local state remains old:** the earlier cache-busted Opera request confirmed the running server's source file did not yet contain the fix. No local files were modified from this session. The package is a prepared delivery so the Owner can apply it without manually editing source or restarting the server.
+
+
+## 8. Post-hotfix live browser verification — renderer now initializes
+
+**Date/time:** 2026-12-05, approximately 20:30 Europe/Warsaw  
+**Local route:** `http://127.0.0.1:8123/planet-viewer.html`
+
+### Opera
+
+Opened a fresh route with a cache-busting query. The visible page and screenshot show a rendered sphere-plus-through-tunnel specimen; the header reads `WEBGL2 READY` with the green status indicator. The accessibility tree reports:
+
+- `41³ FLOAT64 SAMPLES`;
+- `25,072 TRIANGLES`;
+- `269 KiB GPU COPY`;
+- `2 contours` for analytic truth;
+- `128 segments` for the stored trilinear section;
+- `449 segments` for the mesh-plane intersection;
+- `viewerState` is implied ready by the populated status/statistics path; no initialization fallback is exposed in the Opera tree.
+
+A direct, cache-busted read of `src/render/PlanetVolumeViewport.js` from the same local server confirms exactly two `precision highp sampler3D;` declarations.
+
+### Chrome
+
+The already-open Chrome route was read after the Owner's update. It reports `WEBGL2 READY` and contains the same populated specimen counts and section metrics: 25,072 triangles, 269 KiB GPU copy, 2 analytic contours, 128 field segments and 449 mesh segments.
+
+The text-only Chrome context extractor also surfaced the static fallback message `WebGL2 is unavailable`; the HTML keeps that block hidden unless the constructor catch path sets `hidden=false`. The simultaneous `WEBGL2 READY` status and populated statistics indicate that this is the hidden fallback text, not the visible state. No Chrome screenshot was available through the read-only browser surface.
+
+### What this pass establishes
+
+- The Owner-local source folder now contains the sampler-precision hotfix.
+- Both Opera and Chrome successfully construct the WebGL2 renderer and initialize specimen data.
+- The previous shader compile failure is resolved in these two current browser sessions.
+- Opera visibly renders the 3D specimen; this is the first live-browser renderer pass after the hotfix.
+
+### What remains unverified
+
+No interaction has been exercised through the connected read-only browser surface. Camera orbit/pan/zoom, Outside/Inside tunnel buttons, representation selector, clipping enable/side/slider, sample overlay and click-plane probe remain **open**, not PASS. Full native `npm test`, `npm run check` and `npm run build` on the exact Owner-local checkout remain unverified. Owner acceptance remains a separate gate.
+
+### Visual observation
+
+The default outside camera frame places the sphere slightly beyond the viewport's top/bottom edges. Source inspection shows the starting distance is `2.5 × radius` with a 45° vertical field of view. A distance near `2.9 × radius` would provide roughly 10% angular margin for a centered sphere. Record this as a small framing correction, not a Phase 3 scientific blocker; do not let cosmetic work pre-empt interaction QA and numerical measurement.
+
+## 9. Research decision after the first live render
+
+Do not interpret the displayed segment counts as a geometric comparison. The current plane at approximately `x=+0.117 wu` reports 2 analytic contours, 128 trilinear segments and 449 mesh-intersection segments. These counts describe different segmentations; they do not reveal contour loop counts, open/branch components, radial deviation, perimeter error or bidirectional geometric distance.
+
+The strongest existing donor is TOP-006, not a new experiment invented from this screen:
+
+- TOP-006 compared analytic truth, stored trilinear section and extracted mesh on the same samples and 18 axial cuts.
+- Its default sweep found field/truth topology mismatches in 12/18 cuts, mesh/truth mismatches in 13/18 and mesh/field topology differences in 4/18.
+- The follow-up independently cross-checked all 18 triangle-plane segment sets and reconstructed the fixed-tetrahedron PL field; the emitted mesh agreed with that PL field within the documented sampled tolerance.
+- TOP-006 explicitly did **not** measure contour coordinates, radii, perimeters, enclosed areas or bidirectional distances between trilinear and tetrahedral representations. Those remain the meaningful next measurements.
+
+The PLANET-001 one-slice display is a different specimen configuration (40³ cells, phase [0,0,0], tunnel radius two cells) and must not be mixed numerically with TOP-006's 24³ / three-phase / wall-thickness sweep.
+
+**Recommended next research gate:**
+
+1. Close the browser interaction and current-source test/build gate for PLANET-001.
+2. Upgrade the current slice view from segment counts to component-aware topology and geometric error metrics against exact analytic circles, reusing TOP-006's section contracts rather than inventing a second truth definition.
+3. Build a resolution/phase sweep that holds physical tunnel radius and wall thickness fixed in world units; report sampling→trilinear, trilinear→tetrahedral, and analytic→final-projection errors separately.
+4. After the current viewer and evidence envelope are trustworthy, move to C0-S0b: a uniform web-native trilinear topology resolver. Preserve R0/R1/R2 fixtures and the eight R2 Lewiner kill cases; do not relabel Marching Tetrahedra or a rendering-successful MC33 port as a corrected trilinear extractor.
+5. Ground numeric Hermite C0-HN and component-aware uniform projection separately. Keep adaptive LOD, persistent matter edits and ownership/conservation behind those gates.
+
+This follows the campaign's conservative order. The Track C branch remains read-only donor material; no branch merge or architecture choice is made here.
