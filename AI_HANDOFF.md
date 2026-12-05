@@ -49,7 +49,7 @@ GitHub is the durable project record, but no single branch contains the whole pr
 
 Observed 2026-12-05 lineage snapshot, before the current documentation reconciliation:
 - 21 branch refs exist;
-- `revival/boot-to-planet-v0` was 360 commits ahead and 21 behind `main`;
+- `revival/boot-to-planet-v0` and `main` are strongly diverged; consult the dated comparison in `docs/REVIVAL_LINEAGE_AUDIT.md` rather than trusting a stale ahead/behind count;
 - shared merge base: `3150013aa9def4dd6be966bdca4c1f5752e07b6a`;
 - `research/track-c-c0` was 4 commits ahead and 2 behind `main`, with merge base `12eb5ec9c08b160191b07358075b95cc9fe45481`;
 - `research/tournament-0-foundation` is an ancestor of `main` (0 ahead / 7 behind);
