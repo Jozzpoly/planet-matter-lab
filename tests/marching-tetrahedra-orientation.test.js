@@ -6,7 +6,7 @@ import { extractMarchingTetrahedra } from '../src/core/surface/marchingTetrahedr
 const sphereSdf = (point) =>
   Math.hypot(point.x, point.y, point.z) - 7;
 
-test('diagnostic: Marching Tetrahedra winding depends on the live sampler, not only stored values', () => {
+test('Marching Tetrahedra winding depends only on stored samples, not the live sampler', () => {
   const grid = new ScalarVertexGrid({
     cellResolution: 20,
     cellSize: 1,
@@ -16,39 +16,47 @@ test('diagnostic: Marching Tetrahedra winding depends on the live sampler, not o
   const storedValues = new Float64Array(grid.values);
   const original = extractMarchingTetrahedra(grid);
 
-  // Deliberately change only the callable sampler. The populated scalar
-  // samples and lattice positions remain byte-for-byte unchanged.
+  // Mutating only the callback must not change geometry or winding.
   grid.sampler = (point) => -sphereSdf(point);
   const invertedSampler = extractMarchingTetrahedra(grid);
 
   assert.deepEqual(grid.values, storedValues);
+  assert.deepEqual(invertedSampler.positions, original.positions);
   assert.equal(invertedSampler.triangleCount, original.triangleCount);
-  assert.equal(invertedSampler.positions.length, original.positions.length);
 
-  let unchangedWindingCount = 0;
-  let reversedWindingCount = 0;
-  let changedGeometryCount = 0;
+  // Extraction must also work after the source callback is no longer available.
+  grid.sampler = () => {
+    throw new Error('The populated grid must be sufficient for extraction.');
+  };
+  const detachedSampler = extractMarchingTetrahedra(grid);
+  assert.deepEqual(detachedSampler.positions, original.positions);
+  assert.equal(detachedSampler.triangleCount, original.triangleCount);
 
+  // For this convex analytic sphere fixture, every emitted normal must point
+  // away from the origin. This checks orientation, not only repeatability.
   for (let offset = 0; offset < original.positions.length; offset += 9) {
-    const same = (a, b) => original.positions[offset + a] === invertedSampler.positions[offset + b];
+    const ax = original.positions[offset];
+    const ay = original.positions[offset + 1];
+    const az = original.positions[offset + 2];
+    const bx = original.positions[offset + 3];
+    const by = original.positions[offset + 4];
+    const bz = original.positions[offset + 5];
+    const cx = original.positions[offset + 6];
+    const cy = original.positions[offset + 7];
+    const cz = original.positions[offset + 8];
 
-    const firstVertexSame = same(0, 0) && same(1, 1) && same(2, 2);
-    const secondThirdSwapped =
-      same(3, 6) && same(4, 7) && same(5, 8)
-      && same(6, 3) && same(7, 4) && same(8, 5);
-    const sameOrder =
-      same(3, 3) && same(4, 4) && same(5, 5)
-      && same(6, 6) && same(7, 7) && same(8, 8);
+    const abx = bx - ax, aby = by - ay, abz = bz - az;
+    const acx = cx - ax, acy = cy - ay, acz = cz - az;
+    const nx = aby * acz - abz * acy;
+    const ny = abz * acx - abx * acz;
+    const nz = abx * acy - aby * acx;
+    const centreX = (ax + bx + cx) / 3;
+    const centreY = (ay + by + cy) / 3;
+    const centreZ = (az + bz + cz) / 3;
 
-    if (firstVertexSame && secondThirdSwapped) reversedWindingCount += 1;
-    else if (firstVertexSame && sameOrder) unchangedWindingCount += 1;
-    else changedGeometryCount += 1;
+    assert.ok(
+      nx * centreX + ny * centreY + nz * centreZ > 0,
+      `triangle at offset ${offset} must face away from the sphere centre`,
+    );
   }
-
-  assert.equal(changedGeometryCount, 0);
-  assert.ok(reversedWindingCount > 0);
-  assert.equal(
-    unchangedWindingCount + reversedWindingCount,
-    original.triangleCount,
-  );
 });
