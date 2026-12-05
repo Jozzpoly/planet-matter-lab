@@ -57,7 +57,7 @@ Observed 2026-12-05 lineage snapshot, before the current documentation reconcili
 - the earlier `lab/*`, `foundation/*`, and `research/foundation-v0` refs are historical stage pointers in the first application line, not 17 unrelated projects;
 - the API tree snapshot contained 36 entries on `main` versus 291 on `revival`. The old application code was not erased from Git history; it is retained on the archive/revival lineage and is simply absent from the current `main` working tree.
 
-The branch API reported `protected=false` for all 21 refs, including `main`. Therefore the no-write rule is not currently enforced by GitHub branch protection. No repository protection settings were changed here. The agent must enforce the rule at every write operation; server-side protection is a separate settings decision.
+The branch-list API reported `protected=false` for all 21 refs, including `main`. The direct branch-protection endpoint returned 403 for this connection, and the repository rulesets endpoint was unavailable under the repository/plan access returned by GitHub. Therefore the complete server-side protection configuration is **not verified**. No repository protection settings were changed here. The agent must enforce the no-write rule at every write operation; do not assume server-side protection.
 
 Re-query refs, heads and comparisons at each new session. All counts above are dated observations, not permanent facts. Do not delete historical refs or rewrite history as cleanup.
 
