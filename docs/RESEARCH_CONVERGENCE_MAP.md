@@ -193,9 +193,9 @@ The high-confidence single-owner invariant is central to the ontology, but its a
 2. **Build a small compatibility gate, not a branch merge.** Use the same truth scenes and stored samples to run the legacy MT control alongside the Track C scalar-reference fixtures; explicitly label cube-trilinear and tetrahedral PL outputs as different fields.
 3. **Ground C0-H separately.** Test component detection and multiple dual vertices per cell before optimizing QEF or comparing whole scenes.
 4. **Requalify the feature donor as C0-E.** Feed exact plane/crease identity into the neutral truth/evidence framing, but do not transplant the entire v0 certificate, chunk and transition architecture wholesale.
-5. **Only then revisit adaptivity.** Compare the old finite slab with relevant alternatives using established uniform contracts.
+5. **Only then revisit adaptivity.** TOP-009's stored-value 6-tet/22-tet kernel remains a useful Track D candidate, but it is deferred until uniform C0-S/C0-H are grounded and the stricter TOP-008 full-fine curved-feature gate is satisfied. Do not turn the existing 2:1 fixture mapping into premature adaptive acceptance.
 6. **Join semantic matter authority last enough to avoid premature lock-in, but before any claim of a world edit.** Build a bounded local cut/extraction scenario only after its owner, quantity, topology, feature and persistence semantics are explicit.
-7. **Deliver a usable lab in parallel.** Every meaningful research gate should become a version-labelled release with a one-step Windows launch path and a narrow Owner observation request.
+7. **Deliver a usable lab in parallel.** Revalidate the current post-section 15-entry revision before claiming it works; the prior 178/178 + build and 13-entry browser sweep are historical. Every meaningful research gate should become a version-labelled release with a one-step Windows launch path and a narrow Owner observation request.
 
 These are recommendations, not new Owner-approved architecture decisions. The next agent should verify the current source and evidence before implementing any of them.
 
