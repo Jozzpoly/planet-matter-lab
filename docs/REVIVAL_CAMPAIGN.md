@@ -149,10 +149,10 @@ The TOP-001..004 section panels compare analytic contours with intersections fro
 
 **TOP-006@1** compares analytic truth, the stored trilinear field restriction, and the triangle mesh from the same scalar grid. Its default report `top-006-3ecd1e85` has 12/18 field-versus-truth mismatches, 13/18 mesh-versus-truth mismatches, and 4/18 field-versus-mesh differences; all three global phase meshes retain genus one. F-027 records the field-to-mesh discrepancy. The Workbench now has a third, blue field contour overlay alongside green truth and amber mesh; its selected diagnostic section is fixed so the three views cannot drift out of alignment.
 
-Source-level isolated V8 checks cover the TOP regression bodies and the three-way report path. None of these newer section revisions has yet been run through the Owner's local `npm test`, `npm run check`, `npm run build`, or inspected in a real browser. The Phase 3 exit condition remains open: these are scalar-field experiments with derived triangle meshes, not a single explorable material planet.
+Source-level isolated V8 checks cover the TOP regression bodies and the three-way report path. None of these newer section revisions has yet been run through the Owner's local `npm test`, `npm run check`, `npm run build`, or inspected in a real browser. PLANET-001 now supplies the first bounded, explorable scalar-volume specimen, but Phase 3's exit condition remains open. The viewer selects one surface source at a time (analytic truth, trilinear field, or tetrahedral mesh); it does not yet display all three 3D surfaces simultaneously, expose arbitrary-oriented clipping, or provide raw per-sample address inspection. Its cut cap is a scalar-field projection, not an editable material operation. Native browser QA and Owner review are also pending; this is not yet a persistent, materially authoritative planet.
 
 - Start with a genuinely spherical/ellipsoidal bounded body embedded in global 3D coordinates.
-- Provide orbit, pan, zoom, focus, clipping, and cross-section inspection.
+- Browser-verify the implemented orbit, pan, zoom, fly controls, X clipping and cross-section comparison; then extend the instrument to arbitrary-oriented sections and explicit sample-address inspection.
 - Show a material volume and its derived surface together with raw addressing/sampling evidence.
 - Support a through-tunnel, internal cavity, overhang, thin shell, exact cut, and a sharp wedge as explicit truth scenes.
 - Include both topology-amplifying small radii and realistic effective radii.
