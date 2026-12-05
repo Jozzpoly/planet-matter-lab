@@ -146,3 +146,22 @@ The latest campaign discussion separates:
 3. OwnershipLedger — material batch quantity/ownership transfers.
 
 They are not yet composed. A future physical edit must state whether it is procedural void generation, recoverable excavation, displacement, or destructive removal. The edit operation, certificate revision, host-region revision and any material transfer need one recoverable causal identity. Geometry alone cannot decide material existence or ownership.
+
+## 14. Sequencing review — current product and research gates — 2026-12-05
+
+### Current product baseline is not the previously verified 13-entry baseline
+
+The campaign phase record distinguishes the earlier 13-entry Workbench / TOP-001..004 v1 browser renders and 178/178 + 160-module + build report from the later 15-descriptor source with TOP-001..004 v2 sections, TOP-005 and TOP-006. The latter has isolated V8 test bodies/source runs, but no current native `npm test`, `npm run check`, `npm run build`, browser interaction review or Owner acceptance.
+
+I inspected the connected Opera tabs. The active local route `http://127.0.0.1:8123/` returned `ERR_CONNECTION_REFUSED`; the only justified conclusion is that no listener was available at that moment. This is not a product failure and the reason is unknown. A direct container `git ls-remote` also failed because this environment could not resolve `github.com`. No test/build could be executed here, and no Actions workflow was run.
+
+### Sequencing conflict resolved conservatively
+
+Three source documents disagree on when the adaptive plane/wedge transition should proceed:
+- Track C C0 says uniform scalar/Hermite causes must be separately measurable before adaptive LOD.
+- TOP-008 says adaptive transition comes after credible full-fine curved-feature projection.
+- TOP-009 proposes a plane/rotated-wedge transition experiment before extending the feature certificate to curved primitives.
+
+TOP-009's exact dyadic lattice mapping remains useful source-level evidence, but its shared kernel is not implemented and the mapping does not prove transition-interior geometry, normal continuity or feature exit traces. The more conservative order is therefore selected for the next campaign checkpoint: current product delivery/Phase 2 and Phase 3 first; uniform C0-S/C0-H; C0-E; full-fine curved-feature authority; then adaptive transition integration. TOP-009 is **deferred, not rejected**.
+
+This is a reversible sequencing recommendation, not an Owner-approved architecture decision. The campaign, handoff and convergence map were updated to share this order.
