@@ -133,7 +133,7 @@ The UI and source are committed on the working branch, but this new build has **
 ### Owner-local delivery package
 
 - ZIP: `PML_BUILD_STAMP_2026-12-05.zip`
-- SHA-256: `5fbf7694c78e0ec45ed75aff22765af387ecc111f67e5e92c0b9cdf29d855c6d`
+- SHA-256: `27060da7d89442bbce99dd9b8bf214df0720da07854ba5f7f892b09b77e78312`
 - It expects the previously installed SECTION METRICS overlay and the WebGL2 sampler-precision hotfix.
 - Synthetic checkout test under Node v22.16.0: first application passed the build-contract test **1/1**, syntax check PASS; second run reported already installed without changing files; a partial/mixed state was refused.
 - This is installer/contract-fixture evidence, not application to the Owner's real folder, native repository suite/build, or browser interaction QA.
@@ -147,4 +147,7 @@ The final ZIP itself (not only the working folder) was extracted into a fresh sy
 - second application: recognized the build as already installed and made no changes;
 - partial HTML-only state: refused before applying the rest of the patch.
 
-Final archive SHA-256: `5fbf7694c78e0ec45ed75aff22765af387ecc111f67e5e92c0b9cdf29d855c6d`. This still validates the installer and source contract in a synthetic checkout, not the Owner's real project folder or browser.
+Final archive SHA-256: `27060da7d89442bbce99dd9b8bf214df0720da07854ba5f7f892b09b77e78312`. This still validates the installer and source contract in a synthetic checkout, not the Owner's real project folder or browser.
+
+
+The exact preset coordinates are deliberately not snapped to the old range increment. The final overlay changes the range input to `step='any'` so the computed 1.5/0.5/0.1-cell target positions remain exact rather than being rounded to the nearest 1/24-cell UI step. The build-contract test explicitly guards this.
