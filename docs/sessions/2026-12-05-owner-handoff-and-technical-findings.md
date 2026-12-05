@@ -78,3 +78,21 @@ This priority order is a recommendation from this session, not a modification of
 No lab source, tests, branch topology or workflow was changed by the analysis preceding this checkpoint. The Owner has not been asked to run a newer lab version. The current checkpoint files document the findings; they do not claim a code fix, passing test, new build, browser interaction pass or Owner acceptance.
 
 No GitHub Actions workflow was triggered.
+
+
+## 8. Cross-lineage archaeology — 2026-12-05
+
+The live GitHub branch API returned 21 refs. They are not 21 independent projects: 18 refs are checkpoints in the first application lineage (including revival), while the three v2-related refs are main, research/tournament-0-foundation and research/track-c-c0. The archive and feature refs point to the exact same commit. The two main lineages share merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`; revival is hundreds of commits ahead and 21 commits behind main at the measured checkpoint. Do not solve this divergence with a merge.
+
+The Owner's explicit rule is now unambiguous: `main` is read-only, including docs. The current default-branch setting does not override this. All new durable work in this campaign has been written to `revival/boot-to-planet-v0`.
+
+### Research content metabolized
+
+- The first application line remains a donor of the working lab, Owner-verified Foundation Grounding, chunk/publication experiments, transition slab, Feature Certificate v0, constrained full-fine projection and later TOP investigations.
+- Research Reset v2 contributes a layer-separated method and a neutral truth/evidence harness. Source inspection shows A0 is a wrapper over analytic truth rather than an independent editable authority; B0 is a bounded dense centre-sampled grid grouped into sparse blocks rather than evidence of planet-scale sparse storage.
+- Track C R0/R1/R2/S0a contributes important reference fixtures and interpolation/topology evidence. It does not contain a complete corrected-MC33 whole-grid extractor or a component-aware uniform Dual Contouring implementation.
+- Both the T0 run identity and legacy RunRecord lineage lack mechanically bound source/build identity and rely on 32-bit FNV-1a hashes. This is a cross-line provenance problem, not an invalidation of the bounded measurements.
+
+See `docs/REVIVAL_LINEAGE_AUDIT.md` and `docs/RESEARCH_CONVERGENCE_MAP.md` for the detailed branch map, evidence matrix, limits and recommended next research sequence.
+
+These findings are based on read-only GitHub source/tree/commit inspection. No code, tests, build, browser or Owner-visible lab release was produced by this archaeology step. No refs were deleted, no merge was performed, no write targeted main, and no Actions workflow was triggered.
