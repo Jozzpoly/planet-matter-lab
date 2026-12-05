@@ -112,3 +112,16 @@ A deeper read of the actual Track C code separates the reference machinery from 
 This S0a implementation should not inherit the older revival F-029 sampler-orientation defect. It is also not a corrected-MC33 implementation: its fixed tetrahedral split defines a different interpolant from cube-trilinear.
 
 No Track C code was run in this session; the findings are source inspection only.
+
+
+## 10. Tournament 0 source-level caveats — 2026-12-05
+
+Read-only inspection of the v2 source revealed further gaps not covered by the 16/16 historical tests:
+
+- A0 operation arrays and feature IDs are metadata; `contains()` delegates to the analytic truth scene. There is no independent replay/apply operation engine.
+- B0 evaluates every cell centre in a dense `resolution^3` lattice, then retains only block coordinates and occupancy counts. It has no per-cell material payload, coordinate query, local update or planet-scale evidence. `estimatedPayloadBytes` is a formula, not measured memory.
+- Only a C0-S information contract factory exists. C0-H/C0-E remain design lanes.
+- `ExperimentSession.commit()` returns/stores mutable objects; there is no deep freeze/copy of committed evidence or candidate state. Existing tests do not attempt post-commit mutation.
+- `getTruthScene()` shallow-copies definitions. Nested feature objects and transform arrays remain shared; the plane truth closures capture the same objects exposed as feature primitives. A consumer can mutate semantics without changing the declared scene version.
+
+These are source-inspected risks, not failures demonstrated by running tests. They narrow what T0's historical 16/16 pass can support: bounded harness neutrality, not yet immutable/source-bound evidence authority or mature A0/B0 candidates.
