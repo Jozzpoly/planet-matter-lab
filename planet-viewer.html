@@ -126,6 +126,26 @@
           <div class="contract-row"><span>Mesh</span><b>Six-tet PL projection</b></div>
           <div class="contract-row"><span>Clipping</span><b>World-space X plane</b></div>
         </section>
+        <section class="evidence-card">
+          <div class="section-heading"><span>07</span><h2>Stored sample probe</h2></div>
+          <label class="toggle-row">
+            <input id="sample-probe-enabled" type="checkbox" disabled />
+            <span>Click the cut plane to inspect</span>
+          </label>
+          <p id="sample-probe-status" class="probe-status" data-state="idle">Enable the clipping plane to activate the sample probe.</p>
+          <dl class="probe-metrics">
+            <div><dt>World point</dt><dd id="probe-world">—</dd></div>
+            <div><dt>Cell address</dt><dd id="probe-cell">—</dd></div>
+            <div><dt>Cell fraction</dt><dd id="probe-fraction">—</dd></div>
+            <div><dt>Stored trilinear F64</dt><dd id="probe-field">—</dd></div>
+            <div><dt>Analytic truth</dt><dd id="probe-truth">—</dd></div>
+            <div><dt>Field − truth</dt><dd id="probe-delta">—</dd></div>
+            <div><dt>Nearest vertex</dt><dd id="probe-nearest">—</dd></div>
+            <div><dt>Nearest upload F32</dt><dd id="probe-upload">—</dd></div>
+          </dl>
+          <div id="probe-corners" class="probe-corners">Eight corner samples will appear here.</div>
+          <p class="hint">The probe is read-only. F64 values are stored samples; F32 values are the corresponding GPU upload copy, not a second source of matter.</p>
+        </section>
         <section class="warning-card">
           <div class="eyebrow">INTERPRETATION GUARDRAIL</div>
           <p>This is the first explorable scalar-volume specimen. It is not yet a persistent editable matter volume, a final planet representation, or proof of arbitrary LOD continuity.</p>
