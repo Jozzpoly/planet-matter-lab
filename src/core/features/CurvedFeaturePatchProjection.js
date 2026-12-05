@@ -113,15 +113,16 @@ export const extractSphereCylinderFeaturePatch = (certificate, options = {}) => 
 
   const hostPositions = [];
   const borePositions = [];
-  const triangleSurfaceIds = [];
-  const append = (output, surfaceId, a, b, c, expectedNormal) => {
+  const hostSurfaceIds = [];
+  const boreSurfaceIds = [];
+  const append = (output, surfaceIds, surfaceId, a, b, c, expectedNormal) => {
     let second = b;
     let third = c;
     const normal = cross(subtract(second, a), subtract(third, a));
     if (magnitude(normal) <= 1e-12) throw new Error('Curved feature patch produced a degenerate triangle.');
     if (dot(normal, expectedNormal) < 0) [second, third] = [third, second];
     output.push(a.x, a.y, a.z, second.x, second.y, second.z, third.x, third.y, third.z);
-    triangleSurfaceIds.push(surfaceId);
+    surfaceIds.push(surfaceId);
   };
 
   for (let localAxial = 0; localAxial < endIndex - startIndex; localAxial += 1) {
@@ -133,22 +134,20 @@ export const extractSphereCylinderFeaturePatch = (certificate, options = {}) => 
       const d = sphereRings[localAxial].points[nextAngle];
       const hostExpectedFirst = normalize(subtract(scale(add(add(a, b), c), 1 / 3), center));
       const hostExpectedSecond = normalize(subtract(scale(add(add(a, d), c), 1 / 3), center));
-      append(hostPositions, hostSurfaceId, a, b, c, hostExpectedFirst);
+      append(hostPositions, hostSurfaceIds, hostSurfaceId, a, b, c, hostExpectedFirst);
       append(hostPositions, hostSurfaceId, a, d, c, hostExpectedSecond);
 
       const ba = boreRings[localAxial].points[angleIndex];
       const bb = boreRings[localAxial + 1].points[angleIndex];
       const bc = boreRings[localAxial + 1].points[nextAngle];
       const bd = boreRings[localAxial].points[nextAngle];
-      const boreExpectedFirst = scale(normalize(boreRings[localAxial].normals[angleIndex]), -1);
-      const boreExpectedSecond = scale(normalize(boreRings[localAxial].normals[angleIndex]), -1);
       // The cylinder is parameterized around the axis; its outward normal points
       // into the void, opposite the radial vector. Correct using the triangle centre.
       const centreFirst = scale(add(add(ba, bb), bc), 1 / 3);
       const centreSecond = scale(add(add(ba, bd), bc), 1 / 3);
       const radialFirst = subtract(centreFirst, add(axisPoint, scale(axisDirection, dot(subtract(centreFirst, axisPoint), axisDirection))));
       const radialSecond = subtract(centreSecond, add(axisPoint, scale(axisDirection, dot(subtract(centreSecond, axisPoint), axisDirection))));
-      append(borePositions, boreSurfaceId, ba, bb, bc, scale(normalize(radialFirst), -1));
+      append(borePositions, boreSurfaceIds, boreSurfaceId, ba, bb, bc, scale(normalize(radialFirst), -1));
       append(borePositions, boreSurfaceId, ba, bd, bc, scale(normalize(radialSecond), -1));
     }
   }
@@ -167,10 +166,7 @@ export const extractSphereCylinderFeaturePatch = (certificate, options = {}) => 
     boreNormals: new Float32Array(boreRings[localIndex].normals.flatMap((p) => [p.x, p.y, p.z])),
   });
   const positions = new Float32Array([...hostPositions, ...borePositions]);
-  const triangleIds = Object.freeze([
-    ...triangleSurfaceIds.slice(0, hostPositions.length / 9),
-    ...triangleSurfaceIds.slice(hostPositions.length / 9),
-  ]);
+  const triangleIds = Object.freeze([...hostSurfaceIds, ...boreSurfaceIds]);
 
   return Object.freeze({
     id: `patch:${certificate.id}:axial:${patchIndex}/${patchCount}`,
