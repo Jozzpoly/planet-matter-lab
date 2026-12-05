@@ -14,6 +14,7 @@ void main(){
 const RAY_FRAGMENT = `#version 300 es
 precision highp float;
 precision highp int;
+precision highp sampler3D;
 in vec2 vUv;
 out vec4 outColor;
 uniform sampler3D uField;
@@ -201,6 +202,7 @@ void main(){vWorld=vec3(uClipX,aPosition.y,aPosition.z);gl_Position=uViewProject
 const CAP_FRAGMENT = `#version 300 es
 precision highp float;
 precision highp int;
+precision highp sampler3D;
 in vec3 vWorld;
 out vec4 outColor;
 uniform sampler3D uField;
