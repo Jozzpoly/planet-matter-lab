@@ -53,3 +53,28 @@ The same helper logic and five test cases were run in an isolated Node v22.16.0 
 5. Only then proceed to orientation/phase/resolution sweeps with fixed world-space tunnel radius and wall thickness. Keep the 40³ PLANET-001 specimen numerically separate from TOP-006's 24³, three-phase canonical sweep.
 
 No change to `main`, no Actions run, no final representation decision.
+
+
+## Owner-local delivery overlay prepared
+
+A Windows-friendly update package was prepared outside the repository:
+
+- ZIP: `PML_SECTION_METRICS_2026-12-05.zip`
+- SHA-256: `021176bb44a273e2c20a6d51eee695da53ed3be7f32d29e4d46f2a5874a363d6`
+- Extract as a subfolder directly inside the Owner's Planet Matter Lab project root, then run `Apply-Section-Metrics.bat`.
+- Requires Node >=22.12.0 and the previous sampler-precision hotfix already applied.
+- It updates the renderer, viewer entry and HTML; adds the metric helper and focused test. It does not modify `package.json`, server code, Git settings, `main` or Actions.
+- It creates timestamped backups, checks exact expected source anchors, runs syntax checks and the focused 5-test regression, and is idempotent.
+
+### Overlay self-test
+
+The local server source was inspected through cache-busted Opera URLs. It contains both sampler-precision declarations and the exact pre-metrics update anchors in renderer, viewer entry and HTML. The metric UI markers are absent, as expected.
+
+The package was tested against a synthetic project fixture under Node v22.16.0:
+- first application: **5/5 tests pass**;
+- idempotent second application: **5/5 tests pass**;
+- a deliberately partial-updated state is rejected without applying another patch;
+- all expected renderer/viewer/HTML markers are present;
+- three original source files are backed up.
+
+This tests the package logic and metric helper against a synthetic fixture. It does not patch the Owner's actual folder, measure the real PLANET-001 slice, run the full project suite/build, or browser-verify the new metrics UI. The Owner-local files remain at the already-rendering hotfix build until the overlay is applied.
