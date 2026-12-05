@@ -106,3 +106,20 @@ These are not new failures in the analytic specimen. They define what PLANET-001
 
 Follow-up evidence should therefore add a visible GPU-copy interpolation delta at a picked point, then phase/resolution and rotated-equivalence sweeps on identical world-space tunnel/feature sizes. Keep these separate from the current shader-initialization repair.
 
+
+
+## 7. Owner-local hotfix package prepared and independently exercised
+
+A small Windows-friendly overlay package is prepared outside the repository as a conversation attachment:
+
+- ZIP: `PML_PLANET001_HOTFIX_2026-12-05.zip`
+- SHA-256: `d375daf316bfa6e527b20a88fa40f8f63ffd31cdf282eac0bc816e202dc024d1`
+- It contains `Apply-Hotfix.bat`, `Apply-Hotfix.mjs`, and `README.txt`.
+- The script expects to be extracted as a subfolder directly inside the Owner's Planet Matter Lab project root.
+- It verifies `package.json` identifies `planet-matter-lab`, checks that the renderer contains exactly the expected RAY/CAP sampler fragments, backs up the old renderer, inserts only the two precision declarations, installs the regression test and runs that focused test.
+- It requires Node >=22.12.0. It is idempotent and refuses unexpected/mixed source states. It does not change server code, package.json, main, or GitHub.
+- The project's static server accepts GET/HEAD only and reads current files from disk. No server restart is required after patching; a hard page refresh is sufficient.
+
+**Package self-test:** on a synthetic, isolated project fixture under Node v22.16.0, first apply passed the focused regression 1/1; second apply detected the already-patched state and passed 1/1; a negative control with the RAY precision declaration removed failed as expected. This verifies the overlay logic and its focused contract test against representative shader blocks. It does not run the script against the Owner's checkout, does not compile WebGL GLSL, and does not replace full repository tests/check/build or browser QA.
+
+**Owner-local state remains old:** the earlier cache-busted Opera request confirmed the running server's source file did not yet contain the fix. No local files were modified from this session. The package is a prepared delivery so the Owner can apply it without manually editing source or restarting the server.
