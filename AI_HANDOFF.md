@@ -2,7 +2,9 @@
 
 **Last updated:** 2026-12-05, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Code baseline reviewed for this handoff:** `5d992fa85c333779b8a649c89cd07d0cc4c3bf77` (the handoff commits added after it are documentation-only)  
+**Current source/documentation HEAD:** `9f3ffd314c03267b2f7e66f42d8283911c2e0d1b`  
+**Latest code change:** regular Marching Tetrahedra F-029 stored-sample orientation correction (`416486679776682c130a4f0cd9ab6d2945a9e171`) and focused regression (`1b8e88990e8f3f71f0428d1c7d0dc115a7c20363`)  
+**Latest verification:** exact-Git-blob Node 22.16.0 focused regression 1/1 passed; full project suite/check/build and browser QA remain pending  
 **Campaign tracker:** [Issue #18](https://github.com/Jozzpoly/planet-matter-lab/issues/18)
 
 > Read this file first when opening a fresh conversation or resuming work. It is the live navigation and handoff record, not a replacement for the research documents linked below.
@@ -137,7 +139,7 @@ This is a source-inspected provenance gap, not a failure of the bounded geometri
 Keep a short human-readable run label separate from the durable content digest.
 
 ### Other unresolved source findings
-- F-029 (older revival extractor): Marching Tetrahedra positions use stored grid values, but winding/orientation still queries the live sampler. This is not the same implementation as Track C S0a, whose bounded MT extractor orients patches from inside/outside tetrahedron centroids and does not query the live analytic sampler during extraction.
+- F-029 (regular revival extractor): the former live-sampler winding dependency now has a stored-sample-only correction. Each tetrahedral patch is oriented from the centroid of its non-positive vertices toward the centroid of its positive vertices. The focused exact-blob regression passed 1/1 under Node 22.16.0; native full-suite/build/browser verification remains pending. This does not close transition-path F-030.
 - F-030: transition extraction still obtains values/orientation from a live callback instead of an explicit stored-value contract.
 - `ChunkSemanticAuthority.commit()` validates and mutates in one loop; a valid origin followed by an invalid one can throw after partial mutation. This is source-inspected; a dedicated regression and repair remain open.
 - OwnershipLedger recovery tests do not establish durable process/disk-crash recovery or correct recovery order for overlapping/multiple transactions.
@@ -147,7 +149,7 @@ Keep a short human-readable run label separate from the durable content digest.
 ### Verification status and Owner delivery
 The Owner previously reported 178/178 tests, 160 syntax-checked modules, a successful build, local launch and initial TOP-001..004 views on Windows. That belongs to the earlier pre-section baseline.
 
-Later TOP section, TOP-005/006 cross-checks, F-029/F-030, TOP-007 and TOP-009 include isolated V8/source checks, but the latest full repository suite/build, interaction-level browser QA and Owner acceptance remain unestablished.
+Later TOP section, TOP-005/006 cross-checks, F-030, TOP-007 and TOP-009 include isolated V8/source checks, but the latest full repository suite/build, interaction-level browser QA and Owner acceptance remain unestablished. F-029's updated focused regression was run locally in a minimal harness under Node v22.16.0. All three test inputs were checked against the exact Git blob SHA-1 values fetched from the current branch; the test passed 1/1 and `node --check` passed on all three files. This is not the repository's native `npm test` run.
 
 No new Owner-testable lab release was delivered after those later changes with clear launch/update instructions. That is an agent delivery failure, not an Owner failure.
 
@@ -155,7 +157,7 @@ No new Owner-testable lab release was delivered after those later changes with c
 
 The next task is to advance the actual product, not to add another summary or extend the transition pipeline because it is already coded.
 
-1. **Re-establish the exact current source baseline.** The older 178/178 + 160-module + build result predates TOP section/TOP-005/TOP-006 changes. Run the current native suite/check/build in a controlled runtime before any current-build claim. Do not ask the Owner to perform this because the agent environment cannot.
+1. **Re-establish the exact current source baseline.** The older 178/178 + 160-module + build result predates TOP section/TOP-005/TOP-006 changes. Run the current native suite/check/build in a controlled runtime before any current-build claim. The present container has Node v22.16.0 but cannot resolve `github.com`, so a complete checkout and native project run are currently blocked; do not substitute Actions, which remain manual-only. Do not ask the Owner to perform this.
 2. **Deliver the current Workbench.** Produce a version-labelled release with source commit, verified test/build scope and a one-step Windows launch/stop route. The current post-section 15-entry code has not been browser-verified; the old 13-entry initial-render sweep does not cover it.
 3. **Close Phase 2 interaction QA.** Verify navigation, orbit/zoom, layer toggles, section slider, reset, invalid-draft freeze, report/export and committed-run identity on the exact current build.
 4. **Complete Phase 3's first real planet experience.** One bounded spherical/ellipsoidal volume must be explorable from outside and inside, sliced/clipped and compared to analytic truth, with raw sample/address evidence visible. Its mesh remains a projection, not authority.
@@ -228,4 +230,5 @@ See [Branch Lineage and Evidence Audit](docs/REVIVAL_LINEAGE_AUDIT.md) and [Rese
 ## 10. Session records
 
 - [2026-12-05 owner handoff and technical findings](docs/sessions/2026-12-05-owner-handoff-and-technical-findings.md)
+- [2026-12-05 F-029 stored-orientation correction](docs/sessions/2026-12-05-f029-stored-orientation-correction.md)
 - The current lineage revalidation is recorded in `docs/REVIVAL_LINEAGE_AUDIT.md`.
