@@ -28,6 +28,7 @@ This is not a safe fast-forward and must not be resolved by blindly choosing one
 |---|---|---|
 | `main` | `351f7005` | Default branch; current tree is the v2 reset line and its accepted T0 core, not the complete historical project |
 | `research/track-c-c0` | `bd413f90` | Track C R0/R1/R2/S0a donor; 4 commits ahead and 2 behind current `main` |
+| `revival/boot-to-planet-v0` | `f1659819` | Current campaign continuation of the first application line; contains the current handoff and cross-line synthesis |
 | `archive/first-research-run-2026-08-03` | `3fae5b4a` | Despite its name, contains the long first application line and Feature Projection work |
 | `feature/plane-crease-certificate-v0` | `3fae5b4a` | Same head as the preceding ref; duplicate pointer, not a separate newer implementation |
 | `lab/transition-stress-v0` | `f47fbad3` | Interactive transition laboratory and Foundation Grounding v0 lineage |
@@ -314,7 +315,7 @@ The live branch API returned 21 refs. They form two principal lineages plus the 
 
 The archive and feature refs both point to `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`. This is a duplicate ref, not two different implementations.
 
-The current tree snapshot contained 36 entries on main and 291 on revival. This is a tree-size observation, not a measure of project quality or evidence completeness. The missing old application tree on main is still recoverable through archive/revival history.
+The initial source-tree snapshot for this revalidation (before the new synthesis documents were added) contained 36 entries on main and 291 on revival. The revival tree has grown since then. These counts are only a dated observation, not a measure of project quality or evidence completeness. The older application tree absent from main remains recoverable through archive/revival history.
 
 ### Pull request interpretation
 
