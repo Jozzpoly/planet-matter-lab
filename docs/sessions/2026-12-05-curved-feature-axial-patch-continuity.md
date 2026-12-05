@@ -94,7 +94,7 @@ Exact Git blob provenance:
 - `src/core/features/CurvedFeaturePatchProjection.js` — `48e5651d706e9bba720ba16944536146bb75424d`
 - `tests/curved-feature-patch-continuity.test.js` — `48aaaddfce10f0c072d22b488794c47a6819fe5b`
 - `src/core/features/CurvedFeatureCertificate.js` — `1de8a178edcdce0daccf207f6c748baaf69447eb`
-- `src/core/features/CurvedFeatureProjection.js` — `d8b... (the current branch blob must be fetched rather than reusing the pre-rim-refinement hash)`
+- `src/core/features/CurvedFeatureProjection.js` — `6a2b0c226f026094f445153f454d19a69df01d82`
 - `src/core/surface/meshTopology.js` — `014b2534ba087f5fc5f38627747606b69bf4113b`
 
 The new module and test were fetched back from the target branch and their local Git blob hashes matched before the isolated test was rerun.
