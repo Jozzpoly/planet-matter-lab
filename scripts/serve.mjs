@@ -136,5 +136,6 @@ if (invokedDirectly) {
     console.log(`Research index:          http://127.0.0.1:${actualPort}/`);
     console.log(`Feature Projection Lab:  http://127.0.0.1:${actualPort}/feature-projection.html`);
     console.log(`Foundation Grounding:    http://127.0.0.1:${actualPort}/foundation-grounding.html`);
+    console.log(`Planet Specimen 001:     http://127.0.0.1:${actualPort}/planet-viewer.html`);
   });
 }
