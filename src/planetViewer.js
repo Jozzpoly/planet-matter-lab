@@ -1,5 +1,6 @@
 // @ts-check
 import { createPlanetSpecimen } from './core/planetSpecimen.js';
+import { probePlanetSpecimen } from './core/planetFieldProbe.js';
 import { PlanetVolumeViewport } from './render/PlanetVolumeViewport.js';
 
 const byId=(id)=>{const el=document.getElementById(id);if(!el)throw new Error(`Missing #${id}`);return el;};
@@ -33,16 +34,51 @@ const clipSide=/** @type {HTMLSelectElement} */(byId('clip-side'));
 const clipValue=byId('clip-position-value');
 const modeSelect=/** @type {HTMLSelectElement} */(byId('surface-mode'));
 const samplesToggle=/** @type {HTMLInputElement} */(byId('show-samples'));
+const probeToggle=/** @type {HTMLInputElement} */(byId('sample-probe-enabled'));
+const probeStatus=byId('sample-probe-status');
+const probeOutputIds=['probe-world','probe-cell','probe-fraction','probe-field','probe-truth','probe-delta','probe-nearest','probe-upload'];
+const probeOutputs=Object.fromEntries(probeOutputIds.map((id)=>[id,byId(id)]));
+const probeCorners=byId('probe-corners');
 const sectionStats=()=>{
   const s=viewport.getStats().section;
   byId('analytic-contours').textContent=`${s.truthCount} contours`;
   byId('field-segments').textContent=`${s.fieldCount.toLocaleString()} segments`;
   byId('mesh-segments').textContent=`${s.meshCount.toLocaleString()} segments`;
 };
+const clearProbePanel=(message)=>{
+  viewport.setProbe(null);
+  for(const output of Object.values(probeOutputs))output.textContent='—';
+  probeCorners.textContent='Eight corner samples will appear here.';
+  probeStatus.textContent=message;
+  probeStatus.dataset.state='idle';
+};
+const showProbeResult=(result)=>{
+  const vector=(point)=>[point.x,point.y,point.z].map((value)=>format(value,4)).join(', ');
+  probeOutputs['probe-world'].textContent=vector(result.position);
+  probeOutputs['probe-cell'].textContent=result.cellAddress.join(', ');
+  probeOutputs['probe-fraction'].textContent=result.cellFraction.map((value)=>format(value,4)).join(', ');
+  probeOutputs['probe-field'].textContent=format(result.fieldValue,8);
+  probeOutputs['probe-truth'].textContent=format(result.truthValue,8);
+  probeOutputs['probe-delta'].textContent=format(result.delta,8);
+  probeOutputs['probe-nearest'].textContent=`[${result.nearestVertex.address.join(', ')}] · ${format(result.nearestVertex.value,8)}`;
+  probeOutputs['probe-upload'].textContent=`${result.nearestVertex.uploadFloat32.toExponential(8)} · Δ ${result.nearestVertex.uploadDelta.toExponential(2)}`;
+  probeCorners.textContent=result.corners.map((corner,index)=>
+    `${index} [${corner.address.join(',')}] ${corner.value.toExponential(6)}  f32 ${corner.uploadFloat32.toExponential(6)}  Δ ${corner.uploadDelta.toExponential(2)}`
+  ).join('\\n');
+  probeStatus.textContent=result.signsAgree
+    ? `Sign agreement: ${result.fieldClass} · field − truth = ${format(result.delta,8)}`
+    : `SIGN MISMATCH: field is ${result.fieldClass}, analytic truth is ${result.truthClass}.`;
+  probeStatus.dataset.state=result.signsAgree?'match':'mismatch';
+};
 const updateClip=()=>{
   const x=Number(clipInput.value);const sign=clipSide.value==='negative'?1:-1;
   clipValue.textContent=`${x>=0?'+':''}${format(x)} wu`;
   viewport.setClip(clipToggle.checked,x,sign);sectionStats();
+  probeToggle.disabled=!clipToggle.checked;
+  if(!clipToggle.checked)probeToggle.checked=false;
+  clearProbePanel(clipToggle.checked
+    ? 'Cut plane updated. Enable the probe and click the visible plane.'
+    : 'Enable the clipping plane to activate the sample probe.');
 };
 
 const sectionRange=meta.radius*0.98;
@@ -57,6 +93,30 @@ modeSelect.addEventListener('change',()=>{
   byId('view-label').textContent=modeSelect.value==='truth'?'ANALYTIC TRUTH ZERO-SET':modeSelect.value==='field'?'STORED TRILINEAR ZERO-SET':'SIX-TETRAHEDRON PIECEWISE-LINEAR MESH';
 });
 samplesToggle.addEventListener('change',()=>viewport.setSamples(samplesToggle.checked));
+probeToggle.addEventListener('change',()=>{
+  clearProbePanel(probeToggle.checked
+    ? 'Probe ready. Click a point on the visible cut plane.'
+    : 'Probe paused. Enable it to inspect a point on the cut plane.');
+});
+canvas.addEventListener('click',(event)=>{
+  if(!probeToggle.checked||!clipToggle.checked)return;
+  const point=viewport.pointOnClipPlaneFromClient(event.clientX,event.clientY);
+  if(!point){
+    probeStatus.textContent='The cut plane has no forward intersection from this view direction.';
+    probeStatus.dataset.state='error';
+    viewport.setProbe(null);
+    return;
+  }
+  try{
+    const result=probePlanetSpecimen(specimen,point);
+    viewport.setProbe(point);
+    showProbeResult(result);
+  }catch(error){
+    viewport.setProbe(null);
+    probeStatus.textContent=error instanceof Error?error.message:String(error);
+    probeStatus.dataset.state='error';
+  }
+});
 byId('view-outside').addEventListener('click',()=>{viewport.outsideView();byId('camera-label').textContent='EXTERIOR ORBIT · WORLD SPACE';});
 byId('view-tunnel').addEventListener('click',()=>{viewport.tunnelView();clipToggle.checked=false;updateClip();byId('camera-label').textContent='TUNNEL INTERIOR · WORLD SPACE';});
 
