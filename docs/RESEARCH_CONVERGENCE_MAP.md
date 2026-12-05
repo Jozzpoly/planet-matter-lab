@@ -74,6 +74,11 @@ The old finite transition slab demonstrates one bounded 2:1 smooth interface. It
 
 ### G. Matter authority is still the major missing composition
 
+- Old MAT-001/MAT-002 and OwnershipLedger explore batch ownership and recovery semantics; they are not yet a spatially authoritative matter model with durable process-crash recovery and local geometric ownership.
+- T0 A0 is an exact wrapper over analytic truth membership with operation/feature metadata, not an independent editable operation-history engine.
+- T0 B0 is a bounded dense centre-sampled lattice aggregated into sparse blocks, not proof of scalable sparse planetary storage.
+- The strongest cross-line direction is to test semantic authority, storage, projection, adaptivity, global coordinates and dynamic regimes as separate responsibilities, then compose only where interfaces are evidenced.
+
 ### H. Feature identity, geometry and material ownership are three different authorities
 
 The latest campaign discussion made an architectural boundary explicit:
@@ -92,7 +97,8 @@ Do not collapse feature identity, surface output and material ownership into one
 - T0 A0 is an exact wrapper over analytic truth membership with operation/feature metadata, not an independent editable operation-history engine.
 - T0 B0 is a bounded dense centre-sampled lattice aggregated into sparse blocks, not proof of scalable sparse planetary storage.
 - The strongest cross-line direction is to test semantic authority, storage, projection, adaptivity, global coordinates and dynamic regimes as separate responsibilities, then compose only where interfaces are evidenced.
-### H. Tournament 0 is a promising harness pilot, not yet a hardened neutral platform
+
+### I. Tournament 0 is a promising harness pilot, not yet a hardened neutral platform
 
 Further source inspection shows the recorded T0.0/A0/B0 pass is narrower than the design language can suggest:
 
@@ -105,4 +111,102 @@ Further source inspection shows the recorded T0.0/A0/B0 pass is narrower than th
 
 These are source-inspected contract gaps; no runtime mutation test was run in this audit. They do not erase the T0 tests or its value as a neutral-harness pilot. They mean T0 still needs provenance and immutability hardening before it can serve as a durable cross-line evidence authority.
 
+## 4. The most important cross-line defect: evidence identity
 
+Both research lines have a gap that matters especially when their evidence is compared:
+
+- T0 design requires code/build identity, candidate version and measurement configuration, but inspected `src/core/run.js` does not put exact source commit/build, candidate implementation version or measurement implementation version into its run identity.
+- The first application line's RunRecord carries experiment/candidate labels, a manually maintained version, manifest hash and report ID; inspected `src/core/reports/stableHash.js` uses 32-bit FNV-1a and is not mechanically bound to a source commit/build.
+
+This does not invalidate existing bounded measurements. It means a report ID alone cannot establish which exact source and measurement implementation produced a result. A cross-line evidence envelope should include:
+
+1. repository, branch and exact source commit/build identity;
+2. truth scene/version and scalar/material contract version;
+3. candidate ID plus implementation version;
+4. information contract (scalar, numeric Hermite, oracle Hermite, exact features, truth access);
+5. interpolation and extraction contract;
+6. measurement implementation/version, units and tolerances;
+7. complete canonical configuration and random seed;
+8. cryptographic digest of canonical report content, separate from a short UI label.
+
+Do not silently migrate all old reports to a new identity. Preserve original IDs and add a verified provenance wrapper with the exact source SHA where it can be established.
+
+## 5. How to reuse the work without reintroducing the old category error
+
+| Question | Reuse | Compare under | Avoid |
+|---|---|---|---|
+| What did the scalar samples actually preserve? | T0 truth scenes; Track C R0/R1/R2; old TOP-005/006/007 probes | Same analytic truth, world-space feature size, grid phase, resolution, interpolation contract | Comparing only meshes against analytic truth and blaming the extractor for pre-sampling loss |
+| What surface can be reconstructed from scalar-only input? | Track C R0/R1 fixtures; corrected-MC33 target; old MT implementation as secondary control | Same stored samples and declared trilinear vs tetrahedral PL source fields | Calling Lewiner, MT or one LUT an infallible oracle |
+| What extra value do Hermite normals provide? | Track C C0-H design; old GEO/feature/normal utilities as donors | H-numeric and H-oracle kept separate; multi-component-per-cell kill probes | One vertex/QEF per cell as an invisible assumption |
+| Do exact authored features need independent semantic primitives? | Feature Certificate v0 and constrained clipping as C0-E donor | Same committed truth; IDs/incidence; host clipping; exact feature equation and topology | Treating a mesh label as persistent matter ownership |
+| Can different resolutions meet? | Transition slab, chunk publication and revision contracts as Track D candidates | Exact interface traces, topology, feature fidelity, phases, orientations, edges/corners | Starting adaptivity before uniform interpolation/projection causes are understood |
+| Who owns matter after a local edit? | MAT-001/002 and OwnershipLedger as donor; T0 A0 as a neutral comparison shape | Quantity, composition, provenance, spatial support, one authoritative owner, crash/replay semantics | Assuming material batches or analytic truth wrappers already solve spatial matter authority |
+| How does the world scale globally? | GEO-001/002/003, global coordinate model and T0 bounded transforms | Parallel transport, precision, address stability, rebasing, planetary radius and local frames | Promoting local tangent-frame round trips to a complete planetary coordinate solution |
+
+## 6. What remains unresolved
+
+- No full editable, explorable, sliceable, materially authoritative planet exists yet.
+- No production surface extractor has been selected.
+- No completed corrected-MC33 whole-grid implementation is established by Track C R0/R1/R2/S0a.
+- No component-aware uniform Dual Contouring candidate is established by those materials.
+- Old feature-constrained extraction is bounded to full-fine cases; curved-host and adaptive transitions are open.
+- Old transition-slab work has bounded evidence, not a universal interface contract.
+- Old OwnershipLedger and ChunkSemanticAuthority do not together provide one durable, atomic, recoverable local matter-edit lifecycle.
+- Global planetary frame/precision and parallel transport remain early research.
+- The latest revival source has not had a fresh complete native test/check/build and browser-interaction pass recorded; the Owner has not received a new versioned build with a clear launch route after the later TOP work.
+
+## 7. Other research tracks that must not disappear behind Track C
+
+Track C currently has the richest detailed projection work, but surface projection is only one part of the world. The original charter, ontology, assumption register and hypothesis map keep the following responsibilities and candidates alive:
+
+| Track / hypothesis | Original intent | Current evidence status | Do not infer |
+|---|---|---|---|
+| **A — authoritative matter semantics** (H-000/H-001/H-009) | Matter quantity, composition, state, provenance, persistent features and ownership across representation changes; likely procedural base plus sparse/versioned local deltas | T0 A0 is only an analytic truth wrapper; old OwnershipLedger is an abstract batch-transfer donor; no complete spatial authority/edit lifecycle | That A0 or OwnershipLedger already solves editable planetary matter, or that an operation log is the final representation |
+| **B — storage/indexing** (H-002/H-003/H-005) | Compare adaptive Cartesian, BCC and volumetric CVT/power/Voronoi families for locality, anisotropy, identity, adaptation and memory | B0 is a dense centre-sampled occupancy pilot aggregated into counts; older Cartesian chunk work is a useful address/publication control; BCC/CVT remain unqualified alternatives | That a sparse block count is sparse matter storage, or that Cartesian won because it has the most code |
+| **C — surface projection** | Convert declared matter/truth information into disposable surfaces under explicit C0-S/C0-H/C0-E contracts | Track C has R0/R1/R2 reference fixtures and S0a MT; corrected MC33 and component-aware uniform DC remain future candidates | That a correct surface is the authoritative world, or that C0 is the whole project |
+| **D — adaptivity/interfaces** | Preserve geometry/topology/features when changing resolution or representation across local interfaces | First-run 2:1 slab is one bounded candidate with valuable exact-exit controls; broad alternative comparison remains open | That the legacy slab is the preferred/final adaptive strategy |
+| **E — planetary geometry/coordinates** (H-010) | Stable global identity and coordinate behavior; local frames as computational tools; orientation/parallel transport, large-world precision and addressing | GEO-001..003 and global coordinate utilities are early controls; path-wise parallel transport/holonomy, origin rebasing and robust hierarchical addressing remain open | That random tangent-frame round trips or a great-circle demo prove planetary navigation and transport |
+| **F — dynamic matter regimes** (H-006/H-007) | Coherent fragments, fracture, granular matter, fluids, settling and reintegration with material conservation | No full lifecycle evidence established; local tetrahedral FEM-like meshes and particle/particle-grid methods remain candidate families | That the MT extractor's tetrahedra establish tetrahedral active-matter suitability, or that rendering particles proves physical conversion |
+| **Exact engineered structures** (H-008; cross-track interface) | Exact solids/parts, joints, beams, mechanisms and physically meaningful contact with natural matter | Responsibility split is a confirmed requirement; terrain contact, embedment, anchoring, undercutting, load transfer and damage interfaces remain open | That structure geometry should inherit terrain cells or that exact planes in a mesh equal a working structural system |
+
+### Hard requirements versus working hypotheses
+
+Keep the original classification discipline:
+- **Confirmed requirements:** one continuous globally embedded world; genuine volumetric matter; no implementation seams; local edits; scale path; exact structures independent of terrain discretization; render/collision meshes are projections; matter meaning survives representation changes.
+- **Working or contested hypotheses:** one semantic matter contract as the organizing layer; exactly one authoritative owner per matter portion as an enforceable implementation invariant; procedural base plus sparse deltas; adaptive Cartesian; explicit persistent feature metadata; any specific BCC, CVT, tetrahedral, particle, CSG or field implementation.
+
+The high-confidence single-owner invariant is central to the ontology, but its asynchronous, recoverable enforcement remains an engineering hypothesis until demonstrated. Do not silently promote a proposed architecture to a confirmed requirement.
+
+### Particularly dangerous category errors
+
+1. Marching Tetrahedra's six-tet scalar **surface interpolant** is not a tetrahedral **volume simulation / matter storage** candidate.
+2. A0's exact truth membership is not an edit-history authority.
+3. B0's sparse block count is not sparse material storage.
+4. Feature-certificate geometry is not the ownership of the material cut away by that feature.
+5. A chunk-publication pass is not proof of persistent matter ownership or a complete planetary coordinate model.
+6. A closed mesh is not proof of correct tunnels, cavities, thin walls or local topology.
+## 8. Recommended next research sequence
+
+1. **Finish evidence provenance first.** Define a common source/build-bound evidence envelope and apply it additively to future cross-line experiments. Keep old run/report IDs intact.
+2. **Build a small compatibility gate, not a branch merge.** Use the same truth scenes and stored samples to run the legacy MT control alongside the Track C scalar-reference fixtures; explicitly label cube-trilinear and tetrahedral PL outputs as different fields.
+3. **Ground C0-H separately.** Test component detection and multiple dual vertices per cell before optimizing QEF or comparing whole scenes.
+4. **Requalify the feature donor as C0-E.** Feed exact plane/crease identity into the neutral truth/evidence framing, but do not transplant the entire v0 certificate, chunk and transition architecture wholesale.
+5. **Only then revisit adaptivity.** Compare the old finite slab with relevant alternatives using established uniform contracts.
+6. **Join semantic matter authority last enough to avoid premature lock-in, but before any claim of a world edit.** Build a bounded local cut/extraction scenario only after its owner, quantity, topology, feature and persistence semantics are explicit.
+7. **Deliver a usable lab in parallel.** Every meaningful research gate should become a version-labelled release with a one-step Windows launch path and a narrow Owner observation request.
+
+These are recommendations, not new Owner-approved architecture decisions. The next agent should verify the current source and evidence before implementing any of them.
+
+## 9. Source map for efficient recovery
+
+- Branch inventory and exact ancestry: `docs/REVIVAL_LINEAGE_AUDIT.md`.
+- First-run vision, ontology, decision and failure evidence: `docs/00_RESEARCH_CHARTER.md` through `docs/08_DECISION_LOG.md` and `docs/05_FAILURE_ATLAS.md` on `revival`.
+- First-run feature and transition research: `docs/21_TRANSITION_SLAB_NOTE.md`, `docs/22_TRANSITION_STRESS_NOTE.md`, `docs/26_FEATURE_CERTIFICATE_FOUNDATION.md`, and `results/FEATURE_CERTIFICATE_FOUNDATION_V0.md` on `revival`.
+- TOP section/refinement work: `docs/TOP_005_AXIAL_SECTION_FIDELITY_V1.md`, `docs/TOP_006_FIELD_TO_MESH_SECTION_FIDELITY_V1.md`, `docs/TOP_007_FIXED_WORLD_SCALE_REFINEMENT_RECONNAISSANCE.md`, `docs/TOP_009_FEATURE_CONSTRAINED_TRANSITION_INTEGRATION_RECONNAISSANCE.md` on `revival`.
+- v2 research methodology: `docs/RESEARCH_CHARTER_V2.md`, `docs/TOURNAMENT_0_FOUNDATION.md`, `docs/TOURNAMENT_0_FOUNDATION_OUTCOME.md`, `docs/TRACK_C_PROJECTION_RESEARCH.md` on `main` (read-only source material).
+- Track C evidence: `docs/TRACK_C_C0_R0_OUTCOME.md`, `R1_OUTCOME.md`, `R2_OUTCOME.md`, and `S0A_OUTCOME.md` on `research/track-c-c0` (read-only source material).
+- Current Owner and session contract: `AI_HANDOFF.md`.
+
+## 10. Operating rule
+
+`main` is read-only by explicit Owner instruction. Preserve all history and refs. Work only on the designated campaign/working branch or a deliberate new isolated branch after checking the actual latest state. Never merge whole lineages to make the branch graph look clean.
