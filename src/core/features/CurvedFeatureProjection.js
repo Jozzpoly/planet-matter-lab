@@ -19,6 +19,10 @@ const normalize = (a) => {
 const triangleNormal = (a, b, c) => cross(subtract(b, a), subtract(c, a));
 const triangleCentre = (a, b, c) => scale(add(add(a, b), c), 1 / 3);
 
+// Empirical bounded blend: 85% cosine rim clustering and 15% uniform spacing.
+// The uniform component prevents near-zero axial intervals and extremely skinny faces.
+const COSINE_RIM_REFINEMENT_BLEND = 0.85;
+
 const appendTriangle = (positions, surfaceIds, surfaceId, a, b, c, expectedNormal) => {
   let second = b;
   let third = c;
@@ -50,11 +54,15 @@ export const extractSphereCylinderFeatureMesh = (certificate, options = {}) => {
   }
   const axialSegments = options.axialSegments ?? 32;
   const angularSegments = options.angularSegments ?? 64;
+  const axialDistribution = options.axialDistribution ?? 'uniform';
   if (!Number.isInteger(axialSegments) || axialSegments < 2 || axialSegments > 512) {
     throw new Error('axialSegments must be an integer from 2 to 512.');
   }
   if (!Number.isInteger(angularSegments) || angularSegments < 8 || angularSegments > 2048) {
     throw new Error('angularSegments must be an integer from 8 to 2048.');
+  }
+  if (!['uniform', 'cosine-end-refined'].includes(axialDistribution)) {
+    throw new Error('axialDistribution must be uniform or cosine-end-refined.');
   }
 
   const { center, radius: hostRadius, id: hostSurfaceId } = certificate.host;
@@ -74,7 +82,12 @@ export const extractSphereCylinderFeatureMesh = (certificate, options = {}) => {
   const boreRings = [];
 
   for (let axialIndex = 0; axialIndex <= axialSegments; axialIndex += 1) {
-    const t = -halfLength + (2 * halfLength * axialIndex) / axialSegments;
+    const u = axialIndex / axialSegments;
+    const uniformT = -halfLength + 2 * halfLength * u;
+    const cosineT = -halfLength * Math.cos(Math.PI * u);
+    const t = axialDistribution === 'cosine-end-refined'
+      ? uniformT * (1 - COSINE_RIM_REFINEMENT_BLEND) + cosineT * COSINE_RIM_REFINEMENT_BLEND
+      : uniformT;
     const atRim = axialIndex === 0 || axialIndex === axialSegments;
     const sphereSectionRadius = atRim
       ? boreRadius
@@ -139,6 +152,7 @@ export const extractSphereCylinderFeatureMesh = (certificate, options = {}) => {
       method: 'analytic-sphere-cylinder-boundary-v1',
       axialSegments,
       angularSegments,
+      axialDistribution,
       hostSurfaceId,
       boreSurfaceId,
       rimIds: Object.freeze([minusRim.id, plusRim.id]),
