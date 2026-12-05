@@ -133,7 +133,7 @@ This is a source-inspected provenance gap, not a failure of the bounded geometri
 Keep a short human-readable run label separate from the durable content digest.
 
 ### Other unresolved source findings
-- F-029: Marching Tetrahedra positions use stored grid values, but winding/orientation still queries the live sampler.
+- F-029 (older revival extractor): Marching Tetrahedra positions use stored grid values, but winding/orientation still queries the live sampler. This is not the same implementation as Track C S0a, whose bounded MT extractor orients patches from inside/outside tetrahedron centroids and does not query the live analytic sampler during extraction.
 - F-030: transition extraction still obtains values/orientation from a live callback instead of an explicit stored-value contract.
 - `ChunkSemanticAuthority.commit()` validates and mutates in one loop; a valid origin followed by an invalid one can throw after partial mutation. This is source-inspected; a dedicated regression and repair remain open.
 - OwnershipLedger recovery tests do not establish durable process/disk-crash recovery or correct recovery order for overlapping/multiple transactions.
