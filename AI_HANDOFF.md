@@ -153,17 +153,18 @@ No new Owner-testable lab release was delivered after those later changes with c
 
 ## 5. Current direction and technical priorities
 
-The immediate work is **cross-line recovery and evidence reconciliation**, not another architecture expansion.
+The next task is to advance the actual product, not to add another summary or extend the transition pipeline because it is already coded.
 
-1. **Protect the lineage:** no writes to `main`; no deleting branch refs; no blind merge/cherry-pick of either research line.
-2. **Preserve the Owner delivery path in parallel:** before asking for a product test, produce a named build from a stated branch/commit, verify what can be verified, and prepare one-step Windows launch/update instructions.
-3. **Reconcile the research contracts:** map legacy experiments against T0 truth scenes and Track C R0/R1/R2 fixtures. Separate analytic truth, stored field, interpolation, extraction, semantic feature input and final projection.
-4. **Repair evidence provenance before cross-branch claims:** design one run identity contract that includes source/build, candidate version, truth version, information contract, interpolation, measurement implementation and cryptographic report digest. Do not duplicate the old registry and T0 session systems blindly; first compare their useful responsibilities.
-5. **Requalify, do not discard, the legacy candidates:** Marching Tetrahedra remains a secondary piecewise-linear control; feature-constrained clipping is a C0-E donor; the transition slab is a Track D donor/control. Compare each only under the information it actually consumes.
-6. **Keep the next gates layer-specific:** uniform C0-S and C0-H semantics must be understood before promoting adaptivity. Only then compare the old transition slab with relevant alternative interface families.
-7. **Defer the end-to-end matter-edit prototype:** the proposed planar sphere cut remains a useful future Track A + Track C composed test, but do not use it to prematurely lock the old ownership/feature/chunk architecture.
+1. **Re-establish the exact current source baseline.** The older 178/178 + 160-module + build result predates TOP section/TOP-005/TOP-006 changes. Run the current native suite/check/build in a controlled runtime before any current-build claim. Do not ask the Owner to perform this because the agent environment cannot.
+2. **Deliver the current Workbench.** Produce a version-labelled release with source commit, verified test/build scope and a one-step Windows launch/stop route. The current post-section 15-entry code has not been browser-verified; the old 13-entry initial-render sweep does not cover it.
+3. **Close Phase 2 interaction QA.** Verify navigation, orbit/zoom, layer toggles, section slider, reset, invalid-draft freeze, report/export and committed-run identity on the exact current build.
+4. **Complete Phase 3's first real planet experience.** One bounded spherical/ellipsoidal volume must be explorable from outside and inside, sliced/clipped and compared to analytic truth, with raw sample/address evidence visible. Its mesh remains a projection, not authority.
+5. **Ground uniform Track C C0-S/C0-H.** Use same stored inputs, explicit interpolation semantics and source/build-bound evidence. Complete the scalar reference gate; then test component-aware Hermite projection, including multiple disconnected contours per cell.
+6. **Re-qualify Feature Certificate as C0-E** only under the same truth/input/evidence contract. Preserve the separation between feature identity, output geometry and material ownership.
+7. **Defer TOP-009 adaptive integration.** The shared six-tet/22-tet stored-value kernel is a useful candidate, but C0 uniform gates and the TOP-008 full-fine curved-feature gate have not been completed. Preserve TOP-009; do not implement it yet.
+8. **Defer end-to-end matter edits** until physical meaning, source owner, quantity/composition, topology, feature revision, host revision and persistence form one testable lifecycle.
 
-The old `ChunkSemanticAuthority` atomicity defect remains important if that component is retained or used as a donor. It is not, by itself, a reason to commit to the entire first-run architecture.
+This sequence is a reversible research recommendation, not a final representation decision. `docs/REVIVAL_CAMPAIGN.md` records the conflict between TOP-008, TOP-009 and Track C C0, and why the more conservative gate order is chosen for now.
 
 ## 6. How to preserve knowledge across conversations
 
