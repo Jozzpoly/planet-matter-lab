@@ -2,9 +2,9 @@
 
 **Last updated:** 2026-12-05, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Source revision reviewed for this handoff:** `4419ed07fdf1a1058b516b04291dd432a151e230` (the session-note and handoff commits after it are documentation-only)  
-**Latest code change:** regular Marching Tetrahedra F-029 stored-sample orientation correction (`416486679776682c130a4f0cd9ab6d2945a9e171`) and focused regression (`1b8e88990e8f3f71f0428d1c7d0dc115a7c20363`)  
-**Latest verification:** exact-Git-blob Node 22.16.0 focused regression 1/1 passed; full project suite/check/build and browser QA remain pending  
+**Source revision reviewed for this handoff:** `09d355f4000ea7c0467ff3a3c366d5b81f97e454` (PLANET-001 implementation and section-cap depth correction)  
+**Latest feature:** PLANET-001@1 — separate WebGL2 page for a sphere-plus-through-tunnel scalar specimen, integrated into the static build, local-server route and Workbench navigation.  
+**Latest verification:** exact-blob Node 22.16.0 specimen contract test 1/1 passed; Mesa/llvmpipe compiled and rendered the 3D-texture raymarch/cut-cap path from the specimen's Float32 display copy. Full repository suite/check/build, browser WebGL2 QA and Owner review remain pending  
 **Campaign tracker:** [Issue #18](https://github.com/Jozzpoly/planet-matter-lab/issues/18)
 
 > Read this file first when opening a fresh conversation or resuming work. It is the live navigation and handoff record, not a replacement for the research documents linked below.
@@ -149,9 +149,9 @@ Keep a short human-readable run label separate from the durable content digest.
 ### Verification status and Owner delivery
 The Owner previously reported 178/178 tests, 160 syntax-checked modules, a successful build, local launch and initial TOP-001..004 views on Windows. That belongs to the earlier pre-section baseline.
 
-Later TOP section, TOP-005/006 cross-checks, F-030, TOP-007 and TOP-009 include isolated V8/source checks, but the latest full repository suite/build, interaction-level browser QA and Owner acceptance remain unestablished. F-029's updated focused regression was run locally in a minimal harness under Node v22.16.0. All three test inputs were checked against the exact Git blob SHA-1 values fetched from the current branch; the test passed 1/1 and `node --check` passed on all three files. This is not the repository's native `npm test` run.
+Later TOP section, TOP-005/006 cross-checks, F-030, TOP-007 and TOP-009 include isolated V8/source checks, but the latest full repository suite/build, interaction-level browser QA and Owner acceptance remain unestablished. F-029's focused exact-blob regression passed 1/1 in a minimal Node v22.16.0 harness. PLANET-001's focused exact-blob specimen contract also passed 1/1; its five direct source/test files were matched by Git blob SHA-1 against this branch. A local Mesa/llvmpipe graphics harness compiled and linked the four shader pairs and rendered exterior, tunnel-interior and cut-cap views using the Float32 display copy of the exact specimen samples. The renderer file itself was not tested as a byte-identical Git blob in that harness, and this is not browser QA.
 
-No new Owner-testable lab release was delivered after those later changes with clear launch/update instructions. That is an agent delivery failure, not an Owner failure.
+PLANET-001 is now implemented as a separate page and wired into `build.mjs`, `serve.mjs` and Workbench navigation. It has not been built or opened in the intended browser from a full native checkout. The Owner has not reviewed it. This is source integration and bounded local evidence, not an Owner-ready release.
 
 ## 5. Current direction and technical priorities
 
@@ -160,7 +160,7 @@ The next task is to advance the actual product, not to add another summary or ex
 1. **Re-establish the exact current source baseline.** The older 178/178 + 160-module + build result predates TOP section/TOP-005/TOP-006 changes. Run the current native suite/check/build in a controlled runtime before any current-build claim. The present container has Node v22.16.0 but cannot resolve `github.com`, so a complete checkout and native project run are currently blocked; do not substitute Actions, which remain manual-only. Do not ask the Owner to perform this.
 2. **Deliver the current Workbench.** Produce a version-labelled release with source commit, verified test/build scope and a one-step Windows launch/stop route. The current post-section 15-entry code has not been browser-verified; the old 13-entry initial-render sweep does not cover it.
 3. **Close Phase 2 interaction QA.** Verify navigation, orbit/zoom, layer toggles, section slider, reset, invalid-draft freeze, report/export and committed-run identity on the exact current build.
-4. **Complete Phase 3's first real planet experience.** The current renderer audit found only Canvas 2D reference/painter views and no dedicated volumetric renderer; see `docs/sessions/2026-12-05-phase3-renderer-audit.md`. CAR-001 stores cell-centre occupancy, while `ScalarVertexGrid` stores dense Float64 vertex scalars; TOP-005/006 is the strongest current bounded comparison path. Build a sphere-plus-tunnel specimen with actual internal/external exploration (not only orbit/zoom), and a shared world-space clipping/section plane comparing analytic truth, stored trilinear-field sections and the tetrahedral mesh. Keep raw sample/address evidence visible. The mesh remains a projection, not authority; this specimen does not commit the final planet architecture. Select the rendering API only after checking the actual browser/device target and precision/display requirements.
+4. **Validate and deliver PLANET-001.** The bounded sphere-plus-through-tunnel specimen now exists at `planet-viewer.html`, with a WebGL2 3D texture path, outside/inside camera presets, fly controls, world-space X clipping, a scalar-field cut cap, separate analytic/field/mesh contour traces and raw boundary sample overlay. The source is included in the static build, local-server route and Workbench navigation. See `docs/sessions/2026-12-05-planet-001-first-explorable-specimen.md`. Next: get a complete current checkout/runtime, run native `npm test`, `npm run check`, `npm run build`, then browser WebGL2/interaction QA and only then package a version-labelled Windows Owner release. Do not treat Mesa llvmpipe as browser proof. The specimen does not establish persistent matter authority or a final representation architecture.
 5. **Ground uniform Track C C0-S/C0-H.** Use same stored inputs, explicit interpolation semantics and source/build-bound evidence. Complete the scalar reference gate; then test component-aware Hermite projection, including multiple disconnected contours per cell.
 6. **Re-qualify Feature Certificate as C0-E** only under the same truth/input/evidence contract. Preserve the separation between feature identity, output geometry and material ownership.
 7. **Defer TOP-009 adaptive integration.** The shared six-tet/22-tet stored-value kernel is a useful candidate, but C0 uniform gates and the TOP-008 full-fine curved-feature gate have not been completed. Preserve TOP-009; do not implement it yet.
@@ -232,4 +232,5 @@ See [Branch Lineage and Evidence Audit](docs/REVIVAL_LINEAGE_AUDIT.md) and [Rese
 - [2026-12-05 owner handoff and technical findings](docs/sessions/2026-12-05-owner-handoff-and-technical-findings.md)
 - [2026-12-05 F-029 stored-orientation correction](docs/sessions/2026-12-05-f029-stored-orientation-correction.md)
 - [2026-12-05 Phase 3 renderer audit](docs/sessions/2026-12-05-phase3-renderer-audit.md)
+- [2026-12-05 PLANET-001 first explorable specimen](docs/sessions/2026-12-05-planet-001-first-explorable-specimen.md)
 - The current lineage revalidation is recorded in `docs/REVIVAL_LINEAGE_AUDIT.md`.
