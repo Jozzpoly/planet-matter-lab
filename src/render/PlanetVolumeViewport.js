@@ -353,7 +353,7 @@ export class PlanetVolumeViewport {
       ? this.gl.getParameter(debugRenderer.UNMASKED_RENDERER_WEBGL)
       : this.gl.getParameter(this.gl.RENDERER) || 'WebGL2 renderer');
     this.softwareRenderer=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(this.rendererName);
-    this.mode='field';this.clipEnabled=false;this.clipX=specimen.metadata.radius*0.3;this.clipSign=1;this.showSamples=false;
+    this.mode='field';this.clipEnabled=false;this.clipX=specimen.metadata.radius*0.3;this.clipSign=1;this.showSamples=false;this.probePoint=null;
     this.target=[0,0,0];this.distance=specimen.metadata.radius*2.5;this.yaw=0.78;this.pitch=0.26;this.drag=null;
     this.near=0.03;this.far=specimen.metadata.radius*12;
     this.createPrograms();this.createBuffers();this.createFieldTexture();this.createGeometry();this.updateSection(this.clipX);this.resizeObserver=new ResizeObserver(()=>this.draw());this.resizeObserver.observe(canvas);
@@ -367,7 +367,7 @@ export class PlanetVolumeViewport {
     this.simpleProgram=createProgram(gl,SIMPLE_VERTEX,SIMPLE_FRAGMENT);
     this.capProgram=createProgram(gl,CAP_VERTEX,CAP_FRAGMENT);
     this.rayVao=gl.createVertexArray();
-    this.meshBuffer=gl.createBuffer();this.simpleBuffer=gl.createBuffer();this.capBuffer=gl.createBuffer();
+    this.meshBuffer=gl.createBuffer();this.simpleBuffer=gl.createBuffer();this.capBuffer=gl.createBuffer();this.probeBuffer=gl.createBuffer();
     this.lineBuffers={truth:gl.createBuffer(),field:gl.createBuffer(),mesh:gl.createBuffer()};
     this.fieldTexture=gl.createTexture();
   }
@@ -452,6 +452,35 @@ export class PlanetVolumeViewport {
   setMode(mode){this.mode=mode;this.draw();}
   setClip(enabled,x=this.clipX,sign=this.clipSign){this.clipEnabled=enabled;this.clipX=x;this.clipSign=sign;this.updateSection(x);this.draw();}
   setSamples(enabled){this.showSamples=enabled;this.draw();}
+  
+  pointOnClipPlaneFromClient(clientX,clientY){
+    const rect=this.canvas.getBoundingClientRect();
+    if(!(rect.width>0)||!(rect.height>0))return null;
+    const camera=this.camera();
+    const ndcX=((clientX-rect.left)/rect.width)*2-1;
+    const ndcY=1-((clientY-rect.top)/rect.height)*2;
+    const fovScale=Math.tan(Math.PI/8);
+    const aspect=rect.width/rect.height;
+    const direction=normalize(add(camera.forward,add(
+      scale(camera.right,ndcX*aspect*fovScale),
+      scale(camera.up,ndcY*fovScale),
+    )));
+    if(Math.abs(direction[0])<1e-7)return null;
+    const distance=(this.clipX-camera.position[0])/direction[0];
+    if(!Number.isFinite(distance)||distance<0)return null;
+    const point=add(camera.position,scale(direction,distance));
+    return {x:this.clipX,y:point[1],z:point[2]};
+  }
+
+  setProbe(point){
+    this.probePoint=point?new Float32Array([point.x,point.y,point.z]):null;
+    if(this.probePoint){
+      const gl=this.gl;
+      gl.bindBuffer(gl.ARRAY_BUFFER,this.probeBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER,this.probePoint,gl.DYNAMIC_DRAW);
+    }
+    this.draw();
+  }
 
   outsideView(){this.target=[0,0,0];this.distance=this.specimen.metadata.radius*2.5;this.yaw=0.78;this.pitch=0.26;this.draw();}
   tunnelView(){this.target=[5.0,0.40,0.20];this.distance=5.0;this.yaw=-Math.PI/2;this.pitch=0;this.clipEnabled=false;this.draw();}
@@ -517,6 +546,21 @@ export class PlanetVolumeViewport {
     gl.lineWidth(width);gl.drawArrays(gl.LINES,0,data.length/3);gl.disableVertexAttribArray(pos);
   }
 
+  drawProbe(matrix){
+    if(!this.probePoint)return;
+    const gl=this.gl;const p=this.useProgram(this.simpleProgram);this.setMatrix(p,matrix);
+    gl.depthMask(false);
+    gl.uniform1f(this.uniform(p,'uPointSize'),11);
+    gl.uniform4f(this.uniform(p,'uColor'),1.0,0.72,0.34,1.0);
+    gl.uniform1i(this.uniform(p,'uRoundPoint'),1);
+    gl.bindBuffer(gl.ARRAY_BUFFER,this.probeBuffer);
+    const pos=gl.getAttribLocation(p,'aPosition');
+    gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,0,0);
+    gl.drawArrays(gl.POINTS,0,1);
+    gl.disableVertexAttribArray(pos);
+    gl.depthMask(true);
+  }
+
   drawSamples(matrix){
     if(!this.showSamples||!this.samplePointCount)return;
     const gl=this.gl;const p=this.useProgram(this.simpleProgram);this.setMatrix(p,matrix);gl.uniform1f(this.uniform(p,'uPointSize'),3);gl.uniform4f(this.uniform(p,'uColor'),0.68,0.80,0.82,0.62);gl.uniform1i(this.uniform(p,'uRoundPoint'),1);
@@ -532,6 +576,7 @@ export class PlanetVolumeViewport {
     const view=this.viewProjection();
     if(this.mode==='mesh')this.drawMesh(view.matrix);else this.drawRaySurface(view.camera,view.aspect);
     if(this.clipEnabled){this.drawCap(view.matrix);gl.depthFunc(gl.LEQUAL);gl.depthMask(false);this.drawLines(view.matrix,'truth',[0.44,0.84,0.70,1],2);this.drawLines(view.matrix,'field',[0.40,0.70,0.95,1],1.7);this.drawLines(view.matrix,'mesh',[0.94,0.65,0.36,1],1.5);gl.depthMask(true);}
+    this.drawProbe(view.matrix);
     this.drawSamples(view.matrix);
   }
 
