@@ -347,6 +347,17 @@ The code tree contains a bounded S0a whole-grid Marching Tetrahedra extractor. I
 
 The Track C MC33 files are reference utilities, boundary-loop construction and single-cell connectivity fixtures, not a complete project-owned MC33 triangle extractor. The inspected information-contract module currently constructs C0-S only; C0-H/C0-E remain planned lanes in the research design, not implemented candidate adapters.
 
+### Tournament 0 implementation caveats found by source inspection
+
+Beyond the missing source/build identity, the T0 pilot code has additional scope limits:
+- A0 delegates membership directly to the analytic truth scene; operation arrays and feature IDs are metadata, not an independently replayed edit authority.
+- B0 scans a dense bounded centre-sampled lattice and stores only occupied counts per coarse block. It has no demonstrated coordinate lookup, local update API, material payload, or measured sparse-memory performance. Its reported byte count is a formula, not a memory measurement.
+- C0-H/C0-E are design lanes; the inspected information-contract module only creates C0-S.
+- `ExperimentSession.commit()` does not deep-freeze or isolate the committed result. Tests cover draft/commit identity and view revision but not mutation attacks on committed data.
+- `getTruthScene()` shallow-copies definitions. Shared feature primitive objects and transform data are not deeply frozen; plane truth closures use the same plane objects exposed to consumers. Mutating them can change the truth or transform without changing scene version.
+
+These are source-inspected and untested risks, not claims that the 16/16 historical tests failed. The T0 kernel is a useful bounded pilot, not yet a hardened evidence platform.
+
 ### Cross-line evidence identity gap
 
 Both the v2 T0 implementation and the older application currently use deterministic 32-bit FNV-1a hashes, but their experiment identity does not mechanically bind results to the exact source/build and all relevant method versions.
