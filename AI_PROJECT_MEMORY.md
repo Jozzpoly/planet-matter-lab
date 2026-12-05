@@ -2,6 +2,8 @@
 
 > **Session entry point:** read the root [AI_HANDOFF.md](AI_HANDOFF.md) first. This file is accumulated project knowledge, not the live session pointer. The handoff records the current branch/HEAD, active state, Owner-facing delivery requirements and next action.
 
+> **Scope and lineage warning:** this file preserves the first application/research line. It is not a complete or automatically current project truth, and its earlier candidate ranking is not a binding architecture decision. The Research Reset v2 and Track C materials are separate read-only research sources. The Owner has explicitly made `main` read-only. Read [AI_HANDOFF.md](AI_HANDOFF.md), [Branch Lineage Audit](docs/REVIVAL_LINEAGE_AUDIT.md), and [Research Convergence Map](docs/RESEARCH_CONVERGENCE_MAP.md) to understand the full context before continuing.
+
 
 ## Identity and confirmed vision
 
@@ -21,11 +23,11 @@ The confirmed direction requires:
 
 GitHub is authoritative. Git Diff Patcher Bridge / GDP is permanently prohibited.
 
-## Leading architecture
+## Earlier first-run meta-hypothesis (not an accepted architecture decision)
 
 Use a semantic matter contract above bounded numerical representations. Exactly one representation owns each matter portion. Transitions are explicit, versioned, recoverable transactions.
 
-The leading static-world direction remains:
+An earlier first-run static-world hypothesis (donor direction, not a binding architecture decision) was:
 
 ```text
 procedural base
@@ -294,13 +296,13 @@ Reproducible evidence:
 - LOD edge/corner meetings;
 - curved persistent feature primitives.
 
-## Candidate ranking
+## First-run candidate assessments (bounded evidence, not a current global ranking)
 
-- semantic matter contract: leading;
+- semantic matter contract: strong cross-line hypothesis; not an accepted architecture decision;
 - procedural base plus sparse versioned operations: leading static-world direction;
 - Foundation Grounding state contract: mandatory and merged;
 - hidden Cartesian narrow-band field: serious bounded smooth-surface candidate;
-- finite tetrahedral 2:1 transition slab: leading smooth adaptive-transition candidate;
+- finite tetrahedral 2:1 transition slab: bounded smooth-transition candidate; broader adaptive comparison remains open;
 - owned plane/crease feature certificate: data-contract pass, visible extractor unproven;
 - exact engineered structures: required separate representation, potentially sharing feature constraints at terrain contact;
 - exact global SDF storage for local editing: demoted;
@@ -312,27 +314,26 @@ Reproducible evidence:
 - Hermite samples without persistent IDs/incidence: insufficient as feature authority;
 - BCC: deferred until adaptive Cartesian candidates face the same battery.
 
-## Current branch and PR
+## First-run branch and PR status (historical lineage)
 
-- base: `lab/transition-stress-v0` at merged Foundation Grounding state;
-- current branch: `feature/plane-crease-certificate-v0`;
-- current draft PR: #16, `Feature certificate foundation: owned plane and crease identity v0`.
+- `archive/first-research-run-2026-08-03` and `feature/plane-crease-certificate-v0` are duplicate refs at the same commit, not independent latest implementations.
+- PR #15 (Foundation Grounding) was merged into `lab/transition-stress-v0`.
+- PR #16 is closed without merge; its branch/commits remain donor history and must not be described as a current draft.
+- `revival/boot-to-planet-v0` continues the older application/research line. The live working state and all Owner operating rules are in `AI_HANDOFF.md`.
 
-PR #16 must remain draft until its full repository CI and the next projection gate are honestly classified.
+This memory primarily preserves first-run knowledge. It is not the whole current research record.
 
-## Immediate order
+## Earlier first-run next-step proposal (historical; not automatically the current plan)
 
-1. require repository CI to reproduce the feature-certificate canonical evidence exactly;
-2. preserve Foundation Grounding and previous browser gates without regression;
-3. build one common scene with the same authoritative certificate projected through:
-   - scalar-only Marching Tetrahedra control;
-   - feature-constrained candidate;
-4. make raw certificate surfaces, IDs, incidence, derived samples, crease evidence, and final triangles visible;
-5. require exact plane/crease geometry, expected topology, deterministic identity, bounded support, and no hidden AABB clipping;
-6. integrate the constrained candidate with full-fine first, then the transition slab;
-7. preserve exact fine/coarse exits and repeat rotations, phases, LOD movement, and partition publication;
-8. define certificate destruction/degradation only after static projection survives;
-9. defer materials, collision, and structure contact until feature lifecycle and ownership are stable.
+This was the order recorded for the v0 feature-certificate line. It should not be resumed blindly after the Research Reset v2 work:
+
+1. reproduce its bounded canonical evidence on the exact source commit;
+2. preserve Foundation Grounding and the browser gates;
+3. compare scalar-only and feature-constrained projection under a common truth and explicit information contracts;
+4. test feature IDs/incidence, curved-host clipping, topology and bounded support;
+5. only then test transition compatibility and lifecycle.
+
+For current cross-line priorities, read `docs/RESEARCH_CONVERGENCE_MAP.md` and `AI_HANDOFF.md`.
 
 ## Agent mode
 
