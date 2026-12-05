@@ -4,7 +4,9 @@ import { probePlanetSpecimen } from './core/planetFieldProbe.js';
 import { PlanetVolumeViewport } from './render/PlanetVolumeViewport.js';
 
 const byId=(id)=>{const el=document.getElementById(id);if(!el)throw new Error(`Missing #${id}`);return el;};
+const BUILD_ID='PML-PLANET-001-METRICS-V1';
 const format=(value,digits=3)=>Number(value).toFixed(digits);
+document.documentElement.dataset.pmlBuildId=BUILD_ID;
 
 const canvas=/** @type {HTMLCanvasElement} */(byId('planet-canvas'));
 const status=byId('renderer-status');
@@ -42,15 +44,17 @@ const probeCorners=byId('probe-corners');
 const sectionStats=()=>{
   const s=viewport.getStats().section;
   const topology=(value)=>value.closedLoopCount+' closed · '+value.openComponentCount+' open · '+value.branchPointCount+' branch';
-  const distance=(value)=>Number.isFinite(value)?value.toExponential(2)+' wu':value===Infinity?'∞ wu':'—';
+  const distance=(value)=>Number.isFinite(value)?value.toExponential(2):value===Infinity?'∞':'—';
+  const distancePair=(value)=>distance(value.candidateToTruth?.max)+' / '+distance(value.truthToCandidate?.max)+' wu';
   const percentage=(value)=>Number.isFinite(value)?(value>=0?'+':'')+(value*100).toFixed(2)+'%':'—';
+  byId('section-context').textContent='X = '+format(Number(clipInput.value),3)+' wu · full plane · both directions';
   byId('analytic-contours').textContent=`${s.truthCount} contours`;
   byId('field-segments').textContent=`${s.fieldCount.toLocaleString()} segments`;
   byId('mesh-segments').textContent=`${s.meshCount.toLocaleString()} segments`;
   byId('field-topology').textContent=topology(s.fieldTopology);
   byId('mesh-topology').textContent=topology(s.meshTopology);
-  byId('field-distance').textContent=distance(s.fieldAgreement.symmetricMax);
-  byId('mesh-distance').textContent=distance(s.meshAgreement.symmetricMax);
+  byId('field-distance').textContent=distancePair(s.fieldAgreement);
+  byId('mesh-distance').textContent=distancePair(s.meshAgreement);
   byId('field-perimeter-error').textContent=percentage(s.fieldAgreement.relativePerimeterError);
   byId('mesh-perimeter-error').textContent=percentage(s.meshAgreement.relativePerimeterError);
 };
@@ -135,4 +139,4 @@ status.textContent=stats.softwareRenderer?'WEBGL2 · SOFTWARE BACKEND':'WEBGL2 R
 state.textContent=`${meta.vertexResolution}³ FLOAT64 SAMPLES · ${stats.meshTriangles.toLocaleString()} TRIANGLES · ${(stats.gpuFieldBytes/1024).toFixed(0)} KiB GPU COPY · ${stats.softwareRenderer?'LOW-RES MODE':'FULL VIEW'}`;
 sectionStats();
 document.documentElement.dataset.viewerState='ready';
-window.__planetViewer={specimen,viewport,stats};
+window.__planetViewer={buildId:BUILD_ID,buildBranch:'revival/boot-to-planet-v0',specimen,viewport,stats};
