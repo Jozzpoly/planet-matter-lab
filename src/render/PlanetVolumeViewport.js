@@ -1,6 +1,7 @@
 // @ts-check
 import { extractTrilinearPlaneSegments } from '../core/surface/trilinearPlaneSection.js';
-import { extractTrianglePlaneSegments } from '../core/surface/topologySection.js';
+import { analyzeSectionTopology, extractTrianglePlaneSegments } from '../core/surface/topologySection.js';
+import { measureCircleContourAgreement } from '../core/surface/sectionCircleMetrics.js';
 
 const RAY_VERTEX = `#version 300 es
 precision highp float;
@@ -492,13 +493,24 @@ export class PlanetVolumeViewport {
     const tolerance=metadata.cellSize*1e-5;
     const field=extractTrilinearPlaneSegments(grid,{axis:'x',coordinate:safeX,tolerance});
     const candidate=extractTrianglePlaneSegments(mesh.positions,{axis:'x',coordinate:safeX,tolerance});
+    const truthOuterRadius=Math.sqrt(Math.max(0,metadata.radius**2-safeX**2));
+    const truthCount=Math.abs(safeX)<metadata.radius&&truthOuterRadius>metadata.tunnelRadius?2:0;
+    const truthCircles=truthCount===2
+      ? [{center:[0,0],radius:truthOuterRadius},{center:[0,0],radius:metadata.tunnelRadius}]
+      : [];
+    const fieldTopology=analyzeSectionTopology(field.segments,tolerance);
+    const meshTopology=analyzeSectionTopology(candidate.segments,tolerance);
     this.sectionBuffers={
       truth:analyticContours(safeX,metadata.radius,metadata.tunnelRadius),
       field:toWorldSegments(field.segments,safeX),
       mesh:toWorldSegments(candidate.segments,safeX),
       fieldCount:field.segmentCount,
       meshCount:candidate.segmentCount,
-      truthCount:Math.abs(safeX)<metadata.radius&&Math.sqrt(Math.max(0,metadata.radius**2-safeX**2))>metadata.tunnelRadius?2:0,
+      truthCount,
+      fieldTopology,
+      meshTopology,
+      fieldAgreement:measureCircleContourAgreement(field.segments,truthCircles),
+      meshAgreement:measureCircleContourAgreement(candidate.segments,truthCircles),
     };
     const gl=this.gl;
     for(const key of ['truth','field','mesh']){gl.bindBuffer(gl.ARRAY_BUFFER,this.lineBuffers[key]);gl.bufferData(gl.ARRAY_BUFFER,this.sectionBuffers[key],gl.DYNAMIC_DRAW);}
