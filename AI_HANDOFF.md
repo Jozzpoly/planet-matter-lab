@@ -54,7 +54,9 @@ Observed 2026-12-05 lineage snapshot, before the current documentation reconcili
 - `research/track-c-c0` was 4 commits ahead and 2 behind `main`, with merge base `12eb5ec9c08b160191b07358075b95cc9fe45481`;
 - `research/tournament-0-foundation` is an ancestor of `main` (0 ahead / 7 behind);
 - `archive/first-research-run-2026-08-03` and `feature/plane-crease-certificate-v0` point to the same commit `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`;
-- the earlier `lab/*`, `foundation/*`, and `research/foundation-v0` refs are historical stage pointers in the first application line, not 17 unrelated projects;
+- all 13 `lab/*` refs plus `foundation/grounding-v0` and `research/foundation-v0` have zero unique commits beyond the archive; they are exact historical ancestors/checkpoints of that same first application line, not 15 independent projects;
+- `feature/plane-crease-certificate-v0` is identical to the archive tip; `revival` is its continuing descendant with 248 commits after that tip at the measured checkpoint;
+- `research/track-c-c0` is a genuinely separate divergence with 23 Track-C-only and 138 archive-side commits from common base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`;
 - an initial pre-synthesis tree snapshot contained 36 entries on `main` versus 291 on `revival`; the revival tree has grown with the current handoff and research map. This is a dated tree-size observation, not a quality metric. The old application code was not erased from Git history; it is retained on the archive/revival lineage and is absent from the current `main` working tree.
 
 **Write guard:** every GitHub file-create or file-update operation must name its target branch explicitly. Never omit the branch parameter because GitHub contents operations then default to the repository default branch. For this campaign, writes target `revival/boot-to-planet-v0` only. If a tool cannot prove or specify the target ref, do not perform the write. After any write, verify the resulting commit is on the intended branch. Never use a default-ref shortcut.
