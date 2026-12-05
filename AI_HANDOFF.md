@@ -26,6 +26,8 @@ Never ask the Owner to run an unexplained shell command. Prefer a double-click W
 
 Owner-observed product failure overrides internal PASS until the Owner retests and accepts the corrected behavior. Do not make the Owner responsible for discovering that a new branch or lab build was never delivered.
 
+**Owner-controlled local launch gate:** never assume that the local server is running, and do not treat `ERR_CONNECTION_REFUSED` as a product defect or as a blocker for source work. The server is expected to remain stopped until the Owner is explicitly invited to test a prepared build. Before that invitation, provide the exact working branch and commit, a direct ZIP download for that branch, the extraction/root-folder instruction, the one exact launch command, the required Node version, the exact browser URL, and the stop instruction (`Ctrl+C`). Only then ask the Owner to start it. The Owner controls when the local process runs; do not silently start it, ask for a localhost check without a delivered package, or repeat a test request without providing the current build.
+
 ## 2. Project identity
 
 Planet Matter Lab is a browser-based research laboratory for one globally curved, genuinely volumetric planet embedded in global 3D space. The browser is a platform constraint, not permission to weaken the underlying matter model or hide evidence behind a demo. It is not a spherical voxel game and does not assume one universal voxel, cell, grid, mesh, or solver.
