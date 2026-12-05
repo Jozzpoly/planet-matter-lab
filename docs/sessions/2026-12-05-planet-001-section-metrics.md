@@ -78,3 +78,62 @@ The package was tested against a synthetic project fixture under Node v22.16.0:
 - three original source files are backed up.
 
 This tests the package logic and metric helper against a synthetic fixture. It does not patch the Owner's actual folder, measure the real PLANET-001 slice, run the full project suite/build, or browser-verify the new metrics UI. The Owner-local files remain at the already-rendering hotfix build until the overlay is applied.
+
+
+## Live Owner-local confirmation and tunnel-end stress presets
+
+**Chrome read after the Owner applied the SECTION METRICS overlay:**
+
+- Page status: `WEBGL2 READY`.
+- Active displayed representation: Marching tetrahedra mesh.
+- Clipping: enabled; visible half-space `X ≤ plane`.
+- Current section: `X = +2.561 wu`.
+- Stored field topology: `2 closed · 0 open · 0 branch`.
+- Mesh topology: `2 closed · 0 open · 0 branch`.
+- Sampled symmetric maximum distance shown for each: `5.45e-2 wu`.
+- Relative perimeter error: field `-0.26%`, mesh `-0.21%`.
+- Click probe: world point `(2.5611, 0.1929, -7.4585)`; stored trilinear F64 `-2.10206804`, analytic truth `-2.11170649`, delta `+0.00963845`; both classify as solid. Nearest-vertex F32 conversion delta is approximately `-2.45e-8`.
+
+This is real local browser evidence that the metric update was installed. The current slice is not a difficult TOP-006 thin-wall cut: analytically its radial material wall between the spherical boundary and tunnel bore is approximately `8.3332 wu = 12.50 cells`. The good topology and low error here are encouraging, but cannot be generalized to thin walls.
+
+### Newly exposed slider limitation
+
+The old range was `±0.98R`, so its largest positive X was `9.8 wu`. At that plane, the analytic radial wall is still about `0.6566 wu = 0.985 cells`. Thus the viewer could not reach TOP-006's 0.5-cell and 0.1-cell remaining-wall regimes, even though those are among the most informative failures in the existing research.
+
+For the current PLANET-001 parameters:
+- `R = 10 wu`;
+- `h = 2/3 wu`;
+- tunnel radius `r_t = 2h = 1.333333 wu`.
+
+For a target annular radial wall thickness `t = n·h`, choose:
+
+`x = sqrt(R² - (r_t + t)²)`
+
+This gives the following exact stress-slice targets (rounded to 0.001 wu):
+
+| Target wall | X coordinate |
+|---:|---:|
+| 1.5 cells | +9.724 wu |
+| 0.5 cell | +9.860 wu |
+| 0.1 cell | +9.902 wu |
+
+### Working-branch update prepared
+
+The working branch now adds:
+- stable visible build ID: `PML-PLANET-001-STRESS-SLICES-V1`;
+- HTML dataset/meta identity and `window.__planetViewer.buildId/buildBranch`;
+- an explicit X coordinate and calculated analytic radial-wall thickness in the section panel;
+- separate candidate→truth and truth→candidate sampled distance values;
+- extended slider range to `±0.999R`;
+- one-click analytic presets for 1.5-, 0.5- and 0.1-cell radial walls, retaining the current positive/negative end;
+- a focused contract test for the build identity and stress presets.
+
+The UI and source are committed on the working branch, but this new build has **not** been applied to the Owner-local folder or browser-verified.
+
+### Owner-local delivery package
+
+- ZIP: `PML_BUILD_STAMP_2026-12-05.zip`
+- SHA-256: `73b476069ce0397a0439a0e6c5ecd049efa740a9f3ac8ec40cf9496494208b83`
+- It expects the previously installed SECTION METRICS overlay and the WebGL2 sampler-precision hotfix.
+- Synthetic checkout test under Node v22.16.0: first application passed the build-contract test **1/1**, syntax check PASS; second run reported already installed without changing files; a partial/mixed state was refused.
+- This is installer/contract-fixture evidence, not application to the Owner's real folder, native repository suite/build, or browser interaction QA.
