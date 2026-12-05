@@ -1,8 +1,8 @@
 # Planet Matter Lab — Branch Lineage and Evidence Audit
 
-**Audit date:** 2026-12-04  
+**Audit date:** 2026-12-05  
 **Repository:** `Jozzpoly/planet-matter-lab` (private)  
-**Branch count observed:** 20  
+**Branch count observed:** 21  
 **Default branch:** `main`  
 **Audit purpose:** prevent the revival campaign from mistaking the default branch for the complete project or discarding useful divergent research.
 
@@ -10,12 +10,12 @@
 
 There is no single branch that contains the complete and latest body of work.
 
-The repository split into two substantial lines. A new isolated campaign branch, `revival/boot-to-planet-v0`, was created from the Feature Certificate / Projection line after the initial 20-branch inventory:
+The repository contains two main research/application lineages plus a distinct campaign continuation of the older application line. The refreshed API inventory on 2026-12-05 found 21 branch refs. The new isolated campaign branch, `revival/boot-to-planet-v0`, continues the Feature Certificate / Projection line:
 
 - **Research Reset v2 / Track C:** the newer neutral experiment core and deeper trilinear-topology research. This line is the direct descendant of current `main`.
 - **First research/application line:** the richer browser laboratory, user-verified Foundation Grounding, adaptive-transition experiments, and the later Feature Certificate / Feature Projection implementation.
 
-These lines diverged. The comparison between `research/track-c-c0` and `archive/first-research-run-2026-08-03` reports:
+These lines diverged. A refreshed comparison of `archive/first-research-run-2026-08-03` against `research/track-c-c0` reports:
 - 138 commits present only on the archive/feature line;
 - 23 commits present only on the Research Reset v2 line;
 - merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`.
@@ -26,8 +26,8 @@ This is not a safe fast-forward and must not be resolved by blindly choosing one
 
 | Ref | Observed head | Meaning |
 |---|---|---|
-| `main` | `12eb5ec9` | Default branch; accepted Tournament 0 core and Track C reference-gate documentation |
-| `research/track-c-c0` | `bd413f90` | Newer Research Reset v2 / Track C R2 state; 4 commits ahead of `main`, 0 behind |
+| `main` | `351f7005` | Default branch; current tree is the v2 reset line and its accepted T0 core, not the complete historical project |
+| `research/track-c-c0` | `bd413f90` | Track C R0/R1/R2/S0a donor; 4 commits ahead and 2 behind current `main` |
 | `archive/first-research-run-2026-08-03` | `3fae5b4a` | Despite its name, contains the long first application line and Feature Projection work |
 | `feature/plane-crease-certificate-v0` | `3fae5b4a` | Same head as the preceding ref; duplicate pointer, not a separate newer implementation |
 | `lab/transition-stress-v0` | `f47fbad3` | Interactive transition laboratory and Foundation Grounding v0 lineage |
@@ -47,25 +47,25 @@ This is not a safe fast-forward and must not be resolved by blindly choosing one
 | `lab/topology-boundaries-v0` | `33b5d63b` | Topology preservation and extraction boundaries |
 | `lab/cartesian-baseline-v0` | `dede6ac2` | Cartesian volumetric baseline |
 
-The branch API returned these 20 refs. No later branch head was found in the repository at audit time. The newest observed commit date is 2026-09-13; no branch head shown by the audit contains a later commit.
+The branch API returned 21 refs. The 18 refs belonging to the first application line (including `revival`) are mostly checkpoints or ancestors in one lineage, not 18 independent projects. The three v2-related refs are `main`, `research/tournament-0-foundation`, and `research/track-c-c0`. In particular, `archive/first-research-run-2026-08-03` and `feature/plane-crease-certificate-v0` are two names for the same commit. Do not equate branch count with independent bodies of work.
 
 ## 3. Current revival branch relationship to main
 
-The last measured GitHub comparison on 2026-12-04, immediately before this audit refresh, reported `revival/boot-to-planet-v0` as **179 commits ahead and 19 commits behind** `main` (status: `diverged`). The audit refresh adds another campaign commit, so the ahead count advances; treat the numbers as a dated snapshot, not a live counter. The merge base remains `3150013aa9def4dd6be966bdca4c1f5752e07b6a`. This is not a fast-forward candidate; keep `main` untouched.
+The GitHub comparison on 2026-12-05, before this audit refresh, reported `revival/boot-to-planet-v0` as **361 commits ahead and 21 commits behind** `main` (status: `diverged`). The handoff and audit updates themselves add commits, so this is a dated snapshot, not a live counter. The merge base remains `3150013aa9def4dd6be966bdca4c1f5752e07b6a`. This is not a fast-forward candidate. The Owner has explicitly made `main` read-only; no promotion or merge is permitted.
 
-This confirms that the revival branch is a controlled research workspace, not a merge-ready replacement for `main`. Its ancestry carries the older application and feature-constrained projection line plus new campaign commits; the 19 commits unique to `main` remain a required research donor. Do not fast-forward or merge merely to make the branch graph appear tidy.
+This confirms that `revival` and `main` are different research histories, not two versions to reconcile by moving one over the other. The 21 commits unique to `main` are a required read-only research donor; the hundreds of commits unique to `revival` retain the older application and experiment line. Their evidence must be metabolized by content and provenance, not merged to make the graph look tidy.
 
-## 4. Why `main` is misleading
+## 4. Why `main` is not the whole project
 
 The repository metadata correctly identifies `main` as the default branch. That only identifies the default integration ref; it does not prove that every later or unmerged experiment is contained there.
 
-- `research/track-c-c0` is a strict fast-forward from `main`: 4 commits ahead and 0 behind.
+- `research/track-c-c0` currently diverges slightly from `main`: 4 commits ahead and 2 behind. The two main-only commits are the later TOP-005 add/remove recovery pair; the Track C branch contains R0/R1/R2/S0a.
 - The Feature Certificate / Feature Projection line is not in `main`.
 - The first application line and the Track C reset line have diverged substantially.
 
-The safe rule is: **use `main` as the accepted v2 integration point, not as the only source of project knowledge.**
+**Current Owner rule (supersedes older repository policy): `main` is read-only.** No source, test, documentation, workflow, branch operation or cleanup write may target it. Its v2 documents are historical research sources to read and metabolize, not a destination for our work. The repository default-branch setting does not grant it priority over the Owner explicit instruction.
 
-## 4. What the first application line already achieved
+## 5. What the first application line already achieved
 
 ### 4.1 Browser laboratory and delivery grounding
 
@@ -123,7 +123,7 @@ Assessment: `full-fine-projection-pass-adaptive-unproven`. This is a substantial
 
 The `feature-projection.html` page and browser test scripts exist on this line. Their mere existence is not proof that this page was Owner-verified. The root README was not fully updated to reflect that page, which is an example of documentation drift.
 
-## 5. What the newer Research Reset v2 line contributes
+## 6. What the newer Research Reset v2 line contributes
 
 The Track C line should not be discarded. It added:
 - a representation-neutral Tournament 0 evidence kernel;
@@ -138,7 +138,7 @@ Its R2 report is careful about limitations: refinement is numerical pressure evi
 
 The right synthesis is to bring R0/R1/R2 fixtures and information provenance into the feature-projection line, then test the certificate-constrained candidate against them. Do not copy an old algorithm and silently rename it correct.
 
-## 6. Important implementation and launch discrepancy
+## 7. Important implementation and launch discrepancy
 
 The Feature Projection viewport is an interactive custom Canvas 2D renderer. It transforms 3D triangle positions into a 2D canvas using camera rotation, depth sorting, drag orbit, and wheel zoom. It is useful for bounded diagnostic geometry, but it is not the Three.js/WebGL viewport described by the original Browser Laboratory Specification and it is not yet a full spherical-planet renderer.
 
@@ -148,7 +148,7 @@ The first line's README documented Python's static server command. The package h
 
 Opening HTML directly as a `file://` URL is not the supported launch path for ES modules. A local HTTP server is required.
 
-## 7. Automation and verification restriction
+## 8. Automation and verification restriction
 
 The historical CI workflow is explicitly manual-only:
 - it was changed after repeated GitHub Actions usage consumed the Owner's included allowance;
@@ -157,22 +157,22 @@ The historical CI workflow is explicitly manual-only:
 
 Use local deterministic checks and browser inspection where possible. Any local result is labelled as such. The Owner has confirmed the local boot path; interaction-level browser verification and full-suite checks remain separate gates.
 
-## 8. Convergence recommendation
+## 9. Convergence recommendation — corrected 2026-12-05
 
-The revival branch is based on `archive/first-research-run-2026-08-03` because that ref contains the richer usable application, the Owner-verified Foundation Grounding base, and the Feature Certificate / Projection implementation.
+Do not continue the first application line merely because it has the richest current lab. Do not accept the v2 reset documents as an instruction to abandon the older experiments either. The two lines answer different questions and contain complementary evidence.
 
-This does **not** make the archive branch the new canonical mainline. The branch is a temporary convergence workspace. The Track C v2 line remains a mandatory research donor.
+The next convergence work must be a **claim-by-claim reconstruction**, not a merge:
+1. keep `main` read-only and preserve every historical ref;
+2. use the first-run archive/revival for the actual application, chunk/publication, transition, feature-certificate and lab-delivery implementations;
+3. use Tournament 0 as the v2 design and neutral truth/evidence kernel donor, while recording that A0/B0 are bounded pilots rather than complete authority/storage engines;
+4. use Track C R0/R1/R2/S0a as independent scalar/trilinear reference evidence; preserve their test fixtures, allowed ambiguity sets, interpolation distinctions and limits;
+5. compare the old RunRecord and new T0 identity models; design one reproducible source/build-bound evidence identity before combining cross-line results;
+6. re-qualify legacy candidates only within the information contract they consume: MT as secondary piecewise-linear control, feature-constrained clipping as C0-E donor, and transition slab as a bounded Track D donor/control;
+7. understand uniform projection semantics (C0-S and C0-H) before spending effort on adaptive interfaces or a complete planet prototype;
+8. keep the Owner-facing lab delivery path as a parallel obligation: a new research result is not delivered until a version-labelled, easy-to-open build and clear Windows steps exist.
 
-Convergence order:
-1. restore one reliable local boot command and update launch documentation;
-2. make all existing instruments discoverable from one front door;
-3. inspect the current 3D diagnostic renderer and define the data-to-viewport contract;
-4. build the first true spherical volumetric specimen;
-5. port Track C R0/R1/R2 fixtures and information-provenance rules;
-6. extend feature-constrained projection beyond full-fine and test transition exits, cross-cell topology, local publication, and host clipping;
-7. only then widen into active matter, structures, materials, physics, and planetary scale.
-
-## 9. Sources within this repository
+Do not choose a winning representation or define a final planet architecture from this audit. No production extractor or whole-planet architecture has been proven by the evidence reviewed here.
+## 10. Sources within this repository
 
 - `docs/00_RESEARCH_CHARTER.md`
 - `docs/01_VISION_CONTRACT.md`
@@ -188,7 +188,7 @@ Convergence order:
 - `docs/TRACK_C_C0_R2_OUTCOME.md` on `research/track-c-c0`
 
 
-## 10. Live launch checkpoint — 2026-12-04
+## 11. Live launch checkpoint — 2026-12-04
 
 The Owner confirmed that the local application starts and opens. Using the connected Opera browser against the Owner's running local server, I opened and visually inspected:
 
@@ -221,7 +221,7 @@ The Workbench's supported `?experiment=<registry-key>` route was used to open ea
 A candidate-level `Fail` or `Warning` is distinct from run integrity and may be the intended scientific finding. For example, SUR-002's initial report remains internally valid but flags 15.216% of reconstructed area as not aligned with an exact cube-face normal, exceeding its 8% threshold. This confirms initialization and initial report generation for all registry entries; it does not exercise parameter editing, run/reset/export controls, pointer interactions, or the full test suite.
 
 
-## 11. Volumetric topology experiments recovered into the Workbench registry — 2026-12-04
+## 12. Volumetric topology experiments recovered into the Workbench registry — 2026-12-04
 
 The existing TOP-001 through TOP-004 modules and tests were present in the application line but were not registered in `src/core/registry/catalog.js`. They are now added as four separate `triangle-mesh` experiments (orders 100–130) on `revival/boot-to-planet-v0`. The current registry source therefore defines 13 descriptors, not nine. The nine-entry browser initialization sweep recorded above predates this integration and does not verify the new entries.
 
@@ -299,6 +299,59 @@ The fixed section stage evolved from a viewer feature into a falsification instr
 
 See `docs/TOP_006_FIELD_TO_MESH_SECTION_FIDELITY_V1.md`, `docs/TOP_005_AXIAL_SECTION_FIDELITY_V1.md`, and the related entries in `docs/05_FAILURE_ATLAS.md`.
 
-## Main tree recovery note — 2026-12-04
+## 13. Main tree recovery note — 2026-12-04
 
 A write intended for the revival branch briefly added `src/core/experiments/top005.js` to `main` in commit `f88b3114a84c7500c60defb5278bdc8243ac4371`. The file was removed in `351f7005555b65e63d1f1fee501c6246c7ef9531`. A fresh read of that exact path on `main` returns 404; the current main tree is restored for that path. The add/remove commits remain in history; no history rewrite or force-push was used. Both commits touched only that file. Future campaign writes remain restricted to `revival/boot-to-planet-v0`.
+
+## 14. Revalidation and corrected operating contract — 2026-12-05
+
+### Current branch inventory
+
+The live branch API returned 21 refs. They form two principal lineages plus the continuing campaign:
+
+- **Older application lineage (18 refs, including revival):** the archive/feature pointer, early `research/foundation-v0`, Foundation Grounding and `lab/*` stage pointers, and `revival`. The stage branches are mostly successive checkpoints in a shared ancestry, not 18 independent projects.
+- **Research Reset v2 lineage (3 refs):** `main`, `research/tournament-0-foundation`, and `research/track-c-c0`. T0 historical branch is an ancestor of main. Track C contains four commits beyond main and is two commits behind it.
+
+The archive and feature refs both point to `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`. This is a duplicate ref, not two different implementations.
+
+The current tree snapshot contained 36 entries on main and 291 on revival. This is a tree-size observation, not a measure of project quality or evidence completeness. The missing old application tree on main is still recoverable through archive/revival history.
+
+### Pull request interpretation
+
+The GitHub API listed 17 historical PRs:
+- PR #15 (Foundation Grounding) was merged into `lab/transition-stress-v0`;
+- PR #17 (Tournament 0) was merged into `main`;
+- PRs #1–#14 and #16 are closed without merge.
+
+A closed/unmerged PR does not mean its work vanished. Its commits and artifacts remain on the corresponding branch or descendants. PR status, branch retention, and project value are three different facts.
+
+### What the v2 line actually contributes
+
+The T0 documents define a neutral truth/evidence harness that does not impose a universal candidate interface. The recorded T0.0 + A0/B0 core has 16/16 tests, 16 syntax-checked modules, 56 deterministic runs and canonical hash `fec92d0d`; browser-rendered verification remained unproven.
+
+Source inspection qualifies what the pilots establish:
+- A0 wraps the analytic truth scene membership query and carries operation/feature metadata. It is not yet a separately editable persistent authority engine.
+- B0 samples a bounded dense `resolution^3` lattice at cell centres and groups occupied cells into sparse blocks. It has no demonstrated local edit/update lifecycle or planet-scale storage advantage.
+
+Track C R0/R1/R2/S0a on `research/track-c-c0` is a valuable and distinct reference line:
+- R0: 25/25 tests; independent sampling/information-contract and MC33 interior-decision reference batteries;
+- R1: 35/35 tests; bounded single-cell connectivity fixtures, exact-tie allowed sets and both 13.5.2 orientations;
+- R2: 50/50 tests; independent face-loop construction and numeric trilinear-refinement pressure. Eight frozen Lewiner 0.26.0 disagreements (five false splits, three false joins) are reproducible bounded kill fixtures, not a proof that refinement is a symbolic oracle;
+- S0a: 44/44 tests; Marching Tetrahedra retained as a secondary control and a measured separation between trilinear interpolation and tetrahedral piecewise-linear interpolation.
+
+These are documented historical test results from the Track C branch, not tests run in this audit. No complete project-owned corrected-MC33 whole-grid extractor, component-aware uniform Dual Contouring candidate, or browser-delivered Track C lab was established by the material reviewed.
+
+### Cross-line evidence identity gap
+
+Both the v2 T0 implementation and the older application currently use deterministic 32-bit FNV-1a hashes, but their experiment identity does not mechanically bind results to the exact source/build and all relevant method versions.
+
+- T0 design says identity includes code/build, candidate version and measurement configuration. The inspected `src/core/run.js` hash input includes scene/version, transform ID, candidate ID/config and sample-set/count, but not source commit/build, candidate implementation version, or measurement implementation version.
+- The older application records experiment/candidate labels, manual experiment version, manifest hash and report ID; inspected `src/core/reports/stableHash.js` is also FNV-1a32 and is not tied to a source commit/build.
+
+This is a provenance weakness, not evidence that the underlying bounded topology measurements are false. Cross-line evidence must not be joined using only display report IDs or unversioned labels.
+
+A future shared identity should bind source commit/build, truth and scalar contract version, candidate implementation version, information contract, interpolation/extraction contract, measurement version/tolerances, full canonical config/seed, and a cryptographic digest of canonical report content. A short display ID may remain, but it is not the durable proof digest.
+
+### Corrected rule for the next agent
+
+Read `AI_HANDOFF.md` first, then this audit and the research convergence map. Treat `main` and `research/track-c-c0` as read-only source material. Do not merge or cherry-pick whole lineages. Map claims and implementations by responsibility layer, retain provenance, and only then choose a bounded compatibility experiment. Every new experiment must carry its own source/build identity and Owner-delivery status.
