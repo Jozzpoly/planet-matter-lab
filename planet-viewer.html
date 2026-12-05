@@ -116,7 +116,13 @@
           <div class="evidence-metric"><span>Stored trilinear field</span><b id="field-segments">—</b></div>
           <div class="evidence-metric"><span>Mesh-plane intersection</span><b id="mesh-segments">—</b></div>
           <div class="evidence-metric"><span>Mesh triangles</span><b id="mesh-triangles">—</b></div>
-          <p class="hint">Segment counts describe different representations; equal counts would not prove equal contour geometry.</p>
+          <div class="evidence-metric"><span>Stored field topology</span><b id="field-topology">—</b></div>
+          <div class="evidence-metric"><span>Mesh topology</span><b id="mesh-topology">—</b></div>
+          <div class="evidence-metric"><span>Field ↔ truth · sampled max</span><b id="field-distance">—</b></div>
+          <div class="evidence-metric"><span>Mesh ↔ truth · sampled max</span><b id="mesh-distance">—</b></div>
+          <div class="evidence-metric"><span>Field perimeter error</span><b id="field-perimeter-error">—</b></div>
+          <div class="evidence-metric"><span>Mesh perimeter error</span><b id="mesh-perimeter-error">—</b></div>
+          <p class="hint">Topology counts show closed loops, open components and branch points. Distances are sampled in both directions between candidate segments and exact analytic circles; they are not formal continuous Hausdorff bounds. Perimeter errors are measured independently.</p>
         </section>
         <section class="evidence-card">
           <div class="section-heading"><span>06</span><h2>Data contract</h2></div>
