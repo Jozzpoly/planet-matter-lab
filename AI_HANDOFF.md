@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-05, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Current source/documentation HEAD:** `9f3ffd314c03267b2f7e66f42d8283911c2e0d1b`  
+**Source revision reviewed for this handoff:** `4419ed07fdf1a1058b516b04291dd432a151e230` (the session-note and handoff commits after it are documentation-only)  
 **Latest code change:** regular Marching Tetrahedra F-029 stored-sample orientation correction (`416486679776682c130a4f0cd9ab6d2945a9e171`) and focused regression (`1b8e88990e8f3f71f0428d1c7d0dc115a7c20363`)  
 **Latest verification:** exact-Git-blob Node 22.16.0 focused regression 1/1 passed; full project suite/check/build and browser QA remain pending  
 **Campaign tracker:** [Issue #18](https://github.com/Jozzpoly/planet-matter-lab/issues/18)
