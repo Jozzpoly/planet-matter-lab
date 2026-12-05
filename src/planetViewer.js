@@ -41,9 +41,18 @@ const probeOutputs=Object.fromEntries(probeOutputIds.map((id)=>[id,byId(id)]));
 const probeCorners=byId('probe-corners');
 const sectionStats=()=>{
   const s=viewport.getStats().section;
+  const topology=(value)=>value.closedLoopCount+' closed · '+value.openComponentCount+' open · '+value.branchPointCount+' branch';
+  const distance=(value)=>Number.isFinite(value)?value.toExponential(2)+' wu':value===Infinity?'∞ wu':'—';
+  const percentage=(value)=>Number.isFinite(value)?(value>=0?'+':'')+(value*100).toFixed(2)+'%':'—';
   byId('analytic-contours').textContent=`${s.truthCount} contours`;
   byId('field-segments').textContent=`${s.fieldCount.toLocaleString()} segments`;
   byId('mesh-segments').textContent=`${s.meshCount.toLocaleString()} segments`;
+  byId('field-topology').textContent=topology(s.fieldTopology);
+  byId('mesh-topology').textContent=topology(s.meshTopology);
+  byId('field-distance').textContent=distance(s.fieldAgreement.symmetricMax);
+  byId('mesh-distance').textContent=distance(s.meshAgreement.symmetricMax);
+  byId('field-perimeter-error').textContent=percentage(s.fieldAgreement.relativePerimeterError);
+  byId('mesh-perimeter-error').textContent=percentage(s.meshAgreement.relativePerimeterError);
 };
 const clearProbePanel=(message)=>{
   viewport.setProbe(null);
