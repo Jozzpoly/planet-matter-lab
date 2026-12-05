@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ScalarVertexGrid } from '../src/core/surface/ScalarVertexGrid.js';
 import { probePlanetSpecimen } from '../src/core/planetFieldProbe.js';
+import { createPlanetSpecimen } from '../src/core/planetSpecimen.js';
 
 const affine = (p) => 2 * p.x - 3 * p.y + 0.5 * p.z - 1.25;
 
@@ -64,4 +65,20 @@ test('probe rejects invalid data and points outside the stored grid', () => {
   assert.throws(() => probePlanetSpecimen({ ...specimen, truth: () => NaN }, { x: 0, y: 0, z: 0 }), /non-finite value/);
   const broken = { grid: { ...specimen.grid, values: new Float32Array(2) }, truth: affine };
   assert.throws(() => probePlanetSpecimen(broken, { x: 0, y: 0, z: 0 }), /Float64 ScalarVertexGrid/);
+});
+
+test('probe reads a real PLANET-001 sphere-and-tunnel specimen', () => {
+  const specimen = createPlanetSpecimen();
+  assert.equal(specimen.grid.sampler, undefined);
+  const point = { x: 0.2, y: 3, z: 0.3 };
+  const result = probePlanetSpecimen(specimen, point);
+
+  assert.equal(result.corners.length, 8);
+  assert.ok(result.corners.every((corner) => Number.isFinite(corner.value)));
+  assert.equal(result.truthClass, 'solid');
+  assert.equal(result.fieldClass, 'solid');
+  assert.equal(result.signsAgree, true);
+  assert.ok(Number.isFinite(result.fieldValue));
+  assert.ok(Number.isFinite(result.delta));
+  assert.equal(result.nearestVertex.value, specimen.grid.value(...result.nearestVertex.address));
 });
