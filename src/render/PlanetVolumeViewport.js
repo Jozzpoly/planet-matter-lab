@@ -91,7 +91,7 @@ void main(){
   float tNear,tFar;
   if(!intersectSphereBound(uCamera,rd,tNear,tFar)){
     vec3 bg=mix(vec3(0.010,0.018,0.026),vec3(0.025,0.042,0.055),clamp(vUv.y,0.0,1.0));
-    outColor=vec4(bg,1.0); return;
+    gl_FragDepth=1.0; outColor=vec4(bg,1.0); return;
   }
   float previousT=max(tNear,0.0);
   float previousD=sceneDistance(uCamera+rd*previousT);
@@ -124,7 +124,7 @@ void main(){
   }
   if(!found){
     vec3 bg=mix(vec3(0.010,0.018,0.026),vec3(0.025,0.042,0.055),clamp(vUv.y,0.0,1.0));
-    outColor=vec4(bg,1.0); return;
+    gl_FragDepth=1.0; outColor=vec4(bg,1.0); return;
   }
   float e=uCellSize*0.18;
   vec3 n;
