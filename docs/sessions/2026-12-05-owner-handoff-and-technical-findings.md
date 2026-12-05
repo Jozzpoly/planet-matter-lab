@@ -84,7 +84,7 @@ No GitHub Actions workflow was triggered.
 
 The live GitHub branch API returned 21 refs. They are not 21 independent projects: 18 refs are checkpoints in the first application lineage (including revival), while the three v2-related refs are main, research/tournament-0-foundation and research/track-c-c0. The archive and feature refs point to the exact same commit. The two main lineages share merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`; revival is hundreds of commits ahead and 21 commits behind main at the measured checkpoint. Do not solve this divergence with a merge.
 
-The Owner's explicit rule is now unambiguous: `main` is read-only, including docs. The current default-branch setting does not override this. All new durable work in this campaign has been written to `revival/boot-to-planet-v0`.
+The Owner's explicit rule is now unambiguous: `main` is read-only, including docs. The current default-branch setting does not override this. The branch-list API reports `protected=false` for main, but the direct protection endpoint was inaccessible (403) and rulesets could not be read, so complete server-side enforcement is not verified. All new durable work in this campaign has been written to `revival/boot-to-planet-v0`.
 
 ### Research content metabolized
 
