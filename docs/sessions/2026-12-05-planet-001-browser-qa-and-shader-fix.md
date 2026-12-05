@@ -49,7 +49,7 @@ Both fragment shaders that read the 3D field declared `uniform sampler3D uField;
 - `RAY_FRAGMENT` — the first program compiled during renderer construction; its compile failure is the observed error.
 - `CAP_FRAGMENT` — had the same missing sampler precision and would have been a second latent shader compile failure after the first was corrected.
 
-The ordinary `precision highp float;` and `precision highp int;` declarations do not supply a precision default for `sampler3D` in GLSL ES. The targeted correction adds `precision highp sampler3D;` to both fragment shaders.
+The ordinary `precision highp float;` and `precision highp int;` declarations do not supply a precision default for `sampler3D` in GLSL ES. The Khronos GLSL ES 3.00 specification explicitly lists `sampler3D` among types with no default precision, and ANGLE has a dedicated `NoPrecisionSampler3D` validation test that expects this exact compiler error. The targeted correction adds `precision highp sampler3D;` to both fragment shaders. References: [Khronos GLSL ES 3.00, §4.5.4](https://registry.khronos.org/OpenGL/specs/es/3.0/GLSL_ES_Specification_3.00.pdf) · [ANGLE GLSLValidationTest.cpp — NoPrecisionSampler3D](https://chromium.googlesource.com/angle/angle/+/2cfdd6153dcf195b37af12e639c5f197462b6fdb/src/tests/gl_tests/GLSLValidationTest.cpp).
 
 **Verification-method finding:** the earlier Mesa 25.0.7 / llvmpipe harness used native OpenGL 4.5 Compatibility Profile. It was useful software-rendering evidence, but it was not a browser WebGL2/GLSL ES compile gate. Its successful shader run therefore could not establish WebGL2 shader compatibility. Keep native OpenGL rendering evidence and actual WebGL2 compilation as separate verification classes.
 
