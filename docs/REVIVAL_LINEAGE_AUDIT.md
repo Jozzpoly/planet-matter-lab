@@ -136,7 +136,7 @@ The Track C line should not be discarded. It added:
 
 Its R2 report is careful about limitations: refinement is numerical pressure evidence, not symbolic proof; there is no complete project-owned S0b whole-grid extractor, no cross-cell manifold guarantee, no production-performance result, and no browser-delivered Track C playground.
 
-The right synthesis is to bring R0/R1/R2 fixtures and information provenance into the feature-projection line, then test the certificate-constrained candidate against them. Do not copy an old algorithm and silently rename it correct.
+The correct synthesis is not a wholesale port into the old feature-projection line. First map what each R0/R1/R2 fixture measures and what information it consumes; then construct a small compatibility gate that reuses the truth and evidence without granting one candidate hidden input. Only after provenance is explicit should the constrained-feature donor be compared. Do not copy an old algorithm and silently rename it correct.
 
 ## 7. Important implementation and launch discrepancy
 
