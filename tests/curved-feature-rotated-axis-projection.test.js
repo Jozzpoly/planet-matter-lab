@@ -98,7 +98,7 @@ test('curved sphere-cylinder projection preserves both exact tunnel exits under 
       boreAxisDirection: axis,
       boreRadius: BORE,
     });
-    const mesh = extractSphereCylinderFeatureMesh(certificate, { axialSegments: 512, angularSegments: 256 });
+    const mesh = extractSphereCylinderFeatureMesh(certificate, { axialSegments: 64, angularSegments: 64, axialDistribution: 'cosine-end-refined' });
     const basisU = certificate.rims[0].basisU;
     const basisV = certificate.rims[0].basisV;
 
