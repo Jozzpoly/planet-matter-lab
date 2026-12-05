@@ -1,5 +1,9 @@
 # Planet Matter Lab
 
+## Start here — Owner and new AI sessions
+
+Read [AI_HANDOFF.md](AI_HANDOFF.md) first when resuming work or opening a fresh conversation. It records the current working branch, Owner collaboration contract, verified versus unverified state, active blockers and next action. It points to the canonical research documents rather than duplicating them.
+
 A web-first research laboratory for globally curved, adaptive, editable planetary matter.
 
 The project is not a spherical Minecraft clone. It investigates one real three-dimensional planet whose matter may change geometry and computational representation without exposing seams or implementation partitions.
