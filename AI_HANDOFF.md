@@ -41,68 +41,125 @@ Authoritative starting references:
 
 Do not replace these with a generic voxel-engine plan.
 
-## 3. Repository reality and source precedence
+## 3. Repository reality, branch policy and source precedence
 
-GitHub is the durable project record. The repository has divergent research lines; the default branch is not the whole project.
+GitHub is the durable project record, but no single branch contains the whole project. The default-branch label is repository metadata, not permission to write there and not proof that its tree contains the complete project.
 
-At the last observed checkpoint:
-- default branch: `main`;
-- active convergence workspace: `revival/boot-to-planet-v0`;
-- branch comparison: revival was 355 commits ahead and 21 behind main;
-- merge base: `3150013aa9def4dd6be966bdca4c1f5752e07b6a`;
-- `research/track-c-c0` remains a separate donor of R0/R1/R2 topology research;
-- `main` was not modified by the revival work.
+**Owner's explicit, non-negotiable rule: `main` is read-only.** Do not create/update/delete files there; do not commit, merge, fast-forward, rebase, reset, cherry-pick into it, or use it as a target for cleanup or promotion. This applies to documentation too. Only inspect it when necessary to recover historical decisions or evidence. The Owner's current instruction overrides older documents on `main` that describe it as the accepted integration branch.
 
-Recheck HEAD and branch comparison at every new session. These numbers are a dated observation, not a permanent truth. Never merge, fast-forward, force-push, delete historical branches, or modify main as a cleanup shortcut. GitHub Actions must remain manual-only unless the Owner explicitly approves a run; prior Actions usage consumed the Owner's included allowance. Git Diff Patcher Bridge / GDP is prohibited.
+Observed 2026-12-05 lineage snapshot, before the current documentation reconciliation:
+- 21 branch refs exist;
+- `revival/boot-to-planet-v0` was 360 commits ahead and 21 behind `main`;
+- shared merge base: `3150013aa9def4dd6be966bdca4c1f5752e07b6a`;
+- `research/track-c-c0` was 4 commits ahead and 2 behind `main`, with merge base `12eb5ec9c08b160191b07358075b95cc9fe45481`;
+- `research/tournament-0-foundation` is an ancestor of `main` (0 ahead / 7 behind);
+- `archive/first-research-run-2026-08-03` and `feature/plane-crease-certificate-v0` point to the same commit `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`;
+- the earlier `lab/*`, `foundation/*`, and `research/foundation-v0` refs are historical stage pointers in the first application line, not 17 unrelated projects;
+- the API tree snapshot contained 36 entries on `main` versus 291 on `revival`. The old application code was not erased from Git history; it is retained on the archive/revival lineage and is simply absent from the current `main` working tree.
+
+The branch API reported `protected=false` for all 21 refs, including `main`. Therefore the no-write rule is not currently enforced by GitHub branch protection. No repository protection settings were changed here. The agent must enforce the rule at every write operation; server-side protection is a separate settings decision.
+
+Re-query refs, heads and comparisons at each new session. All counts above are dated observations, not permanent facts. Do not delete historical refs or rewrite history as cleanup.
+
+GitHub Actions remains manual-only unless the Owner explicitly approves a run; previous Actions usage consumed the Owner's included allowance. Git Diff Patcher Bridge / GDP is prohibited.
 
 Source precedence:
 1. latest explicit Owner intent and Owner-observed product behavior;
-2. reproducible current tests and current source at a named commit;
-3. current code inspection and measured repository state;
-4. frozen historical experiment reports with their declared scope;
-5. summaries, comments, memory and assumptions.
+2. reproducible current tests and current source at an exact commit;
+3. measured branch/tree/commit state;
+4. frozen experiment reports, with their declared scope and provenance;
+5. dated decisions and research methodology, classified by who made/accepted them;
+6. summaries, comments, memory and assumptions.
 
-A summary is a pointer to evidence, not evidence itself. When sources disagree, preserve the disagreement and investigate it; do not silently reconcile it.
+A summary is a pointer to evidence, not evidence itself. Preserve disagreements; do not silently reconcile them. A statement in a README or AI memory is not proof of Owner approval.
 
-## 4. Current research state — known versus unproven
+## 4. Current research state — separate lineages, claims and confidence
 
-### Established foundations
-- Foundation Grounding v0 separates draft, validation, queued/computing work, immutable committed run, evidence and view state. Its central contract was Owner-verified on Windows in August 2026.
-- Uniform chunk work has meaningful bounded results: independent addressing, publication checks, target-scoped dependency closure, per-chunk revisions, late-result rejection and content-signed scalar snapshots.
-- The finite 2:1 tetrahedral transition slab is a leading bounded smooth-transition candidate, not a general adaptive solution.
-- Feature Certificate v0 preserves semantic identity for a plane or two-plane crease. Its assessment is data-contract-pass/extractor-unproven.
-- Feature-constrained full-fine projection has a bounded 36/36 result for its stated plane/crease scenarios. It is not an adaptive pass and does not prove curved-host clipping or matter ownership.
-- TOP-005/006 separate global topology, analytic truth, stored trilinear field and emitted mesh. TOP-007 holds feature size fixed in world units and exposes phase/resolution sensitivity. TOP-009 investigates reusing stored samples in a feature-constrained transition path.
+### First application/research line — retained as donor evidence
+This is the rich browser-lab lineage that continues through `archive/first-research-run-2026-08-03` and `revival/boot-to-planet-v0`. It includes Foundation Grounding, chunk/publication contracts, the 2:1 transition slab, Feature Certificate v0, full-fine feature-constrained projection, and the later TOP-005/006/007/009 investigations.
 
-### Critical unresolved findings
+Useful bounded findings include:
+- Foundation Grounding's draft/committed/evidence/view separation; its central contract was Owner-verified on Windows in August 2026.
+- the finite transition slab's bounded smooth/topology and exact interface results; it did not preserve the tested sharp-feature fidelity;
+- Feature Certificate v0's bounded stable plane/crease identity contract; its schema is not thereby canonical;
+- full-fine feature-constrained projection's 36/36 stated scenarios; this is not an adaptive pass or matter-ownership proof;
+- TOP-005/006 separating global mesh topology from local field/section fidelity;
+- TOP-007 demonstrating non-monotonic phase/resolution behavior at fixed world-space wall thickness;
+- TOP-009 showing the current dyadic transition-cell vertices map to existing fine-grid samples, while transition extraction still has a live-sampler provenance gap.
+
+Treat these as evidence and reusable donor implementations, not as proof that the old architecture should be extended wholesale.
+
+### Research Reset v2 / Tournament 0 — read-only historical source
+The v2 documents on `main` record a deliberate 2026-09-13 methodological reset: compare separate responsibility layers before composing an architecture. This material is **historical research evidence**, not a directive to write to `main`, and the assertion inside those documents that `main` is current truth is superseded by the Owner's latest no-write rule.
+
+The valuable method is the separation of:
+- Track A — authoritative solid/matter semantics;
+- Track B — sparse storage/indexing;
+- Track C — surface/boundary projection;
+- Track D — adaptivity/interfaces;
+- Track E — global planetary coordinates/partitioning;
+- Track F — dynamic matter regimes.
+
+Tournament 0's stated purpose is a shared truth/evidence kernel without forcing unlike candidates into a universal cells/chunks/mesh interface. Its recorded core result is 16/16 tests, 16 syntax-checked modules, 56 deterministic foundation runs and canonical hash `fec92d0d`. Browser verification remained explicitly unproven.
+
+Source inspection qualifies the pilots:
+- A0 is an exact wrapper over the analytic truth definition. It stores declared operations/features and queries truth, but it does not yet execute an independent editable operation-authority engine.
+- B0 center-samples a bounded dense `resolution^3` lattice, then groups occupied cells into sparse blocks. The pilot has no local edit/update or spatial-query API. It tests evidence neutrality and a basic storage shape, not planet-scale sparse-storage performance.
+
+### Track C C0 reference line — distinct donor, not a completed mesher
+The `research/track-c-c0` branch adds R0, R1, R2 and S0a:
+- R0: sampling/information-contract and independent MC33 interior-decision reference gates; documented 25/25 tests.
+- R1: bounded single-cell connectivity fixtures, including explicit ties and both 13.5.2 orientations; documented 35/35 tests.
+- R2: face-loop and numeric interior-connectivity pressure; documented 50/50 suite, 29 syntax-checked files, and eight reproducible one-cell cases where the tested scikit-image 0.26.0 Lewiner implementation disagreed with the refinement topology (five false splits, three false joins).
+- S0a: Marching Tetrahedra as a secondary control; documented 44/44 suite. It explicitly distinguishes cube-trilinear interpolation from the tetrahedral piecewise-linear interpolation induced by the six-tet split.
+
+These are valuable core/reference results. They do **not** amount to a completed project-owned corrected-MC33 whole-grid extractor, a component-aware Dual Contouring implementation, a browser-delivered Track C lab, or adaptive LOD.
+
+### Cross-line source finding — experiment identity is incomplete in both systems
+The T0 design document says run identity must include candidate/version, measurement configuration and code/build identity. The inspected T0 `runExperiment()` currently hashes scene/version, transform ID, candidate ID/config and a sample-set/count label, but omits code/build identity, candidate version and measurement implementation version. It uses 32-bit FNV-1a.
+
+The older application's `RunRecord` retains experiment/candidate labels, manual experiment version, manifest hash and report ID, but the inspected report hash is also 32-bit FNV-1a and is not mechanically bound to the source commit/build. A code change can therefore preserve the same apparent run identity if manual versioning is not updated.
+
+This is a source-inspected provenance gap, not a failure of the bounded geometric results. Before comparing results across branches, the shared evidence identity should bind at least:
+- exact source commit/build;
+- truth scene and truth/scalar contract version;
+- candidate ID and candidate implementation version;
+- information contract;
+- interpolation/extraction contract;
+- measurement implementation/version and tolerances;
+- canonical input configuration and random seed;
+- canonical report content digest using a stronger cryptographic hash.
+
+Keep a short human-readable run label separate from the durable content digest.
+
+### Other unresolved source findings
 - F-029: Marching Tetrahedra positions use stored grid values, but winding/orientation still queries the live sampler.
-- F-030: the transition extraction helper also reads values and orientation from a live sampler instead of a fully versioned stored-value contract.
-- The current feature certificate, geometric projection, chunk revision/publication and material ownership systems are not one atomic edit lifecycle.
-- `ChunkSemanticAuthority.commit()` currently validates and mutates affected chunk states in the same loop. A later invalid origin can throw after earlier origins and commitId have already changed. This is a source-inspection finding; a dedicated regression test and repair are still required.
-- The OwnershipLedger's recovery tests exercise export/import of an in-memory model, not proven durable disk/process-crash recovery or concurrent multi-transaction recovery.
-- Snapshot v2 signs scalar values but not the complete world frame and all future semantic channels (gradients, Hermite evidence, feature certificates, material fractions, etc.).
-- GEO-002/003 do not yet test parallel transport/holonomy along paths on the sphere.
-- The current Canvas 2D views and fixed diagnostic cuts are not an editable, sliceable, fully navigable volumetric planet.
+- F-030: transition extraction still obtains values/orientation from a live callback instead of an explicit stored-value contract.
+- `ChunkSemanticAuthority.commit()` validates and mutates in one loop; a valid origin followed by an invalid one can throw after partial mutation. This is source-inspected; a dedicated regression and repair remain open.
+- OwnershipLedger recovery tests do not establish durable process/disk-crash recovery or correct recovery order for overlapping/multiple transactions.
+- snapshot v2 does not capture the complete spatial frame and all future semantic channels.
+- GEO-002/003 do not test parallel transport/holonomy along paths on a sphere.
 
-### Verification status
-The Owner previously reported on Windows: 178/178 tests passed, 160 JavaScript modules syntax-checked, build succeeded, local server started, and TOP-001..004 initial views opened. That evidence belongs to the pre-later-section-change baseline.
+### Verification status and Owner delivery
+The Owner previously reported 178/178 tests, 160 syntax-checked modules, a successful build, local launch and initial TOP-001..004 views on Windows. That belongs to the earlier pre-section baseline.
 
-Later TOP section, TOP-005/006 cross-checks, F-029/F-030 and TOP-009 work includes isolated V8/source checks, but the latest full repository `npm test`, `npm run check`, `npm run build`, interaction-level browser QA and Owner acceptance have not been established in this handoff.
+Later TOP section, TOP-005/006 cross-checks, F-029/F-030, TOP-007 and TOP-009 include isolated V8/source checks, but the latest full repository suite/build, interaction-level browser QA and Owner acceptance remain unestablished.
 
-**Important correction:** the Owner was not asked to update the local checkout or run a newly delivered lab version after those later changes. The older local Workbench observed in the browser must not be presented as an Owner failure or as proof that the Owner neglected an update. No new Owner-testable lab release was delivered with clear run instructions in that work sequence. That was an agent handoff failure.
+No new Owner-testable lab release was delivered after those later changes with clear launch/update instructions. That is an agent delivery failure, not an Owner failure.
 
 ## 5. Current direction and technical priorities
 
-Do not build another parallel authority layer before understanding and extending the existing contracts.
+The immediate work is **cross-line recovery and evidence reconciliation**, not another architecture expansion.
 
-Proposed next order:
-1. **Owner delivery path:** produce a named lab build from the intended branch/commit, expose its build/commit identity in the UI, and give the Owner a simple, explicit Windows launch/update route. Do not ask for Owner testing before this exists.
-2. **Atomic chunk commit:** validate the entire affected-origin set before changing commitId, states, accepted snapshots or tickets. Add failure-atomicity tests, including a valid origin followed by an invalid one.
-3. **One edit lifecycle:** design how the existing ChunkSemanticAuthority, revision-aware publication, FeatureCertificate and OwnershipLedger participate in one recoverable operation identity. Treat a proposed MatterOperationTransaction as a design hypothesis, not an already chosen architecture.
-4. **Stored-value geometry path:** remove live-sampler dependencies from position/orientation derivation; factor the shared tetrahedron operation for regular six-tet cells and 22-tet transition cells.
-5. **Bounded end-to-end edit:** begin with an exact planar cut of an analytic sphere, because mass/volume have independent analytic controls. Only then add curved sphere-cylinder tunnel/rim authority and adaptive transitions.
+1. **Protect the lineage:** no writes to `main`; no deleting branch refs; no blind merge/cherry-pick of either research line.
+2. **Preserve the Owner delivery path in parallel:** before asking for a product test, produce a named build from a stated branch/commit, verify what can be verified, and prepare one-step Windows launch/update instructions.
+3. **Reconcile the research contracts:** map legacy experiments against T0 truth scenes and Track C R0/R1/R2 fixtures. Separate analytic truth, stored field, interpolation, extraction, semantic feature input and final projection.
+4. **Repair evidence provenance before cross-branch claims:** design one run identity contract that includes source/build, candidate version, truth version, information contract, interpolation, measurement implementation and cryptographic report digest. Do not duplicate the old registry and T0 session systems blindly; first compare their useful responsibilities.
+5. **Requalify, do not discard, the legacy candidates:** Marching Tetrahedra remains a secondary piecewise-linear control; feature-constrained clipping is a C0-E donor; the transition slab is a Track D donor/control. Compare each only under the information it actually consumes.
+6. **Keep the next gates layer-specific:** uniform C0-S and C0-H semantics must be understood before promoting adaptivity. Only then compare the old transition slab with relevant alternative interface families.
+7. **Defer the end-to-end matter-edit prototype:** the proposed planar sphere cut remains a useful future Track A + Track C composed test, but do not use it to prematurely lock the old ownership/feature/chunk architecture.
 
-The proposed PLANET-MATTER-EDIT-V0 planar cut is a candidate experiment, not implemented and not yet a binding project decision. It should not bypass the campaign's boot, evidence and research-convergence gates.
+The old `ChunkSemanticAuthority` atomicity defect remains important if that component is retained or used as a donor. It is not, by itself, a reason to commit to the entire first-run architecture.
 
 ## 6. How to preserve knowledge across conversations
 
@@ -156,6 +213,11 @@ Every new lab delivery must state:
 
 Do not end a technical task with "run npm test" or "open localhost" and assume the Owner knows the rest. Deliver the path, not just the command.
 
-## 9. Session record created alongside this handoff
+## 9. Required lineage reading
 
-See [2026-12-05 owner handoff and technical findings](docs/sessions/2026-12-05-owner-handoff-and-technical-findings.md) for the current conversation's new findings and the correction to the Owner-delivery record.
+See [Branch Lineage and Evidence Audit](docs/REVIVAL_LINEAGE_AUDIT.md) before choosing a code path. It records the 21-ref map, the read-only status of `main`, what each research line contributes and the cross-line provenance gap. The v2 documents on `main` and the R0/R1/R2/S0a documents on `research/track-c-c0` are read-only source material; do not write to those refs.
+
+## 10. Session records
+
+- [2026-12-05 owner handoff and technical findings](docs/sessions/2026-12-05-owner-handoff-and-technical-findings.md)
+- The current lineage revalidation is recorded in `docs/REVIVAL_LINEAGE_AUDIT.md`.
