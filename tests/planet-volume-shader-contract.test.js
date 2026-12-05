@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises';
 
 test('every fragment shader that samples the 3D field declares sampler precision', async () => {
   const source = await readFile(new URL('../src/render/PlanetVolumeViewport.js', import.meta.url), 'utf8');
-  const fragments = [...source.matchAll(/const (\\w+_FRAGMENT) = `([\\s\\S]*?)`;/g)];
-  const samplingFragments = fragments.filter(([, , shader]) => /\\bsampler3D\\b/.test(shader));
+  const fragments = [...source.matchAll(/const (\w+_FRAGMENT) = `([\s\S]*?)`;/g)];
+  const samplingFragments = fragments.filter(([, , shader]) => /\bsampler3D\b/.test(shader));
 
   assert.deepEqual(
     samplingFragments.map(([ , name ]) => name).sort(),
