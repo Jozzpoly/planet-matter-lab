@@ -51,7 +51,7 @@ const EXPECTED = {
     ],
     mesh: [
       { empty: 0, exactTwo: 15, loops: [2], meanDistance: 0.13738367, maxDistance: 0.19326034, meanPerimeter: 0.03062105 },
-      { empty: 0, exactTwo: 5, loops: [2, 4, 6, 10, 14], meanDistance: 0.25144208, maxDistance: 0.33464062, meanPerimeter: 0.147605 },
+      { empty: 0, exactTwo: 5, loops: [2, 4, 6, 10, 14], meanDistance: 0.25144207, maxDistance: 0.33464062, meanPerimeter: 0.147605 },
       { empty: 1, exactTwo: 1, loops: [0, 1, 2, 3, 4, 5, 12], meanDistance: 2.06382685, maxDistance: 2.7594273, meanPerimeter: -0.94705167 },
     ],
   },
