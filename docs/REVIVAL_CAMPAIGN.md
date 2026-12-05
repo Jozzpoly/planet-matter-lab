@@ -109,7 +109,7 @@ The revival branch adds `npm run serve` via a dependency-free Node HTTP server, 
 
 ### Phase 3 — Build the first real planet experience
 
-**Status: TOP-001..004 v2, TOP-005, and TOP-006 source implementations are integrated; exact test bodies and source runners have passed isolated V8 checks, but the latest branch has not passed the full npm suite/build or browser/Owner review. An explorable, materially authoritative planet remains open.**
+**Status: TOP-001..004 v2 and TOP-005/006 are integrated; PLANET-001@1 now provides a separate source-implemented WebGL2 sphere-plus-through-tunnel specimen with outside/inside navigation and a world-space clipping cap. Its focused exact-source specimen test passed 1/1, and a local Mesa/llvmpipe harness compiled/linked the shader pairs and rendered exterior, interior and cut-cap views. The full native npm suite/check/build, browser WebGL2 QA and Owner review remain pending. A persistent/editable/materially authoritative planet remains open.**
 
 This is the first point where the Owner should see an actual planet, not only isolated analytic test patches.
 
@@ -122,7 +122,24 @@ The older application line already contained four useful topology specimens that
 
 Their parameter validators were hardened, including explicit checks against impossible shells, tunnels that consume the host radius, overlapping or host-breaking cavities, and invalid shifted partitions. Regression tests were extended for these cases and for registry serialization.
 
-**Scope boundary:** these experiments sample analytic implicit truth functions onto a Cartesian scalar-vertex grid and extract non-authoritative triangle meshes. CSG combinations such as the tunnel/cavity fields are sign-correct implicit constructions, not a claim that the combined field is an exact Euclidean signed-distance function at every intersection. TOP-004 partitions extraction over shared global samples; it does not prove independently sampled chunk ownership, LOD continuity, or cross-region publication. The current Canvas 2D painter is still a projected diagnostic viewport, not a sliceable, editable material-volume viewer.
+**Scope boundary:** these experiments sample analytic implicit truth functions onto a Cartesian scalar-vertex grid and extract non-authoritative triangle meshes. CSG combinations such as the tunnel/cavity fields are sign-correct implicit constructions, not a claim that the combined field is an exact Euclidean signed-distance function at every intersection. TOP-004 partitions extraction over shared global samples; it does not prove independently sampled chunk ownership, LOD continuity, or cross-region publication. The Workbench's Canvas 2D painter remains a projected diagnostic viewport. The separate PLANET-001@1 page now provides a bounded WebGL2 volume-display specimen, but it does not provide persistent editing or matter authority.
+
+### PLANET-001@1 — first explorable scalar-volume specimen
+
+The separate route `planet-viewer.html` reuses the TOP-002 sphere-plus-through-tunnel truth and `ScalarVertexGrid` source. It is intentionally not registered as another Workbench experiment.
+
+The viewer exposes three distinct representations in shared world space:
+- analytic truth;
+- stored Float64 trilinear scalar samples (uploaded as a Float32 R32F display copy);
+- the six-tetrahedron piecewise-linear Marching Tetrahedra mesh.
+
+It adds exterior orbit, an interior tunnel camera preset, pan/zoom/fly input, a movable X clipping plane, a filled section cap from the stored field, independent analytic/field/mesh contour traces and optional boundary sample points. The route is included in `scripts/build.mjs`, printed by `scripts/serve.mjs` and linked from the Workbench. See [the dated PLANET-001 session record](./sessions/2026-12-05-planet-001-first-explorable-specimen.md).
+
+The default specimen stores **68,921 Float64 samples** on a 41³ vertex lattice, derives **25,072 triangles**, and uploads a 275,684-byte Float32 display copy. The focused `tests/planet-specimen.test.js` test passed 1/1 in a minimal Node v22.16.0 harness whose five direct source/test inputs were checked against exact Git blob hashes. A separate local Mesa 25.0.7/llvmpipe harness compiled and linked the four shader pairs and rendered the exterior, tunnel-interior and cut-cap passes using the Float32 copy of the branch specimen data.
+
+**Verification boundary:** this is not a native repository `npm test`, `npm run check`, or `npm run build` result. The graphics harness is not browser WebGL2 QA; headless Chromium could not initialize its ANGLE/EGL backend in this container. The renderer source in the local graphics harness was a local copy, not a byte-identical Git-blob test of the full renderer file. Browser interaction, intended Windows environment and Owner acceptance remain open.
+
+PLANET-001 does not establish a persistent editable matter volume, conservation/ownership, adaptive continuity or the final planet representation. The triangle mesh remains a projection; the GPU texture is a render copy. F-027 and F-030 remain open.
 
 The earlier TOP registry integration and 178/178 Owner test run plus Opera initialization sweep belong to the **pre-section / TOP-001..004 v1** baseline. The experiments were versioned to `TOP-001@2` through `TOP-004@2` when their section evidence and criteria changed.
 
