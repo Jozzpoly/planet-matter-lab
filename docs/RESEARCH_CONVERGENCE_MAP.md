@@ -74,6 +74,20 @@ The old finite transition slab demonstrates one bounded 2:1 smooth interface. It
 
 ### G. Matter authority is still the major missing composition
 
+### H. Feature identity, geometry and material ownership are three different authorities
+
+The latest campaign discussion made an architectural boundary explicit:
+
+- **Feature Certificate v0** owns semantic plane/crease identity and equations.
+- **Feature-Constrained Full-Fine Projection** emits labelled, geometrically constrained feature triangles.
+- **OwnershipLedger** manages material batches and transactional ownership transfers.
+
+These are three separate responsibilities. They are not yet bound into one recoverable edit lifecycle. The bounded 36/36 feature-projection result proves neither excavation nor conservation/ownership of removed matter.
+
+A future edit must declare its physical meaning before geometry is changed: is it procedural void generation, excavation into recoverable batches, displacement to another region, or destructive removal? Those cases have different mass/conservation and persistence semantics. The operation identity, feature-certificate revision, host-region revision and any material transfer must be causally connected. The visible mesh is a projection; it cannot decide which matter exists or who owns it.
+
+Do not collapse feature identity, surface output and material ownership into one 'edit succeeded' flag.
+
 - Old MAT-001/MAT-002 and OwnershipLedger explore batch ownership and recovery semantics; they are not yet a spatially authoritative matter model with durable process-crash recovery and local geometric ownership.
 - T0 A0 is an exact wrapper over analytic truth membership with operation/feature metadata, not an independent editable operation-history engine.
 - T0 B0 is a bounded dense centre-sampled lattice aggregated into sparse blocks, not proof of scalable sparse planetary storage.
