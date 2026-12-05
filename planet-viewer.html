@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080d12" />
+  <meta name="description" content="PLANET-001 — eksplorowalny, ograniczony okaz wolumetryczny z analityczną prawdą, zapisanym polem skalarnym i projekcją siatkową." />
+  <link rel="stylesheet" href="./src/styles/planet-viewer.css" />
+  <title>Planet Matter Lab — Planet Specimen 001</title>
+</head>
+<body>
+  <main class="planet-app">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <a class="brand-mark" href="./index.html" aria-label="Wróć do Workbench">PML</a>
+        <div>
+          <div class="eyebrow">PLANET MATTER LAB · PHASE 3</div>
+          <h1>Planet Specimen 001</h1>
+        </div>
+      </div>
+      <div class="top-meta">
+        <span class="status-dot"></span>
+        <span id="renderer-status">INITIALIZING WEBGL2</span>
+        <span class="meta-divider"></span>
+        <span>RESEARCH SPECIMEN · NOT MATTER AUTHORITY</span>
+      </div>
+      <a class="back-link" href="./index.html">Workbench ↗</a>
+    </header>
+
+    <section class="workspace">
+      <aside class="controls-panel">
+        <section class="control-group">
+          <div class="section-heading"><span>01</span><h2>Representation</h2></div>
+          <label class="field-label" for="surface-mode">Surface source</label>
+          <select id="surface-mode">
+            <option value="truth">Analytic truth</option>
+            <option value="field" selected>Stored trilinear field</option>
+            <option value="mesh">Marching tetrahedra mesh</option>
+          </select>
+          <p class="hint">The three modes share the same world coordinates but do not represent the same interpolant.</p>
+        </section>
+
+        <section class="control-group">
+          <div class="section-heading"><span>02</span><h2>Explore the body</h2></div>
+          <div class="button-row">
+            <button id="view-outside" class="secondary">Outside</button>
+            <button id="view-tunnel" class="secondary">Inside tunnel</button>
+          </div>
+          <div class="control-note"><b>Mouse</b> drag to orbit · right drag to pan · wheel to zoom</div>
+          <div class="control-note"><b>Keyboard</b> W / A / S / D move · Q / E vertical</div>
+        </section>
+
+        <section class="control-group">
+          <div class="section-heading"><span>03</span><h2>World-space cut</h2></div>
+          <label class="toggle-row">
+            <input id="clip-enabled" type="checkbox" />
+            <span>Enable clipping plane</span>
+          </label>
+          <div class="slider-heading"><label for="clip-position">X coordinate</label><output id="clip-position-value">+3.00 wu</output></div>
+          <input id="clip-position" type="range" min="-10" max="10" step="0.05" value="3" />
+          <label class="field-label" for="clip-side">Visible half-space</label>
+          <select id="clip-side">
+            <option value="negative" selected>Keep X ≤ plane</option>
+            <option value="positive">Keep X ≥ plane</option>
+          </select>
+          <div class="contour-legend">
+            <div><i class="legend truth"></i><span>Analytic truth</span></div>
+            <div><i class="legend field"></i><span>Stored trilinear section</span></div>
+            <div><i class="legend mesh"></i><span>Mesh-plane intersection</span></div>
+          </div>
+          <p class="hint">The filled cut cap uses the stored scalar field. Three independent contour traces remain visible for comparison.</p>
+        </section>
+
+        <section class="control-group">
+          <div class="section-heading"><span>04</span><h2>Evidence overlays</h2></div>
+          <label class="toggle-row">
+            <input id="show-samples" type="checkbox" />
+            <span>Boundary sample points</span>
+          </label>
+          <p class="hint">Points are actual stored lattice vertices near the zero boundary, not a decorative grid.</p>
+        </section>
+
+        <section class="specimen-card">
+          <div class="eyebrow">BOUNDED SPECIMEN</div>
+          <div class="specimen-name">Sphere + through-tunnel</div>
+          <dl>
+            <div><dt>Radius</dt><dd id="stat-radius">10.000 wu</dd></div>
+            <div><dt>Cell resolution</dt><dd id="stat-resolution">40³</dd></div>
+            <div><dt>Cell size</dt><dd id="stat-cell">0.6667 wu</dd></div>
+            <div><dt>Stored vertices</dt><dd id="stat-vertices">68,921</dd></div>
+            <div><dt>Mesh triangles</dt><dd id="stat-triangles">—</dd></div>
+          </dl>
+        </section>
+      </aside>
+
+      <section class="viewport-panel">
+        <div class="viewport-topline">
+          <span id="view-label">STORED TRILINEAR ZERO-SET</span>
+          <span id="camera-label">ORBIT CAMERA · WORLD SPACE</span>
+        </div>
+        <canvas id="planet-canvas" tabindex="0" aria-label="Interaktywny trójwymiarowy okaz planety. Przeciągnij, aby obracać; użyj kółka myszy, aby przybliżać."></canvas>
+        <div id="viewport-fallback" class="viewport-fallback" hidden>
+          <b>WebGL2 is unavailable.</b>
+          <span>This specimen requires a browser with WebGL2 support.</span>
+        </div>
+        <div class="viewport-bottomline">
+          <span id="frame-info">BUILDING STORED FIELD…</span>
+          <span>DRAG · PAN · ZOOM · FLY</span>
+        </div>
+      </section>
+
+      <aside class="evidence-panel">
+        <section class="evidence-card">
+          <div class="section-heading"><span>05</span><h2>Section evidence</h2></div>
+          <div class="evidence-metric"><span>Analytic boundary</span><b id="analytic-contours">2 contours</b></div>
+          <div class="evidence-metric"><span>Stored trilinear field</span><b id="field-segments">—</b></div>
+          <div class="evidence-metric"><span>Mesh-plane intersection</span><b id="mesh-segments">—</b></div>
+          <div class="evidence-metric"><span>Mesh triangles</span><b id="mesh-triangles">—</b></div>
+          <p class="hint">Segment counts describe different representations; equal counts would not prove equal contour geometry.</p>
+        </section>
+        <section class="evidence-card">
+          <div class="section-heading"><span>06</span><h2>Data contract</h2></div>
+          <div class="contract-row"><span>Analytic truth</span><b>Sphere − X tunnel</b></div>
+          <div class="contract-row"><span>Stored field</span><b>Float64 vertex samples</b></div>
+          <div class="contract-row"><span>GPU upload</span><b>Float32 display copy</b></div>
+          <div class="contract-row"><span>Mesh</span><b>Six-tet PL projection</b></div>
+          <div class="contract-row"><span>Clipping</span><b>World-space X plane</b></div>
+        </section>
+        <section class="warning-card">
+          <div class="eyebrow">INTERPRETATION GUARDRAIL</div>
+          <p>This is the first explorable scalar-volume specimen. It is not yet a persistent editable matter volume, a final planet representation, or proof of arbitrary LOD continuity.</p>
+        </section>
+      </aside>
+    </section>
+    <footer class="app-footer">
+      <span>PLANET-001@1 · RESEARCH SPECIMEN</span>
+      <span>Mesh = projection · Scalar samples = stored evidence · Analytic function = truth reference</span>
+    </footer>
+  </main>
+  <script type="module" src="./src/planetViewer.js"></script>
+</body>
+</html>
