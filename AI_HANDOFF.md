@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-05, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Last observed HEAD:** `5d992fa85c333779b8a649c89cd07d0cc4c3bf77`  
+**Code baseline reviewed for this handoff:** `5d992fa85c333779b8a649c89cd07d0cc4c3bf77` (the handoff commits added after it are documentation-only)  
 **Campaign tracker:** [Issue #18](https://github.com/Jozzpoly/planet-matter-lab/issues/18)
 
 > Read this file first when opening a fresh conversation or resuming work. It is the live navigation and handoff record, not a replacement for the research documents linked below.
