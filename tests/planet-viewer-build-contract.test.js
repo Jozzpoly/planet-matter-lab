@@ -9,7 +9,7 @@ test('PLANET-001 exposes a stable visible build identity and measurable section 
     readFile(new URL('../src/styles/planet-viewer.css', import.meta.url), 'utf8'),
   ]);
 
-  const buildId = 'PML-PLANET-001-METRICS-V1';
+  const buildId = 'PML-PLANET-001-STRESS-SLICES-V1';
   assert.match(html, new RegExp('data-pml-build-id="' + buildId + '"'));
   assert.match(html, new RegExp('id="build-stamp"[^>]*>' + buildId));
   assert.match(html, new RegExp('id="footer-build-stamp"[^>]*>' + 'PLANET-001@1 · SECTION METRICS v1 · ' + buildId));
@@ -23,6 +23,20 @@ test('PLANET-001 exposes a stable visible build identity and measurable section 
   assert.ok(viewer.includes("byId('section-context').textContent="));
   assert.ok(viewer.includes('distancePair(s.fieldAgreement)'));
   assert.ok(viewer.includes('distancePair(s.meshAgreement)'));
+  assert.ok(viewer.includes('const sectionRange=meta.radius*0.999;'));
+  assert.ok(viewer.includes('const applyWallPreset=(thicknessCells)=>{'));
+  assert.ok(viewer.includes('byId(\'wall-preset-15\').addEventListener'));
+  assert.ok(viewer.includes('byId(\'wall-preset-05\').addEventListener'));
+  assert.ok(viewer.includes('byId(\'wall-preset-01\').addEventListener'));
+  const radius = 10;
+  const cellSize = 2 / 3;
+  const tunnelRadius = 2 * cellSize;
+  const presetCoordinates = [1.5, 0.5, 0.1].map((wallCells) => {
+    const outerRadius = tunnelRadius + wallCells * cellSize;
+    return Math.sqrt(radius ** 2 - outerRadius ** 2);
+  });
+  assert.deepEqual(presetCoordinates.map((value) => Number(value.toFixed(3))), [9.724, 9.860, 9.902]);
+  assert.ok(presetCoordinates.every((value) => value < radius * 0.999));
 
   assert.ok(css.includes('.build-stamp{'));
   assert.ok(css.includes('.section-context{'));
