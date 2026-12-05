@@ -133,7 +133,18 @@ The UI and source are committed on the working branch, but this new build has **
 ### Owner-local delivery package
 
 - ZIP: `PML_BUILD_STAMP_2026-12-05.zip`
-- SHA-256: `73b476069ce0397a0439a0e6c5ecd049efa740a9f3ac8ec40cf9496494208b83`
+- SHA-256: `5fbf7694c78e0ec45ed75aff22765af387ecc111f67e5e92c0b9cdf29d855c6d`
 - It expects the previously installed SECTION METRICS overlay and the WebGL2 sampler-precision hotfix.
 - Synthetic checkout test under Node v22.16.0: first application passed the build-contract test **1/1**, syntax check PASS; second run reported already installed without changing files; a partial/mixed state was refused.
 - This is installer/contract-fixture evidence, not application to the Owner's real folder, native repository suite/build, or browser interaction QA.
+
+
+### Final archive verification
+
+The final ZIP itself (not only the working folder) was extracted into a fresh synthetic checkout and executed:
+
+- first application: build contract test **1/1 PASS**, `node --check` PASS;
+- second application: recognized the build as already installed and made no changes;
+- partial HTML-only state: refused before applying the rest of the patch.
+
+Final archive SHA-256: `5fbf7694c78e0ec45ed75aff22765af387ecc111f67e5e92c0b9cdf29d855c6d`. This still validates the installer and source contract in a synthetic checkout, not the Owner's real project folder or browser.
