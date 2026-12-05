@@ -2,7 +2,7 @@
 
 ## Start here — Owner and new AI sessions
 
-Read [AI_HANDOFF.md](AI_HANDOFF.md) first when resuming work or opening a fresh conversation. It records the current working branch, Owner collaboration contract, verified versus unverified state, active blockers and next action. It points to the canonical research documents rather than duplicating them.
+Read [AI_HANDOFF.md](AI_HANDOFF.md) first when resuming work or opening a fresh conversation. It records the current working branch, Owner collaboration contract, verified versus unverified state, active blockers and next action. It points to the canonical research documents rather than duplicating them. For the branch genealogy and synthesis of older and newer research, continue with [Branch Lineage Audit](docs/REVIVAL_LINEAGE_AUDIT.md) and [Research Convergence Map](docs/RESEARCH_CONVERGENCE_MAP.md).
 
 A web-first research laboratory for globally curved, adaptive, editable planetary matter.
 
@@ -10,7 +10,7 @@ The project is not a spherical Minecraft clone. It investigates one real three-d
 
 ## Revival campaign
 
-The project has several divergent research lines. Do not treat the default branch as the complete project history. The controlled convergence work is recorded in [`docs/REVIVAL_CAMPAIGN.md`](docs/REVIVAL_CAMPAIGN.md) and [`docs/REVIVAL_LINEAGE_AUDIT.md`](docs/REVIVAL_LINEAGE_AUDIT.md) on branch `revival/boot-to-planet-v0`. The campaign branch is not yet a replacement for `main`.
+The project has several divergent research lines. Do not treat the default branch as the complete project history. The controlled convergence work is recorded in [`docs/REVIVAL_CAMPAIGN.md`](docs/REVIVAL_CAMPAIGN.md) and [`docs/REVIVAL_LINEAGE_AUDIT.md`](docs/REVIVAL_LINEAGE_AUDIT.md) on branch `revival/boot-to-planet-v0`. `main` is read-only by explicit Owner instruction. The campaign branch is a protected-by-process working line, not a promotion path into `main`.
 
 Campaign tracker: https://github.com/Jozzpoly/planet-matter-lab/issues/18
 
@@ -36,7 +36,7 @@ python -m http.server 8000
 
 Then open `http://127.0.0.1:8000/`.
 
-## Current research chain
+## First-run research chain (historical line; read the convergence map before extending it)
 
 PRs #1–#10 establish the formal method, analytic controls, Cartesian field baseline, reconstruction limits, topology evidence, independent chunks, bounded publication, narrow-band locality, and per-chunk revision correctness.
 
