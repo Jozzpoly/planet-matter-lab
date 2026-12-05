@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-pml-build-id="PML-PLANET-001-METRICS-V1" data-pml-build-branch="revival/boot-to-planet-v0">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#080d12" />
   <meta name="description" content="PLANET-001 — eksplorowalny, ograniczony okaz wolumetryczny z analityczną prawdą, zapisanym polem skalarnym i projekcją siatkową." />
+  <meta name="pml-build-id" content="PML-PLANET-001-METRICS-V1" />
   <link rel="stylesheet" href="./src/styles/planet-viewer.css" />
   <title>Planet Matter Lab — Planet Specimen 001</title>
 </head>
@@ -23,6 +24,8 @@
         <span id="renderer-status">INITIALIZING WEBGL2</span>
         <span class="meta-divider"></span>
         <span>RESEARCH SPECIMEN · NOT MATTER AUTHORITY</span>
+        <span class="meta-divider"></span>
+        <span id="build-stamp" class="build-stamp" title="Stable viewer build identifier">PML-PLANET-001-METRICS-V1</span>
       </div>
       <a class="back-link" href="./index.html">Workbench ↗</a>
     </header>
@@ -112,14 +115,15 @@
       <aside class="evidence-panel">
         <section class="evidence-card">
           <div class="section-heading"><span>05</span><h2>Section evidence</h2></div>
+          <p id="section-context" class="section-context">X = initializing · full plane</p>
           <div class="evidence-metric"><span>Analytic boundary</span><b id="analytic-contours">2 contours</b></div>
           <div class="evidence-metric"><span>Stored trilinear field</span><b id="field-segments">—</b></div>
           <div class="evidence-metric"><span>Mesh-plane intersection</span><b id="mesh-segments">—</b></div>
           <div class="evidence-metric"><span>Mesh triangles</span><b id="mesh-triangles">—</b></div>
           <div class="evidence-metric"><span>Stored field topology</span><b id="field-topology">—</b></div>
           <div class="evidence-metric"><span>Mesh topology</span><b id="mesh-topology">—</b></div>
-          <div class="evidence-metric"><span>Field ↔ truth · sampled max</span><b id="field-distance">—</b></div>
-          <div class="evidence-metric"><span>Mesh ↔ truth · sampled max</span><b id="mesh-distance">—</b></div>
+          <div class="evidence-metric"><span>Field → truth / truth → field</span><b id="field-distance">—</b></div>
+          <div class="evidence-metric"><span>Mesh → truth / truth → mesh</span><b id="mesh-distance">—</b></div>
           <div class="evidence-metric"><span>Field perimeter error</span><b id="field-perimeter-error">—</b></div>
           <div class="evidence-metric"><span>Mesh perimeter error</span><b id="mesh-perimeter-error">—</b></div>
           <p class="hint">Topology counts show closed loops, open components and branch points. Distances are sampled in both directions between candidate segments and exact analytic circles; they are not formal continuous Hausdorff bounds. Perimeter errors are measured independently.</p>
@@ -159,7 +163,7 @@
       </aside>
     </section>
     <footer class="app-footer">
-      <span>PLANET-001@1 · RESEARCH SPECIMEN</span>
+      <span id="footer-build-stamp">PLANET-001@1 · SECTION METRICS v1 · PML-PLANET-001-METRICS-V1</span>
       <span>Mesh = projection · Scalar samples = stored evidence · Analytic function = truth reference</span>
     </footer>
   </main>
