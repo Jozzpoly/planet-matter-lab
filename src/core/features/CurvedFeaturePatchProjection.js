@@ -48,6 +48,25 @@ const validateOptions = (axialSegments, angularSegments, axialDistribution) => {
   }
 };
 
+const resolvePatchAxialSegments = (axialSegments, patchCount, supplied) => {
+  if (supplied !== undefined) {
+    if (!Array.isArray(supplied) || supplied.length !== patchCount
+      || supplied.some((value) => !Number.isInteger(value) || value < 1)) {
+      throw new Error('patchAxialSegments must contain one positive integer per patch.');
+    }
+    const total = supplied.reduce((sum, value) => sum + value, 0);
+    if (total < 2 || total > 512) throw new Error('Total patchAxialSegments must sum to a value from 2 to 512.');
+    if (axialSegments !== undefined && axialSegments !== total) {
+      throw new Error('axialSegments must equal the sum of patchAxialSegments.');
+    }
+    return Object.freeze([...supplied]);
+  }
+  if (axialSegments % patchCount !== 0) {
+    throw new Error('axialSegments must be divisible by patchCount when patchAxialSegments is omitted.');
+  }
+  return Object.freeze(Array(patchCount).fill(axialSegments / patchCount));
+};
+
 /**
  * Generate one axial patch of the analytic host+bore boundary.
  * Internal patch edges carry a deterministic shared boundary ID and duplicated,
@@ -60,11 +79,12 @@ export const extractSphereCylinderFeaturePatch = (certificate, options = {}) => 
   const axialDistribution = options.axialDistribution ?? 'cosine-end-refined';
   const patchCount = options.patchCount ?? 4;
   const patchIndex = options.patchIndex ?? 0;
-  validateOptions(axialSegments, angularSegments, axialDistribution);
-  if (!Number.isInteger(patchCount) || patchCount < 1 || patchCount > axialSegments
-    || axialSegments % patchCount !== 0) {
-    throw new Error('patchCount must be a positive divisor of axialSegments.');
+  if (!Number.isInteger(patchCount) || patchCount < 1 || patchCount > 512) {
+    throw new Error('patchCount must be a positive integer no greater than 512.');
   }
+  const patchAxialSegments = resolvePatchAxialSegments(axialSegments, patchCount, options.patchAxialSegments);
+  const totalAxialSegments = patchAxialSegments.reduce((sum, value) => sum + value, 0);
+  validateOptions(totalAxialSegments, angularSegments, axialDistribution);
   if (!Number.isInteger(patchIndex) || patchIndex < 0 || patchIndex >= patchCount) {
     throw new Error('patchIndex must identify an existing axial patch.');
   }
@@ -73,21 +93,24 @@ export const extractSphereCylinderFeaturePatch = (certificate, options = {}) => 
     center, hostRadius, hostSurfaceId, axisPoint, axisDirection,
     boreRadius, boreSurfaceId, plusRim, minusRim, halfLength,
   } = parameters;
-  const startIndex = patchIndex * (axialSegments / patchCount);
-  const endIndex = (patchIndex + 1) * (axialSegments / patchCount);
+  const startIndex = patchAxialSegments.slice(0, patchIndex).reduce((sum, value) => sum + value, 0);
+  const patchSegmentCount = patchAxialSegments[patchIndex];
+  const endIndex = startIndex + patchSegmentCount;
+  const startFraction = patchIndex / patchCount;
+  const endFraction = (patchIndex + 1) / patchCount;
   const basisU = plusRim.basisU;
   const basisV = plusRim.basisV;
   const sphereRings = [];
   const boreRings = [];
 
-  for (let axialIndex = startIndex; axialIndex <= endIndex; axialIndex += 1) {
-    const u = axialIndex / axialSegments;
+  for (let localAxialIndex = 0; localAxialIndex <= patchSegmentCount; localAxialIndex += 1) {
+    const u = startFraction + (endFraction - startFraction) * localAxialIndex / patchSegmentCount;
     const uniformT = -halfLength + 2 * halfLength * u;
     const cosineT = -halfLength * Math.cos(Math.PI * u);
     const t = axialDistribution === 'cosine-end-refined'
       ? uniformT * 0.15 + cosineT * 0.85
       : uniformT;
-    const atRim = axialIndex === 0 || axialIndex === axialSegments;
+    const atRim = (patchIndex === 0 && localAxialIndex === 0) || (patchIndex === patchCount - 1 && localAxialIndex === patchSegmentCount);
     const sphereSectionRadius = atRim
       ? boreRadius
       : Math.sqrt(Math.max(0, hostRadius ** 2 - t ** 2));
@@ -152,14 +175,16 @@ export const extractSphereCylinderFeaturePatch = (certificate, options = {}) => 
     }
   }
 
-  const boundaryId = (index) => {
-    if (index === 0) return minusRim.id;
-    if (index === axialSegments) return plusRim.id;
-    return `partition:${certificate.id}:axial-ring:${index}/${axialSegments}`;
+  const boundaryId = (isStart) => {
+    if (patchIndex === 0 && isStart) return minusRim.id;
+    if (patchIndex === patchCount - 1 && !isStart) return plusRim.id;
+    const boundaryIndex = isStart ? patchIndex : patchIndex + 1;
+    return `partition:${certificate.id}:axial-patch-boundary:${boundaryIndex}/${patchCount}`;
   };
-  const makeBoundary = (index, localIndex) => Object.freeze({
-    id: boundaryId(index),
+  const makeBoundary = (index, localIndex, isStart) => Object.freeze({
+    id: boundaryId(isStart),
     axialIndex: index,
+    axialFraction: isStart ? startFraction : endFraction,
     hostPositions: new Float32Array(sphereRings[localIndex].points.flatMap((p) => [p.x, p.y, p.z])),
     borePositions: new Float32Array(boreRings[localIndex].points.flatMap((p) => [p.x, p.y, p.z])),
     hostNormals: new Float32Array(sphereRings[localIndex].normals.flatMap((p) => [p.x, p.y, p.z])),
@@ -176,14 +201,14 @@ export const extractSphereCylinderFeaturePatch = (certificate, options = {}) => 
     patchCount,
     axialStartIndex: startIndex,
     axialEndIndex: endIndex,
-    startBoundary: makeBoundary(startIndex, 0),
-    endBoundary: makeBoundary(endIndex, endIndex - startIndex),
+    startBoundary: makeBoundary(startIndex, 0, true),
+    endBoundary: makeBoundary(endIndex, patchSegmentCount, false),
     positions,
     triangleSurfaceIds: triangleIds,
     triangleCount: positions.length / 9,
     hostTriangleCount: hostPositions.length / 9,
     boreTriangleCount: borePositions.length / 9,
-    metadata: Object.freeze({ axialSegments, angularSegments, axialDistribution }),
+    metadata: Object.freeze({ axialSegments: totalAxialSegments, patchAxialSegments, angularSegments, axialDistribution }),
   });
 };
 
@@ -193,14 +218,16 @@ export const extractSphereCylinderFeaturePatches = (certificate, options = {}) =
   const angularSegments = options.angularSegments ?? 64;
   const axialDistribution = options.axialDistribution ?? 'cosine-end-refined';
   const patchCount = options.patchCount ?? 4;
-  validateOptions(axialSegments, angularSegments, axialDistribution);
-  if (!Number.isInteger(patchCount) || patchCount < 1 || patchCount > axialSegments
-    || axialSegments % patchCount !== 0) {
-    throw new Error('patchCount must be a positive divisor of axialSegments.');
+  if (!Number.isInteger(patchCount) || patchCount < 1 || patchCount > 512) {
+    throw new Error('patchCount must be a positive integer no greater than 512.');
   }
+  const patchAxialSegments = resolvePatchAxialSegments(axialSegments, patchCount, options.patchAxialSegments);
+  const totalAxialSegments = patchAxialSegments.reduce((sum, value) => sum + value, 0);
+  validateOptions(totalAxialSegments, angularSegments, axialDistribution);
   const patches = Array.from({ length: patchCount }, (_, patchIndex) =>
     extractSphereCylinderFeaturePatch(certificate, {
-      axialSegments,
+      axialSegments: totalAxialSegments,
+      patchAxialSegments,
       angularSegments,
       axialDistribution,
       patchCount,
@@ -222,6 +249,6 @@ export const extractSphereCylinderFeaturePatches = (certificate, options = {}) =
     positions,
     triangleSurfaceIds: Object.freeze(triangleSurfaceIds),
     triangleCount: triangleSurfaceIds.length,
-    metadata: Object.freeze({ axialSegments, angularSegments, axialDistribution, patchCount }),
+    metadata: Object.freeze({ axialSegments: totalAxialSegments, patchAxialSegments, angularSegments, axialDistribution, patchCount }),
   });
 };
