@@ -102,7 +102,7 @@ const updateClip=()=>{
 };
 
 const sectionRange=meta.radius*0.999;
-clipInput.min=String(-sectionRange);clipInput.max=String(sectionRange);clipInput.step=String(meta.cellSize/24);clipInput.value=String(meta.cellSize*0.17320508075688773);
+clipInput.min=String(-sectionRange);clipInput.max=String(sectionRange);clipInput.step='any';clipInput.value=String(meta.cellSize*0.17320508075688773);
 clipValue.textContent=`+${format(Number(clipInput.value))} wu`;
 clipInput.addEventListener('input',updateClip);
 clipToggle.addEventListener('change',updateClip);
