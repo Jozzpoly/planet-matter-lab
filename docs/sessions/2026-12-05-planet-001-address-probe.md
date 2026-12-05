@@ -2,7 +2,8 @@
 
 **Date:** 2026-12-05 (Europe/Warsaw)  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Source checkpoint before this note:** `58f614c951f20e529db3945452ea669af4aa9679`  
+**Probe/test checkpoint:** `58f614c951f20e529db3945452ea669af4aa9679`  
+**Latest UI follow-up:** `0cd53a4fe12754d6619a4a3e5f8f7bc42361f8f1` (keeps the probe instruction accurate when the cut position moves while the probe remains enabled)  
 **Purpose:** expose the stored scalar field's real lattice addressing and interpolation evidence at an interactively selected point, without turning the viewer or mesh into matter authority.
 
 ## What changed
