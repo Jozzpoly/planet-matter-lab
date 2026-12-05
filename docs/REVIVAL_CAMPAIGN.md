@@ -109,7 +109,7 @@ The revival branch adds `npm run serve` via a dependency-free Node HTTP server, 
 
 ### Phase 3 — Build the first real planet experience
 
-**Status: TOP-001..004 v2 and TOP-005/006 are integrated; PLANET-001@1 now provides a separate source-implemented WebGL2 sphere-plus-through-tunnel specimen with outside/inside navigation and a world-space clipping cap. Its focused exact-source specimen test passed 1/1, and a local Mesa/llvmpipe harness compiled/linked the shader pairs and rendered exterior, interior and cut-cap views. The full native npm suite/check/build, browser WebGL2 QA and Owner review remain pending. A persistent/editable/materially authoritative planet remains open.**
+**Status: TOP-001..004 v2 and TOP-005/006 are integrated; PLANET-001@1 provides a separate source-implemented WebGL2 sphere-plus-through-tunnel specimen with outside/inside navigation, a world-space clipping cap and a read-only cut-plane sample-address probe. The probe's isolated Node suite passed 5/5, including a test against the actual PLANET-001 specimen; earlier Mesa/llvmpipe shader and exterior/interior/cap renders remain software-GL evidence. The full native npm suite/check/build, browser WebGL2/picking QA and Owner review remain pending. A persistent/editable/materially authoritative planet remains open.**
 
 This is the first point where the Owner should see an actual planet, not only isolated analytic test patches.
 
@@ -133,9 +133,9 @@ The viewer exposes three distinct representations in shared world space:
 - stored Float64 trilinear scalar samples (uploaded as a Float32 R32F display copy);
 - the six-tetrahedron piecewise-linear Marching Tetrahedra mesh.
 
-It adds exterior orbit, an interior tunnel camera preset, pan/zoom/fly input, a movable X clipping plane, a filled section cap from the stored field, independent analytic/field/mesh contour traces and optional boundary sample points. The route is included in `scripts/build.mjs`, printed by `scripts/serve.mjs` and linked from the Workbench. See [the dated PLANET-001 session record](./sessions/2026-12-05-planet-001-first-explorable-specimen.md).
+It adds exterior orbit, an interior tunnel camera preset, pan/zoom/fly input, a movable X clipping plane, a filled section cap from the stored field, independent analytic/field/mesh contour traces, optional boundary sample points and a read-only click probe on the current cut plane. The probe reports the world point, cell address/fraction, all eight stored Float64 corner values, the trilinear field value, analytic truth and delta, plus nearest-vertex Float32 upload conversion. It does not edit the grid. The route is included in `scripts/build.mjs`, printed by `scripts/serve.mjs` and linked from the Workbench. See [the first specimen record](./sessions/2026-12-05-planet-001-first-explorable-specimen.md) and [the sample-probe record](./sessions/2026-12-05-planet-001-address-probe.md).
 
-The default specimen stores **68,921 Float64 samples** on a 41³ vertex lattice, derives **25,072 triangles**, and uploads a 275,684-byte Float32 display copy. The focused `tests/planet-specimen.test.js` test passed 1/1 in a minimal Node v22.16.0 harness whose five direct source/test inputs were checked against exact Git blob hashes. A separate local Mesa 25.0.7/llvmpipe harness compiled and linked the four shader pairs and rendered the exterior, tunnel-interior and cut-cap passes using the Float32 copy of the branch specimen data.
+The default specimen stores **68,921 Float64 samples** on a 41³ vertex lattice, derives **25,072 triangles**, and uploads a 275,684-byte Float32 display copy. The focused `tests/planet-specimen.test.js` test passed 1/1 in its earlier exact-source harness. The new `tests/planet-field-probe.test.js` passed **5/5** under Node v22.16.0 in an isolated local harness, including a full `createPlanetSpecimen()` integration test. The six direct probe-test/dependency files were checked against exact branch Git blob hashes; the current viewer entry was also matched to its blob and passed `node --check`.
 
 **Verification boundary:** this is not a native repository `npm test`, `npm run check`, or `npm run build` result. The graphics harness is not browser WebGL2 QA; headless Chromium could not initialize its ANGLE/EGL backend in this container. The renderer source in the local graphics harness was a local copy, not a byte-identical Git-blob test of the full renderer file. Browser interaction, intended Windows environment and Owner acceptance remain open.
 
@@ -149,10 +149,10 @@ The TOP-001..004 section panels compare analytic contours with intersections fro
 
 **TOP-006@1** compares analytic truth, the stored trilinear field restriction, and the triangle mesh from the same scalar grid. Its default report `top-006-3ecd1e85` has 12/18 field-versus-truth mismatches, 13/18 mesh-versus-truth mismatches, and 4/18 field-versus-mesh differences; all three global phase meshes retain genus one. F-027 records the field-to-mesh discrepancy. The Workbench now has a third, blue field contour overlay alongside green truth and amber mesh; its selected diagnostic section is fixed so the three views cannot drift out of alignment.
 
-Source-level isolated V8 checks cover the TOP regression bodies and the three-way report path. None of these newer section revisions has yet been run through the Owner's local `npm test`, `npm run check`, `npm run build`, or inspected in a real browser. PLANET-001 now supplies the first bounded, explorable scalar-volume specimen, but Phase 3's exit condition remains open. The viewer selects one surface source at a time (analytic truth, trilinear field, or tetrahedral mesh); it does not yet display all three 3D surfaces simultaneously, expose arbitrary-oriented clipping, or provide raw per-sample address inspection. Its cut cap is a scalar-field projection, not an editable material operation. Native browser QA and Owner review are also pending; this is not yet a persistent, materially authoritative planet.
+Source-level isolated V8 checks cover the TOP regression bodies and the three-way report path. None of these newer section revisions has yet been run through the Owner's local `npm test`, `npm run check`, `npm run build`, or inspected in a real browser. PLANET-001 now supplies the first bounded, explorable scalar-volume specimen, but Phase 3's exit condition remains open. The viewer selects one surface source at a time (analytic truth, trilinear field, or tetrahedral mesh); it does not yet display all three 3D surfaces simultaneously or expose arbitrary-oriented clipping. The new sample probe provides raw address/value inspection only for a point selected on the current X clipping plane; it is not a general volume inspector or material editor. Its cut cap remains a scalar-field projection, not an editable material operation. Native browser QA, pointer-picking validation and Owner review are still pending; this is not yet a persistent, materially authoritative planet.
 
 - Start with a genuinely spherical/ellipsoidal bounded body embedded in global 3D coordinates.
-- Browser-verify the implemented orbit, pan, zoom, fly controls, X clipping and cross-section comparison; then extend the instrument to arbitrary-oriented sections and explicit sample-address inspection.
+- Browser-verify orbit, pan, zoom, fly controls, X clipping, cross-section comparison and the new click-to-probe flow; then extend the instrument to arbitrary-oriented sections and broader volume/sample-address inspection.
 - Show a material volume and its derived surface together with raw addressing/sampling evidence.
 - Support a through-tunnel, internal cavity, overhang, thin shell, exact cut, and a sharp wedge as explicit truth scenes.
 - Include both topology-amplifying small radii and realistic effective radii.
@@ -261,14 +261,14 @@ This is a reversible sequencing recommendation, not an Owner-approved architectu
 
 ### Current environment observation
 
-At the time of this review, the connected Opera tab for `127.0.0.1:8123/` returned `ERR_CONNECTION_REFUSED`. This indicates that no local server was listening at that moment. It does not show why the listener was absent and is not classified as a product defect. The container also could not resolve `github.com`, so it could not clone the repository or run the native suite/build. No GitHub Actions workflow was triggered. This checkpoint makes no test, build or current UI pass claim.
+The connected Opera tab for `127.0.0.1:8123/planet-viewer.html?audit=20261205-planet-001` returned `ERR_CONNECTION_REFUSED`; no local server was listening at that moment. This is not evidence of a product defect. The container also could not resolve `github.com`, preventing a full checkout and native repository test/build. The probe's isolated Node v22.16.0 suite did pass 5/5 against exact local copies of its direct source/test inputs; this does not replace the full repository suite, native build or browser QA. No GitHub Actions workflow was triggered.
 
 ## Immediate execution order
 
 1. Re-establish the exact current source baseline with native tests, syntax check and build; do not inherit old PASS results.
 2. Deliver a version-labelled current Workbench with explicit one-step Windows launch/stop instructions.
 3. Close Phase 2 interaction/browser QA for the current 15-entry revision.
-4. Build the first explorable spherical volumetric specimen for Phase 3.
+4. Validate and deliver the first explorable spherical volumetric specimen for Phase 3, including browser verification of the new sample-address probe.
 5. Ground C0-S and C0-H uniform projection, then C0-E feature projection with source/build-bound evidence.
 6. Revisit curved full-fine features and only then the TOP-009 adaptive transition candidate.
 7. Continue to matter ownership and dynamic/planetary-scale lifecycle only as earlier gates are evidenced.
