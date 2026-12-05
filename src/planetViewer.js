@@ -76,9 +76,11 @@ const updateClip=()=>{
   viewport.setClip(clipToggle.checked,x,sign);sectionStats();
   probeToggle.disabled=!clipToggle.checked;
   if(!clipToggle.checked)probeToggle.checked=false;
-  clearProbePanel(clipToggle.checked
-    ? 'Cut plane updated. Enable the probe and click the visible plane.'
-    : 'Enable the clipping plane to activate the sample probe.');
+  clearProbePanel(!clipToggle.checked
+    ? 'Enable the clipping plane to activate the sample probe.'
+    : probeToggle.checked
+      ? 'Cut plane updated. Click a point on the visible plane.'
+      : 'Cut plane updated. Enable the probe and click the visible plane.');
 };
 
 const sectionRange=meta.radius*0.98;
