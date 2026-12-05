@@ -92,3 +92,17 @@ Do not mark PLANET-001 fixed or browser-verified yet. The required next evidence
 4. only then test Outside/Inside tunnel, orbit, pan, zoom, clipping, both half-spaces, surface source selection, sample overlay and click probe.
 
 Do not infer that the old browser failure persists in the patched source, but equally do not call the correction successful until it is compiled and exercised in a browser.
+
+## 6. Deeper specimen limits from source inspection
+
+These are not new failures in the analytic specimen. They define what PLANET-001 currently does and does not establish.
+
+- The viewer creates one `40³` cell grid, one `offsetFractions: [0, 0, 0]` phase and one fixed axis-aligned sphere/tunnel scenario. The core factory permits other offsets/resolutions, but the current page does not expose a phase or resolution sweep.
+- With radius 10 wu and five padding cells, `cellSize = 20 / 30 ≈ 0.6667 wu`. The tunnel radius is two cell widths, so its diameter is four cells. This is an inspectable demonstration, not a feature-size robustness guarantee. Existing TOP phase/resolution studies remain the stronger source of topology pressure evidence.
+- The CPU probe computes the trilinear value from the original Float64 corner samples. The GPU viewer creates a Float32 copy, uploads it as an R32F 3D texture and evaluates that copy in the raymarch shader. The probe reports per-corner and nearest-vertex Float32 conversion deltas, but not the trilinearly interpolated value of the Float32 copy at the picked point. Consequently the displayed F64 probe value and the GPU's rendered field are closely related but are not numerically identical by contract.
+- The three surface modes are analytic truth, GPU Float32 trilinear field, and a Float32 triangle projection. The clipping cap and CPU section traces are still derived from the stored CPU field/mesh; changing surface mode does not change the cap's source.
+- The X clipping plane changes the view and draws a cap. It does not subtract matter, create a persistent edit, transfer ownership, or conserve/extract material.
+- There is no adaptive LOD, chunk streaming, global precision/rebasing test, material composition, physical response or save/load lifecycle in this specimen.
+
+Follow-up evidence should therefore add a visible GPU-copy interpolation delta at a picked point, then phase/resolution and rotated-equivalence sweeps on identical world-space tunnel/feature sizes. Keep these separate from the current shader-initialization repair.
+
