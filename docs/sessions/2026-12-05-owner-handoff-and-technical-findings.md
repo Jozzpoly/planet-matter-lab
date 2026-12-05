@@ -96,3 +96,19 @@ The Owner's explicit rule is now unambiguous: `main` is read-only, including doc
 See `docs/REVIVAL_LINEAGE_AUDIT.md` and `docs/RESEARCH_CONVERGENCE_MAP.md` for the detailed branch map, evidence matrix, limits and recommended next research sequence.
 
 These findings are based on read-only GitHub source/tree/commit inspection. No code, tests, build, browser or Owner-visible lab release was produced by this archaeology step. No refs were deleted, no merge was performed, no write targeted main, and no Actions workflow was triggered.
+
+
+## 9. Track C source-level qualification — 2026-12-05
+
+A deeper read of the actual Track C code separates the reference machinery from its one implemented mesh control:
+
+- `mc33Reference.js`: independent paper/Vega face/interior decision utilities;
+- `mc33BoundaryTopology.js`: cube-face contour segments and boundary-loop reconstruction;
+- `mc33Connectivity.js`: bounded single-cell reference triangle-pattern fixtures and topology signatures;
+- these do not constitute a complete MC33 patch triangulator or whole-grid extractor;
+- `informationContract.js` has a scalar-only C0-S factory. Accepting C0-H/C0-E labels in validation does not mean those lanes are implemented;
+- `marchingTetrahedra.js` is a real bounded whole-grid mesh extractor. It creates a stored scalar lattice, uses a fixed six-tetrahedra decomposition around the 000→111 diagonal, and determines triangle orientation from inside/outside tetrahedron vertex centroids. Its declared source field is `piecewise-linear-six-tetrahedra-v1`; analytic truth is used in separate measurement code, not for extraction orientation.
+
+This S0a implementation should not inherit the older revival F-029 sampler-orientation defect. It is also not a corrected-MC33 implementation: its fixed tetrahedral split defines a different interpolant from cube-trilinear.
+
+No Track C code was run in this session; the findings are source inspection only.
