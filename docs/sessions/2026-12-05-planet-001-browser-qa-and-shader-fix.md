@@ -29,6 +29,8 @@ This is a renderer initialization failure, not a local-server or route-loading f
 
 No pointer, camera, clipping, selector or probe interaction is recorded as passed. `planetViewer.js` catches the constructor error and rethrows it; statements that populate statistics and register the UI event handlers occur after that rethrow and are therefore not executed. The visible controls are static HTML in this failing state, not working controls.
 
+To distinguish a stale browser response from an old local source tree, the renderer file was also opened directly from the server with a unique cache-busting query parameter: `http://127.0.0.1:8123/src/render/PlanetVolumeViewport.js?cacheBust=20261205-planet-shader-audit`. The response still contained `uniform sampler3D uField;` and did not contain `precision highp sampler3D;`. This confirms that the files currently served from the Owner's local server are the pre-fix source, rather than only the already-open viewer tab showing a cached response.
+
 ### Workbench
 
 The root route `http://127.0.0.1:8123/` was opened in Opera. It renders and exposes 15 registered experiment descriptors. The active GEO-001 initial state shows `RUN INTEGRITY: Pass`, `CANDIDATE SIGNAL: Neutral` and three completed scenario steps.
@@ -49,6 +51,8 @@ Both fragment shaders that read the 3D field declared `uniform sampler3D uField;
 
 The ordinary `precision highp float;` and `precision highp int;` declarations do not supply a precision default for `sampler3D` in GLSL ES. The targeted correction adds `precision highp sampler3D;` to both fragment shaders.
 
+**Verification-method finding:** the earlier Mesa 25.0.7 / llvmpipe harness used native OpenGL 4.5 Compatibility Profile. It was useful software-rendering evidence, but it was not a browser WebGL2/GLSL ES compile gate. Its successful shader run therefore could not establish WebGL2 shader compatibility. Keep native OpenGL rendering evidence and actual WebGL2 compilation as separate verification classes.
+
 ## 3. Source changes committed
 
 1. **Renderer correction** — commit `fcbf8d28116d3ccafa0b6e7c4f54e161e8dbe59a`  
@@ -67,6 +71,7 @@ Both writes targeted `revival/boot-to-planet-v0`. `main` was not modified.
 |---|---|---|
 | Opera, current Owner-local files | **FAIL** | WebGL2 shader compilation; exact sampler precision error |
 | Chrome, current Owner-local files | **FAIL** | Same page and same shader error |
+| Cache-busted local renderer source response | **FAIL / stale source confirmed** | Server still returns sampler declaration without its precision default |
 | Opera, Workbench root | **Loaded** | Initial rendering and 15-entry registry only |
 | Post-fix GitHub source inspection | **PASS** | Both sampler-using fragments contain the precision declaration |
 | Regression-test source pattern inspection | **PASS** | The test patterns are correctly escaped and identify the intended shader blocks |
