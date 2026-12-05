@@ -26,7 +26,7 @@ Owner-observed product failure overrides internal PASS until the Owner retests a
 
 ## 2. Project identity
 
-Planet Matter Lab researches one globally curved, genuinely volumetric planet embedded in global 3D space. It is not a spherical voxel game and does not assume one universal voxel, cell, grid, mesh, or solver.
+Planet Matter Lab is a browser-based research laboratory for one globally curved, genuinely volumetric planet embedded in global 3D space. The browser is a platform constraint, not permission to weaken the underlying matter model or hide evidence behind a demo. It is not a spherical voxel game and does not assume one universal voxel, cell, grid, mesh, or solver.
 
 The intended world must preserve matter meaning while its computational representation changes. Core requirements include true volumetric editing, meaningful topology, exact persistent features and engineered structures, sparse/adaptive scale, local edits, no technical seams, and explicit ownership/conservation across static and active matter states.
 
