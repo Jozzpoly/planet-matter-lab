@@ -212,23 +212,29 @@ test('PLANET-001 3D tunnel-wall retention checks material, bore air and exterior
         }
       }
 
+      const boreAirRetention = round(totals.boreAir / totals.boreSamples);
+      const exteriorAirRetention = round(totals.exteriorAir / totals.exteriorSamples);
+      assert.equal(boreAirRetention, 1, `resolution ${resolution}, wall ${wall}: tunnel bore must remain air`);
+      assert.equal(exteriorAirRetention, 1, `resolution ${resolution}, wall ${wall}: exterior must remain air`);
+      assert.equal(totals.f32SignMismatches, 0, `resolution ${resolution}, wall ${wall}: Float32 emulation sign agreement`);
+      assert.equal(totals.f32Compared, 27600, `resolution ${resolution}, wall ${wall}: Float32 comparison sample count`);
+      for (const fraction of X_FRACTIONS) {
+        assert.equal(byX[fraction].boreClear, PHASES.length, `resolution ${resolution}, wall ${wall}, x=${fraction}: bore air`);
+        assert.equal(byX[fraction].exteriorClear, PHASES.length, `resolution ${resolution}, wall ${wall}, x=${fraction}: exterior air`);
+        assert.equal(byX[fraction].allValid, byX[fraction].wallFull, `resolution ${resolution}, wall ${wall}, x=${fraction}: complete material/air slice`);
+      }
       const actual = {
-        wallRetention: round(totals.wallSolid / totals.wallSamples),
-        midpointRetention: round(totals.wallMidpointSolid / totals.wallMidpointSamples),
-        boreAirRetention: round(totals.boreAir / totals.boreSamples),
-        exteriorAirRetention: round(totals.exteriorAir / totals.exteriorSamples),
-        f32SignMismatches: totals.f32SignMismatches,
-        f32Compared: totals.f32Compared,
+        wall,
+        retention: round(totals.wallSolid / totals.wallSamples),
+        midpoint: round(totals.wallMidpointSolid / totals.wallMidpointSamples),
         raysAny: totals.raysAny,
         raysFull: totals.raysFull,
         slicesFull: totals.slicesAllValid,
-        byX: Object.fromEntries(X_FRACTIONS.map((fraction) => [fraction, {
-          wallFull: byX[fraction].wallFull,
-          meanWallRetention: round(byX[fraction].wallRetention / byX[fraction].slices),
-          boreClear: byX[fraction].boreClear,
-          exteriorClear: byX[fraction].exteriorClear,
-          allValid: byX[fraction].allValid,
-        }])),
+        x: X_FRACTIONS.map((fraction) => [
+          fraction,
+          byX[fraction].wallFull,
+          round(byX[fraction].wallRetention / byX[fraction].slices),
+        ]),
       };
       const expected = EXPECTED[resolution][wallIndex];
       assert.deepEqual(actual, expected, `resolution ${resolution}, physical wall ${wall} wu`);
