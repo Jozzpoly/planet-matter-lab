@@ -125,3 +125,24 @@ Read-only inspection of the v2 source revealed further gaps not covered by the 1
 - `getTruthScene()` shallow-copies definitions. Nested feature objects and transform arrays remain shared; the plane truth closures capture the same objects exposed as feature primitives. A consumer can mutate semantics without changing the declared scene version.
 
 These are source-inspected risks, not failures demonstrated by running tests. They narrow what T0's historical 16/16 pass can support: bounded harness neutrality, not yet immutable/source-bound evidence authority or mature A0/B0 candidates.
+
+
+## 11. Exact branch ancestry check — 2026-12-05
+
+GitHub compare calls against the archive tip `3fae5b4a46189e5d36e42f5bcda6e07de20208d3` established:
+- all 13 `lab/*` refs plus `foundation/grounding-v0` and `research/foundation-v0` have zero unique commits beyond the archive; they are historical checkpoints/ancestors, not independent bodies of work;
+- `feature/plane-crease-certificate-v0` is exactly the same tip as the archive;
+- `revival` is a strict descendant, 248 commits beyond the archive at the measured head;
+- `research/track-c-c0` is genuinely divergent: 23 Track-C-only commits vs 138 archive-side commits, common base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`;
+- `research/tournament-0-foundation` is seven commits behind main and is its ancestor.
+
+Thus a new session does not need to open every old branch. The historical branch labels can be resolved through ancestry; retrieval can focus on source/document changes unique to the actual donor lines.
+
+## 12. Explicit matter-edit ownership boundary
+
+The latest campaign discussion separates:
+1. Feature Certificate v0 — semantic feature identity/equations;
+2. Feature-Constrained Full-Fine Projection — labelled geometric output;
+3. OwnershipLedger — material batch quantity/ownership transfers.
+
+They are not yet composed. A future physical edit must state whether it is procedural void generation, recoverable excavation, displacement, or destructive removal. The edit operation, certificate revision, host-region revision and any material transfer need one recoverable causal identity. Geometry alone cannot decide material existence or ownership.
