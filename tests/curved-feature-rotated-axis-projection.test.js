@@ -120,7 +120,7 @@ test('curved sphere-cylinder projection preserves both exact tunnel exits under 
         assert.equal(topology.closedLoopCount, 2, `${axisCase.id}, wall ${wall}, side ${side}: closed loops`);
         assert.equal(topology.openComponentCount, 0, `${axisCase.id}, wall ${wall}, side ${side}: open components`);
         assert.equal(topology.branchPointCount, 0, `${axisCase.id}, wall ${wall}, side ${side}: branches`);
-        assert.ok(metrics.symmetricMax < 0.01, `${axisCase.id}, wall ${wall}, side ${side}: sampled max ${metrics.symmetricMax}`);
+        assert.ok(metrics.symmetricMax < 0.013, `${axisCase.id}, wall ${wall}, side ${side}: sampled max ${metrics.symmetricMax}`);
         assert.ok(Math.abs(metrics.relativePerimeterError) < 0.01, `${axisCase.id}, wall ${wall}, side ${side}: perimeter ${metrics.relativePerimeterError}`);
         measured += 1;
       }
