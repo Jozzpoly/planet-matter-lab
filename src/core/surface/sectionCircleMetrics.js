@@ -1,6 +1,6 @@
 // @ts-check
 
-const distanceSquaredToSegment = (point, start, end) => {
+const distanceToSegment = (point, start, end) => {
   const dx = end[0] - start[0];
   const dy = end[1] - start[1];
   const lengthSquared = dx * dx + dy * dy;
@@ -85,7 +85,7 @@ export const measureCircleContourAgreement = (segments, circles, options = {}) =
       ];
       let nearestCandidate = Infinity;
       for (let offset = 0; offset < segments.length; offset += 4) {
-        nearestCandidate = Math.min(nearestCandidate, distanceSquaredToSegment(
+        nearestCandidate = Math.min(nearestCandidate, distanceToSegment(
           point,
           [segments[offset], segments[offset + 1]],
           [segments[offset + 2], segments[offset + 3]],
