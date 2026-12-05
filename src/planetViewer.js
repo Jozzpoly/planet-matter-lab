@@ -4,7 +4,7 @@ import { probePlanetSpecimen } from './core/planetFieldProbe.js';
 import { PlanetVolumeViewport } from './render/PlanetVolumeViewport.js';
 
 const byId=(id)=>{const el=document.getElementById(id);if(!el)throw new Error(`Missing #${id}`);return el;};
-const BUILD_ID='PML-PLANET-001-METRICS-V1';
+const BUILD_ID='PML-PLANET-001-STRESS-SLICES-V1';
 const format=(value,digits=3)=>Number(value).toFixed(digits);
 document.documentElement.dataset.pmlBuildId=BUILD_ID;
 
@@ -47,7 +47,12 @@ const sectionStats=()=>{
   const distance=(value)=>Number.isFinite(value)?value.toExponential(2):value===Infinity?'∞':'—';
   const distancePair=(value)=>distance(value.candidateToTruth?.max)+' / '+distance(value.truthToCandidate?.max)+' wu';
   const percentage=(value)=>Number.isFinite(value)?(value>=0?'+':'')+(value*100).toFixed(2)+'%':'—';
-  byId('section-context').textContent='X = '+format(Number(clipInput.value),3)+' wu · full plane · both directions';
+  const planeX=Number(clipInput.value);
+  const analyticOuterRadius=Math.sqrt(Math.max(0,meta.radius**2-planeX**2));
+  const analyticWall=analyticOuterRadius-meta.tunnelRadius;
+  byId('section-context').textContent=analyticWall>0
+    ? 'X = '+format(planeX,3)+' wu · radial wall = '+format(analyticWall,4)+' wu ('+(analyticWall/meta.cellSize).toFixed(2)+' cells) · full plane'
+    : 'X = '+format(planeX,3)+' wu · no analytic material ring at this slice';
   byId('analytic-contours').textContent=`${s.truthCount} contours`;
   byId('field-segments').textContent=`${s.fieldCount.toLocaleString()} segments`;
   byId('mesh-segments').textContent=`${s.meshCount.toLocaleString()} segments`;
@@ -96,13 +101,23 @@ const updateClip=()=>{
       : 'Cut plane updated. Enable the probe and click the visible plane.');
 };
 
-const sectionRange=meta.radius*0.98;
+const sectionRange=meta.radius*0.999;
 clipInput.min=String(-sectionRange);clipInput.max=String(sectionRange);clipInput.step=String(meta.cellSize/24);clipInput.value=String(meta.cellSize*0.17320508075688773);
 clipValue.textContent=`+${format(Number(clipInput.value))} wu`;
 clipInput.addEventListener('input',updateClip);
 clipToggle.addEventListener('change',updateClip);
 clipSide.addEventListener('change',updateClip);
 updateClip();
+const applyWallPreset=(thicknessCells)=>{
+  const sign=Math.sign(Number(clipInput.value))||1;
+  const outerRadius=meta.tunnelRadius+thicknessCells*meta.cellSize;
+  const coordinate=Math.sqrt(Math.max(0,meta.radius**2-outerRadius**2));
+  clipInput.value=String(sign*coordinate);
+  updateClip();
+};
+byId('wall-preset-15').addEventListener('click',()=>applyWallPreset(1.5));
+byId('wall-preset-05').addEventListener('click',()=>applyWallPreset(0.5));
+byId('wall-preset-01').addEventListener('click',()=>applyWallPreset(0.1));
 modeSelect.addEventListener('change',()=>{
   viewport.setMode(modeSelect.value);
   byId('view-label').textContent=modeSelect.value==='truth'?'ANALYTIC TRUTH ZERO-SET':modeSelect.value==='field'?'STORED TRILINEAR ZERO-SET':'SIX-TETRAHEDRON PIECEWISE-LINEAR MESH';
