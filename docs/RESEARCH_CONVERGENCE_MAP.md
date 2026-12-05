@@ -46,6 +46,19 @@ The strategies are not mutually exclusive. The first line contains implementatio
 - Marching Tetrahedra is therefore a useful secondary/legacy control, not the canonical answer to what a cubic sample lattice means under trilinear interpolation.
 - Track C R0/R1/R2 adds independent reference fixtures and an eight-case kill battery against the tested scikit-image 0.26.0 Lewiner implementation. Numeric refinement is pressure evidence, not a symbolic proof.
 
+### G. Tournament 0 is a promising harness pilot, not yet a hardened neutral platform
+
+Further source inspection shows the recorded T0.0/A0/B0 pass is narrower than the design language can suggest:
+
+- **A0:** `AnalyticOperationAuthority` stores operation and feature metadata, but `contains()` delegates directly to `scene.contains()`. It does not replay/apply operations or independently own editable semantic state. It is an exact truth wrapper and harness-neutrality pilot.
+- **B0:** `SparseBlockedIndex` scans every cell centre in a bounded `resolution^3` lattice using `scene.contains()`, then stores only per-block occupancy counts. It does not store per-cell material payloads, expose coordinate lookup, update a local region, or demonstrate planet-scale sparse storage. `estimatedPayloadBytes` is a heuristic (`occupiedCells + blocks*24`), not measured runtime memory.
+- **Information lanes:** `informationContract.js` constructs C0-S only. The validator accepting C0-H/C0-E labels does not mean H/E adapters exist.
+- **Run identity:** `runExperiment()` includes scene/version, transform ID, candidate ID/config and sample-set/count, but not source commit/build, candidate implementation version, metric implementation version, or transform parameters. The evidence object reports candidate version 1, but that version is not part of `runHash`.
+- **Committed state:** `ExperimentSession.commit()` stores and returns ordinary mutable objects; it does not deeply freeze or isolate the committed candidate, config and evidence. Existing tests cover draft staleness and view revision, not attempted mutation of committed evidence.
+- **Truth immutability:** `getTruthScene()` shallow-copies scene definitions. Feature primitive objects and transform objects/nested arrays remain shared references; for plane scenes, the truth predicate closes over the same plane objects exposed as feature primitives. A consumer mutation can therefore alter truth/transform behavior without incrementing the declared scene version.
+
+These are source-inspected contract gaps; no runtime mutation test was run in this audit. They do not erase the T0 tests or its value as a neutral-harness pilot. They mean T0 still needs provenance and immutability hardening before it can serve as a durable cross-line evidence authority.
+
 ### C. Track C has more than reports, but less than a full MC33 extractor
 
 Source inspection of `research/track-c-c0` distinguishes three concrete things:
