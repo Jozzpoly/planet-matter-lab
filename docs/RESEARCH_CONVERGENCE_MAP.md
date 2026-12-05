@@ -172,10 +172,12 @@ Track C currently has the richest detailed projection work, but surface projecti
 ### Hard requirements versus working hypotheses
 
 Keep the original classification discipline:
-- **Confirmed requirements:** one continuous globally embedded world; genuine volumetric matter; no implementation seams; local edits; scale path; exact structures independent of terrain discretization; render/collision meshes are projections; matter meaning survives representation changes.
-- **Working or contested hypotheses:** one semantic matter contract as the organizing layer; exactly one authoritative owner per matter portion as an enforceable implementation invariant; procedural base plus sparse deltas; adaptive Cartesian; explicit persistent feature metadata; any specific BCC, CVT, tetrahedral, particle, CSG or field implementation.
+- **Confirmed requirements:** one continuous globally embedded world; genuine volumetric matter; no implementation seams; local edits; scale path; exact structures independent of terrain discretization; render/collision meshes are projections; matter meaning survives representation changes. The product/research instrument is browser-based; its substrate must remain inspectable rather than being hidden by presentation.
+- **Working or contested hypotheses:** one semantic matter contract as the organizing layer; exactly one authoritative owner per matter portion as an enforceable implementation invariant; procedural base plus sparse deltas; adaptive Cartesian; explicit persistent feature metadata; any specific BCC, CVT, tetrahedral, particle, CSG or field implementation; CPU-first reference as the best execution path; when to introduce WebGPU.
 
 The high-confidence single-owner invariant is central to the ontology, but its asynchronous, recoverable enforcement remains an engineering hypothesis until demonstrated. Do not silently promote a proposed architecture to a confirmed requirement.
+
+**Browser doctrine:** browser delivery is a confirmed platform constraint, but research requirements must not be weakened to fit a first browser prototype. The early lab is a scientific instrument, not a game demo: raw samples, sections, errors, topology, timing and provenance matter. CPU-first reference paths and deferred WebGPU are working engineering choices, not immutable laws; revisit them only against a named bottleneck.
 
 ### Particularly dangerous category errors
 
