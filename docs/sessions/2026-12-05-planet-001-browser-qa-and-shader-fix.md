@@ -1,0 +1,89 @@
+# Session — PLANET-001 live browser QA and shader precision correction
+
+**Date:** 2026-12-05 (Europe/Warsaw)  
+**Working branch:** `revival/boot-to-planet-v0`  
+**Source HEAD after changes:** `223b06b8ee188dc69437d5bf95c946b379f6bb3b`  
+**Local browser target:** `http://127.0.0.1:8123`
+
+## 1. Live browser observations
+
+The Owner started the local server and opened PLANET-001. The connected Opera session and Chrome browser session both exposed the same page at:
+
+`http://127.0.0.1:8123/planet-viewer.html`
+
+### Opera
+
+- The page HTML, controls, evidence panels and canvas are present in the accessibility tree.
+- The renderer status reads `WEBGL2 INITIALIZATION FAILED`.
+- The fallback reports: `ERROR: 0:6: 'sampler3D' : No precision specified`.
+- The frame status remains `BUILDING STORED FIELD…`.
+- Mesh triangle and derived section counters remain blank.
+
+### Chrome
+
+- The same route and page structure load.
+- The same `WEBGL2 INITIALIZATION FAILED` status and exact GLSL error are exposed.
+- Mesh/section counters and read-only probe values remain uninitialized.
+
+This is a renderer initialization failure, not a local-server or route-loading failure. The browser did reach WebGL shader compilation; the error is in the fragment shader source.
+
+No pointer, camera, clipping, selector or probe interaction is recorded as passed. `planetViewer.js` catches the constructor error and rethrows it; statements that populate statistics and register the UI event handlers occur after that rethrow and are therefore not executed. The visible controls are static HTML in this failing state, not working controls.
+
+### Workbench
+
+The root route `http://127.0.0.1:8123/` was opened in Opera. It renders and exposes 15 registered experiment descriptors. The active GEO-001 initial state shows `RUN INTEGRITY: Pass`, `CANDIDATE SIGNAL: Neutral` and three completed scenario steps.
+
+This is initial-render evidence only. No Workbench control interactions or fresh GEO-001 rerun were performed. The root route was not separately opened in Chrome during this check.
+
+## 2. Source diagnosis
+
+Exact source inspected on `revival/boot-to-planet-v0`:
+
+- `src/render/PlanetVolumeViewport.js`
+- `src/planetViewer.js`
+
+Both fragment shaders that read the 3D field declared `uniform sampler3D uField;` without a default precision declaration:
+
+- `RAY_FRAGMENT` — the first program compiled during renderer construction; its compile failure is the observed error.
+- `CAP_FRAGMENT` — had the same missing sampler precision and would have been a second latent shader compile failure after the first was corrected.
+
+The ordinary `precision highp float;` and `precision highp int;` declarations do not supply a precision default for `sampler3D` in GLSL ES. The targeted correction adds `precision highp sampler3D;` to both fragment shaders.
+
+## 3. Source changes committed
+
+1. **Renderer correction** — commit `fcbf8d28116d3ccafa0b6e7c4f54e161e8dbe59a`  
+   File: `src/render/PlanetVolumeViewport.js`  
+   Added explicit high precision for the 3D sampler in both affected fragment shaders.
+
+2. **Regression guard** — final test commit `223b06b8ee188dc69437d5bf95c946b379f6bb3b`  
+   File: `tests/planet-volume-shader-contract.test.js`  
+   Checks that every fragment shader sampling `sampler3D` declares sampler precision and retains the expected `uField` binding.
+
+Both writes targeted `revival/boot-to-planet-v0`. `main` was not modified.
+
+## 4. Verification ledger
+
+| Evidence | Result | Scope |
+|---|---|---|
+| Opera, current Owner-local files | **FAIL** | WebGL2 shader compilation; exact sampler precision error |
+| Chrome, current Owner-local files | **FAIL** | Same page and same shader error |
+| Opera, Workbench root | **Loaded** | Initial rendering and 15-entry registry only |
+| Post-fix GitHub source inspection | **PASS** | Both sampler-using fragments contain the precision declaration |
+| Regression-test source pattern inspection | **PASS** | The test patterns are correctly escaped and identify the intended shader blocks |
+| Native Node test suite | **Not run** | No claim of `npm test` pass |
+| `npm run check` / `npm run build` | **Not run** | No claim of repository check/build pass |
+| Opera/Chrome after the source fix | **Not run** | The currently running local server still serves the Owner's pre-fix local files; a GitHub commit does not update that folder |
+| Owner acceptance | **Pending** | No post-fix Owner retest |
+
+The post-fix source check was performed against fetched branch contents in an isolated JavaScript inspection. It is not a native Node test run and does not compile the GLSL in the Owner's browser.
+
+## 5. Next gate
+
+Do not mark PLANET-001 fixed or browser-verified yet. The required next evidence is a synchronized copy of the exact branch revision above, followed by:
+
+1. native focused test plus full `npm test`, `npm run check` and `npm run build`;
+2. fresh Opera and Chrome loads of the resulting files;
+3. confirmation that renderer status becomes `WEBGL2 READY` (or an explicitly identified software-backend status), mesh triangles and section counters populate, and no fallback error remains;
+4. only then test Outside/Inside tunnel, orbit, pan, zoom, clipping, both half-spaces, surface source selection, sample overlay and click probe.
+
+Do not infer that the old browser failure persists in the patched source, but equally do not call the correction successful until it is compiled and exercised in a browser.
