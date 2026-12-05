@@ -12,7 +12,7 @@ test('PLANET-001 exposes a stable visible build identity and measurable section 
   const buildId = 'PML-PLANET-001-STRESS-SLICES-V1';
   assert.match(html, new RegExp('data-pml-build-id="' + buildId + '"'));
   assert.match(html, new RegExp('id="build-stamp"[^>]*>' + buildId));
-  assert.match(html, new RegExp('id="footer-build-stamp"[^>]*>' + 'PLANET-001@1 · SECTION METRICS v1 · ' + buildId));
+  assert.match(html, new RegExp('id="footer-build-stamp"[^>]*>' + 'PLANET-001@1 · SECTION METRICS + STRESS SLICES v1 · ' + buildId));
   assert.match(html, /id="section-context"/);
   assert.match(html, /Field → truth \/ truth → field/);
   assert.match(html, /Mesh → truth \/ truth → mesh/);
