@@ -9,5 +9,6 @@ await cp('transition-slab-control.html', 'dist/transition-slab-control.html');
 await cp('transition-stress.html', 'dist/transition-stress.html');
 await cp('foundation-grounding.html', 'dist/foundation-grounding.html');
 await cp('feature-projection.html', 'dist/feature-projection.html');
+await cp('planet-viewer.html', 'dist/planet-viewer.html');
 await cp('src', 'dist/src', { recursive: true });
-console.log('Built dependency-free static laboratory, transition stress instruments, archived smooth control, foundation grounding lab, feature projection lab, and explicit favicon in dist/.');
+console.log('Built the research laboratory, existing instruments, and standalone Planet Specimen 001.');
