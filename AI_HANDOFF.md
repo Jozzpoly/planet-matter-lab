@@ -55,7 +55,7 @@ Observed 2026-12-05 lineage snapshot, before the current documentation reconcili
 - `research/tournament-0-foundation` is an ancestor of `main` (0 ahead / 7 behind);
 - `archive/first-research-run-2026-08-03` and `feature/plane-crease-certificate-v0` point to the same commit `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`;
 - the earlier `lab/*`, `foundation/*`, and `research/foundation-v0` refs are historical stage pointers in the first application line, not 17 unrelated projects;
-- the API tree snapshot contained 36 entries on `main` versus 291 on `revival`. The old application code was not erased from Git history; it is retained on the archive/revival lineage and is simply absent from the current `main` working tree.
+- an initial pre-synthesis tree snapshot contained 36 entries on `main` versus 291 on `revival`; the revival tree has grown with the current handoff and research map. This is a dated tree-size observation, not a quality metric. The old application code was not erased from Git history; it is retained on the archive/revival lineage and is absent from the current `main` working tree.
 
 The branch-list API reported `protected=false` for all 21 refs, including `main`. The direct branch-protection endpoint returned 403 for this connection, and the repository rulesets endpoint was unavailable under the repository/plan access returned by GitHub. Therefore the complete server-side protection configuration is **not verified**. No repository protection settings were changed here. The agent must enforce the no-write rule at every write operation; do not assume server-side protection.
 
