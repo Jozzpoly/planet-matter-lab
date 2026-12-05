@@ -273,3 +273,14 @@ This file is the durable campaign checkpoint. At the start of a future work sess
 - **Next research gate:** build a shared stored-value tetrahedron clipping kernel for both six-tet Cartesian cells and the 22-tet 2:1 transition cells. Reuse the populated fine-grid values for transition vertices (the current 2:1 fixture maps all 14 unique vertices exactly); derive the host PL gradient from the four stored values rather than a live sampler. Then run a separate plane/rotated-wedge feature-constrained transition experiment across phases and split offsets. Require exact fine/coarse exit sets, stable surface IDs, closed topology, no duplicate faces, and host-surface position/normal continuity. Only after that gate should the curved sphere-cylinder feature model be attempted. Do not treat the 36/36 full-fine feature pass as adaptive acceptance.
 - Research convergence: pending.
 - `main` incident: one accidental add/remove pair touched only `src/core/experiments/top005.js`—add commit `f88b3114a84c7500c60defb5278bdc8243ac4371`, restore commit `351f7005555b65e63d1f1fee501c6246c7ef9531`. A current direct read of that path on `main` returns 404, so the current source tree is restored for that path. The two commits remain in main history; no history rewrite or force-push was used. The current branch comparison must be refreshed before promotion.
+
+
+## Owner operating contract correction — 2026-12-05
+
+This correction supersedes any older sentence in this campaign that implies `main` is the canonical integration destination or that completed work should be promoted there.
+
+- `main` is read-only by explicit Owner instruction. Do not write, merge, fast-forward, rebase, cherry-pick, reset, delete or clean up against it. This includes documentation and workflows.
+- Preserve all historical refs. A closed PR or absent file in the main tree does not mean its work is gone.
+- Do not treat revival as automatically correct just because it has the richest application, and do not treat v2 as automatically correct just because its reset documents say the first line was retired. Reconcile claims and evidence by responsibility layer.
+- The [Research Convergence Map](./RESEARCH_CONVERGENCE_MAP.md) records what each lineage contributes, what its experiments do not prove, and how to compare them without a whole-branch merge.
+- The Owner is not responsible for inferring commands or preparing a new local checkout. Lab delivery, version identity, build verification and explicit Windows launch instructions belong to the agent.
