@@ -24,6 +24,7 @@ test('PLANET-001 exposes a stable visible build identity and measurable section 
   assert.ok(viewer.includes('distancePair(s.fieldAgreement)'));
   assert.ok(viewer.includes('distancePair(s.meshAgreement)'));
   assert.ok(viewer.includes('const sectionRange=meta.radius*0.999;'));
+  assert.ok(viewer.includes("clipInput.step='any';"));
   assert.ok(viewer.includes('const applyWallPreset=(thicknessCells)=>{'));
   assert.ok(viewer.includes('byId(\'wall-preset-15\').addEventListener'));
   assert.ok(viewer.includes('byId(\'wall-preset-05\').addEventListener'));
