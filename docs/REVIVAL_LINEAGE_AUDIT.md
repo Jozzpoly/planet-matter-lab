@@ -317,6 +317,19 @@ The archive and feature refs both point to `3fae5b4a46189e5d36e42f5bcda6e07de202
 
 The initial source-tree snapshot for this revalidation (before the new synthesis documents were added) contained 36 entries on main and 291 on revival. The revival tree has grown since then. These counts are only a dated observation, not a measure of project quality or evidence completeness. The older application tree absent from main remains recoverable through archive/revival history.
 
+### Exact ancestry check — 2026-12-05
+
+GitHub compare API checks against the archived first-run tip establish the following, rather than merely inferring it from branch names:
+
+- `lab/scaffold-v0`, `lab/cartesian-baseline-v0`, `lab/surface-reconstruction-v0`, `lab/topology-boundaries-v0`, `lab/independent-chunks-v0`, `lab/chunk-publication-v0`, `lab/partial-publication-v0`, `lab/sdf-locality-v0`, `lab/chunk-revision-race-v0`, `lab/coarse-fine-baseline-v0`, `lab/coarse-fine-strategies-v0`, `lab/transition-slab-v0`, `lab/transition-stress-v0`, `foundation/grounding-v0`, and `research/foundation-v0` all have **zero commits not already in the archive**. They are historical checkpoints/ancestors of the same first-run history.
+- The earlier stage refs have different ancestry depths: `lab/scaffold-v0` is 120 commits behind the archive, the sequence runs through `lab/transition-slab-v0` at 109 behind; `lab/transition-stress-v0` is 51 behind; `foundation/grounding-v0` is 52 behind; `research/foundation-v0` is 127 behind. These are historical positions, not independent codebases.
+- `feature/plane-crease-certificate-v0` is identical to `archive/first-research-run-2026-08-03` at `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`.
+- `revival/boot-to-planet-v0` is a strict descendant of the archive and contains **248 commits after the archive tip** at the measured checkpoint. It is the continuing first-run application/research line, not a new unrelated branch.
+- `research/track-c-c0` is genuinely divergent from the archive: 23 commits unique to Track C and 138 archive-side commits absent from Track C, with merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`.
+- `research/tournament-0-foundation` is an ancestor of `main`, seven commits behind its tip.
+
+This means the 21 branch refs collapse into a much smaller history map. Do not spend a fresh-session context budget opening 15 separate old stage branches unless the specific task concerns a unique historical commit or artifact. Their commits are already available through the archive/revival ancestry.
+
 ### Pull request interpretation
 
 The GitHub API listed 17 historical PRs:
