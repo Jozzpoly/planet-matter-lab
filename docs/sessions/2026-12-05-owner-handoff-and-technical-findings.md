@@ -1,0 +1,80 @@
+# Session checkpoint — 2026-12-05: Owner handoff and technical findings
+
+**Branch:** `revival/boot-to-planet-v0`  
+**Observed HEAD before this checkpoint:** `5d992fa85c333779b8a649c89cd07d0cc4c3bf77`  
+**Scope:** conversation continuity, Owner delivery contract, edit atomicity and source-level architecture review.
+
+## 1. Owner correction — record as a process failure
+
+The Owner explicitly corrected the agent: no new testable lab version had been delivered after the later research changes, and the Owner had not been asked or shown how to update/run one. The prior analysis incorrectly treated the old local Workbench's registry/version as a problem for the Owner to resolve.
+
+Correct interpretation:
+- the GitHub branch contains later source changes;
+- this does not mean a new runnable release was prepared or delivered;
+- the Owner was not responsible for inferring Git/Node/branch commands;
+- the agent failed to close the loop from implementation/research to a low-friction Owner test.
+
+Future work must treat preparation, identification, launch instructions and focused Owner verification as part of the task. This is not a request for the Owner to become the build operator.
+
+## 2. New source finding: non-atomic chunk semantic commit
+
+Inspected `src/core/revisions/ChunkSemanticAuthority.js`.
+
+In `commit({ affectedOrigins, operationSetHash })`, code increments `commitId`, then validates and mutates each origin in the same loop. With a list containing a valid origin followed by an unknown origin, the method can throw after changing commitId and earlier chunk state. This is a source-inspection finding, not a runtime test result.
+
+Required regression:
+- snapshot all authority state;
+- call commit with a valid origin followed by an invalid origin;
+- assert the error;
+- assert commitId, all chunk states, accepted snapshots and ticket states are byte/semantically unchanged.
+
+Expected repair pattern: validate the entire request first, calculate the complete next state without mutation, then apply one all-or-nothing update. Add a multi-origin success case and duplicate-origin case.
+
+## 3. Existing systems should be joined, not duplicated
+
+Inspected:
+- `ChunkSemanticAuthority.js`;
+- `RevisionAwarePartialChunkPublicationCoordinator.js`;
+- `ContentSignedChunkSnapshot.js`;
+- `OwnershipLedger.js` and its recovery tests;
+- `FeatureCertificate.js` and the full-fine constrained tetrahedra extractor;
+- CHN-014/015/016/018 design notes.
+
+The repo already has separate bounded mechanisms for local revision authority, snapshot publication, semantic feature identity and material-batch ownership. The missing layer is their common transaction identity and recoverable commit boundary.
+
+A proposed `MatterOperationTransaction` could coordinate them, but it is a hypothesis, not an accepted decision. Do not introduce a second chunk coordinator or a second owner ledger without showing why existing mechanisms cannot be extended.
+
+## 4. Additional gaps to preserve
+
+- Snapshot v2 signs scalar values and boundary faces but does not encode the complete coordinate-frame/interpolation identity or future semantic channels.
+- The feature certificate identifies feature surfaces, but projection currently emits triangle surface labels; it does not yet prove separate persistent crease-edge identity in the mesh.
+- A certificate's identity and its relation to a specific host revision are different things; preserve the semantic feature ID while versioning the host incidence.
+- Query AABB is a locator, not a feature patch boundary. It cannot be used as authored clipping geometry or assumed to be a complete affected-set proof without a conservative-bound argument.
+- GEO-002/003 test a great-circle construction and local frame round-trip, not parallel transport along a path and geometric holonomy.
+- OwnershipLedger recovery tests reconstruct from an in-memory exported state; real process/disk durability and multi-transaction recovery order remain unproven.
+
+## 5. Research direction proposed, not yet implemented
+
+A narrow planar cut of an analytic sphere is a useful first end-to-end matter-edit specimen. It has independent truth for removed spherical-cap volume:
+
+`V = pi*h^2*(3*R-h)/3`
+
+This can test feature identity, material quantity, local region revisions, chunk publication, derived surface and save/reload without immediately introducing curved-cylinder rim geometry.
+
+A later sphere-minus-cylinder tunnel should combine TOP-007/008/009, not replace them.
+
+## 6. Proposed priority adjustment
+
+1. Create a genuinely usable, version-labelled lab delivery and one-step Owner launch/update route.
+2. Repair and test atomicity in ChunkSemanticAuthority.
+3. Define a shared edit transaction that composes existing revision, publication, feature and material ownership mechanisms.
+4. Complete stored-sample provenance and common six-tet/22-tet clipping kernel.
+5. Run a bounded planar sphere cut end-to-end; then advance to curved tunnel/rim authority and adaptive transitions.
+
+This priority order is a recommendation from this session, not a modification of the Owner's confirmed vision.
+
+## 7. Verification boundary
+
+No lab source, tests, branch topology or workflow was changed by the analysis preceding this checkpoint. The Owner has not been asked to run a newer lab version. The current checkpoint files document the findings; they do not claim a code fix, passing test, new build, browser interaction pass or Owner acceptance.
+
+No GitHub Actions workflow was triggered.
