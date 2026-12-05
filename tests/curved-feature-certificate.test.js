@@ -6,6 +6,7 @@ import {
   evaluateCurvedFeatureCertificate,
   evaluateCurvedFeatureRimPoint,
 } from '../src/core/features/CurvedFeatureCertificate.js';
+import { tunneledSphereSignedDistance } from '../src/core/geometry/topologyTruth.js';
 
 const base = (overrides = {}) => createCurvedFeatureCertificate({
   id: 'feature:tunnel:sphere-cylinder:v1',
@@ -156,4 +157,48 @@ test('rim lookup and angle validation are explicit', () => {
   const certificate = base();
   assert.throws(() => evaluateCurvedFeatureRimPoint(certificate, 'rim:missing', 0), /Unknown curved-feature rim ID/);
   assert.throws(() => evaluateCurvedFeatureRimPoint(certificate, certificate.rims[0].id, NaN), /angle must be finite/);
+});
+
+test('sphere-minus-cylinder certificate reproduces PLANET-001 analytic truth over a deterministic 3D lattice', () => {
+  const certificate = base();
+  for (let xIndex = -10; xIndex <= 10; xIndex += 1) {
+    for (let yIndex = -6; yIndex <= 6; yIndex += 1) {
+      for (let zIndex = -6; zIndex <= 6; zIndex += 1) {
+        const point = { x: xIndex * 0.7, y: yIndex * 0.53, z: zIndex * 0.61 };
+        const expected = tunneledSphereSignedDistance(point, 10, 4 / 3);
+        const actual = evaluateCurvedFeatureCertificate(certificate, point).compositeValue;
+        close(actual, expected, 2e-14);
+      }
+    }
+  }
+});
+
+test('arbitrarily oriented coaxial bore preserves exact sphere and cylinder equations', () => {
+  const certificate = base({
+    hostCenter: { x: 1.25, y: -2.5, z: 0.75 },
+    boreAxisDirection: { x: 2, y: 3, z: -4 },
+  });
+  const axis = certificate.bore.axisDirection;
+  const basis = certificate.rims[0];
+  for (const axial of [-8, -3, 0, 3, 8]) {
+    for (const radial of [0.2, 1, 4 / 3, 1.5, 4]) {
+      const point = {
+        x: certificate.host.center.x + axis.x * axial + basis.basisU.x * radial,
+        y: certificate.host.center.y + axis.y * axial + basis.basisU.y * radial,
+        z: certificate.host.center.z + axis.z * axial + basis.basisU.z * radial,
+      };
+      const result = evaluateCurvedFeatureCertificate(certificate, point);
+      close(result.hostValue, Math.hypot(axial, radial) - 10, 2e-12);
+      close(result.boreValue, radial - 4 / 3, 2e-12);
+    }
+  }
+});
+
+test('geometry changes alter the semantic signature while preserving explicit owner and surface identity', () => {
+  const first = base();
+  const resized = base({ boreRadius: 1.5 });
+  assert.notEqual(first.signature, resized.signature);
+  assert.equal(first.ownerOperationId, resized.ownerOperationId);
+  assert.equal(first.bore.id, resized.bore.id);
+  assert.equal(first.rims[0].id, resized.rims[0].id);
 });
