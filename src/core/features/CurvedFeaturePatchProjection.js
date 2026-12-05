@@ -135,7 +135,7 @@ export const extractSphereCylinderFeaturePatch = (certificate, options = {}) => 
       const hostExpectedFirst = normalize(subtract(scale(add(add(a, b), c), 1 / 3), center));
       const hostExpectedSecond = normalize(subtract(scale(add(add(a, d), c), 1 / 3), center));
       append(hostPositions, hostSurfaceIds, hostSurfaceId, a, b, c, hostExpectedFirst);
-      append(hostPositions, hostSurfaceId, a, d, c, hostExpectedSecond);
+      append(hostPositions, hostSurfaceIds, hostSurfaceId, a, d, c, hostExpectedSecond);
 
       const ba = boreRings[localAxial].points[angleIndex];
       const bb = boreRings[localAxial + 1].points[angleIndex];
@@ -148,7 +148,7 @@ export const extractSphereCylinderFeaturePatch = (certificate, options = {}) => 
       const radialFirst = subtract(centreFirst, add(axisPoint, scale(axisDirection, dot(subtract(centreFirst, axisPoint), axisDirection))));
       const radialSecond = subtract(centreSecond, add(axisPoint, scale(axisDirection, dot(subtract(centreSecond, axisPoint), axisDirection))));
       append(borePositions, boreSurfaceIds, boreSurfaceId, ba, bb, bc, scale(normalize(radialFirst), -1));
-      append(borePositions, boreSurfaceId, ba, bd, bc, scale(normalize(radialSecond), -1));
+      append(borePositions, boreSurfaceIds, boreSurfaceId, ba, bd, bc, scale(normalize(radialSecond), -1));
     }
   }
 
