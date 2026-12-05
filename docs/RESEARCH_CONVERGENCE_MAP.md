@@ -46,6 +46,20 @@ The strategies are not mutually exclusive. The first line contains implementatio
 - Marching Tetrahedra is therefore a useful secondary/legacy control, not the canonical answer to what a cubic sample lattice means under trilinear interpolation.
 - Track C R0/R1/R2 adds independent reference fixtures and an eight-case kill battery against the tested scikit-image 0.26.0 Lewiner implementation. Numeric refinement is pressure evidence, not a symbolic proof.
 
+### C. Track C has more than reports, but less than a full MC33 extractor
+
+Source inspection of `research/track-c-c0` distinguishes three concrete things:
+
+- `mc33Reference.js` contains independent paper/Vega face and interior decision utilities;
+- `mc33BoundaryTopology.js` builds cell-face contour segments and closed boundary loops;
+- `mc33Connectivity.js` stores/compares bounded single-cell reference triangle patterns and their boundary topology.
+
+Together these are reference/fixture machinery. They do **not** produce a complete MC33 triangle patch for every case and do not form a whole-grid extractor. The C0-S reference target is still a future implementation gate. In the inspected `informationContract.js`, only the scalar-only C0-S contract factory exists; the validator recognizes C0-H/C0-E labels, but that is not evidence that their candidate adapters or full contracts are implemented.
+
+S0a is different: `marchingTetrahedra.js` does contain a bounded whole-grid mesh extractor. It builds one scalar lattice, consumes the stored lattice samples for every tetrahedron, uses a fixed six-tetrahedron split around the 000→111 body diagonal, and orients each local patch using inside/outside vertex centroids. Its returned information label explicitly identifies `piecewise-linear-six-tetrahedra-v1`. The extractor itself does not query analytic truth for triangle winding; truth comparisons occur in the separate measurement layer.
+
+This means Track C S0a is a useful, causally cleaner secondary control. Do not confuse it with corrected MC33 or assume the older revival F-029 defect applies to it. Conversely, do not erase the difference in interpolation contract: it is not reconstructing the cube-trilinear field.
+
 ### C. Mesh validity is not semantic topology
 
 Closed/manifold output can still have the wrong tunnel, shell, cavity or local section topology. Whole-mesh genus can pass while local sections are wrong. Preserve component counts, loop topology, truth-to-candidate coverage and feature-size tests; do not reduce correctness to watertightness or a green badge.
