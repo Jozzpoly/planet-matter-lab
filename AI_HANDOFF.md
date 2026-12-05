@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-05, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Source revision reviewed for this handoff:** `58f614c951f20e529db3945452ea669af4aa9679` (PLANET-001 read-only sample-address probe integration)  
+**Source revision reviewed for this handoff:** `0cd53a4fe12754d6619a4a3e5f8f7bc42361f8f1` (PLANET-001 sample probe and cut-position status follow-up)  
 **Latest feature:** PLANET-001@1 — separate WebGL2 sphere-plus-through-tunnel specimen with a read-only click probe on the world-space X cut plane. The probe exposes the containing cell, local fractions, eight stored Float64 samples, trilinear value, analytic-truth delta, nearest vertex and Float32 upload conversions.  
 **Latest verification:** the isolated Node v22.16.0 probe suite passed 5/5, including the actual PLANET-001 specimen; six direct test/dependency files and the viewer entry were matched to branch Git blobs, and `node --check` passed on the helper, test and viewer entry. Earlier Mesa/llvmpipe exterior/interior/cap renders remain local software-GL evidence only. Full repository suite/check/build, browser WebGL2 QA and Owner review remain pending  
 **Campaign tracker:** [Issue #18](https://github.com/Jozzpoly/planet-matter-lab/issues/18)
