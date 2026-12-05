@@ -1,5 +1,8 @@
 # AI Project Memory — Planet Matter Lab
 
+> **Session entry point:** read the root [AI_HANDOFF.md](AI_HANDOFF.md) first. This file is accumulated project knowledge, not the live session pointer. The handoff records the current branch/HEAD, active state, Owner-facing delivery requirements and next action.
+
+
 ## Identity and confirmed vision
 
 Planet Matter Lab researches globally curved, adaptive, editable planetary matter. It is not Minecraft on a sphere. A voxel is not assumed to be a visible cube, fixed-size cell, permanent authoritative unit, or world ontology.
