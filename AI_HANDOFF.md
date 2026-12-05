@@ -215,7 +215,7 @@ Do not end a technical task with "run npm test" or "open localhost" and assume t
 
 ## 9. Required lineage reading
 
-See [Branch Lineage and Evidence Audit](docs/REVIVAL_LINEAGE_AUDIT.md) before choosing a code path. It records the 21-ref map, the read-only status of `main`, what each research line contributes and the cross-line provenance gap. The v2 documents on `main` and the R0/R1/R2/S0a documents on `research/track-c-c0` are read-only source material; do not write to those refs.
+See [Branch Lineage and Evidence Audit](docs/REVIVAL_LINEAGE_AUDIT.md) and [Research Convergence Map](docs/RESEARCH_CONVERGENCE_MAP.md) before choosing a code path. They record the 21-ref map, what each research line contributes, which older branches are merely stage pointers, and the cross-line evidence-provenance gap. The v2 documents on `main` and R0/R1/R2/S0a documents on `research/track-c-c0` are read-only source material; do not write to those refs.
 
 ## 10. Session records
 
