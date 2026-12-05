@@ -1,28 +1,26 @@
 # Marching Tetrahedra — triangle orientation provenance
 
 **Branch:** `revival/boot-to-planet-v0`  
-**Status:** source-level dependency identified; diagnostic Node regression committed, native execution pending  
+**Status:** stored-sample-only orientation correction and regression are committed; native validation pending  
 **Related experiment:** TOP-006@1  
 **Failure:** F-029
 
 ## Finding
 
-The positions of Marching Tetrahedra vertices are interpolated from `grid.value(...)`, hence from the populated `grid.values`. However, each triangle's winding is selected by `orientAndAppend`, which calls a finite-difference `gradient(grid.sampler, triangleCentre, epsilon)`.
+The original implementation interpolated vertex positions from `grid.value(...)`, hence from the populated `grid.values`, but chose winding with a finite-difference gradient queried from `grid.sampler`. That made oriented output depend on a callback that was not part of the stored lattice snapshot.
 
-Consequently, extraction is not solely a function of the stored scalar samples. The callable source sampler remains an external input to the resulting oriented triangle soup.
+The current implementation removes that dependency in the regular cube/tetrahedron extractor. For each tetrahedron it classifies the four stored values, computes the centroids of the non-positive and positive vertex sets, and orients each triangle from the former toward the latter. Within the tetrahedron the declared piecewise-linear scalar interpolant is affine; the inside-to-outside centroid vector has positive projection onto its constant gradient. This is a stored-sample-only orientation witness.
 
-## Controlled reproduction
+## Regression contract
 
-The committed diagnostic at `tests/marching-tetrahedra-orientation.test.js`:
+The regression in `tests/marching-tetrahedra-orientation.test.js` now requires:
 
-1. populates a scalar grid from a sphere signed-distance function;
-2. extracts the mesh;
-3. replaces only `grid.sampler` with the negated function, leaving `grid.values`, cell positions, and all samples unchanged;
-4. extracts again and compares every triangle.
+1. populate a sphere scalar grid and extract its mesh;
+2. invert only `grid.sampler`, leaving every stored sample unchanged, and require byte-for-byte identical triangle positions and winding;
+3. replace the sampler with a callback that throws, extract again, and require the same mesh;
+4. check that every triangle normal points outward on the bounded convex sphere fixture.
 
-For the same triangle vertex set, the current implementation retains the first vertex and swaps the second and third when the sampler gradient reverses. This preserves triangle positions but reverses the winding and therefore the normal direction.
-
-The underlying operation is mathematically direct: the sampler gradient changes sign, so the dot product used by `orientAndAppend` changes sign and selects the opposite vertex order. The exact isolated V8 check on a representative tetrahedral facet confirmed identical unordered geometry and reversed winding. The committed Node regression has not yet been run with native `npm test`.
+The source correction is in commit `416486679776682c130a4f0cd9ab6d2945a9e171`; the revised regression is in `1b8e88990e8f3f71f0428d1c7d0dc115a7c20363`. These commits are source changes only. The focused Node test, full `npm test`, `npm run check`, `npm run build`, and rendered/browser verification have not been run on this branch revision. Therefore the defect is not yet declared fixed or core-verified.
 
 ## Why it matters
 
@@ -41,17 +39,18 @@ The 2:1 transition slab uses `src/core/transition/tetraSurface.js`, not the regu
 
 A separate 2:1 lattice check found that, in the current fixture, every transition-cell vertex already maps to a populated fine-grid vertex and every coarse-exit value matches the corresponding even fine-grid sample. Therefore re-querying the callback is not required for this bounded 2:1 setup. F-030 records this as a stored-field ownership gap, not as an observed geometric defect. See `docs/TRANSITION_FEATURE_SAMPLE_PROVENANCE.md`.
 
-## Preferred correction direction
+## Current correction and remaining work
 
-Orient each triangle using the local tetrahedron's stored vertex values:
+The current regular extractor uses the inside-centroid to outside-centroid witness described above. It preserves the same stored-value edge interpolation, six-tetrahedron cube decomposition, and triangle geometry; only the orientation source changed.
 
-- compute the affine gradient of the tetrahedral piecewise-linear interpolant from its four positions and four scalar values; or
-- use the vector from the negative-value vertex/inside centroid toward the positive-value vertex/outside centroid as an orientation witness.
+Remaining verification:
+- run the committed regression and full native test/check/build sequence;
+- test rotated tunnel scenes and multiple grid phases;
+- compare face orientation and signed-volume results against independent geometric references;
+- inspect all downstream consumers that assume the previous triangle ordering.
 
-The exact affine gradient is the stronger option because it is the gradient of the field the tetrahedron actually represents. In either case, extraction of an oriented mesh should not query the original procedural sampler after grid population.
-
-A future acceptance test should mutate or remove `grid.sampler` after population and prove that both triangle positions **and winding** remain unchanged.
-
+Do not infer that this regular-extractor correction closes the transition-specific F-030 provenance gap.
+ 
 ## Guardrails and next work
 
 - Do not confuse this finding with TOP-006's field-versus-mesh contour geometry.
