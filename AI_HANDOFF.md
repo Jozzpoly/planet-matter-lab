@@ -660,3 +660,47 @@ Only after Play and Inspect can query the same data-backed CAVE-001 specimen sho
 - New CAVE/WorldQuery source: focused test PASS only; full package Gate 0 for current HEAD still open.
 - No browser render or Owner acceptance of CAVE-001 yet.
 - `main` remains read-only. Work stays on `revival/boot-to-planet-v0`. No manual Actions, force-push, blind merge or branch deletion.
+
+## 17. CAVE-001 Inspect integrated into the existing viewer — full package gate is next
+
+This section supersedes Section 16's next action (build another specimen integration) and the older statements that CAVE-001 is not wired into the visible application. It does **not** claim browser verification or Owner acceptance.
+
+### Current route
+
+- Direct route: `planet-viewer.html?world=CAVE-001`.
+- Active route build ID: `PML-CAVE-001-INSPECT-V0`.
+- The normal Planet Specimen route retains the stable `PML-PLANET-001-PRESENCE-V0` identity and its old link/build contracts.
+- CAVE uses the same existing `PlanetVolumeViewport`; it is not a new viewer or renderer.
+- CAVE default representation is the six-tetrahedron PL mesh; the user can switch to the stored trilinear F64 field. The mesh remains a disposable projection, not matter authority.
+- CAVE hides the bore-specific cross-section and Presence v0 controls. It offers exterior/chamber camera focus, field/mesh selection, query/evidence probes, and a return link to Planet Specimen 001.
+- `window.__planetViewer` in this route exposes worldId CAVE-001, the shared specimen, analytic truth, projection, trilinear World Query and viewport.
+- `agent-capabilities.json` now lists this route and explicitly marks route execution/browser effect/Owner acceptance as not yet observed.
+
+### Relevant source
+
+- `src/core/geometry/caveWorldTruth.js` and `src/core/world/PlanetWorldQuery.js`: original analytic source and query contracts.
+- `src/core/world/CavePlanetSpecimen.js`: 56³ Float64 stored specimen, same analytic source.
+- `src/core/world/createTrilinearWorldQuery.js` and `src/core/fields/trilinearScalarSampler.js`: query the exact stored grid.
+- `src/core/world/CavePlanetProjection.js`: separate six-tetrahedron mesh projection.
+- `src/core/world/CavePlanetViewerSpecimen.js`: adapt one specimen plus its projection to the existing renderer without merging authority.
+- `src/render/PlanetVolumeViewport.js`: existing viewport's CAVE Inspect profile.
+- `src/planetViewer.js` + `planet-viewer.html`: route selection and UI.
+- `tests/cave-planet-inspect-contract.test.js`: authored static route/source contract; full current package execution is still pending.
+
+### Evidence boundaries
+
+- Focused local CAVE/WorldQuery/specimen/projection/viewer-adapter/Presence tests: **32/32 PASS** on a local project-layout fixture. The new route-level static contract test was added after that focused run and has not yet been executed.
+- Syntax compilation of the modified viewer, viewport and HTML wiring was checked by parsing the exact fetched source blobs; this is not the full project `npm run check`.
+- **No browser/WebGL session has opened `?world=CAVE-001`.** The viewport/render path, camera view, WebGL upload and query panel have not been visually confirmed.
+- No Owner has evaluated the CAVE Inspect experience. It is not Play and not a playable cave.
+- Owner's `352/352`, 218 module check and build PASS receipt remains valid for ZIP snapshot `84a7f023...` only. It must not be inherited by this later CAVE source.
+
+### One next action
+
+**Full package verification on the exact current branch HEAD**: run `npm test`, `npm run check`, and `npm run build` on one exact checkout after this CAVE route integration. Do not dispatch GitHub Actions. If any failure occurs, diagnose it on that exact source and repair before packaging.
+
+Only after that succeeds should a version-labelled ZIP and exact one-step PowerShell launch command be prepared for the Owner. The next narrow Owner observation would be: open `planet-viewer.html?world=CAVE-001`, verify it renders, switch between mesh and stored field, inspect exterior/entrance/chamber/floor probes, and return to Planet Specimen 001. This is not a request to judge movement or accept Play yet.
+
+### Product boundary
+
+The implemented view is **Inspect only**. There is still no player movement in CAVE-001, no supported character motor, no physical gravity model for the cave mass deficit, no excavation, no spatial material ownership, no save/load of edited matter and no construction. Do not call the route a playable cave or treat its analytic geometry/56-cell specimen as universal architecture.
