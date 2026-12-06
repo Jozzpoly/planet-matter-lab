@@ -36,6 +36,45 @@ test('a versioned link restores mode, camera, clipping, wall, side, samples and 
   assert.deepEqual(result.state.probeYZ, [1.5, 0]);
 });
 
+test('custom camera poses round-trip as a complete orbit and pan state', () => {
+  const state = {
+    mode: 'mesh',
+    view: 'custom',
+    camera: { yaw: 2.4, pitch: -0.65, distance: 7.25, target: [3.1, 0.4, -2.2] },
+    radius: 10,
+    clipEnabled: false,
+    clipX: 9.724,
+    side: 'positive',
+    wallPreset: '1.5',
+    end: 'negative',
+    showSamples: true,
+    probeYZ: null,
+  };
+  const search = serializePlanetViewerLink(state);
+  assert.ok(search.includes('&view=custom&camera=2.4%2C-0.65%2C7.25%2C3.1%2C0.4%2C-2.2'));
+  const restored = parsePlanetViewerLink(search, metadata);
+  assert.equal(restored.status, 'applied');
+  assert.equal(restored.state.view, 'custom');
+  assert.deepEqual(restored.state.camera, state.camera);
+  assert.equal(restored.state.wallPreset, '1.5');
+  assert.equal(restored.state.clipEnabled, false);
+});
+
+test('custom view requires one valid bounded camera pose', () => {
+  for (const search of [
+    '?pml=1&view=custom',
+    '?pml=1&view=custom&camera=1,0,2,0,0',
+    '?pml=1&view=custom&camera=1,1.8,2,0,0,0',
+    '?pml=1&view=custom&camera=1,0,200,0,0,0',
+    '?pml=1&view=custom&camera=1,0,2,101,0,0',
+    '?pml=1&view=outside&camera=1,0,2,0,0,0',
+  ]) {
+    const result = parsePlanetViewerLink(search, metadata);
+    assert.equal(result.status, 'invalid', search);
+  }
+});
+
+
 test('a manual world-space clipping coordinate can be linked at either tunnel end', () => {
   const positive = parsePlanetViewerLink('?pml=1&clip=on&x=9.724&side=negative', metadata);
   const negative = parsePlanetViewerLink('?pml=1&clip=on&x=-9.724&side=positive', metadata);
@@ -62,6 +101,7 @@ test('invalid or ambiguous links are rejected atomically', () => {
   for (const search of [
     '?pml=2&mode=mesh',
     '?pml=1&mode=voxel',
+    '?pml=1&mode=mesh&mode=field',
     '?pml=1&wall=2',
     '?pml=1&clip=on&wall=0.5&x=9.8',
     '?pml=1&x=NaN&clip=on',
