@@ -169,9 +169,9 @@ The parser accepts a small allow-list, checks finite values and explicit bounds,
 
 ### Machine-readable agent entry
 
-\`agent-capabilities.json\` is the laboratory's compact proprioception surface: instrument entrypoints, direct-link schemas, verification evidence and known gaps in one machine-readable object. The primary instrument pages advertise it through an HTML \`rel="alternate"\` JSON link, and \`npm run serve\` prints its exact local URL at startup.
+`agent-capabilities.json` is the laboratory's compact proprioception surface: instrument entrypoints, direct-link schemas, verification evidence and known gaps in one machine-readable object. The primary instrument pages advertise it through an HTML `rel="alternate"` JSON link, and `npm run serve` prints its exact local URL at startup.
 
-The map is a **committed evidence snapshot**, not an execution-time health probe. It does not claim that a link works merely because its parser exists. Its stages follow the reachability distinction \`DOCUMENTED → EXPOSED → PERMITTED → PATH_COMPLETE → EXECUTION_PASS → EFFECT_PASS → OWNER_PRODUCT_PASS\`. The test checks referenced files and authored test counts against the repository and exercises the same local static-server route used by the instruments. The map still needs native \`npm test\` execution as part of Campaign 0.
+The map is a **committed evidence snapshot**, not an execution-time health probe. It does not claim that a link works merely because its parser exists. Its stages follow the reachability distinction `DOCUMENTED → EXPOSED → PERMITTED → PATH_COMPLETE → EXECUTION_PASS → EFFECT_PASS → OWNER_PRODUCT_PASS`. The test checks referenced files and authored test counts against the repository and exercises the same local static-server route used by the instruments. The map still needs native `npm test` execution as part of Campaign 0.
 
 ## 7. Verification state
 
@@ -193,7 +193,7 @@ This verifies the URL parser/serializer module and its ten focused tests. Separa
 
 ### Workbench source verification boundary
 
-The branch also implements the Workbench \`pmlw=1\` manifest/layer/section/camera link described above. **24/24 static source-contract assertions** passed against the current Workbench parser, LabApp, EvidenceViewport, styles, tests, Planet Specimen link implementation and README. The assertions cover initial URL parsing, manifest validation, immutable experiment/candidate identity, layer/section/camera restoration, camera events, URL updates, UI hooks and safety bounds.
+The branch also implements the Workbench `pmlw=1` manifest/layer/section/camera link described above. **24/24 static source-contract assertions** passed against the current Workbench parser, LabApp, EvidenceViewport, styles, tests, Planet Specimen link implementation and README. The assertions cover initial URL parsing, manifest validation, immutable experiment/candidate identity, layer/section/camera restoration, camera events, URL updates, UI hooks and safety bounds.
 
 The Workbench focused test file contains **12 authored test cases**; the separate wiring test is also committed. Neither test file has been executed by the native Node runner. The new Workbench link integration has not been loaded in Opera/Chrome. These are source-inspection results only, not a runtime or browser PASS.
 
