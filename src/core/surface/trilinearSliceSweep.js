@@ -251,12 +251,28 @@ const evaluateSaddleCandidate = (values,projection,slice,w,rootError,axis,rootKi
   }
 
   const localCoordinates=pointForSlice(projection,u,v,w);
-  const inside=localCoordinates.every(value=>value>=0&&value<=1);
-  const strictInside=localCoordinates.every(value=>value>0&&value<1);
+  const [d0,d1,d2,d3]=slice.delta;
+  const etaSlope=d0-d1-d3+d2;
+  const numeratorUSlope=d0-d3;
+  const numeratorVSlope=d0-d1;
+  const etaSquared=eta*eta;
+  const derivativeUByW=(numeratorUSlope*eta-(s0-s3)*etaSlope)/etaSquared;
+  const derivativeVByW=(numeratorVSlope*eta-(s0-s1)*etaSlope)/etaSquared;
+  const coordinateErrors=[
+    ROOT_ERROR_FACTOR*EPSILON*(1+Math.abs(localCoordinates[projection.uAxis]))
+      +Math.abs(derivativeUByW)*rootError,
+    ROOT_ERROR_FACTOR*EPSILON*(1+Math.abs(localCoordinates[projection.vAxis]))
+      +Math.abs(derivativeVByW)*rootError,
+    ROOT_ERROR_FACTOR*EPSILON*(1+Math.abs(w))+rootError,
+  ];
+  const outside=localCoordinates.some((value,index)=>value < -coordinateErrors[index] || value > 1+coordinateErrors[index]);
+  const onBoundary=localCoordinates.some((value,index)=>
+    Math.abs(value)<=coordinateErrors[index] || Math.abs(value-1)<=coordinateErrors[index]);
+  const strictInside=!outside&&!onBoundary;
   const fwTolerance=ROOT_ERROR_FACTOR*EPSILON*Math.max(1,...slice.delta.map(Math.abs));
   const etaPerDerivative=derivativeW!==0?-eta/derivativeW:null;
   const morse=Number.isFinite(etaPerDerivative)&&Math.abs(derivativeW)>fwTolerance;
-  const candidateKind=!inside?'outside-cell-saddle':strictInside
+  const candidateKind=outside?'outside-cell-saddle':strictInside
     ?morse
       ?rootKind==='repeated'?'degenerate-height-critical-point':'interior-morse-saddle'
       :'degenerate-volume-critical-point'
@@ -267,6 +283,7 @@ const evaluateSaddleCandidate = (values,projection,slice,w,rootError,axis,rootKi
     axis,
     w,u,v,
     localCoordinates,
+    coordinateErrors,
     rootError,
     rootMultiplicity:rootKind==='repeated'?2:1,
     sliceSaddleValue:0,
