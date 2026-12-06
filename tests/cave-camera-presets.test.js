@@ -41,3 +41,14 @@ test('camera presets reject unknown names and invalid world metadata', () => {
   assert.throws(() => createCaveCameraPreset(metadata, 'through-planet'), /Unsupported/);
   assert.throws(() => createCaveCameraPreset(null, 'entrance'), /metadata/);
 });
+
+
+test('default CAVE-001 specimen has one small entrance and no diametric second opening', async () => {
+  const { createCavePlanetSpecimen } = await import('../src/core/world/CavePlanetSpecimen.js');
+  const specimen = createCavePlanetSpecimen();
+  const diameter = specimen.metadata.passageRadius * 2;
+  const planetDiameter = specimen.metadata.planetRadius * 2;
+  assert.equal(diameter, 1);
+  assert.equal(100 * diameter / planetDiameter, 5);
+  assert.ok(specimen.analyticTruth.sample({x:-specimen.metadata.radialDirection[0]*9.7,y:-specimen.metadata.radialDirection[1]*9.7,z:-specimen.metadata.radialDirection[2]*9.7}) < 0);
+});
