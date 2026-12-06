@@ -115,7 +115,7 @@ export const parseWorkbenchLink = (search, registry) => {
   const hasCamera = params.has('camera');
 
   if ((hasManifest || hasLayers || hasSection || hasCamera) && version === null) {
-    errors.push('Workbench manifest, layers and section parameters require pmlw=1.');
+    errors.push('Workbench manifest, layers, section and camera parameters require pmlw=1.');
   } else if (version !== null && version !== '1') {
     errors.push('Unsupported Workbench link contract version: ' + version + '.');
   }
@@ -194,7 +194,7 @@ export const parseWorkbenchLink = (search, registry) => {
  * Serialize a complete, validated registered Workbench manifest to a URL
  * query. Layer IDs and section coordinates are presentation state only.
  *
- * @param {{key:string,manifest:object,layers?:string[]|null,section?:number|null}} state
+ * @param {{key:string,manifest:object,layers?:string[]|null,section?:number|null,camera?:{yaw:number,pitch:number,zoom:number}|null}} state
  * @param {import('./registry/ExperimentRegistry.js').ExperimentRegistry} registry
  */
 export const serializeWorkbenchLink = (state, registry) => {
