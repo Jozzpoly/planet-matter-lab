@@ -36,6 +36,7 @@ export class LabApp {
       for (const layerId of Object.keys(this.layers)) this.layers[layerId] = this.linkState.layers.includes(layerId);
     }
     this.requestedSection = this.linkState.section;
+    this.requestedCamera = this.linkState.camera;
     this.sectionCoordinate = null;
     this.runId = 0;
     this.controlElements = new Map();
@@ -83,6 +84,7 @@ export class LabApp {
 
   bindGlobal() {
     $('experiment-select').addEventListener('change', () => this.selectExperiment(/** @type {HTMLSelectElement} */ ($('experiment-select')).value));
+    this.viewport.canvas.addEventListener('pml:viewchange', () => this.syncWorkbenchLink());
     $('run').addEventListener('click', () => this.run());
     $('cancel').addEventListener('click', () => this.cancel());
     $('reset').addEventListener('click', () => { this.draft = experimentRegistry.createManifest(this.activeKey); this.requestedSection = null; this.sectionCoordinate = null; this.linkError = null; this.renderDescriptor(); this.run(); });
@@ -268,6 +270,7 @@ export class LabApp {
         manifest: this.draft,
         layers: selectedLayers,
         section: this.sectionCoordinate,
+        camera: this.viewport.getCameraState(),
       }, experimentRegistry);
       const url = new URL(location.href);
       url.search = search;
@@ -303,6 +306,10 @@ export class LabApp {
     $('timeline').innerHTML = steps.map((step, index) => `<article><code>${String(index + 1).padStart(2, '0')}</code><span><b>${escapeHtml(step.label)}</b><small>${escapeHtml(step.detail ?? '')}</small></span><em>${Number(step.durationMs ?? 0).toFixed(3)} ms</em></article>`).join('');
     $('run').classList.remove('dirty');
     this.viewport.set(this.record, this.layers);
+    if (this.requestedCamera !== null) {
+      this.viewport.setCameraState(this.requestedCamera);
+      this.requestedCamera = null;
+    }
     this.renderSectionControls();
   }
 }
