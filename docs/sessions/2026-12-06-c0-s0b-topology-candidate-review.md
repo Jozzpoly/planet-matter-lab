@@ -280,3 +280,78 @@ This is a focused isolated-source receipt, not the complete repository `npm test
 The six-face boundary graph now has a stronger independent footing. It can tell us what contour loops reach a cell boundary and can preserve a true bilinear saddle singularity instead of silently choosing a regular pairing. It still cannot answer the decisive S0b question: **which of these boundary loops belong to the same connected component of the continuous trilinear zero set inside the cube?**
 
 That is the next scientific dependency. MCPro's anchor-line / inner-hexagon idea remains a candidate for that interior grouping, but it must be tested against the existing R1/R2 fixtures and independent trilinear pressure evidence. Do not equate boundary graph PASS with cell topology PASS.
+
+
+## 9. Projection critical-point diagnostic — first interior skeleton evidence
+
+Two new isolated research artifacts now exist on the active branch:
+
+- `src/core/surface/trilinearSurfaceCriticalPoints.js` — blob `610fe71c0d4ceffd82aee2318b4bba1eb4d91d76`.
+- `tests/trilinear-surface-critical-points.test.js` — blob `4c45ddf8faaa8ad376a2e5304d10884a782d1d21`.
+
+The diagnostic implements the projection equations from the MCPro-style candidate without importing MCPro code. For each of X, Y and Z, it writes the trilinear zero surface locally as a rational graph `w(u,v) = N(u,v) / D(u,v)` and solves the two quadratic stationarity equations `∂w/∂u = 0` and `∂w/∂v = 0`. It evaluates the paired roots, reconstructs the third coordinate and checks field/stationarity residuals. The three graph directions can expose up to two points each, hence up to six projection critical-point candidates per cell.
+
+**Important distinction:** these are stationary points of a *projection of the zero surface as a graph*, not ordinary scalar-field critical points satisfying `∇F = 0`. A point may be critical for one graph projection and regular for another. The three projection charts are complementary descriptions, not three unrelated scalar fields.
+
+For near-zero numerator and denominator at a paired root, the diagnostic reports a possible anchor-line candidate. It deliberately labels this as a floating near-zero hypothesis requiring exact or interval confirmation; it does not promote an epsilon test into proof that an entire line lies on the trilinear zero set.
+
+### Focused observations on the R2 fixtures
+
+The local Node v22.16.0 diagnostic produced these bounded results:
+
+| R2 fixture | Projection critical points inside the cell | Other observation |
+|---|---:|---|
+| kill-001 | 6 | two per projection |
+| kill-002 | 6 | two per projection; reference six-point witness |
+| kill-003 | 6 | two per projection |
+| kill-004 | 0 | no real projection critical roots in X/Y/Z |
+| kill-005 | 6 | two per projection |
+| kill-006 | 6 | two per projection |
+| kill-007 | 0 | no real projection critical roots in X/Y/Z |
+| kill-008 | 0 | six projection candidates lie outside the cell |
+
+These counts describe the current graph-chart equations and strict unit-cell bounds. They are **not** claims about the number of connected zero-surface components, holes, tunnels, or material regions. In particular, "no in-cell projection critical point" is not a proof that a cell has no interior zero set.
+
+### Focused test receipt
+
+The isolated local research overlay was rerun on Node `v22.16.0` after adding this module:
+
+```text
+node --check: all six prototype source/test files — PASS
+node --test tests/*.test.js
+tests 26
+pass 26
+fail 0
+```
+
+The 26 tests comprise:
+- 10 bilinear face tests;
+- 8 six-face cell-boundary tests;
+- 8 projection critical-point diagnostic tests.
+
+The new eight-test suite checks:
+1. the R2 kill-002 six-point witness and residuals;
+2. positive scalar-rescaling invariance;
+3. global sign-complement invariance;
+4. all 48 cube symmetries for the six-point witness;
+5. R1/R2 diagnostic covariance under all 48 cube symmetries;
+6. an exact constructed bilinear zero-line skeleton, reported only as possible anchor lines;
+7. bounded/explicit outcomes for all eight R2 fixtures;
+8. coincident-cell and invalid-input handling.
+
+**Provenance qualification:** this 26/26 receipt is from the isolated local overlay snapshot at `/mnt/data/c0-s0b-gate`. The convenience ZIP is not a byte-for-byte GitHub source attestation. The active branch independently contains the named source/test artifacts at the blob hashes above. Full repository `npm test`, `npm run check` and `npm run build` have not been run.
+
+### What this does and does not advance
+
+The interior research now has a concrete geometric descriptor to investigate: graph-projection critical points and possible anchor lines. This gives us candidate landmarks for an arrangement of monotonic surface patches. It does **not** yet tell us which face boundary loops are connected through the cell interior.
+
+The next gate is to construct a **projection/anchor arrangement descriptor** for a cell:
+1. reconcile the X/Y/Z charts as descriptions of the same continuous trilinear zero set;
+2. classify which critical points are distinct physical points versus chart-specific representations;
+3. certify candidate anchor lines with robust predicates or interval bounds;
+4. determine how the resulting monotonic patches attach to the six-face boundary loops;
+5. falsify that grouping against R1/R2, MCPro tunnel/singular fixtures, cube symmetries, sign complements and independent trilinear subdivision evidence.
+
+Do not triangulate yet. Do not copy MCPro's `[0.05,0.95]` point clamp. Any eventual geometric vertex must be checked against the exact declared trilinear interpolant separately from the topological descriptor.
+
+**C0-S0b remains open.** The current progress is a verified six-face boundary graph plus a tested projection-critical-point diagnostic; the decisive interior loop-grouping resolver does not yet exist.
