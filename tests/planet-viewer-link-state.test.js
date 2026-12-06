@@ -1,0 +1,126 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parsePlanetViewerLink, serializePlanetViewerLink } from '../src/core/planetViewerLinkState.js';
+
+const metadata = Object.freeze({
+  radius: 10,
+  tunnelRadius: 4 / 3,
+  cellSize: 2 / 3,
+  gridOrigin: Object.freeze({ x: -20, y: -20, z: -20 }),
+  gridMax: Object.freeze({ x: 20, y: 20, z: 20 }),
+});
+
+test('ordinary audit and cache-busting parameters do not change the default specimen', () => {
+  const result = parsePlanetViewerLink('?audit=20261206&cacheBust=1', metadata);
+  assert.equal(result.status, 'default');
+  assert.equal(result.state.mode, 'field');
+  assert.equal(result.state.view, 'outside');
+  assert.equal(result.state.clipEnabled, false);
+});
+
+test('a versioned link restores mode, camera, clipping, wall, side, samples and read-only probe', () => {
+  const result = parsePlanetViewerLink(
+    '?pml=1&mode=mesh&view=tunnel&clip=on&wall=0.1&end=negative&side=positive&samples=on&probe=1.5%2C0',
+    metadata,
+  );
+  assert.equal(result.status, 'applied');
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.state.mode, 'mesh');
+  assert.equal(result.state.view, 'tunnel');
+  assert.equal(result.state.clipEnabled, true);
+  assert.equal(result.state.wallPreset, '0.1');
+  assert.equal(result.state.end, 'negative');
+  assert.equal(result.state.clipX, -Math.sqrt(100 - (4 / 3 + 0.1 * (2 / 3)) ** 2));
+  assert.equal(result.state.side, 'positive');
+  assert.equal(result.state.showSamples, true);
+  assert.deepEqual(result.state.probeYZ, [1.5, 0]);
+});
+
+test('a manual world-space clipping coordinate can be linked at either tunnel end', () => {
+  const positive = parsePlanetViewerLink('?pml=1&clip=on&x=9.724&side=negative', metadata);
+  const negative = parsePlanetViewerLink('?pml=1&clip=on&x=-9.724&side=positive', metadata);
+  assert.equal(positive.status, 'applied');
+  assert.equal(positive.state.clipX, 9.724);
+  assert.equal(negative.status, 'applied');
+  assert.equal(negative.state.clipX, -9.724);
+});
+
+test('wall presets imply an enabled clipping plane unless explicitly disabled', () => {
+  const implied = parsePlanetViewerLink('?pml=1&wall=1.5', metadata);
+  const contradictory = parsePlanetViewerLink('?pml=1&clip=off&wall=1.5', metadata);
+  assert.equal(implied.status, 'applied');
+  assert.equal(implied.state.clipEnabled, true);
+  assert.equal(contradictory.status, 'invalid');
+});
+
+test('invalid or ambiguous links are rejected atomically', () => {
+  for (const search of [
+    '?pml=2&mode=mesh',
+    '?pml=1&mode=voxel',
+    '?pml=1&wall=2',
+    '?pml=1&clip=on&wall=0.5&x=9.8',
+    '?pml=1&x=NaN&clip=on',
+    '?pml=1&x=9.999&clip=on',
+    '?pml=1&probe=1.5%2C0',
+    '?pml=1&clip=on&x=9.8&probe=999%2C0',
+  ]) {
+    const result = parsePlanetViewerLink(search, metadata);
+    assert.equal(result.status, 'invalid', search);
+    assert.ok(result.errors.length > 0, search);
+    assert.equal(result.state.mode, 'field', search);
+    assert.equal(result.state.clipEnabled, false, search);
+  }
+});
+
+test('a valid manual probe remains bound to the selected X clipping plane', () => {
+  const result = parsePlanetViewerLink('?pml=1&clip=on&x=-9.86&probe=1.5%2C0', metadata);
+  assert.equal(result.status, 'applied');
+  assert.deepEqual(result.state.probeYZ, [1.5, 0]);
+  assert.equal(result.state.clipX, -9.86);
+});
+
+test('serialization produces a deterministic round-trippable wall-preset link', () => {
+  const state = {
+    mode: 'mesh',
+    view: 'outside',
+    clipEnabled: true,
+    clipX: 9.9,
+    side: 'positive',
+    wallPreset: '0.5',
+    end: 'negative',
+    showSamples: true,
+    probeYZ: [1.5, 0],
+  };
+  const search = serializePlanetViewerLink(state);
+  assert.equal(
+    search,
+    '?pml=1&mode=mesh&view=outside&clip=on&side=positive&samples=on&wall=0.5&end=negative&probe=1.5%2C0',
+  );
+  const restored = parsePlanetViewerLink(search, metadata);
+  assert.equal(restored.status, 'applied');
+  assert.equal(restored.state.mode, state.mode);
+  assert.equal(restored.state.side, state.side);
+  assert.equal(restored.state.wallPreset, state.wallPreset);
+  assert.equal(restored.state.end, state.end);
+  assert.deepEqual(restored.state.probeYZ, state.probeYZ);
+});
+
+test('serialization of a manual clipping coordinate does not invent a wall preset', () => {
+  const state = {
+    mode: 'truth',
+    view: 'tunnel',
+    clipEnabled: true,
+    clipX: -2.123456789,
+    side: 'negative',
+    wallPreset: null,
+    end: 'negative',
+    showSamples: false,
+    probeYZ: null,
+  };
+  const search = serializePlanetViewerLink(state);
+  assert.ok(search.includes('&x=-2.1234568'));
+  assert.ok(!search.includes('wall='));
+  const restored = parsePlanetViewerLink(search, metadata);
+  assert.equal(restored.status, 'applied');
+  assert.equal(restored.state.clipX, -2.1234568);
+});
