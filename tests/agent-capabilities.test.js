@@ -98,7 +98,7 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.ok(instrumentPages[4].includes('planet-viewer.html?world=CAVE-001'));
   assert.ok(cave);
   assert.equal(cave.contractVersion, 'world=CAVE-001');
-  assert.equal(cave.buildId, undefined);
+  assert.equal(cave.buildId, 'PML-CAVE-001-INSPECT-V0');
   assert.equal(cave.verification.reachability.EXPOSED, 'pass');
   assert.equal(cave.verification.reachability.PATH_COMPLETE, 'not-assessed');
   assert.equal(cave.verification.reachability.EXECUTION_PASS, 'not-run');
