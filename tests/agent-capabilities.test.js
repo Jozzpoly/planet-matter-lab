@@ -13,6 +13,14 @@ test('agent capability map is consistent with the source tree and evidence ledge
   const viewerHtml = await read('planet-viewer.html');
   const workbenchTests = await read('tests/workbench-link-state.test.js');
   const planetTests = await read('tests/planet-viewer-link-state.test.js');
+  const instrumentPages = await Promise.all([
+    'index.html',
+    'foundation-grounding.html',
+    'transition-stress.html',
+    'feature-projection.html',
+    'planet-viewer.html',
+  ].map(read));
+  const serverSource = await read('scripts/serve.mjs');
 
   assert.equal(map.schema, 'pml.agent-capability-map');
   assert.equal(map.schemaVersion, 1);
@@ -23,6 +31,10 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(map.runtime.startCommand, 'npm run serve');
   assert.equal(map.runtime.defaultAddress, 'http://127.0.0.1:8123/');
   assert.ok(readme.includes('agent-capabilities.json'));
+  for (const html of instrumentPages) {
+    assert.match(html, /<link rel="alternate" type="application\/json" title="Planet Matter Lab agent capability map" href="\.\/agent-capabilities\.json" \/>/);
+  }
+  assert.ok(serverSource.includes('Agent capability map:'));
 
   const entryIds = map.entrypoints.map((entry) => entry.id);
   assert.equal(new Set(entryIds).size, entryIds.length);
