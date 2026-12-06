@@ -103,23 +103,20 @@ Do not jump to infinite procedural terrain, a full voxel engine, fluid simulatio
 
 ### Current order
 
-**A. Preserve and integrate the C0-S0b.4 package.**  
-No more independent diagnostics until its sources are restored, integrated with the committed event-order code, and their evidence is recorded.
+**A. Deliver Planetary Presence v0.**  
+The first core mechanics now exist in `src/core/geometry/planetaryPresence.js`: stored-trilinear-field sampling with analytic local gradient, a centre-safe uniform-sphere gravity reference, tangent-heading transport, a deterministic fixed-step spherical pawn and field-based approximate collision. Its focused suite exercises surface support, deterministic replay and passage through the existing tunnel. It is not yet wired to the visible viewer; the next task is to render and control this pawn in PLANET-001.
 
-**B. Deliver Planetary Presence v0.**  
-Audit the current viewer/camera/field contracts, then add a small player body, radial gravity, tangent movement, field-based collision, and deterministic replay. Keep the existing renderer and specimen as the instrument/world view; do not redesign the UI.
+**B. Turn presence into a visible, controllable world.**  
+Integrate a distinct presence mode into the existing Planet viewer. Render a physically scaled pawn, provide keyboard/gamepad movement without conflating it with orbit-camera controls, follow the pawn with a gravity-relative camera, and expose deterministic reset/replay. Keep the existing renderer and specimen; no UI redesign.
 
 **C. Define authoritative persistent matter edits.**  
-Bind spatial regions, scalar/material state, ownership, revision, transactions, and save/load. Reuse the OwnershipLedger where it fits, but do not pretend its current batch ledger already owns geometric field regions.
+Bind spatial regions, scalar/material state, ownership, revision, transactions, and save/load. Reuse the OwnershipLedger where it fits, but do not pretend its current batch ledger already owns geometric field regions. The first interaction should modify one bounded region and survive reload.
 
-**D. Close only the C0-S topology gap that blocks reliable projection/collision/publication.**  
-Use an explicit cell descriptor and a compact fixture envelope. If a pathological case remains unsupported, label it unresolved and measure whether it blocks the playable slice before spending more time on it.
+**D. Close only the C0-S topology gap that actually blocks the world.**  
+The C0-S0b.4 source package is durably preserved in the repository archive. Do not spend another work unit merely rehydrating a second copy of the archive. Restore individual C0 sources when an actual integration or collision/publication decision requires them. Use explicit `unresolved` for unsupported strata; do not make a complete pathological cell resolver a prerequisite for the first playable slice.
 
-**E. Add one persistent world-building interaction.**  
-The first matter tool should prove a real edit lifecycle, not merely alter a shader or temporary mesh.
-
-**F. Promote scale and complexity only after the small-planet slice works.**  
-Then investigate sparse planetary storage, adaptive publication, exact structures, and active matter transitions.
+**E. Promote scale and complexity only after the small-planet slice works.**  
+Then investigate persistent world-building tools, sparse planetary storage, adaptive publication, exact structures, and active matter transitions.
 
 ### Stop conditions for research
 
@@ -165,9 +162,35 @@ If GitHub write operations fail, stop new research, preserve an exact recovery a
 
 ## 7. Immediate next action
 
-1. Reconstruct the archive from the eight committed base64 shards using the recovery README, verify its SHA-256, and extract the source/tests/notes into ordinary tracked paths.
-2. Add the event-order source as the explicit dependency for a true integration test; the current archived bridge test suite is contract-level, not end-to-end.
-3. Commit the restored source/test/note files and update `AI_HANDOFF.md`.
-4. Then begin Planetary Presence v0 from the current PLANET-001 viewer and field. Do not add a new algorithmic research lane in between.
+1. Integrate `src/core/geometry/planetaryPresence.js` into the existing `planet-viewer.html` / `src/planetViewer.js` route as a separate Presence mode. Draw a real world-space pawn marker/body; do not reuse the read-only probe as if it were the character.
+2. Keep orbit-camera navigation available and separate from pawn input. Add a gravity-relative follow camera and deterministic reset/replay.
+3. Exercise the outer spherical surface and through-tunnel in the running browser. Only then ask the Owner for a local product observation, with the exact branch, commit and command.
+4. Define the first persistent local matter operation after movement/collision is observable. It must update authoritative field/material state transactionally, save/load, and rebuild derived projections.
+5. Return to C0-S only where a measured failure in these capabilities requires more cell-topology information. Its recovered C0-S0b.4 archive and hash are already preserved; do not repeat broad diagnostics for their own sake.
 
-This direction intentionally shifts the project from accumulating disconnected research toward a durable, playable planetary world. The mathematical work remains important, but it must now earn its place by enabling that world.
+The next visible milestone is no longer another topology report. It is a person-sized presence moving across the curved specimen and through its tunnel.
+
+## 8. Planetary Presence v0 — first core checkpoint (2026-12-06)
+
+New tracked core module: `src/core/geometry/planetaryPresence.js`.
+
+It currently provides:
+- exact trilinear interpolation of the stored Float64 vertex values plus the analytic cell-local gradient;
+- a uniform-density reference-sphere gravity model: linear inside, inverse-square outside, finite at the centre and continuous at the surface;
+- a small spherical pawn state with tangent heading transport by the minimal rotation between successive local up vectors;
+- deterministic fixed-step movement with bounded speed;
+- collision against the stored trilinear field using the local first-order estimate `F / |grad(F)|`, never the display triangle mesh;
+- explicit `unresolved-zero-gradient-contact` rather than guessing through unsupported contact strata.
+
+Focused suite: **11/11 native Node tests pass on Node v22.16.0** in an isolated project-layout test directory. Its two existing dependencies were checked against the exact repository blob IDs for `ScalarVertexGrid.js` and `topologyTruth.js`. This is not a full-repository `npm test`, `npm run check` or `npm run build` receipt.
+
+The tunnel regression moves the pawn from the centre of the through-bore, stays within the bore's radial clearance for the in-cell portion of the path, and exits the far side. A separate replay test produces identical state from identical fixed-step inputs.
+
+Limits are intentional and must remain visible:
+- the pawn is a technical spherical proxy, not a finished humanoid/capsule controller;
+- the gravity reference ignores the tunnel's missing mass and is not solved from a physical density field;
+- `F / |grad(F)|` is a local first-order distance estimate, not an exact signed-distance or exact offset-surface solution;
+- the implementation is not yet wired to the viewer, renderer, controls or browser QA;
+- no jump, dynamic rigid-body interactions, damage, inventory or persistent matter edit exists yet.
+
+This is the first actual game-facing mechanics foundation, not a claim that the planet is already playable.

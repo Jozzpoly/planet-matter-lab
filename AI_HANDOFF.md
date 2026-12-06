@@ -429,4 +429,19 @@ The uncommitted C0-S0b.4 package recovered from the previous session is now dura
 
 **Operating change:** no substantial work may end with unique material only in conversation, sandbox files or a temporary package. Commit source, tests, fixtures and the research decision to the campaign branch before switching tasks; then update this handoff and Issue #18. If persistence fails, stop new research and recover/persist the existing work first.
 
-Immediate next action: reconstruct and verify the archived package, extract its sources/tests/notes into ordinary tracked project paths, add one real event-order ↔ saddle ↔ bridge integration test, and commit. Then begin Planetary Presence v0. This override changes immediate sequencing; the detailed older C0-S notes remain useful technical history, not permission to start another independent diagnostic branch.
+Immediate next action: integrate the committed Planetary Presence core module into the existing PLANET-001 viewer as a distinct visible pawn mode, with controls separate from orbit-camera navigation. The C0-S0b.4 archive remains durably preserved and should only be rehydrated when a concrete topology integration decision requires it. This override changes immediate sequencing; the detailed older C0-S notes remain useful technical history, not permission to start another independent diagnostic branch.
+
+
+## Planetary Presence v0 — first core mechanics checkpoint (2026-12-06)
+
+Committed source: `src/core/geometry/planetaryPresence.js`  
+Focused tests: `tests/planetary-presence.test.js`  
+Focused result: **11/11 native Node tests passed on Node v22.16.0** in an isolated project-layout test directory. The test dependencies were matched to the current repository blobs: `ScalarVertexGrid.js` `06d100a5540e5e9bc00680a669565c6aac1f18c5`; `topologyTruth.js` `09007fb1aabfa941ceb8f8ffa25c7eb15edce3d0`.
+
+Capabilities: stored trilinear field sampling + analytic local gradient; finite centre-safe uniform-sphere gravity reference; tangent-heading transport; deterministic fixed-step spherical pawn; approximate collision against the field rather than the triangle mesh; explicit unresolved zero-gradient contact.
+
+The focused suite exercises the sphere surface, tangent replay, and traversal through the through-tunnel to its far exit while retaining clearance in the bore.
+
+Limits: spherical proxy only; no viewer/rendering integration yet; gravity ignores tunnel missing mass; field collision uses local first-order `F/|grad(F)|`, not an exact offset-surface solver; no full rigid-body interactions, jump or persistent edit. Not a full-repository test/check/build receipt.
+
+**Next action:** integrate this core into the existing Planet viewer as a distinct Presence mode, with a world-space pawn body, gravity-relative follow camera, and input independent from orbit-camera navigation.
