@@ -73,7 +73,7 @@ Do not dispatch manual-only GitHub Actions without explicit Owner approval. Keep
 
 ## Next scientific gate — C0-S0b candidate selection
 
-The candidate audit is now underway and the first three isolated research layers exist: (1) scale-aware bilinear face topology, (2) a six-face cell-boundary graph, and (3) trilinear zero-surface graph-projection critical-point diagnostics for X/Y/Z. None is a whole-cell topology resolver. Do not start a whole-cell triangulator.
+The candidate audit is now underway and the first four isolated research layers exist: (1) scale-aware bilinear face topology, (2) a six-face cell-boundary graph, (3) trilinear zero-surface graph-projection critical-point diagnostics for X/Y/Z, and (4) an independent X/Y/Z cross-sectional event sweep. None is a whole-cell topology resolver. Do not start a whole-cell triangulator.
 
 Read `docs/sessions/2026-12-06-c0-s0b-topology-candidate-review.md` before implementation. It records the Track C and MCPro audits, the scale-invariance and geometry-clamp falsifiers in MCPro, the six-face boundary battery, projection-critical-point results across R1/R2 and the current evidence limits.
 
@@ -97,6 +97,14 @@ A third isolated layer now exists:
 - `tests/trilinear-surface-critical-points.test.js` (blob `4c45ddf8faaa8ad376a2e5304d10884a782d1d21`).
 
 It solves the graph-projection stationarity equations for X/Y/Z, reports up to six critical-point candidates, and marks near-zero numerator/denominator pairs as possible anchor lines requiring exact/interval confirmation. These are stationary points of the zero-surface graph charts, not scalar critical points `grad(F)=0`; they do not prove component connectivity. Local isolated overlay receipt: 26/26 tests on Node v22.16.0 (10 face + 8 boundary + 8 projection diagnostic), 0 failed. The ZIP is not a byte-for-byte source attestation. The R2 diagnostic found six in-cell projection points in kill-001/002/003/005/006, none in kill-004/007, and six outside-cell candidates in kill-008. This is candidate evidence only. Read section 9 of the dated C0-S0b review.
+
+A fourth independent layer now exists:
+- `src/core/surface/trilinearSliceSweep.js` (current blob `77c379c8d7eedd5e893bff7bc662562748c13815`);
+- `tests/trilinear-slice-sweep.test.js` (current blob `6c6e4edc4bea5cd6b77e8de07d77ec5afea1e717`).
+
+For each X/Y/Z sweep it constructs the exact dyadic quadratic event polynomial of the bilinear slice determinant `q(w)`, adds sweep-parallel edge crossings, distinguishes noncritical determinant roots and degenerate zero-slice strata, and classifies saddle coordinates with propagated root error. It reproduces the previous R2 projection candidates and passes 10/10 tests in an isolated V8 harness using the actual GitHub source/test blobs with a compatibility adapter. This is not a native Node test-runner or full-repository PASS. The interval field is `sampledTopologyConsistent` at three probes, explicitly not a formal interval-topology proof. Read section 10 of the dated C0-S0b review.
+
+The sweep still does not construct an event/Reeb adjacency graph, connect interval contours to the six cell boundary faces, or classify surface-component connectivity. That is the next subgate.
 
 Do not port MCPro source unchanged: its current `1e-6` absolute face threshold fails positive scalar-rescaling invariance; exact zero tests, iso-face/edge handling, denominator cases and inner-point clamping require independent treatment. Preserve the MIT notice if any code is reused, and do not copy paper figures/text.
 
