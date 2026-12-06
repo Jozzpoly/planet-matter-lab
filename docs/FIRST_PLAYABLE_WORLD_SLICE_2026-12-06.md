@@ -128,3 +128,21 @@ The current fixture composes a spherical host, one off-centre spherical chamber 
 This is a geometry truth fixture, not a fully built CAVE-001 level. The first passage is a straight radial capsule/shaft; it does not yet prove that a player can walk through a natural sloped corridor, climb back out, or stand in a rendered scene. The floor test compares its normal against a declared radial reference vector; it does not solve the gravity field of the planet after excavation. The passage/chamber mass deficit is not yet represented by a physical density solver.
 
 Do not call this playable or Owner-accepted. The next integration should put this truth source behind the minimum sampled-field/World Query contract, add the declared gravity reference and its approximation limits, and test a character body in the same scene. Geometry and gravity must remain independently replaceable.
+
+## 11. Minimum Planet World Query — CAVE-001 reference adapter
+
+**Implemented on this branch:**
+- `src/core/world/PlanetWorldQuery.js` — source blob `06090ae13bb3466974ecad1165bae71442de46a4`.
+- `tests/planet-world-query.test.js` — test blob `a3b836fdf3126ee40590c215a3e6dcc482023dbb`.
+
+This adapter is intentionally small and consumer-driven. It captures the current world identity/revision, a declared field contract, one point-field sampler and an independent optional gravity sampler. It returns air/solid/boundary classification, preserves gradient status (including unresolved CSG seams), distinguishes outside-domain/unresolved, explicitly marks material and feature identity unavailable, and carries gravity source/quality/limitations separately. It rejects a field that does not declare its sign, value semantics and specimen-reference status.
+
+**Focused local verification against the exact GitHub blob contents:** the combined CAVE truth and World Query suites pass **11/11**; `node --check` passes for the World Query source and test. Coverage includes sign classification, unavailable material/feature data, unresolved gradient propagation, outside-domain, independent approximate gravity with an explicit caveat, missing gravity provider and contract/input validation.
+
+### Scope limit
+
+This is an analytic specimen/reference query backend. It does not yet query a sampled/trilinear field, persistent world matter, spatial region revisions, material composition, feature ownership, shape sweeps or edited-world state. The gravity test uses the explicitly approximate uniform-sphere reference and does not claim that the cave's removed mass is modelled. The adapter is not yet wired into the visible viewer or a character motor.
+
+### Immediate next integration
+
+Create one data-backed CAVE-001 world fixture from the same analytic truth, derive a stored field and disposable mesh projection, then add a second World Query backend for the stored trilinear interpolant. Both backends must retain their distinct value semantics and revision/quality claims. Only after that should the Presence v1 motor consume the shared query contract. Do not silently substitute the mesh for matter authority.
