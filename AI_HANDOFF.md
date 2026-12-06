@@ -40,6 +40,19 @@ The local server at `http://127.0.0.1:8123/` served the new build and capability
 - No GitHub Actions workflow was triggered. CI is manual-only; do not dispatch it without explicit Owner approval.
 - The sandbox's earlier Git clone attempt failed because it could not resolve `github.com`; do not claim native checks were run here.
 
+## Active scientific gate — P1 curved-feature patch allocation
+
+The P1 regression now exists at `tests/curved-feature-patch-allocation.test.js`. It evaluates actual Float32 patch geometry and section intersections, not the independent Python reproduction.
+
+Coverage:
+- one-sided allocations `[N,16,16,16]`, every integer N=16..49, three physical wall thicknesses and both signed exits;
+- the positive exit must remain unchanged when only the negative-side patch is refined;
+- the known `N=24` one-third-wu negative-exit regression must remain visible (0.0065899667 wu versus 0.0059606914 wu baseline, about +10.6%);
+- `N=49` expected negative-exit errors are 0.0032026541 / 0.0027785858 / 0.0028599856 wu;
+- symmetric `[N,16,16,N]`, N=16/18/24/32, on X, Y, [2,3,4] and [-3,5,-2] axes, retaining topology, bidirectional error, perimeter error and face counts.
+
+The exact committed test file was executed with the exact branch source modules in an isolated V8 compatibility harness: **2/2 test bodies passed**. This is exact-source V8 evidence, **not** native Node execution. The next required gate is `node --test tests/curved-feature-patch-allocation.test.js` under Node >=22.12 on the complete checkout, then full `npm test`, `npm run check`, `npm run build`. P1 is not closed until native execution is recorded. Do not drop or soften the N=24 regression.
+
 ## Agent-operable laboratory
 
 Two direct-link contracts are present and have live Opera evidence:
