@@ -268,3 +268,16 @@ The current `pawn can travel through the analytic tunnel` regression must be int
 Therefore this regression proves that the spherical proxy can traverse the empty bore with the measured clearance under the test's simplified field. It does **not** prove that a character can walk on the bore wall, that gravity inside a carved planet is physically correct, or that tunnel support behaves correctly. The actual gravity field of a body with a large void requires the mass distribution to be accounted for. A gameplay gravity or adhesion rule is also possible, but it must be an explicit world/game policy rather than an accidental consequence of the contact normal.
 
 This interpretation is included as a hard evidence boundary in [World Kernel requirements and query contracts v0](WORLD_KERNEL_REQUIREMENTS_AND_QUERY_CONTRACTS_V0.md).
+
+
+## 12. Additional Presence v0 source findings
+
+A closer reading of `stepPlanetaryPawn` and the browser frame loop reveals further reasons why the prototype feels unfinished:
+
+- **No explicit braking/friction model:** input contributes acceleration, but the controller has no general tangential drag, grounded friction or stop-speed policy. Releasing WASD therefore does not define a deliberate stop behavior; existing tangential velocity remains.
+- **No swept body query:** collision samples the pawn centre at the next fixed-step position and applies a local scalar correction. It does not compute time of impact for a swept capsule or sphere volume. A sufficiently thin feature or a large enough step can be crossed without a contact sample.
+- **The body radius is an offset estimate:** the `radius` is compared with `F/|grad(F)|`; the actual spherical volume is not swept against the field. This can be useful for the bounded specimen but is not a robust general contact solver.
+- **No declared support policy:** the controller has a boolean `grounded`, but no explicit distinction among walkable floor, steep surface, ceiling, adhesive wall, magnetic support or free-flight states.
+- **Frame-time loss is deliberate but not accounted as simulation time:** `presenceTick` clamps elapsed wall time to 50 ms and processes at most six 120 Hz steps. After a longer stall, the unprocessed elapsed time is discarded. This is acceptable as a small interactive preview only if the behavior is visible; it is not a complete deterministic simulation clock.
+
+These are not a demand to implement every feature before proceeding. They help isolate the next work: replace the motor's assumptions, not merely tune its acceleration or speed cap. Presence v1 should define friction/braking, shape sweep, grounded/support state and time-step policy as separate, testable choices.
