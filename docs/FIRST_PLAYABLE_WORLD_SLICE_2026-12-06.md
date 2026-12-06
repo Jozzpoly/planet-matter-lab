@@ -116,12 +116,12 @@ One continuous globally curved 3D planet; genuine volumetric matter; no semantic
 ## 10. CAVE-001 truth fixture — first implementation checkpoint
 
 **Implemented on this branch:**
-- `src/core/geometry/caveWorldTruth.js` — source blob `4e68955e03cdb988bd38c6be412f101635f1a2e0`.
-- `tests/cave-world-truth.test.js` — test blob `e59a181990c1e86b1400b3758e4f4faffb50f695`.
+- `src/core/geometry/caveWorldTruth.js` — source blob `3226a807523ba25efd9a6b973d79ed0861b71515`.
+- `tests/cave-world-truth.test.js` — test blob `c00d7741077c9665acc9bfc3aae04af45b8b7df8`.
 
 The current fixture composes a spherical host, one off-centre spherical chamber and a finite capsule-shaped entrance shaft. It declares positive air / negative solid and explicitly labels the output `signed-implicit-not-distance`. The source also declares that it does not define a gravity field.
 
-**Focused local verification of these exact source/test blobs:** `node --test tests/cave-world-truth.test.js` — 4/4 PASS; `node --check` passes for both module and test. The test asserts the chamber and shaft are air, the surrounding shell remains solid, the shaft exits the planetary surface, the cave-floor implicit gradient points into the void, that its normal opposes a radial reference gravity vector, that a rotated placement preserves values, and that disconnected/out-of-shell inputs are rejected.
+**Focused local verification of these exact source/test blobs:** `node --test tests/cave-world-truth.test.js` — 5/5 PASS; `node --check` passes for both module and test. `sampleDetailed()` exposes an analytic gradient on a smooth active primitive and returns `unresolved-csg-tie` where the chamber and passage union is non-differentiable. The tests cover chamber/shaft air, surrounding solid, surface exit, floor normal versus a radial reference vector, rigid-rotation invariance, explicit unresolved seam behavior and invalid/disconnected inputs.
 
 ### Scope limit — not yet a playable cave
 
