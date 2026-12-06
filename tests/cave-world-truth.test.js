@@ -95,3 +95,21 @@ test('CAVE-001 rejects disconnected or unbounded cave inputs and invalid samples
   }), /remain inside the planet shell/);
   assert.throws(() => makeTruth().sample({ x: NaN, y: 0, z: 0 }), /finite coordinates/);
 });
+
+
+test('CAVE-001 is a single-entry blind chamber, not a tunnel through the planet', () => {
+  const radial = normalize([3, 2, 6]);
+  const truth = makeTruth(radial);
+  assert.ok(truth.sample(point(scale(radial, 9.7))) > 0, 'the intended radial entrance is air');
+  assert.ok(truth.sample(point(scale(radial, -9.7))) < 0, 'the opposite interior shell remains solid');
+  assert.ok(truth.sample(point(scale(radial, -10.1))) > 0, 'space beyond the opposite planetary surface is exterior air');
+});
+
+test('CAVE-001 entrance is intentionally small relative to planetary diameter', () => {
+  const radial = normalize([3, 2, 6]);
+  const truth = makeTruth(radial);
+  const passageDiameter = truth.metadata.passageRadius * 2;
+  const planetDiameter = truth.metadata.planetRadius * 2;
+  assert.equal(passageDiameter, 0.68);
+  assert.ok(Math.abs((passageDiameter / planetDiameter) * 100 - 3.4) < 1e-12);
+});
