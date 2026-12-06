@@ -51,6 +51,29 @@ Examples:
 
 This is the correct separation between execution integrity and scientific candidate quality.
 
+### 2.1 Workbench full-manifest contract — `pmlw=1`
+
+The branch now extends the legacy default-experiment deep link into a complete, validated run declaration:
+
+| Parameter | Meaning |
+|---|---|
+| `pmlw=1` | Required Workbench link-contract version |
+| `experiment=<registry-key>` | Registered experiment identity, e.g. `TOP-006@1` |
+| `manifest=<URL-encoded JSON>` | Complete experiment manifest, including seed, scale class, parameters and tolerances |
+| `layers=id,id` | Explicit selected evidence-layer IDs belonging to that experiment |
+| `section=<number>` | Optional world-space section coordinate, applied only where the experiment exposes a movable section |
+| `camera=yaw,pitch,zoom` | Optional EvidenceViewport camera pose |
+
+The manifest is checked against the exact shape and primitive types of the selected experiment's registered default manifest, then validated by that experiment's own validator. The URL cannot add unknown object keys, prototype keys, non-finite numbers, oversized or deeply nested payloads, duplicate query keys, unknown layer IDs, or an unknown experiment. The registered identity fields (`schemaVersion`, experiment ID/version/title and candidate ID/version) are immutable; only the declared manifest data may vary.
+
+The current parser limits the manifest payload to 8,192 characters, bounds nesting, node count, arrays, object keys and string lengths, and accepts only `pmlw=1`. The current camera contract allows finite yaw, pitch and zoom inside the viewport's own limits. Section coordinates receive a generic finite bound in the parser and are then checked against the selected experiment's actual section extent before the slider is set.
+
+**State semantics:** opening a `pmlw=1` URL validates the manifest and runs a new report from that manifest during Workbench initialization. In an already-open Workbench, editing valid draft controls updates the shareable link but does not silently rewrite the currently committed report. The visible “Open this manifest as a direct link” anchor holds the URL for the current valid draft, selected layers, section and camera. Invalid drafts leave the last valid direct link intact and show an explicit status warning.
+
+The evidence viewport camera is a separate view state. Manual orbit/pan and zoom update the URL; camera restoration does not change the report manifest or report identity. Legacy `?experiment=<registry-key>` URLs remain supported and still run the registered default manifest.
+
+**Known limitation:** the Workbench URL currently does not bind the run to an exact repository commit/build SHA or measurement-code version. A future evidence-state contract must add that source provenance explicitly; do not present `pmlw=1` alone as sufficient cross-commit reproducibility. Export is also still a UI action, not a URL-triggered operation.
+
 ## 3. Planet Specimen 001 URL contract
 
 The first stateful instrument is `planet-viewer.html`. Its query schema is versioned by `pml=1`.
@@ -167,6 +190,8 @@ Do not jump directly to a generic command bus. Grow the link contract through sm
 1. **Validate this viewer contract end-to-end:** exact native build, link load in both browsers, camera restore, presets, clipping toggle, overlay and sample probe; inspect URL after manual orbit/pan/zoom.
 2. **Add capture/export of evidence state:** report/run identity, source build, experiment configuration, camera and selected layers. Export must not mutate scientific run identity.
 3. **Generalize to Workbench view state:** experiment key plus named validated manifest presets, layer selection and view/camera state. Keep scientific manifest/run state separate from camera/UI view state.
-4. **Only then consider bounded operations:** explicitly named actions with typed arguments, preconditions, idempotency, confirmation policy and audit record. Never use arbitrary URL strings as a command interpreter.
+4. **Add evidence identity to Workbench links:** include exact repository/source/build SHA and measurement implementation version, without changing old report IDs. Keep this additive and explicit.
+5. **Add evidence-state capture/export as a separate capability:** include the current run/report identity, source build, experiment configuration, camera and selected layers. Export must not mutate scientific run identity and should not be auto-triggered by opening a URL.
+6. **Only then consider bounded operations:** explicitly named actions with typed arguments, preconditions, idempotency, confirmation policy and audit record. Never use arbitrary URL strings as a command interpreter.
 
 The goal is not to make every button clickable by pretending a URL is a button. It is to make the experiment state declarative, reproducible and navigable so that an agent can use the browser as a reliable research instrument despite restricted pointer interaction.
