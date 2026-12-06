@@ -1,0 +1,238 @@
+{
+  "schema": "pml.agent-capability-map",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-06",
+  "purpose": "Machine-readable entry map for agents inspecting or operating this laboratory. Verification fields distinguish source presence, browser reachability, actual execution, observed effect, and Owner acceptance.",
+  "source": {
+    "repository": "Jozzpoly/planet-matter-lab",
+    "workingRef": "revival/boot-to-planet-v0",
+    "defaultBranch": "main",
+    "defaultBranchPolicy": "read-only",
+    "releaseStatus": "research-branch; not a promoted or Owner-accepted build"
+  },
+  "runtime": {
+    "node": " >=22.12.0",
+    "startCommand": "npm run serve",
+    "defaultAddress": "http://127.0.0.1:8123/",
+    "alternatePortCommand": "npm run serve -- --port 8000",
+    "dependencies": "No package installation required for the local static server.",
+    "serverContract": "Loopback-only CLI listener; GET and HEAD; JSON served as application/json; no write API."
+  },
+  "entrypoints": [
+    {
+      "id": "workbench",
+      "path": "./",
+      "kind": "html",
+      "purpose": "Registered experiments, manifests, evidence layers, metrics, and reports."
+    },
+    {
+      "id": "planet-specimen-001",
+      "path": "./planet-viewer.html",
+      "kind": "html",
+      "buildId": "PML-PLANET-001-LINK-CONTROL-V1",
+      "purpose": "A hands-on volumetric sphere/tunnel specimen with analytic, stored-field, and mesh-section views."
+    },
+    {
+      "id": "foundation-grounding",
+      "path": "./foundation-grounding.html",
+      "kind": "html",
+      "purpose": "Draft/validation/committed-run state ownership and evidence grounding."
+    },
+    {
+      "id": "transition-stress",
+      "path": "./transition-stress.html",
+      "kind": "html",
+      "purpose": "Finite 3D transition-slab and sharp-feature stress instrument."
+    },
+    {
+      "id": "feature-projection",
+      "path": "./feature-projection.html",
+      "kind": "html",
+      "purpose": "Scalar-only and feature-constrained projection comparisons."
+    }
+  ],
+  "reachabilityLadder": [
+    {
+      "id": "DOCUMENTED",
+      "meaning": "The capability and its limits are described in a durable source."
+    },
+    {
+      "id": "EXPOSED",
+      "meaning": "A stable page, endpoint, or navigation address exposes it."
+    },
+    {
+      "id": "PERMITTED",
+      "meaning": "The current session has the access required to use that address."
+    },
+    {
+      "id": "PATH_COMPLETE",
+      "meaning": "The agent can reach the needed control/state without an unavailable interaction."
+    },
+    {
+      "id": "EXECUTION_PASS",
+      "meaning": "The exact operation was actually executed in the target environment."
+    },
+    {
+      "id": "EFFECT_PASS",
+      "meaning": "The intended state change or output was observed after execution."
+    },
+    {
+      "id": "OWNER_PRODUCT_PASS",
+      "meaning": "The Owner has evaluated and accepted the actual product experience."
+    }
+  ],
+  "linkContracts": [
+    {
+      "id": "workbench-default-experiment",
+      "address": "/?experiment=<registry-key>",
+      "purpose": "Select a registered experiment and run its registered default manifest on page initialization.",
+      "sourcePaths": [
+        "src/app/LabApp.js",
+        "src/core/registry/catalog.js"
+      ],
+      "example": "/?experiment=TOP-006%402",
+      "verification": {
+        "reachability": {
+          "DOCUMENTED": "pass",
+          "EXPOSED": "pass",
+          "PERMITTED": "observed",
+          "PATH_COMPLETE": "pass",
+          "EXECUTION_PASS": "pass",
+          "EFFECT_PASS": "report-produced",
+          "OWNER_PRODUCT_PASS": "not-assessed"
+        },
+        "liveObservation": {
+          "date": "2026-12-06",
+          "browser": "Opera",
+          "registeredDefaultRuns": 15,
+          "runIntegrity": "15/15 Pass",
+          "candidateSignal": "kept separate from run integrity; may be Pass, Neutral, Warning, or Fail"
+        }
+      },
+      "boundaries": [
+        "Runs the registered default manifest only.",
+        "Does not restore arbitrary draft controls, selected evidence layers, section, or camera.",
+        "A correct run-integrity result does not imply a scientifically successful candidate."
+      ]
+    },
+    {
+      "id": "workbench-full-state",
+      "contractVersion": "pmlw=1",
+      "purpose": "Restore a registered experiment, full schema-validated manifest, evidence-layer selection, optional section coordinate, and EvidenceViewport yaw/pitch/zoom.",
+      "sourcePaths": [
+        "src/core/workbenchLinkState.js",
+        "src/app/LabApp.js",
+        "src/render/EvidenceViewport.js"
+      ],
+      "parameters": [
+        "experiment",
+        "manifest",
+        "layers",
+        "section",
+        "camera"
+      ],
+      "verification": {
+        "reachability": {
+          "DOCUMENTED": "pass",
+          "EXPOSED": "branch-source-only",
+          "PERMITTED": "not-verified-on-new-build",
+          "PATH_COMPLETE": "not-verified",
+          "EXECUTION_PASS": "not-run",
+          "EFFECT_PASS": "not-observed",
+          "OWNER_PRODUCT_PASS": "not-assessed"
+        },
+        "staticSourceAssertions": "24/24 passed",
+        "focusedUnitTests": {
+          "file": "tests/workbench-link-state.test.js",
+          "authoredCases": 12,
+          "status": "not-run-in-native-node"
+        },
+        "wiringTest": {
+          "file": "tests/workbench-link-wiring.test.js",
+          "status": "committed; not-run-in-native-node"
+        }
+      },
+      "boundaries": [
+        "Opening a valid link initializes a new report from its manifest.",
+        "Editing a draft in an already-open Workbench updates the share link but does not silently rewrite the committed report.",
+        "Experiment and candidate identity fields are immutable in the link.",
+        "Camera is view state, not scientific run identity.",
+        "The link does not yet bind an exact source/build SHA or measurement-code version.",
+        "No URL-triggered export, material mutation, ownership transfer, or commit."
+      ]
+    },
+    {
+      "id": "planet-specimen-view-state",
+      "contractVersion": "pml=1",
+      "purpose": "Restore representation, outside/tunnel/custom camera, camera pose, section coordinate/wall preset, clipping visibility and side, sample overlay, and a read-only sample probe.",
+      "sourcePaths": [
+        "src/core/planetViewerLinkState.js",
+        "src/planetViewer.js",
+        "src/render/PlanetVolumeViewport.js",
+        "planet-viewer.html"
+      ],
+      "buildId": "PML-PLANET-001-LINK-CONTROL-V1",
+      "verification": {
+        "reachability": {
+          "DOCUMENTED": "pass",
+          "EXPOSED": "branch-source-only",
+          "PERMITTED": "not-verified-on-new-build",
+          "PATH_COMPLETE": "not-verified",
+          "EXECUTION_PASS": "helper-tests-only",
+          "EFFECT_PASS": "not-observed-in-browser",
+          "OWNER_PRODUCT_PASS": "not-assessed"
+        },
+        "focusedUnitTests": {
+          "file": "tests/planet-viewer-link-state.test.js",
+          "passed": 10,
+          "failed": 0,
+          "runtime": "Node 22.16.0"
+        },
+        "staticSourceAssertions": "18/18 passed",
+        "buildContractTest": {
+          "file": "tests/planet-viewer-build-contract.test.js",
+          "status": "committed; not-run-in-native-node"
+        }
+      },
+      "boundaries": [
+        "Read-only presentation and sample inspection; no matter writes.",
+        "A probe requires clipping to be enabled.",
+        "The selected section coordinate and clipping visibility are independent.",
+        "The new build has not been loaded in the Owner-local browsers."
+      ]
+    }
+  ],
+  "lastObservedBrowserBuild": {
+    "date": "2026-12-06",
+    "localAddress": "http://127.0.0.1:8123/",
+    "browsersInspected": [
+      "Opera",
+      "Chrome"
+    ],
+    "planetViewerBuildId": "PML-PLANET-001-STRESS-SLICES-V1",
+    "webgl2": "ready",
+    "newPlanetLinkControlLoaded": false,
+    "newWorkbenchPmlwLoaded": false,
+    "note": "This records a past observation, not a guarantee that the server is still running or that the current tab retains the same build."
+  },
+  "releaseGates": {
+    "nativeTests": "not-run-on-exact-checkout",
+    "nativeSyntaxCheck": "not-run-on-exact-checkout",
+    "staticBuild": "not-run-on-exact-checkout",
+    "fullBrowserVerification": "pending",
+    "ownerProductAcceptance": "pending",
+    "githubActions": "not-triggered"
+  },
+  "knownGaps": [
+    "Workbench links need additive source/build and measurement-implementation identity before cross-revision scientific reproduction can be claimed.",
+    "Full native npm test, npm run check, and npm run build remain release gates.",
+    "The candidate link-control build must be loaded and exercised in Opera and Chrome before browser reachability can be promoted."
+  ],
+  "safety": {
+    "linkContractsAreReadOnly": true,
+    "arbitraryCodeInUrls": false,
+    "worldMutationByUrl": false,
+    "defaultBranchWritesAllowed": false,
+    "note": "Use typed, validated URL parameters as reproducible state declarations, never as a generic command interpreter."
+  }
+}
