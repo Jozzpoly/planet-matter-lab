@@ -388,7 +388,7 @@ Never promote results across source blobs. Keep the following separate:
 3. **EVD:** design and add the minimal additive source/build/information/measurement provenance envelope before cross-line C0 comparisons. Preserve old report IDs.
 4. **Campaign 2:** start C0-S0b from R0/R1/R2 and the eight kill fixtures; do not start adaptive code.
 5. **Lane L / agent-operable lab:** retain Workbench `?experiment=` compatibility; verify the new Workbench `pmlw=1` manifest/layer/section/camera link and Planet Specimen `pml=1` contract on one exact build. The current Owner-local server still serves the pre-link-control build; neither link-control integration is browser-verified there. See [LAB_LINK_CONTROL_CONTRACT_V1.md](LAB_LINK_CONTROL_CONTRACT_V1.md).
-7. **Lane L release:** after Campaign 0 passes, prepare a complete version-labelled Windows release of that exact commit. Only then invite a narrow Owner review of the current Workbench/Planet Specimen interactions.
+6. **Lane L release:** after Campaign 0 passes, prepare a complete version-labelled Windows release of that exact commit. Only then invite a narrow Owner review of the current Workbench/Planet Specimen interactions.
 8. **Post-P1 decision:** choose whether P2/P3 are immediately needed for a real local patch use case or should wait until C0-E is requalified. P2/P3 must precede field-derived patch reuse, but they must not displace C0-S/C0-H without a concrete reason.
 
 ---
