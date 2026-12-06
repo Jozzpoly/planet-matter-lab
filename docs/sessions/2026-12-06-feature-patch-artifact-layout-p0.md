@@ -5,7 +5,7 @@
 **Starting HEAD:** `0c26d2706800d844dfefc46ebc7e937226b4ed07`  
 **P0 implementation commit:** `f38ac9d38ac66bedb5fd492af382ad2e05b068ac`  
 **P0 regression-test commit:** `3580b8ecf0aa6fe79f15c9c21ee055390952d0ed`  
-**Patch module blob:** `1c6263c83c4b0250f7a6990c074984d7e0555723`  
+**Patch module blob after compatibility correction:** `cd4621a60381cf4f1ea5926a4a61041fda6f1096`  
 **Test module blob:** `ecc219c09a8c4e49a8627c9221f012065b9bb6f4`
 
 ## 1. Scope and decision
@@ -49,12 +49,13 @@ Typed arrays remain mutable; freezing their containing object does not make them
 
 ## 3. Exact-source execution checks
 
-The committed source blobs were fetched from GitHub and evaluated directly in a V8 runtime with their repository helper modules injected. The executed modules were:
+The committed source blobs were fetched from GitHub and evaluated directly in a V8 runtime with their repository helper modules injected. The final patch blob includes a compatibility correction preserving the pre-existing validation error wording expected by the tests. The executed modules were:
 - stable hash: `598285e1df6cdaddeedf02b8d1e8ebb344f4fe0e`;
 - curved-feature certificate: `1de8a178edcdce0daccf207f6c748baaf69447eb`;
 - monolithic curved-feature projection: `6a2b0c226f026094f445153f454d19a69df01d82`;
 - mesh topology: `014b2534ba087f5fc5f38627747606b69bf4113b`;
-- new patch projection: `1c6263c83c4b0250f7a6990c074984d7e0555723`.
+- new patch projection: `cd4621a60381cf4f1ea5926a4a61041fda6f1096`;
+- exact committed Node test file: `ecc219c09a8c4e49a8627c9221f012065b9bb6f4`.
 
 Observed checks:
 - six assembly/topology cases: X with 2/4/8 patches, Y with 4 patches, and two oblique axes with 4 patches each;
@@ -66,7 +67,7 @@ Observed checks:
 - a certificate semantic-revision change changed artifact identity while leaving geometric content unchanged;
 - a layout-revision change changed layout identity while leaving all local artifact keys/content unchanged.
 
-This is exact-source V8 execution and geometry evidence. It is **not** a native `node --test` execution. The updated Node test file contains seven tests and passes V8 syntax parsing, but the complete repository checkout was not available locally. A temporary isolated Node harness previously reported 7/7 for a working copy; its blob hashes did not match the final GitHub blobs, so that result is deliberately not promoted to a committed-source Node PASS.
+The exact committed seven-test file was then executed against these exact GitHub module blobs in V8 using a minimal compatibility shim for `node:test` and `node:assert/strict`: **7/7 test bodies passed**. This includes the original continuity/topology cases and all four P0 regressions. It is exact-source execution, but it is **not** the native Node test runner; the shim does not establish `node --test` integration or full repository runtime compatibility. A temporary isolated Node harness also reported 7/7 earlier, but its blob hashes did not match the final GitHub files and that result is not used as evidence.
 
 ## 4. Still open
 
