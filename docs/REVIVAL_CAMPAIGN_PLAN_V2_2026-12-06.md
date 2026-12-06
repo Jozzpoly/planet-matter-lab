@@ -220,7 +220,7 @@ The mandatory non-monotonic falsifier remains: at N=24, the one-third-wu negativ
 
 **Entry:** EVD minimum is in place; R0/R1/R2 and S0a donors remain read-only. A new independent procedural donor, MCPro (2025), has been source-audited; its current code is not accepted as-is.
 
-**Interim face-local result:** the active branch now contains an isolated value-only bilinear face classifier and focused tests (8/8 local Node v22.16.0). It distinguishes regular arcs, exact singular crosses, coincident faces, exact-zero-corner strata and numerically unresolved saddles. It is not integrated and does not resolve trilinear cell-interior components; this is a foundation component, not an S0b or C0-S PASS. See the [C0-S0b candidate review](sessions/2026-12-06-c0-s0b-topology-candidate-review.md).
+**Interim face-local result:** the active branch now contains an isolated value-only bilinear face classifier and focused tests (10/10 local Node v22.16.0). It distinguishes regular arcs, exact singular crosses, coincident faces, exact-zero-corner strata and numerically unresolved saddles. It is not integrated and does not resolve trilinear cell-interior components; this is a foundation component, not an S0b or C0-S PASS. See the [C0-S0b candidate review](sessions/2026-12-06-c0-s0b-topology-candidate-review.md).
 
 **Work:**
 1. Preserve R0 sampling and independent MC33 reference decisions, all R1 connectivity fixtures and all eight R2 Lewiner kill cases.
