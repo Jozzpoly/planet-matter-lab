@@ -20,7 +20,7 @@ const normalize = (v, message = 'Cannot normalize a zero-length vector.') => {
 };
 
 
-import { sampleTrilinearScalarField } from '../fields/trilinearScalarSampler.js';
+import { sampleTrilinearScalarField, validateScalarVertexGrid } from '../fields/trilinearScalarSampler.js';
 export { sampleTrilinearScalarField };
 
 /**
@@ -118,7 +118,7 @@ export const createPlanetaryPawn = (options) => {
  * @param {number} deltaSeconds Fixed step duration.
  */
 export const stepPlanetaryPawn = (pawn, grid, gravity, input = {}, deltaSeconds = 1 / 120) => {
-  validateGrid(grid);
+  validateScalarVertexGrid(grid);
   if (!(deltaSeconds > 0) || deltaSeconds > 0.05 || !Number.isFinite(deltaSeconds)) {
     throw new Error('Planetary pawn requires a finite fixed step in (0, 0.05] seconds.');
   }
