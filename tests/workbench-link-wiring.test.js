@@ -25,6 +25,7 @@ test('Workbench restores a validated manifest link and exposes a shareable draft
   assert.ok(helper.includes("matchesManifestShape"));
   assert.ok(helper.includes("registry.validate(activeKey, parsed)"));
   assert.ok(helper.includes("FORBIDDEN_KEYS"));
+  assert.ok(helper.includes("IMMUTABLE_MANIFEST_KEYS"));
   assert.ok(helper.includes("Duplicate Workbench URL parameter:"));
   assert.ok(readme.includes("LAB_LINK_CONTROL_CONTRACT_V1.md"));
   assert.ok(css.includes(".workbench-share-link"));
