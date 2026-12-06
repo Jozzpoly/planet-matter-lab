@@ -239,3 +239,28 @@ After extracting:
 **Browser acceptance sequence:** enter Presence; verify the amber pawn is visible at the north-pole specimen start; press W and confirm pawn position changes while the orbit target is not moved by the old keyboard camera controls; orbit/zoom with the mouse; reset with R/button; traverse the existing tunnel and verify it exits the far side; exit with Esc and confirm the prior orbit camera returns. Capture any error status or failed step. Do not infer success from the source badge or a green test count.
 
 The first Owner task is now specific and finite: deliver a fresh browser observation of this commit. Do not ask for more topology work or a new algorithm until this gate is closed.
+
+
+## 11. Owner execution — Presence v0 observed (2026-12-06 evening)
+
+The Owner downloaded the current branch, started the local server and ran the repository checks.
+
+**Owner product observation:** Planetary Presence mode works as a first minimal step, but movement, gravity, physics and overall behavior are rough, faulty and not acceptable as finished mechanics. Record this as a real Owner-observed integration step, not product-quality acceptance.
+
+**Owner-provided native results:**
+- `npm test`: 352 total, 349 pass, 3 fail.
+- `npm run check`: 218 JavaScript modules syntax-checked.
+- `npm run build`: success; laboratory, existing instruments and Planet Specimen 001 built.
+
+Two test failures are stale build-ID contracts: `agent-capabilities.json` and `tests/planet-viewer-build-contract.test.js` still refer to `PML-PLANET-001-LINK-CONTROL-V1`, while the active viewer uses `PML-PLANET-001-PRESENCE-V0`.
+
+The third failure is an invalid negative fixture, not a demonstrated parser defect. `?pmlw=1&experiment=TEST-001%401&layers=truth&section=0` is a valid versioned link. The test should use a genuinely versionless layers/section URL.
+
+Browser inspection on 2026-12-06:
+- Chrome's current localhost page exposes `PML-PLANET-001-PRESENCE-V0`, `WEBGL2 READY` and Presence controls.
+- Opera's newly opened current page exposes Presence controls in its accessibility tree. A screenshot from a separate older Opera tab showed the stale `LINK-CONTROL-V1` build and is not evidence for the current Presence source.
+- The Owner's direct use confirms the mode responds. This is not a claim that the assistant independently exercised movement or that the Owner accepts its quality.
+
+**Sequencing correction:** the earlier instruction to move directly from Presence v0 to persistent editing is superseded. The controller is too weak to become the base for future physics. Keep v0 as a replaceable integration experiment. First repair the evidence snapshot, then define the minimal Planet World Query contract and rewrite Presence v1 around separate world query, gravity, collision support and character orientation. Add one persistent excavation soon after the new query/motor can be tested end-to-end.
+
+The detailed source review, reusable asset boundaries and proposed campaign are in [Owner review and World Kernel direction](OWNER_REVIEW_AND_WORLD_KERNEL_DIRECTION_2026-12-06.md). The next concrete work unit is Gate 0 repository evidence repair, followed by Planet World Query v1 and Presence v1. Do not expand topology research unless a measured failure blocks one of those capabilities.
