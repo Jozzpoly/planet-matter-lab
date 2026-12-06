@@ -41,13 +41,13 @@ The source and test modules were fetched from the exact pre-change GitHub blobs,
 | Check | Result | Evidence class |
 |---|---:|---|
 | Existing sweep suite | 10/10 | Isolated V8 source-blob harness |
-| New outside-domain regression | 1/1 | Isolated V8 source-blob harness |
+| New outside-domain regression | 1 test across all 48 cube symmetries | Isolated V8 source-blob harness |
 | Combined sweep suite | 11/11 | Isolated V8 source-blob harness |
 | Native Node node --test | Not run | Open |
 | Full npm test, npm run check, npm run build | Not run | Campaign 0 open |
 | Browser / renderer | Not changed or tested | Not in scope |
 
-The regression verifies both w=2 and reflected w=-1, checks that both are retained as outside-cell diagnostics, requires no event levels, and verifies that the only in-cell interval remains [0,1].
+The regression enumerates all 48 cube symmetries of one exact coincident-slice witness. The transformed sweep axis is selected from the axis permutation; the outside root is w=2 or w=-1 according to whether that axis is reflected. Every variant is retained as an outside-cell diagnostic, contributes no event levels, and leaves the only in-cell interval equal to [0,1].
 
 ## 5. What this does not solve
 

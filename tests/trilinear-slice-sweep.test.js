@@ -198,12 +198,14 @@ test('a constant nonzero bilinear determinant has no projection event',()=>{
 });
  
 test('degenerate determinant roots outside the cell do not partition its sweep domain',()=>{
- const fixtures=[
-  ['above-cell',[1,2,1,0.5,3,4,2,1.5],2],
-  ['below-cell-reflected',[0.5,1,2,1,1.5,2,4,3],-1],
- ];
- for(const [id,values,expectedW] of fixtures){
-  const result=analyzeTrilinearSliceSweep(values,'x');
+ const base=[1,2,1,0.5,3,4,2,1.5];
+ for(const permutation of PERMUTATIONS)for(let mask=0;mask<8;mask++){
+  const flips=[mask&1,(mask>>1)&1,(mask>>2)&1];
+  const values=transformValues(base,permutation,flips);
+  const sweepAxis=permutation.indexOf(0);
+  const expectedW=flips[sweepAxis]?-1:2;
+  const id='symmetry='+permutation.join('')+'/'+flips.join('');
+  const result=analyzeTrilinearSliceSweep(values,AXES[sweepAxis]);
   assert.equal(result.kind,'slice-sweep-diagnostic',id+'/kind');
   assert.equal(result.degenerateSlices.length,1,id+'/diagnostic candidate retained');
   assert.equal(result.outOfCellDegenerateSlices.length,1,id+'/outside candidate classified');
