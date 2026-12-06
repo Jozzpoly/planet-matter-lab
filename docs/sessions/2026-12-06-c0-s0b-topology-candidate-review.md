@@ -87,6 +87,26 @@ The implementation clamps newly inserted inner points to local coordinates `[0.0
 
 The saddle computation also has denominator-zero and vertical-anchor-line TODOs; it branches on a floating-point discriminant and exact zero denominators. A PML port needs robust root classification and a typed outcome for degenerate cases. No ad hoc epsilon should silently turn a valid, rescaled hyperbola into a linear face.
 
+### 2.4 Inner-point clamp has a measurable zero-set residual
+
+The `[0.05,0.95]` clamp is not merely theoretical. Replaying MCPro's own coefficient/root formula for this generic cell (MCPro corner order) gives:
+
+```text
+[ 7.022621995238701, -6.895740151178183,
+  4.692421838703231, -6.139170182621918,
+ -4.584824973643995,  4.198093945626077,
+  9.604095697973637,  2.2308721195413916 ]
+```
+
+All six face singularity determinants are non-zero for this cell. One generated inner point is:
+
+- before clamp: `(0.5030207175030239, 0.027521201486523404, 0.6239221574090601)`;
+- trilinear residual before clamp: `2.76e-14`;
+- stored after clamp: `(0.5030207175030239, 0.05, 0.6239221574090601)`;
+- trilinear residual after clamp: `0.07844758819746199`.
+
+This reproduces the source's local coefficient and point-clamping arithmetic; it is not a full MCPro runtime test. It demonstrates that the current clamp can move an otherwise on-isosurface anchor point measurably off the exact zero set in a generic non-singular cell. Treat that point as a topology-skeleton aid only unless a separate geometric projection/residual correction is applied.
+
 ### 2.4 Existing MCPro test material is useful, not sufficient
 
 The test module contains many hand-authored cases: MC13/tunnel configurations, singular faces/tunnels, rotated and flipped variants, exact-isovalue corners/edges/wedges, and cases labelled `OuterHalfedgeNone` and `WSaddleFail`. The `OuterHalfedgeNone` comment specifically records a saddle just outside the cell being rounded into the cell, leaving only three edge intersections and no valid outer anchor connection.
