@@ -422,9 +422,9 @@ export class PlanetVolumeViewport {
       else{this.yaw-=dx*0.006;this.pitch=Math.max(-1.53,Math.min(1.53,this.pitch+dy*0.006));}
       this.drag.x=event.clientX;this.drag.y=event.clientY;this.draw();
     });
-    const end=()=>{this.drag=null;};
+    const end=()=>{const changed=Boolean(this.drag);this.drag=null;if(changed)this.canvas.dispatchEvent(new CustomEvent('pml:viewchange'));};
     this.canvas.addEventListener('pointerup',end);this.canvas.addEventListener('pointercancel',end);
-    this.canvas.addEventListener('wheel',(event)=>{event.preventDefault();this.distance=Math.max(0.35,Math.min(this.specimen.metadata.radius*10,this.distance*Math.exp(event.deltaY*0.001)));this.draw();},{passive:false});
+    this.canvas.addEventListener('wheel',(event)=>{event.preventDefault();this.distance=Math.max(0.35,Math.min(this.specimen.metadata.radius*10,this.distance*Math.exp(event.deltaY*0.001)));this.draw();this.canvas.dispatchEvent(new CustomEvent('pml:viewchange'));},{passive:false});
     window.addEventListener('keydown',(event)=>{
       if(!['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE'].includes(event.code))return;
       if(event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement||event.target instanceof HTMLButtonElement)return;
@@ -435,7 +435,7 @@ export class PlanetVolumeViewport {
       if(event.code==='KeyD')this.target=add(this.target,scale(camera.right,step));
       if(event.code==='KeyQ')this.target=add(this.target,scale(camera.up,-step));
       if(event.code==='KeyE')this.target=add(this.target,scale(camera.up,step));
-      this.draw();
+      this.draw();this.canvas.dispatchEvent(new CustomEvent('pml:viewchange'));
     });
   }
 
@@ -452,6 +452,15 @@ export class PlanetVolumeViewport {
     return {matrix:multiply4(projection,view),camera,aspect};
   }
 
+  getCameraState(){return {yaw:this.yaw,pitch:this.pitch,distance:this.distance,target:[...this.target]};}
+  setCameraState(state){
+    const values=[state?.yaw,state?.pitch,state?.distance,...(Array.isArray(state?.target)?state.target:[])];
+    if(values.length!==6||values.some((value)=>!Number.isFinite(value)))throw new Error('Camera pose must contain six finite values.');
+    const radius=this.specimen.metadata.radius;
+    if(Math.abs(state.yaw)>1e6||state.pitch< -1.53||state.pitch>1.53||state.distance<0.35||state.distance>radius*10
+      ||state.target.some((value)=>Math.abs(value)>radius*10))throw new Error('Camera pose is outside the supported range.');
+    this.yaw=state.yaw;this.pitch=state.pitch;this.distance=state.distance;this.target=[...state.target];this.draw();
+  }
   setMode(mode){this.mode=mode;this.draw();}
   setClip(enabled,x=this.clipX,sign=this.clipSign){this.clipEnabled=enabled;this.clipX=x;this.clipSign=sign;this.updateSection(x);this.draw();}
   setSamples(enabled){this.showSamples=enabled;this.draw();}
