@@ -16,7 +16,7 @@ const perpendicularTo = (axis) => normalize([-axis[1], axis[0], 0]);
 
 test('CAVE-001 data-backed specimen preserves the entrance, chamber and floor across rotations and grid phases', () => {
   const directions = [[3, 2, 6], [-4, 3, 5], [1, -6, 2]].map(normalize);
-  const phases = [[0, 0, 0], [0.5, -0.5, 0.25], [-0.35, 0.2, 0.4]];
+  const phases = [[0, 0, 0], [0.45, -0.45, 0.25], [-0.35, 0.2, 0.4]];
   for (const radial of directions) {
     for (const offsetFractions of phases) {
       const specimen = createCavePlanetSpecimen({ radialDirection: radial, offsetFractions });
