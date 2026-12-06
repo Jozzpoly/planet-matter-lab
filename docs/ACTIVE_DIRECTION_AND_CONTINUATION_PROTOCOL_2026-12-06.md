@@ -345,3 +345,30 @@ This creates the real common source for future Play and Inspect. Only after both
 ### Owner/delivery gate
 
 The new modules pass focused isolated tests only. Before a new package or Owner observation, run full `npm test`, `npm run check` and `npm run build` on one exact current commit, prepare a version-labelled ZIP and exact launch command, and then request a narrow browser/Owner observation. Do not ask the Owner to repeat Gate 0 on the old ZIP.
+
+## 16. CAVE-001 Inspect integrated — recovery and next full-package gate
+
+**Current recovered remote snapshot:** `revival/boot-to-planet-v0` at `e613733fa24c96e02459718367032ec769e805e0` (before this section's documentation commit). PML has 21 refs; this working branch is 788 commits ahead / 21 behind `main`, merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`. `main` remains read-only.
+
+### Implemented after Section 15
+
+- CAVE-001 analytic truth, minimum analytic World Query, data-backed Float64 sample specimen, trilinear World Query and separate six-tetrahedron PL projection.
+- The tested data-backed specimen uses 56 cells per axis (57³ stored Float64 vertices), a 0.5-wu radial passage and an off-centre chamber. The 40-cell / 0.34-wu control remains an observed sampling-loss case. This does not establish a universal LOD/resolution policy.
+- CAVE-001 Inspect is integrated into the existing Planet Viewer at `planet-viewer.html?world=CAVE-001`. It reuses `PlanetVolumeViewport`, the same stored specimen/query and a separate non-authoritative mesh projection. CAVE exposes field/mesh modes and query evidence; it hides bore-specific cut/presence controls. No second viewer or renderer was created.
+- Stable PLANET-001 build identity remains unchanged; CAVE uses runtime build ID `PML-CAVE-001-INSPECT-V0`. The capability map advertises the route while leaving browser execution/effect and Owner acceptance unverified.
+
+### Verification boundary
+
+Focused exact-blob CAVE/WorldQuery/specimen/projection/viewer-adapter/Presence regression tests passed 32/32 before the new route-contract test was added. The new `tests/cave-planet-inspect-contract.test.js` and latest capability-map test edits have not been run. The full `npm test`, `npm run check` and `npm run build` have not been run on the current CAVE Inspect HEAD.
+
+Owner Gate 0 remains valid only for the earlier exact ZIP/source `84a7f023ab752701f0177c81c77bd92fd59a718f`: 352/352 tests, 218 modules syntax-checked, build PASS. Do not transfer that receipt to current HEAD.
+
+No real browser has opened the CAVE route; no WebGL render or Owner review exists. CAVE Inspect is not Play and not a playable cave. Presence v0 remains a replaceable, Owner-unaccepted mechanics experiment. CAVE still has no motor, physically modelled gravity deficit, excavation, material ownership, save/load or construction.
+
+### Recovery / write status
+
+All successful source and documentation updates were direct commits through GitHub's Contents API. The branch tree confirms that the implementation files, tests, viewer integration, capability map and handoff are present. No local unpushed change-set exists to upload; a read-only clone attempt failed before checkout due DNS resolution failure in the execution environment. Branch inventory stayed at 21; no branch deletion, merge, force-push or manual Actions dispatch occurred.
+
+### Next operation
+
+Do not extend the feature set yet. Run `npm test`, `npm run check`, and `npm run build` on exactly `e613733fa24c96e02459718367032ec769e805e0`. Fix failures before preparing a ZIP or asking the Owner to launch anything. After a successful exact-HEAD gate, prepare a labelled ZIP, one PowerShell launch command and a narrow browser-only Inspect observation request. Only then proceed to CAVE presence/movement design.
