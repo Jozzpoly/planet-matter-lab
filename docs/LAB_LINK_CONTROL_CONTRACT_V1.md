@@ -3,7 +3,29 @@
 **Date:** 2026-12-06  
 **Branch:** `revival/boot-to-planet-v0`  
 **Scope:** browser navigation, deterministic experiment selection and read-only Planet Specimen 001 state restoration  
-**Status:** implementation committed; focused helper tests passed under Node 22.16.0 from exact source/test blobs; full repository test/check/build and new-build browser/Owner acceptance remain open.
+**Status:** both new link contracts executed and observed in Opera on the Owner-local server on 2026-12-06; native repository test/check/build and Owner acceptance remain open; second connected browser context reported WebGL2 unavailable.
+
+## 0.1 Live browser verification — 2026-12-06
+
+The Owner started the GitHub working-branch package locally. The following observations were made against `http://127.0.0.1:8123/` in Opera.
+
+**Planet Viewer `pml=1`:**
+- Loaded build `PML-PLANET-001-LINK-CONTROL-V1`; WebGL2 reported ready.
+- A direct URL restored mesh mode, tunnel view, X clipping enabled on the positive half-space, 0.1-cell wall preset, sample overlay and a read-only probe at Y=1.5, Z=0.
+- The page displayed `RESTORED FROM LINK`.
+- The probe displayed stored trilinear F64 `0.08196758`, analytic truth `0.01448950`, difference `0.06747808`, at approximately world point `(9.9015, 1.5, 0)`.
+- This verifies the tested restoration and sample inspection path, not editable matter.
+
+**Workbench `pmlw=1`:**
+- A full valid `TOP-004@2` manifest restored radius 11 instead of the registered default 10, plus the selected evidence layers, X=1.5 section and camera tuple `2.4,-0.65,1.25`.
+- UI generated report `top-004-3d435d19` and showed both `RUN INTEGRITY: Pass` and `CANDIDATE SIGNAL: Pass`.
+- A deliberately malformed manifest was rejected atomically. The registered default manifest and default view state remained in use, and the UI reported a schema warning. No partial payload was applied.
+
+**Renderer boundary:** a second connected browser context loaded the same Planet build identifier but reported `WebGL2 is unavailable`. It is not counted as a second-browser render pass. Opera remains the only verified WebGL2 execution context in this check.
+
+**Scientific boundary:** the TOP-004 link test concerns whole/aligned/shifted extraction over one shared scalar grid. It does not establish independent chunk ownership, separately sampled chunks, or multi-owner synchronization.
+
+**Still open:** native execution of the Workbench unit/wiring tests, Agent Capability Map tests, Planet build-contract test, full `npm test`, `npm run check`, `npm run build`, cross-browser WebGL2 verification and Owner product acceptance. The Workbench URL does not yet bind source/build SHA or measurement-code version.
 
 ## 1. Why this exists
 
