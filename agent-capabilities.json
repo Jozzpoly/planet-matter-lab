@@ -345,7 +345,8 @@
         "The stored trilinear field and six-tetrahedron mesh are distinct representations; the mesh is disposable and not matter authority.",
         "Gravity, material composition, feature ownership, persistence and save/load are not provided by this route.",
         "Do not infer browser rendering, path completion, effect or Owner acceptance from source presence or focused local tests."
-      ]
+      ],
+      "buildId": "PML-CAVE-001-INSPECT-V0"
     }
   ],
   "lastObservedBrowserBuild": {
