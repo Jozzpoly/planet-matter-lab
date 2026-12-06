@@ -410,6 +410,11 @@ export class PlanetVolumeViewport {
     gl.bindBuffer(gl.ARRAY_BUFFER,this.capBuffer);gl.bufferData(gl.ARRAY_BUFFER,this.capVertices,gl.STATIC_DRAW);
   }
 
+  clampCameraTarget(target){
+    const limit=this.specimen.metadata.radius*10;
+    return target.map((value)=>Math.max(-limit,Math.min(limit,value)));
+  }
+
   bindInput(){
     this.canvas.addEventListener('contextmenu',(event)=>event.preventDefault());
     this.canvas.addEventListener('pointerdown',(event)=>{
@@ -418,7 +423,7 @@ export class PlanetVolumeViewport {
     });
     this.canvas.addEventListener('pointermove',(event)=>{
       if(!this.drag)return;const dx=event.clientX-this.drag.x,dy=event.clientY-this.drag.y;
-      if(this.drag.button===2||this.drag.shift){const camera=this.camera();const amount=this.distance*0.0017;this.target=add(this.target,add(scale(camera.right,-dx*amount),scale(camera.up,dy*amount)));}
+      if(this.drag.button===2||this.drag.shift){const camera=this.camera();const amount=this.distance*0.0017;this.target=this.clampCameraTarget(add(this.target,add(scale(camera.right,-dx*amount),scale(camera.up,dy*amount))));}
       else{this.yaw-=dx*0.006;this.pitch=Math.max(-1.53,Math.min(1.53,this.pitch+dy*0.006));}
       this.drag.x=event.clientX;this.drag.y=event.clientY;this.draw();
     });
@@ -435,6 +440,7 @@ export class PlanetVolumeViewport {
       if(event.code==='KeyD')this.target=add(this.target,scale(camera.right,step));
       if(event.code==='KeyQ')this.target=add(this.target,scale(camera.up,-step));
       if(event.code==='KeyE')this.target=add(this.target,scale(camera.up,step));
+      this.target=this.clampCameraTarget(this.target);
       this.draw();this.canvas.dispatchEvent(new CustomEvent('pml:viewchange'));
     });
   }
