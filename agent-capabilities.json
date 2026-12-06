@@ -11,7 +11,7 @@
     "releaseStatus": "research-branch; not a promoted or Owner-accepted build"
   },
   "runtime": {
-    "node": " >=22.12.0",
+    "node": ">=22.12.0",
     "startCommand": "npm run serve",
     "defaultAddress": "http://127.0.0.1:8123/",
     "alternatePortCommand": "npm run serve -- --port 8000",
