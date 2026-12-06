@@ -490,3 +490,36 @@ npm run serve
 Only start the server if the three validation commands succeed. Then open `http://127.0.0.1:8123/planet-viewer.html`.
 
 Browser acceptance: verify build ID `PML-PLANET-001-PRESENCE-V0`, WebGL2 READY, visible amber pawn, W/A/S/D movement (not orbit-target movement), mouse orbit/zoom, reset, travel through the tunnel to the far side, then Esc restoring the previous orbit camera. Owner/browser acceptance is still open; do not describe the commit as playable before this observation.
+
+
+## Latest Owner checkpoint — Presence v0 (2026-12-06 evening)
+
+Owner downloaded branch `revival/boot-to-planet-v0`, started the local server and ran the current commands.
+
+Owner's actual assessment: the new Presence mode works and is the first minimal step, but movement/physics/gravity are poor and faulty. It is an experimental integration success, **not** accepted player mechanics.
+
+Owner-provided results:
+- `npm test`: 349/352, three failures.
+- `npm run check`: syntax checked 218 JavaScript modules.
+- `npm run build`: success.
+- Chrome current localhost page reports `PML-PLANET-001-PRESENCE-V0` and `WEBGL2 READY`; current Opera page exposes Presence controls. An older Opera screenshot is stale and must not be used as evidence for Presence.
+
+Failure diagnosis:
+1. `agent-capabilities.json` has stale `PML-PLANET-001-LINK-CONTROL-V1` build identity.
+2. `tests/planet-viewer-build-contract.test.js` hardcodes the same stale build ID.
+3. `tests/workbench-link-state.test.js` incorrectly expects a valid `pmlw=1` URL with `layers=truth&section=0` to be invalid. Replace that negative fixture with a genuinely versionless URL; do not break a valid parser contract.
+
+**Do not polish Presence v0 into the final controller.** Source inspection found that it is a spherical pawn proxy; contact is corrected with approximate `F/|grad(F)|` and at most four iterations; cell-local trilinear gradients may jump at cell boundaries; field contact normal can become pawn up, conflating support normal with gravity-relative up; the uniform-sphere gravity ignores the missing tunnel mass; and the frame loop may discard accumulated simulation time after its catch-up cap.
+
+New controlling review:
+- `docs/OWNER_REVIEW_AND_WORLD_KERNEL_DIRECTION_2026-12-06.md`
+- `docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md` section 11
+
+Next order:
+1. Gate 0: repair the two stale build-ID contracts, the invalid Workbench negative fixture and capability snapshot; rerun native tests/check/build on one exact commit.
+2. Planet World Query v1: explicit matter classification/field semantics/gradient/material/features/revision/uncertainty; keep gravity separate.
+3. Presence v1: capsule-like body, character motor, collision/support, gravity-up and contact-normal separated, with bounded contact and replay metrics.
+4. One persistent excavation transaction that returns removed matter to an owned material batch and survives save/load.
+5. Then integrate chunks/publication, refinement/LOD, persistent features and dynamic matter where the first edit demands them.
+
+The old section-10 local gate above is historical. The Owner has now executed the current branch and reported the result. Do not ask the Owner to repeat that same check. A new local observation is warranted only after a new exact commit is ready.
