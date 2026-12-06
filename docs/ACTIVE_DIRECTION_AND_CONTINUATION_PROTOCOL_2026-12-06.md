@@ -275,3 +275,43 @@ The representation-neutral boundaries are now written in [World Kernel requireme
 The Gate 0 test/evidence patch is committed as `e68c08b1a7c97ad5c04c1fd690bf43573047a971`. It updates the current build identity in the capability map and build contract test, changes the incorrect versionless Workbench fixture to omit `pmlw=1`, and checks that the valid versioned state is accepted. The Owner's earlier 349/352, 218-module check and successful build results remain pre-patch evidence. **No fresh native run on the Gate 0 commit has yet been reported.**
 
 Do not start the next source implementation until the repaired branch has a fresh native test/check/build receipt. Then implement the smallest World Query adapter for analytic truth and stored-field reference data, preserving their different semantics and explicitly marking both as specimen/reference backends rather than persistent matter authority.
+
+
+## 14. Owner correction — Gate 0 complete and game-first world delivery
+
+**Owner clarification and latest execution receipt — 2026-12-06 evening.** This section supersedes the older immediate-next-action wording in Sections 5 and 7, and the still-open Gate 0 statements in Sections 11 and 13.
+
+### Gate 0 — closed on the delivered source snapshot
+
+The Owner ran the exact ZIP named for commit `84a7f023ab752701f0177c81c77bd92fd59a718f` in Windows PowerShell 5.1 using Node `v24.16.0`:
+
+- `npm test`: **352/352 PASS**, 0 failures, 0 skipped, 0 cancelled.
+- `npm run check`: **218 JavaScript modules syntax-checked**.
+- `npm run build`: **PASS**; output confirms the research laboratory, existing instruments and standalone Planet Specimen 001 were built.
+
+This closes the native test/check/build gate for that delivered source snapshot. It supersedes the earlier 349/352 PASS, 3 FAIL pre-fix receipt and the previous statements that a fresh Gate 0 run was still missing. The two later PML documentation-only commits do not alter the tested product source. This receipt does not prove browser QA for a new build, Owner acceptance of Presence v0, or game quality.
+
+### Product correction — game-first, research-supporting
+
+The destination remains one continuous, globally curved, genuinely volumetric world, but the normal experience must become a place to inhabit and play in. The Workbench, viewer and diagnostics are tools, not the product's main loop.
+
+**Play and Inspect must be two views of the same world state.** They must not become separate worlds or authorities. Play exposes movement, exploration and interaction; Inspect exposes world queries, field semantics, gravity, contacts, revisions and evidence without changing the state merely by observing it.
+
+The first deliverable is one coherent place, not a feature-complete game and not another standalone laboratory. The proposed scene is **CAVE-001**: a natural off-centre chamber and entrance passage in the crust, connected to a curved exterior. This deliberately replaces the central through-bore as the first grounded locomotion test. The centre bore remains a geometry/traversal benchmark.
+
+CAVE-001 must test the actual relationship among the exterior, cave floor, character, gravity and collision support. The current uniform-sphere gravity ignores removed mass; it may be used only as a declared reference/gameplay approximation whose error is measured, not as the physical truth of a carved planet. Contact normal, character up and gravity direction remain separate.
+
+### Revised next sequence
+
+1. Define and test CAVE-001 analytic truth: exterior, chamber, entrance, material/air sign, topology, supported floor and known approximation limits. Keep the fixture representation replaceable.
+2. Implement only the minimum World Query consumed by CAVE-001, Play and Inspect. Preserve field value semantics (`signed implicit`, not exact distance), sign convention, derivative continuity, validity/domain and revision. Do not build a universal kernel API.
+3. Replace Presence v0 with a bounded Presence v1 behind those contracts. Separate gravity-up, contact normals, support classification, locomotion/braking and simulation-time policy. A more representative character body may be selected for this specific gate without prematurely selecting the final physics engine.
+4. Deliver one exact versioned build and request a narrow Owner observation of the exterior → cave → exterior experience.
+5. Only after the place works, add one persistent excavation that transfers removed matter into an owned batch with quantity, composition and provenance; save/load and recover the same world.
+6. Use recovered material in one simple physical construction. Broader crafting, residents, active matter, adaptive publication and planetary scale follow only when demanded by the running world.
+
+Full working scope and acceptance detail: [First Playable World Slice](FIRST_PLAYABLE_WORLD_SLICE_2026-12-06.md). The full Vision Contract and Ontology remain authoritative.
+
+### Stop condition
+
+Do not extend C0-S, add another isolated viewer, or expand the World Kernel merely because a technical path is available. Each new unit must remove a named obstacle to CAVE-001 or the first persistent world interaction. Presence v0 is retained as a tested/failable comparator, not polished into the final motor.
