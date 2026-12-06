@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-06, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Source baseline inspected before this handoff update:** `bacc2662aa209e66c05dfe7c3bc36bc2a9efe242` (2026-12-06 12:41:12Z). This update creates a newer branch HEAD; resolve the live ref before source-sensitive work.  
+**Source baseline inspected before this handoff update:** `d8d7087a123bc6d9435d100aaaf77223bab89665` (2026-12-06 13:53:49Z). This update creates a newer branch HEAD; resolve the live ref before source-sensitive work.  
 **Read-only reference:** `main` remains `351f7005555b65e63d1f1fee501c6246c7ef9531`; do not write or merge into it.
 
 ## Current mission
