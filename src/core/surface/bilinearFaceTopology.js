@@ -16,6 +16,46 @@ const CORNER_COORDINATES = Object.freeze([
 
 const MACHINE_EPSILON = Number.EPSILON;
 const DETERMINANT_ERROR_FACTOR = 16;
+const FLOAT64_VIEW = new DataView(new ArrayBuffer(8));
+const FRACTION_MASK = (1n << 52n) - 1n;
+const HIDDEN_BIT = 1n << 52n;
+
+const exactBinaryParts = (value) => {
+  FLOAT64_VIEW.setFloat64(0, value, false);
+  const bits = FLOAT64_VIEW.getBigUint64(0, false);
+  const negative = (bits >> 63n) !== 0n;
+  const exponentBits = Number((bits >> 52n) & 0x7ffn);
+  const fraction = bits & FRACTION_MASK;
+  if (exponentBits === 0x7ff) throw new Error('Exact determinant requires finite values.');
+  if (exponentBits === 0) {
+    return { significand: (negative ? -1n : 1n) * fraction, exponent: -1074 };
+  }
+  return {
+    significand: (negative ? -1n : 1n) * (HIDDEN_BIT | fraction),
+    exponent: exponentBits - 1023 - 52,
+  };
+};
+
+const exactProduct = (a, b) => {
+  const left = exactBinaryParts(a);
+  const right = exactBinaryParts(b);
+  return {
+    significand: left.significand * right.significand,
+    exponent: left.exponent + right.exponent,
+  };
+};
+
+// Exact sign of a*c - b*d for the represented Float64 inputs. This avoids
+// calling a rounded zero determinant a true bilinear singularity.
+const exactProductDifferenceSign = (a, c, b, d) => {
+  const left = exactProduct(a, c);
+  const right = exactProduct(b, d);
+  const commonExponent = Math.min(left.exponent, right.exponent);
+  const exactDifference =
+    (left.significand << BigInt(left.exponent - commonExponent))
+    - (right.significand << BigInt(right.exponent - commonExponent));
+  return exactDifference > 0n ? 1 : exactDifference < 0n ? -1 : 0;
+};
 
 const unresolved = (reason, diagnostics = {}) => ({
   kind: 'unresolved',
@@ -123,12 +163,14 @@ export const classifyBilinearFace = (values) => {
     return unresolved('determinant-product-underflow', { edgeIntersections });
   }
   const determinant = ac - bd;
+  const determinantSign = exactProductDifferenceSign(a, c, b, d);
   const determinantError = DETERMINANT_ERROR_FACTOR * MACHINE_EPSILON * (Math.abs(ac) + Math.abs(bd));
 
-  if (determinant !== 0 && Math.abs(determinant) <= determinantError) {
+  if (determinantSign !== 0 && (determinant === 0 || Math.abs(determinant) <= determinantError)) {
     return unresolved('bilinear-saddle-classification-is-ill-conditioned', {
       edgeIntersections,
       normalizedDeterminant: determinant,
+      exactDeterminantSign: determinantSign,
       determinantError,
     });
   }
@@ -139,13 +181,13 @@ export const classifyBilinearFace = (values) => {
   const saddle = {
     u: (a - d) / mixedCoefficient,
     v: (a - b) / mixedCoefficient,
-    value: determinant / mixedCoefficient,
+    value: determinantSign === 0 ? 0 : determinant / mixedCoefficient,
   };
   if (![saddle.u, saddle.v, saddle.value].every(Number.isFinite)) {
     return unresolved('bilinear-saddle-is-not-finite', { edgeIntersections, saddle });
   }
 
-  if (determinant === 0) {
+  if (determinantSign === 0) {
     if (!(saddle.u > 0 && saddle.u < 1 && saddle.v > 0 && saddle.v < 1)) {
       return unresolved('zero-determinant-saddle-not-strictly-inside-face', {
         edgeIntersections,
@@ -163,7 +205,7 @@ export const classifyBilinearFace = (values) => {
     };
   }
 
-  const saddleSign = Math.sign(determinant) * Math.sign(mixedCoefficient);
+  const saddleSign = determinantSign * Math.sign(mixedCoefficient);
   const segmentPairs = saddleSign === Math.sign(a)
     ? [[0, 1], [2, 3]]
     : [[3, 0], [1, 2]];
