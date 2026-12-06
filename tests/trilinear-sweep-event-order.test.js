@@ -171,3 +171,9 @@ test('endpoint determinant roots merge with cell-boundary nodes instead of split
  assert.equal(result.splitEventCount,0);
  assert.equal(result.intervalCount,1);
 });
+
+test('positive-leading polynomial normalization preserves the original determinant sign multiplier',()=>{
+ const result=analyzeTrilinearSweepEventOrder(R2,'y');
+ assert.equal(result.polynomial.qSignMultiplier,-1);
+ assert.ok(BigInt(result.polynomial.coefficients[0])>0n);
+});

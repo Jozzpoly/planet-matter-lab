@@ -120,9 +120,12 @@ const exactPolynomial = (values,projection) => {
   const divisor=gcdMany(coefficients)||1n;
   coefficients=coefficients.map(value=>value/divisor);
   let [C,B,A]=coefficients;
-  if(A===0n&&B===0n)return {kind:'constant',coefficients:[0n,0n,C]};
-  if(A<0n){A=-A;B=-B;C=-C;}
-  return {kind:A===0n?'linear':'quadratic',coefficients:[A,B,C]};
+  if(A===0n&&B===0n)return {kind:'constant',coefficients:[0n,0n,C],orientation:1};
+  // Root isolation uses a positive leading coefficient. Retain the removed
+  // sign separately because q(w)'s sign, unlike its roots, is topological data.
+  let orientation=1;
+  if(A<0n){A=-A;B=-B;C=-C;orientation=-1;}
+  return {kind:A===0n?'linear':'quadratic',coefficients:[A,B,C],orientation};
 };
 
 const evaluatePolynomialNumerator = (polynomial,x) => {
@@ -364,6 +367,7 @@ export const analyzeTrilinearSweepEventOrder = (values,axis) => {
     polynomial:{
       degree:polynomial.kind==='quadratic'?2:polynomial.kind==='linear'?1:0,
       coefficients:polynomial.coefficients.map(value=>value.toString()),
+      qSignMultiplier:polynomial.orientation??1,
       rootKind:rootSet.kind,
       ...(rootSet.discriminant===undefined?{}:{discriminant:rootSet.discriminant.toString()}),
     },
@@ -377,5 +381,206 @@ export const analyzeTrilinearSweepEventOrder = (values,axis) => {
     splitEventCount,
     intervalCount:polynomial.kind==='identically-zero'?null:splitEventCount+1,
     orderingMethod:'exact-rational-comparison+quadratic-root-isolation',
+  };
+};
+
+
+const rationalFromText = value => rational(BigInt(value.numerator),BigInt(value.denominator));
+const eventRootBounds = root => root.kind==='rational'
+  ?[rationalFromText(root.value),rationalFromText(root.value)]
+  :[rationalFromText(root.lower),rationalFromText(root.upper)];
+
+const polynomialSignAt = (polynomial,value) =>
+  signBigInt(evaluatePolynomialNumerator(polynomial,value)*BigInt(polynomial.orientation??1));
+
+const witnessBetweenEvents = (leftEvent,rightEvent,polynomial) => {
+  const left=leftEvent.root;
+  const right=rightEvent.root;
+  if(left.kind==='rational'&&right.kind==='rational'){
+    return midpoint(rationalFromText(left.value),rationalFromText(right.value));
+  }
+  if(left.kind==='rational'&&right.kind==='irrational'){
+    const leftValue=rationalFromText(left.value);
+    let lower=rationalFromText(right.lower);
+    let upper=rationalFromText(right.upper);
+    const lowerOrder=compareRational(lower,leftValue);
+    if(lowerOrder>0)return midpoint(leftValue,lower);
+    if(lowerOrder<0)throw new Error('Right root isolator overlaps the previous event.');
+    const leftSign=polynomialSignAt(polynomial,leftValue);
+    if(leftSign===0)throw new Error('A rational event at the slab boundary is also an irrational root.');
+    for(let iteration=0;iteration<8192;iteration++){
+      const candidate=midpoint(lower,upper);
+      const candidateSign=polynomialSignAt(polynomial,candidate);
+      if(candidateSign===0)throw new Error('An irrational determinant root was found at a rational witness.');
+      if(candidateSign===leftSign)return candidate;
+      upper=candidate;
+    }
+    throw new Error('Could not construct a witness before an irrational right event.');
+  }
+  if(left.kind==='irrational'&&right.kind==='rational'){
+    let lower=rationalFromText(left.lower);
+    let upper=rationalFromText(left.upper);
+    const rightValue=rationalFromText(right.value);
+    const upperOrder=compareRational(upper,rightValue);
+    if(upperOrder<0)return midpoint(upper,rightValue);
+    if(upperOrder>0)throw new Error('Left root isolator overlaps the next event.');
+    const rightSign=polynomialSignAt(polynomial,rightValue);
+    if(rightSign===0)throw new Error('A rational event at the slab boundary is also an irrational root.');
+    for(let iteration=0;iteration<8192;iteration++){
+      const candidate=midpoint(lower,upper);
+      const candidateSign=polynomialSignAt(polynomial,candidate);
+      if(candidateSign===0)throw new Error('An irrational determinant root was found at a rational witness.');
+      if(candidateSign===rightSign)return candidate;
+      lower=candidate;
+    }
+    throw new Error('Could not construct a witness after an irrational left event.');
+  }
+  const leftUpper=rationalFromText(left.upper);
+  const rightLower=rationalFromText(right.lower);
+  const separation=compareRational(leftUpper,rightLower);
+  if(separation>0)throw new Error('Adjacent irrational root isolators overlap.');
+  return separation===0?leftUpper:midpoint(leftUpper,rightLower);
+};
+
+const exactAffineSignAt = (lowerValue,upperValue,witness) => {
+  const lower=exactBinaryParts(lowerValue);
+  const upper=exactBinaryParts(upperValue);
+  const delta=subtractDyadic(upper,lower);
+  if(lower.significand===0n&&delta.significand===0n)return 0;
+  const exponent=Math.min(
+    lower.significand===0n?delta.exponent:lower.exponent,
+    delta.significand===0n?lower.exponent:delta.exponent,
+  );
+  const lowerInteger=lower.significand===0n
+    ?0n
+    :lower.significand<<BigInt(lower.exponent-exponent);
+  const deltaInteger=delta.significand===0n
+    ?0n
+    :delta.significand<<BigInt(delta.exponent-exponent);
+  return signBigInt(lowerInteger*witness.denominator+deltaInteger*witness.numerator);
+};
+
+const classifyBilinearSignSignature = (cornerSigns,determinantSign) => {
+  if(cornerSigns.some(sign=>sign===0)){
+    return {kind:'unresolved',reason:'slice-corner-is-zero-inside-open-slab'};
+  }
+  if(determinantSign===0){
+    return {kind:'unresolved',reason:'slice-determinant-is-zero-inside-open-slab'};
+  }
+  const crossings=[];
+  for(let edge=0;edge<4;edge++){
+    if(cornerSigns[edge]!==cornerSigns[(edge+1)%4])crossings.push(edge);
+  }
+  if(crossings.length===0){
+    return {kind:'empty',segmentPairs:[],contourComponentCount:0,branchCount:0};
+  }
+  if(crossings.length===2){
+    return {
+      kind:'single-arc',
+      segmentPairs:[[crossings[0],crossings[1]]],
+      contourComponentCount:1,
+      branchCount:0,
+    };
+  }
+  if(crossings.length===4){
+    return {
+      kind:'two-arcs',
+      segmentPairs:determinantSign>0?[[0,1],[2,3]]:[[3,0],[1,2]],
+      contourComponentCount:2,
+      branchCount:0,
+    };
+  }
+  return {kind:'unresolved',reason:'unexpected-bilinear-crossing-count',crossings};
+};
+
+/**
+ * Certifies the regular bilinear contour signature throughout every open
+ * interval between exact sweep events. The event set contains every root of
+ * the four affine slice-corner functions and every root of q(w), so exact
+ * signs at one rational witness are invariant over each open slab.
+ *
+ * Singular/persistent strata are returned explicitly, never regularized.
+ */
+export const analyzeTrilinearSweepSlabSignatures = (values,axis) => {
+  if(!Array.isArray(values)||values.length!==8||!values.every(Number.isFinite)){
+    throw new Error('Trilinear sweep slab analysis requires eight finite corner values.');
+  }
+  const projection=PROJECTIONS.find(candidate=>candidate.axis===axis);
+  if(!projection)throw new Error('Sweep axis must be x, y, or z.');
+  const eventOrder=analyzeTrilinearSweepEventOrder(values,axis);
+  if(eventOrder.kind==='identically-zero-event-polynomial'){
+    return {
+      kind:'unresolved',
+      axis,
+      reason:'identically-zero-event-polynomial',
+      eventOrder,
+      slabs:[],
+    };
+  }
+  const persistentEdge=eventOrder.boundaryStrata.find(stratum=>stratum.kind==='coincident-sweep-edge');
+  if(persistentEdge){
+    return {
+      kind:'unresolved',
+      axis,
+      reason:'persistent-zero-sweep-edge',
+      eventOrder,
+      slabs:[],
+    };
+  }
+  const polynomial=exactPolynomial(values,projection);
+  const slabs=[];
+  for(let index=0;index<eventOrder.orderedEvents.length-1;index++){
+    const leftEvent=eventOrder.orderedEvents[index];
+    const rightEvent=eventOrder.orderedEvents[index+1];
+    let witness;
+    try{
+      witness=witnessBetweenEvents(leftEvent,rightEvent,polynomial);
+    }catch(error){
+      return {
+        kind:'unresolved',
+        axis,
+        reason:'rational-slab-witness-failed',
+        detail:String(error?.message??error),
+        eventOrder,
+        slabs,
+      };
+    }
+    if(compareRational(witness,rational(0n))<=0||compareRational(witness,rational(1n))>=0){
+      return {
+        kind:'unresolved',
+        axis,
+        reason:'slab-witness-outside-open-unit-cell',
+        eventOrder,
+        slabs,
+      };
+    }
+    const lower=sliceCornerValues(values,projection,0);
+    const upper=sliceCornerValues(values,projection,1);
+    const cornerSigns=lower.map((value,corner)=>exactAffineSignAt(value,upper[corner],witness));
+    const determinantSign=polynomialSignAt(polynomial,witness);
+    const signature=classifyBilinearSignSignature(cornerSigns,determinantSign);
+    const certified=signature.kind!=='unresolved';
+    slabs.push({
+      index,
+      fromEvent:index,
+      toEvent:index+1,
+      witness:rationalText(witness),
+      cornerSigns,
+      determinantSign,
+      crossingEdges:cornerSigns.map((sign,edge)=>sign!==cornerSigns[(edge+1)%4]?edge:null).filter(edge=>edge!==null),
+      signature,
+      status:certified?'certified':'unresolved',
+      proof:'all four affine corner functions and q(w) are root-free on this open slab; their exact signs at the rational witness are therefore invariant throughout it',
+    });
+  }
+  const unresolvedCount=slabs.filter(slab=>slab.status==='unresolved').length;
+  return {
+    kind:unresolvedCount===0?'certified-slab-signatures':'partially-unresolved',
+    axis,
+    eventOrder,
+    slabCount:slabs.length,
+    unresolvedSlabCount:unresolvedCount,
+    slabs,
+    scope:'This certifies bilinear slice contour signatures along one sweep axis; it does not certify 3D surface connected components or event transition adjacency.',
   };
 };
