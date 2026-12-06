@@ -110,14 +110,14 @@ No GitHub Actions workflow was triggered. `main` was not modified.
 
 The second Workbench link layer now exists in source:
 
-- \`src/core/workbenchLinkState.js\` — \`pmlw=1\` parser/serializer for complete registered manifests, evidence layers, section coordinates and camera state;
-- \`src/app/LabApp.js\` — initial run from validated linked manifest; shareable link generated from valid draft and presentation state;
-- \`src/render/EvidenceViewport.js\` — camera getter/setter and \`pml:viewchange\` events after orbit/pan and zoom;
-- \`src/styles/global.css\` — visible link/status styling;
-- \`tests/workbench-link-state.test.js\` — 12 authored unit cases;
-- \`tests/workbench-link-wiring.test.js\` — static application wiring checks.
+- `src/core/workbenchLinkState.js` — `pmlw=1` parser/serializer for complete registered manifests, evidence layers, section coordinates and camera state;
+- `src/app/LabApp.js` — initial run from validated linked manifest; shareable link generated from valid draft and presentation state;
+- `src/render/EvidenceViewport.js` — camera getter/setter and `pml:viewchange` events after orbit/pan and zoom;
+- `src/styles/global.css` — visible link/status styling;
+- `tests/workbench-link-state.test.js` — 12 authored unit cases;
+- `tests/workbench-link-wiring.test.js` — static application wiring checks.
 
-The \`pmlw=1\` link can restore:
+The `pmlw=1` link can restore:
 - registered experiment key;
 - complete JSON manifest (seed, scale class, parameters and tolerances);
 - registered evidence-layer selection;
@@ -137,7 +137,7 @@ The Workbench camera is view state, not scientific run identity. Workbench links
 
 ### Verification boundary for Workbench pmlw
 
-The current branch source was inspected in full. **24/24 static source-contract assertions** passed for parser integration, manifest/layer/section/camera restoration, URL updates, identity/prototype validation, camera events, UI links, CSS and test coverage. The focused \`workbench-link-state.test.js\` now contains 12 tests, and \`workbench-link-wiring.test.js\` was added. **Neither Workbench test file has been executed** in the native Node runner yet. The current live Owner-local server still serves the pre-link-control source and therefore does not contain this Workbench integration.
+The current branch source was inspected in full. **24/24 static source-contract assertions** passed for parser integration, manifest/layer/section/camera restoration, URL updates, identity/prototype validation, camera events, UI links, CSS and test coverage. The focused `workbench-link-state.test.js` now contains 12 tests, and `workbench-link-wiring.test.js` was added. **Neither Workbench test file has been executed** in the native Node runner yet. The current live Owner-local server still serves the pre-link-control source and therefore does not contain this Workbench integration.
 
 This is committed implementation plus static source inspection—not a runtime PASS, not a browser PASS, and not Owner acceptance.
 
@@ -150,7 +150,7 @@ This is committed implementation plus static source inspection—not a runtime P
 
 1. **Environment-generated capability, not a workflow imposed on the agent.** The Medium North Star describes a legible/actionable environment that lets an agent discover useful paths from a broad goal. PML already has meaningful HTML instruments, registered experiments, stable query contracts, and a dependency-free local server. The missing layer was a small index joining them.
 2. **Proprioception and the reachability ladder.** A capability must not be reported as merely “available” because a module exists. The map separates:
-   \`DOCUMENTED → EXPOSED → PERMITTED → PATH_COMPLETE → EXECUTION_PASS → EFFECT_PASS → OWNER_PRODUCT_PASS\`.
+   `DOCUMENTED → EXPOSED → PERMITTED → PATH_COMPLETE → EXECUTION_PASS → EFFECT_PASS → OWNER_PRODUCT_PASS`.
    A browser-read report, a server route, a passing parser test, an observed scientific effect, and Owner acceptance are different kinds of evidence.
 3. **A door must actually lead somewhere.** Public Jaskinia exposes entrypoints and a living “Do obejrzenia” route. The live private Workbench/Start surfaces requested an access key unavailable to this session; no attempt was made to bypass it. The public “Czeka na Ciebie” panel also disclosed that its empty list had not been refreshed for 17 days, while the visible cards were dated 14 November. This is a useful real-world falsifier: a page being exposed is not proof that its contents are current or that the next action is permitted.
 4. **Preserve the domain instrument's own epistemology.** PML's established draft / validation / committed-run / view separation remains intact. The capability map describes the state and boundaries; it does not become an alternative run authority or command API.
@@ -158,23 +158,23 @@ This is committed implementation plus static source inspection—not a runtime P
 
 ### Implemented in PML branch source
 
-- \`agent-capabilities.json\`: versioned machine-readable entry map for five primary instruments, runtime/server contract, two read-only state-link contracts plus the legacy experiment deep-link, reachability stages, evidence status, known gaps and safety boundaries.
-- Five root HTML instruments advertise the JSON with \`<link rel="alternate" type="application/json" ...>\`.
-- \`scripts/serve.mjs\` prints the exact local capability-map URL at startup.
-- \`tests/agent-capabilities.test.js\` adds two native tests:
+- `agent-capabilities.json`: versioned machine-readable entry map for five primary instruments, runtime/server contract, two read-only state-link contracts plus the legacy experiment deep-link, reachability stages, evidence status, known gaps and safety boundaries.
+- Five root HTML instruments advertise the JSON with `<link rel="alternate" type="application/json" ...>`.
+- `scripts/serve.mjs` prints the exact local capability-map URL at startup.
+- `tests/agent-capabilities.test.js` adds two native tests:
   1. check map schema/statuses against the real package, linked files, HTML entrypoints, build ID and authored test counts;
-  2. start the actual static server on an ephemeral loopback port and verify \`GET\` and \`HEAD\` of \`/agent-capabilities.json\`, including HTTP 200, JSON content type, \`no-store\`, and body equality with the source file.
+  2. start the actual static server on an ephemeral loopback port and verify `GET` and `HEAD` of `/agent-capabilities.json`, including HTTP 200, JSON content type, `no-store`, and body equality with the source file.
 - README and [LAB_LINK_CONTROL_CONTRACT_V1.md](../LAB_LINK_CONTROL_CONTRACT_V1.md) now expose the map and its role.
 
 ### Evidence boundary
 
 **Source-level presence and references:** inspected on the current GitHub branch after writing.  
 **Native execution of the two new map tests:** not run.  
-**Full \`npm test\`, \`npm run check\`, \`npm run build\`:** not run on the exact branch checkout.  
+**Full `npm test`, `npm run check`, `npm run build`:** not run on the exact branch checkout.  
 **New link-control browser paths:** still not tested against a complete new build.  
 **Owner acceptance:** not claimed.
 
-The current sandbox could not resolve \`github.com\` for a complete branch checkout, so no honest exact-HEAD native test/build could be performed in this session. This is an environment limitation, not a PML runtime failure. No GitHub Actions workflow was triggered.
+The current sandbox could not resolve `github.com` for a complete branch checkout, so no honest exact-HEAD native test/build could be performed in this session. This is an environment limitation, not a PML runtime failure. No GitHub Actions workflow was triggered.
 
 ### What deliberately remains outside the map
 
@@ -182,7 +182,7 @@ The map is a source-controlled snapshot, not an always-live monitoring service. 
 
 ### Next use
 
-On the exact complete checkout, run the focused \`tests/agent-capabilities.test.js\` first, then the native repository test/check/build gates. Only after a packaged build passes should the new \`pmlw=1\` and \`pml=1\` paths be exercised in Opera and Chrome. Preserve the reachability ladder when updating the map; do not promote source presence to browser PASS.
+On the exact complete checkout, run the focused `tests/agent-capabilities.test.js` first, then the native repository test/check/build gates. Only after a packaged build passes should the new `pmlw=1` and `pml=1` paths be exercised in Opera and Chrome. Preserve the reachability ladder when updating the map; do not promote source presence to browser PASS.
 
 ## 5. Next work
 
