@@ -66,6 +66,11 @@ test('positive scalar rescaling preserves regular and singular face topology', (
       assert.equal(measured.kind, base.kind, `scale=${scale}`);
       assert.deepEqual(sortedPairs(measured.segmentPairs), sortedPairs(base.segmentPairs), `scale=${scale}`);
       assert.equal(measured.contourComponentCount, base.contourComponentCount, `scale=${scale}`);
+      assert.equal(measured.edgeIntersections.length, base.edgeIntersections.length, `scale=${scale}`);
+      for (let index = 0; index < base.edgeIntersections.length; index += 1) {
+        near(measured.edgeIntersections[index].u, base.edgeIntersections[index].u, 1e-14);
+        near(measured.edgeIntersections[index].v, base.edgeIntersections[index].v, 1e-14);
+      }
     }
   }
 });
