@@ -190,7 +190,7 @@ Using the exact GitHub source/test blob contents in a local Node project-layout 
 - Data-backed specimen and trilinear World Query: 5 tests.
 - Surface projection and topology: 3 tests.
 - Existing Presence v0 regression suite: 11 tests.
-- **Combined result: 30/30 PASS**, zero failures, zero skipped/cancelled.
+- **Combined result: 32/32 PASS**, zero failures, zero skipped/cancelled. The two added viewer-adapter tests are included; the later browser-route source-contract test is a separate committed test and has not yet been executed.
 - `node --check` passes for the new field sampler, specimen, query backend, projection, mesher, topology analyser, Presence v0 and the new specimen/projection tests.
 
 This is a focused exact-source local suite, not a full repository `npm test`/`npm run check`/`npm run build` on the current branch HEAD. Gate 0 remains Owner-confirmed only on the earlier delivered source snapshot `84a7f023...`; the new CAVE commits need a fresh full-package gate before a new downloadable build.
@@ -200,3 +200,30 @@ This is a focused exact-source local suite, not a full repository `npm test`/`np
 CAVE-001 is still not wired into the visible application. There is no rendered in-game scene, no integrated Play/Inspect UI, no player motor v1, no physical gravity solution for the removed cave mass, no excavation, no material ownership tied to spatial matter and no edited-world save/load.
 
 The next delivery should be **one CAVE-001 world view in the existing application**, not another separate research page. It must use this exact specimen/query/projection lineage. Inspect should reveal analytic truth, stored trilinear field and disposable mesh as distinct representations of one world. Play should eventually consume the same specimen and query state. Before a character motor is connected, verify that the displayed mesh, stored field and analytic cave agree on the entrance and floor within the declared bounded error. Do not polish Presence v0 or treat this specimen's resolution as a universal scale choice.
+
+## 13. CAVE-001 Inspect integrated into the existing Planet Viewer
+
+**Route:** `planet-viewer.html?world=CAVE-001`  
+**Runtime build ID:** `PML-CAVE-001-INSPECT-V0`  
+**Existing PLANET-001 build ID:** `PML-PLANET-001-PRESENCE-V0` remains the stable default/static contract.
+
+CAVE-001 now opens as an Inspect profile inside the existing Planet Viewer. It does not add another lab page or another renderer. `PlanetVolumeViewport` is reused with a CAVE-specific profile that starts in mesh view, focuses the off-centre chamber, accepts only the stored trilinear field or the disposable mesh, and disables the old bore-specific section/presence controls in this scene.
+
+The route builds one CAVE-001 specimen, one mesh projection from that specimen's stored Float64 samples, one viewer adapter and one trilinear World Query over the same grid. The query object is exposed on `window.__planetViewer` for inspection. The evidence panel reports world identity/revision, field backend/semantics, sampled classifications at exterior/entrance/chamber/floor/below-floor probes, mesh topology and sampled analytic residual. A direct link is exposed from the existing viewer and the CAVE view has a return link to Planet Specimen 001.
+
+**Important distinction:** Inspect is implemented; Play is not. The route does not add a character, movement, collision support or physical cave gravity. The route has not yet been opened in a real browser, and no WebGL render or Owner experience has been observed. Source wiring and static contract tests are not a browser pass.
+
+### Route-level contract
+
+- `src/core/world/CavePlanetViewerSpecimen.js` preserves the specimen grid and passes its projection separately.
+- `src/render/PlanetVolumeViewport.js` uses the existing viewport class; `meshOnly` profile disables through-bore section extraction and limits CAVE representation switching to `field` and `mesh`.
+- `src/planetViewer.js` selects CAVE only when `world=CAVE-001`, assigns `PML-CAVE-001-INSPECT-V0` at runtime, and exposes the same CAVE source/query/projection on `window.__planetViewer`.
+- `planet-viewer.html` links to the route from the existing direct-link list and hosts the CAVE query/evidence panel.
+- `agent-capabilities.json` advertises the route separately from the legacy Planet Specimen and deliberately labels browser path/effect and Owner acceptance as not yet assessed.
+- The existing static PLANET-001 build identity is retained so older build/link contracts are not silently invalidated.
+
+`tests/cave-planet-inspect-contract.test.js` now checks route selection, same-grid/query/projection wiring, viewport profile boundaries, return navigation and preserved PLANET build identity. It is committed but awaits the next full package test run.
+
+### Next gate
+
+Run full `npm test`, `npm run check` and `npm run build` on one exact current commit containing CAVE Inspect. The Owner's 352/352 receipt still closes Gate 0 for ZIP `84a7f023...`; it does not transfer to this later source. Do not start the server or request Owner review until this newer exact package passes. After that, the only requested browser observation should be to open the existing viewer's CAVE-001 Inspect direct link, confirm WebGL rendering, switch stored field/mesh, inspect the five query probes and return to Planet Specimen 001. This is an Inspect-only observation, not an acceptance test of Play or Presence v1.
