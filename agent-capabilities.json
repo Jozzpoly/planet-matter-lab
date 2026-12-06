@@ -359,10 +359,13 @@
     },
     "ownerLocalChecks": {
       "npmTest": {
-        "status": "failed-before-Gate-0-repair",
-        "passed": 349,
-        "failed": 3,
-        "total": 352
+        "status": "passed",
+        "passed": 352,
+        "failed": 0,
+        "total": 352,
+        "skipped": 0,
+        "cancelled": 0,
+        "sourceSnapshot": "84a7f023ab752701f0177c81c77bd92fd59a718f"
       },
       "npmRunCheck": {
         "status": "passed",
