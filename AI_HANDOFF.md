@@ -619,3 +619,44 @@ Once Owner can inhabit that place, add one recoverable excavation/material batch
 - Before a new Owner observation, provide exact branch/commit ZIP, one launch command and a narrow Play/Inspect observation request.
 - `main` remains read-only; `revival/boot-to-planet-v0` remains the only writable campaign branch; no branch deletion, force-push, blind merge or manual-only Actions dispatch.
 - Do not claim a new game slice passes until its exact source has native tests/check/build, rendered browser QA, and then Owner experience review.
+
+## 16. CAVE-001 truth and minimum World Query implemented — next integration is sampled field
+
+**Latest source work on this branch:**
+- `src/core/geometry/caveWorldTruth.js` — blob `3226a807523ba25efd9a6b973d79ed0861b71515`.
+- `tests/cave-world-truth.test.js` — blob `c00d7741077c9665acc9bfc3aae04af45b8b7df8`.
+- `src/core/world/PlanetWorldQuery.js` — blob `06090ae13bb3466974ecad1165bae71442de46a4`.
+- `tests/planet-world-query.test.js` — blob `a3b836fdf3126ee40590c215a3e6dcc482023dbb`.
+- Working specification and limits: `docs/FIRST_PLAYABLE_WORLD_SLICE_2026-12-06.md`.
+
+### What exists
+
+CAVE-001 currently has an analytic truth fixture: spherical host minus an off-centre chamber and finite capsule passage. Positive means air; negative means solid. It is explicitly a signed implicit function, not an exact distance. `sampleDetailed()` returns an analytic gradient for a smooth active primitive and an explicit unresolved status at non-differentiable CSG joins.
+
+`PlanetWorldQuery` is a minimal specimen/reference point-query adapter. It validates field semantics and sign convention, returns air/solid/boundary/outside/unresolved, preserves gradient quality, carries world identity/revision and leaves unavailable material/feature identity unavailable. Gravity is a separate optional query with source, quality and limitations. The first adapter deliberately does not claim persistent matter authority.
+
+### Focused verification
+
+Using the exact GitHub source/test blob contents in a local Node project-layout fixture:
+- CAVE truth tests: 5/5 PASS.
+- Combined CAVE truth + World Query tests: **11/11 PASS**.
+- `node --check` passes for the new World Query source and test.
+
+These are focused local tests for the new modules. They are **not** a fresh full-repository `npm test`, `npm run check` or `npm run build` on the newer current branch HEAD. Gate 0 remains closed for the Owner-delivered source snapshot `84a7f023...` only. Before a new delivery, rerun full checks on the exact new ZIP.
+
+### Important evidence boundary
+
+The cave is presently a geometry truth fixture, not a fully playable or rendered natural cave. Its first entrance is a straight radial capsule/shaft; it does not yet prove walkable corridor traversal or climb-out. The floor normal is compared with an explicitly approximate radial reference vector; the physical gravity effect of the removed chamber/passage mass is not solved. The new World Query backend is analytic only; it is not yet a sampled/trilinear field backend, shape cast, character collision query or persistent editable world.
+
+### One next work unit
+
+**Integrate the same CAVE-001 truth into a data-backed specimen.** Build a bounded stored Float64 field from the analytic truth, expose a second World Query adapter for its trilinear interpolant, and label the interpolation/backend/revision and quality accurately. Derive a disposable render/collision projection from that same stored snapshot without making the mesh authoritative. Add comparison tests showing where analytic truth and sampled trilinear values/normals differ, especially at the floor and CSG joins.
+
+Only after Play and Inspect can query the same data-backed CAVE-001 specimen should Presence v1 consume the shared query contract. Do not add a renderer route or build a character controller yet; first prove that both query backends describe the same declared world with visible and measurable limits.
+
+### Delivery status
+
+- Gate 0 on ZIP/source snapshot `84a7f023ab752701f0177c81c77bd92fd59a718f`: Owner-confirmed Node v24.16.0, `npm test` 352/352, `npm run check` 218 modules, `npm run build` PASS.
+- New CAVE/WorldQuery source: focused test PASS only; full package Gate 0 for current HEAD still open.
+- No browser render or Owner acceptance of CAVE-001 yet.
+- `main` remains read-only. Work stays on `revival/boot-to-planet-v0`. No manual Actions, force-push, blind merge or branch deletion.
