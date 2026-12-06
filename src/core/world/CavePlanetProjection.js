@@ -48,7 +48,7 @@ export const createCavePlanetProjection = (specimen) => {
       analyticReference: 'vertex-sampled-implicit-residual-only',
       maximumVertexResidual,
       rmsVertexResidual,
-      residualUnit: 'world-unit-of-analytic-implicit-function',
+      residualUnit: 'implicit-field-unit-not-geometric-distance',
     }),
     authority: 'disposable-projection-not-matter-authority',
   });
