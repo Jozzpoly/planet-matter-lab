@@ -426,11 +426,15 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
       pairs:samples[0].pairs,contourComponentCount:samples[0].contourComponentCount,
       branchCount:samples[0].branchCount,
     });
-    const stable=samples.every(sample=>JSON.stringify({
+    const sampledTopologyConsistent=samples.every(sample=>JSON.stringify({
       kind:sample.kind,geometry:sample.geometry,pairs:sample.pairs,
       contourComponentCount:sample.contourComponentCount,branchCount:sample.branchCount,
     })===first);
-    intervals.push({start,end,samples,stable});
+    intervals.push({
+      start,end,samples,
+      probeFractions:fractions,
+      sampledTopologyConsistent,
+    });
   }
 
   const interiorSaddles=projectionCandidates.filter(candidate=>candidate.kind==='interior-morse-saddle');
