@@ -27,6 +27,9 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(map.source.repository, 'Jozzpoly/planet-matter-lab');
   assert.equal(map.source.workingRef, 'revival/boot-to-planet-v0');
   assert.equal(map.source.defaultBranchPolicy, 'read-only');
+  assert.equal(map.source.mainWritePolicy, 'Never write to main.');
+  assert.match(map.source.snapshotPolicy, /committed capability snapshot/i);
+  assert.match(map.source.snapshotPolicy, /Resolve the current HEAD/);
   assert.equal(map.runtime.node, packageJson.engines.node);
   assert.equal(map.runtime.startCommand, 'npm run serve');
   assert.equal(map.runtime.defaultAddress, 'http://127.0.0.1:8123/');
