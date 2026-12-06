@@ -125,6 +125,8 @@ Maintain one navigable Workbench with distinct instruments and honest scope labe
 
 The first implementation now has two complementary link contracts: legacy Workbench `?experiment=<registry-key>` still selects/runs a registered default experiment; Workbench `pmlw=1` restores a complete validated manifest, evidence-layer selection, section coordinate and EvidenceViewport yaw/pitch/zoom; Planet Specimen 001 uses `pml=1` for representation, section, clipping, sample overlay, read-only probe and full orbit/pan/zoom camera restoration. The combined contract is documented in [LAB_LINK_CONTROL_CONTRACT_V1.md](LAB_LINK_CONTROL_CONTRACT_V1.md). Workbench links currently do not yet bind an exact source/build SHA or measurement implementation version. There are still no URL-triggered export actions or world mutations.
 
+The agent entrypoint is [agent-capabilities.json](../agent-capabilities.json): a versioned snapshot of instrument routes, link contracts and evidence/reachability levels. It is not a live health probe; resolve the current branch HEAD and revalidate the referenced source/tests before acting. Its purpose is orientation, not a second workflow engine.
+
 Do not redesign the entire UI during foundational work. Improve it only when a new research gate needs a meaningful view or the current instrument blocks Owner inspection. The goal is a low-friction living laboratory, not visual polish for its own sake.
 
 ### Lane EVD — evidence identity and reproducibility (cross-cutting)
@@ -387,7 +389,7 @@ Never promote results across source blobs. Keep the following separate:
 2. **Campaign 1 / P1:** run the allocation/error/topology matrix against exact current JavaScript source, with `N=24` retained as a mandatory non-monotonic falsifier. Do not expand the analytic API before this result.
 3. **EVD:** design and add the minimal additive source/build/information/measurement provenance envelope before cross-line C0 comparisons. Preserve old report IDs.
 4. **Campaign 2:** start C0-S0b from R0/R1/R2 and the eight kill fixtures; do not start adaptive code.
-5. **Lane L / agent-operable lab:** retain Workbench `?experiment=` compatibility; verify the new Workbench `pmlw=1` manifest/layer/section/camera link and Planet Specimen `pml=1` contract on one exact build. The current Owner-local server still serves the pre-link-control build; neither link-control integration is browser-verified there. See [LAB_LINK_CONTROL_CONTRACT_V1.md](LAB_LINK_CONTROL_CONTRACT_V1.md).
+5. **Lane L / agent-operable lab:** begin from [agent-capabilities.json](../agent-capabilities.json), resolve the exact branch HEAD, then run `tests/agent-capabilities.test.js` and the full native `npm test`/`npm run check`/`npm run build`. Retain Workbench `?experiment=` compatibility; verify the new `pmlw=1` manifest/layer/section/camera link and Planet Specimen `pml=1` contract on one exact build. The current Owner-local server still serves the pre-link-control build; neither link-control integration is browser-verified there. See [LAB_LINK_CONTROL_CONTRACT_V1.md](LAB_LINK_CONTROL_CONTRACT_V1.md).
 6. **Lane L release:** after Campaign 0 passes, prepare a complete version-labelled Windows release of that exact commit. Only then invite a narrow Owner review of the current Workbench/Planet Specimen interactions.
 7. **Post-P1 decision:** choose whether P2/P3 are immediately needed for a real local patch use case or should wait until C0-E is requalified. P2/P3 must precede field-derived patch reuse, but they must not displace C0-S/C0-H without a concrete reason.
 
