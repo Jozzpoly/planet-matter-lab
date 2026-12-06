@@ -14,6 +14,10 @@ test('Workbench restores a validated manifest link and exposes a shareable draft
   assert.ok(app.includes("this.draft = this.linkState.manifest"));
   assert.ok(app.includes("this.linkState.layers !== null"));
   assert.ok(app.includes("this.requestedSection = this.linkState.section"));
+  assert.ok(app.includes("this.requestedCamera = this.linkState.camera"));
+  assert.ok(app.includes("camera: this.viewport.getCameraState()"));
+  assert.ok(app.includes("this.viewport.setCameraState(this.requestedCamera)"));
+  assert.ok(app.includes("this.viewport.canvas.addEventListener('pml:viewchange'"));
   assert.ok(app.includes('serializeWorkbenchLink({'));
   assert.ok(app.includes("history.replaceState(null, '', url)"));
   assert.ok(app.includes('id="share-manifest-link"'));
@@ -26,6 +30,8 @@ test('Workbench restores a validated manifest link and exposes a shareable draft
   assert.ok(helper.includes("registry.validate(activeKey, parsed)"));
   assert.ok(helper.includes("FORBIDDEN_KEYS"));
   assert.ok(helper.includes("IMMUTABLE_MANIFEST_KEYS"));
+  assert.ok(helper.includes("params.has('camera')"));
+  assert.ok(helper.includes("Workbench camera pose is outside the supported yaw, pitch, or zoom bounds."));
   assert.ok(helper.includes("Duplicate Workbench URL parameter:"));
   assert.ok(readme.includes("LAB_LINK_CONTROL_CONTRACT_V1.md"));
   assert.ok(css.includes(".workbench-share-link"));
