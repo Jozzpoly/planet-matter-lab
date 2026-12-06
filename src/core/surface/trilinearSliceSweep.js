@@ -151,8 +151,8 @@ const solveQuadratic = (q0,q1,q2,axis,exactPolynomial) => {
   if(!(scale>0)||!Number.isFinite(scale)){
     return {kind:'unresolved',reason:'slice-saddle-polynomial-is-identically-zero'};
   }
-  const c=q0/scale;
-  const b=q1/scale;
+  let c=q0/scale;
+  let b=q1/scale;
   const a=q2/scale;
 
   if(exactPolynomial.q2Sign===0){
