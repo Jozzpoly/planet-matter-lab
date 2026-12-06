@@ -33,6 +33,8 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(map.runtime.node, packageJson.engines.node);
   assert.equal(map.runtime.startCommand, 'npm run serve');
   assert.equal(map.runtime.defaultAddress, 'http://127.0.0.1:8123/');
+  assert.match(map.runtime.addressScope, /only from the machine hosting the server/);
+  assert.match(map.runtime.remoteAccess, /not provided by the local static server/);
   assert.ok(readme.includes('agent-capabilities.json'));
   for (const html of instrumentPages) {
     assert.match(html, /<link rel="alternate" type="application\/json" title="Planet Matter Lab agent capability map" href="\.\/agent-capabilities\.json" \/>/);
