@@ -7,6 +7,7 @@ const MAX_OBJECT_KEYS = 64;
 const MAX_ARRAY_LENGTH = 128;
 const MAX_STRING_LENGTH = 512;
 const FORBIDDEN_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
+const IMMUTABLE_MANIFEST_KEYS = ['schemaVersion', 'experimentId', 'experimentVersion', 'title', 'candidateId', 'candidateVersion'];
 
 const isPlainObject = (value) => {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -126,6 +127,8 @@ export const parseWorkbenchLink = (search, registry) => {
         const parsed = JSON.parse(raw);
         if (!matchesManifestShape(parsed, defaultManifest)) {
           errors.push('Manifest shape or value types do not match the registered experiment schema.');
+        } else if (IMMUTABLE_MANIFEST_KEYS.some((key) => parsed[key] !== defaultManifest[key])) {
+          errors.push('Manifest cannot change registered experiment or candidate identity fields.');
         } else {
           const validation = registry.validate(activeKey, parsed);
           if (validation.length) errors.push(...validation.map((message) => 'Manifest: ' + message));
@@ -182,6 +185,9 @@ export const serializeWorkbenchLink = (state, registry) => {
   if (!keyIsKnown(registry, state.key)) throw new Error('Unknown experiment key.');
   const template = registry.createManifest(state.key);
   if (!matchesManifestShape(state.manifest, template)) throw new Error('Manifest does not match the registered experiment schema.');
+  if (IMMUTABLE_MANIFEST_KEYS.some((key) => state.manifest[key] !== template[key])) {
+    throw new Error('Manifest cannot change registered experiment or candidate identity fields.');
+  }
   const validation = registry.validate(state.key, state.manifest);
   if (validation.length) throw new Error(validation.join(' '));
 
