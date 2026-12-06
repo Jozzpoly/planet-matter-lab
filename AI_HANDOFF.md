@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-06, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Source revision reviewed for this handoff:** `PENDING_FINAL_HEAD`  
+**Source revision reviewed for this handoff:** `e7c0672d93ac22ef7e447fd3abd86dc21c377bf4`  
 **Read-only reference:** `main` remains `351f7005555b65e63d1f1fee501c6246c7ef9531`; do not write or merge into it.
 
 ## Current mission
