@@ -344,8 +344,8 @@ const buildMeshData = (positions) => {
 const buildUnitSphereData = (longitudeSegments=16,latitudeSegments=10) => {
   const output=[];
   const point=(latitude,longitude)=>{
-    const y=Math.cos(latitude);
-    const ring=Math.sin(latitude);
+    const y=Math.sin(latitude);
+    const ring=Math.cos(latitude);
     return [ring*Math.cos(longitude),y,ring*Math.sin(longitude)];
   };
   const emit=(p)=>{

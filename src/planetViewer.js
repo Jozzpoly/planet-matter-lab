@@ -230,6 +230,7 @@ const enterPresence=()=>{
   if(presenceActive)return;
   orbitCameraBeforePresence=viewport.getCameraState();
   presenceActive=true;
+  canvas.focus();
   resetPresencePawn();
   viewport.setPresenceMode(true);
   presenceToggle.textContent='Exit presence';
@@ -250,6 +251,7 @@ const exitPresence=()=>{
   orbitCameraBeforePresence=null;
   presenceToggle.textContent='Enter presence';
   presenceReset.disabled=true;
+  byId('camera-label').textContent=currentView==='outside'?'EXTERIOR ORBIT · WORLD SPACE':currentView==='tunnel'?'TUNNEL INTERIOR · WORLD SPACE':'CUSTOM CAMERA · WORLD SPACE';
   presenceStatus.textContent='Presence paused. The research orbit camera is restored.';
   presenceStatus.dataset.state='idle';
   syncLinkState(false,'ORBIT VIEW RESTORED · PRESENCE PAUSED');
@@ -321,7 +323,7 @@ presenceToggle.addEventListener('click',()=>{
     enterPresence();
   }
 });
-presenceReset.addEventListener('click',resetPresencePawn);
+presenceReset.addEventListener('click',()=>{resetPresencePawn();if(presenceActive)canvas.focus();});
 window.addEventListener('keydown',(event)=>{
   if(!presenceActive)return;
   if(event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement||event.target instanceof HTMLButtonElement)return;
