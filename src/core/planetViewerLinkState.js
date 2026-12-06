@@ -87,6 +87,7 @@ export const parsePlanetViewerLink = (search, metadata) => {
 
   const hasWall = params.has('wall');
   const hasX = params.has('x');
+  if (hasWall && clip === 'off') errors.push('A wall preset requires clip=on.');
   if (hasWall && hasX) errors.push('Use either wall or x, not both.');
 
   if (hasWall) {
