@@ -168,30 +168,60 @@ const sharedFaceSignature = (face) => ({
   saddle: face.saddle ? [face.saddle.u,face.saddle.v,face.saddle.value] : null,
   roots: sortStrings(face.edgeIntersections.map((entry) => entry.edge + ':' + entry.t.toPrecision(15))),
 });
-const gridToCell = (grid,originX) => CORNER_COORDS.map(([x,y,z]) => grid.get('' + (originX+x) + y + z));
+const gridToCell = (grid,origin) => CORNER_COORDS.map(([x,y,z]) => grid.get(''+(origin[0]+x)+(origin[1]+y)+(origin[2]+z)));
 
-test('opposing faces of adjacent cells make identical decisions on a singular tie and 2,000 random shared faces', () => {
-  const exactGrid = new Map();
-  for (let x=0;x<=2;x++) for (let y=0;y<=1;y++) for (let z=0;z<=1;z++) exactGrid.set(''+x+y+z,2+x+3*y+5*z);
-  [[1,0,0,1],[1,1,0,-2],[1,1,1,6],[1,0,1,-3]].forEach(([x,y,z,value]) => exactGrid.set(''+x+y+z,value));
-  const leftExact = classifyTrilinearCellBoundary(gridToCell(exactGrid,0));
-  const rightExact = classifyTrilinearCellBoundary(gridToCell(exactGrid,1));
-  assert.deepEqual(sharedFaceSignature(leftExact.faces.find((face) => face.id === 'x-max')),
-    sharedFaceSignature(rightExact.faces.find((face) => face.id === 'x-min')));
-  assert.equal(leftExact.kind,'singular-boundary');
-  assert.equal(rightExact.kind,'singular-boundary');
+const ADJACENCY_AXES = [
+  { axis:'x', dims:[2,1,1], origins:[[0,0,0],[1,0,0]], faces:['x-max','x-min'],
+    sharedFace:[[1,0,0],[1,1,0],[1,1,1],[1,0,1]] },
+  { axis:'y', dims:[1,2,1], origins:[[0,0,0],[0,1,0]], faces:['y-max','y-min'],
+    sharedFace:[[0,1,0],[1,1,0],[1,1,1],[0,1,1]] },
+  { axis:'z', dims:[1,1,2], origins:[[0,0,0],[0,0,1]], faces:['z-max','z-min'],
+    sharedFace:[[0,0,1],[0,1,1],[1,1,1],[1,0,1]] },
+];
 
-  const next = makeRng(0x5a17face);
-  for (let sample=0;sample<2000;sample+=1) {
-    const grid = new Map();
-    for (let x=0;x<=2;x++) for (let y=0;y<=1;y++) for (let z=0;z<=1;z++) {
-      let value = (next()*2-1)*20;
-      if (Math.abs(value)<1e-8) value=0.125;
-      grid.set(''+x+y+z,value);
-    }
-    const left = classifyTrilinearCellBoundary(gridToCell(grid,0));
-    const right = classifyTrilinearCellBoundary(gridToCell(grid,1));
-    assert.deepEqual(sharedFaceSignature(left.faces.find((face) => face.id === 'x-max')),
-      sharedFaceSignature(right.faces.find((face) => face.id === 'x-min')),'sample='+sample);
+const fillAdjacentGrid = (dims,next,overrides=null) => {
+  const grid = new Map();
+  for(let x=0;x<=dims[0];x++) for(let y=0;y<=dims[1];y++) for(let z=0;z<=dims[2];z++) {
+    let value=(next()*2-1)*20;
+    if(Math.abs(value)<1e-8)value=0.125;
+    grid.set(''+x+y+z,value);
   }
+  if(overrides) for(const [coord,value] of overrides) grid.set(coord.join(''),value);
+  return grid;
+};
+
+const assertSharedFaceAgreement = (grid,axisSpec,label) => {
+  const [leftOrigin,rightOrigin]=axisSpec.origins;
+  const [leftFaceId,rightFaceId]=axisSpec.faces;
+  const left=classifyTrilinearCellBoundary(gridToCell(grid,leftOrigin));
+  const right=classifyTrilinearCellBoundary(gridToCell(grid,rightOrigin));
+  const leftFace=left.faces.find((face)=>face.id===leftFaceId);
+  const rightFace=right.faces.find((face)=>face.id===rightFaceId);
+  assert.ok(leftFace,label+': missing '+leftFaceId);
+  assert.ok(rightFace,label+': missing '+rightFaceId);
+  assert.deepEqual(sharedFaceSignature(leftFace),sharedFaceSignature(rightFace),label);
+  return [left,right];
+};
+
+test('opposing faces agree on all three axes: exact singular saddle and 6,000 random shared faces', () => {
+  const next=makeRng(0x5a17face);
+  let randomComparisons=0;
+
+  for(const axisSpec of ADJACENCY_AXES) {
+    const saddleValues=[1,-2,6,-3];
+    const overrides=axisSpec.sharedFace.map((coord,index)=>[coord,saddleValues[index]]);
+    const exactGrid=fillAdjacentGrid(axisSpec.dims,next,overrides);
+    const [leftExact,rightExact]=assertSharedFaceAgreement(
+      exactGrid,axisSpec,axisSpec.axis+'/exact-singular-saddle');
+    assert.equal(leftExact.kind,'singular-boundary',axisSpec.axis+'/left singular');
+    assert.equal(rightExact.kind,'singular-boundary',axisSpec.axis+'/right singular');
+
+    for(let sample=0;sample<2000;sample++) {
+      const grid=fillAdjacentGrid(axisSpec.dims,next);
+      assertSharedFaceAgreement(grid,axisSpec,axisSpec.axis+'/sample='+sample);
+      randomComparisons++;
+    }
+  }
+
+  assert.equal(randomComparisons,6000);
 });
