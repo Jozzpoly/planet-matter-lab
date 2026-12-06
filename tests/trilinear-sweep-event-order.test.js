@@ -44,6 +44,25 @@ const assertOrderedDisjointIntervals=events=>{
 const eventSignature=result=>result.orderedEvents.map(event=>[
  event.domainClass,[...event.kinds].sort().join('+'),
 ]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+const assertDeterminantIsolatorsExcludeEdgeEvents=result=>{
+ for(let rootIndex=0;rootIndex<result.determinantRoots.length;rootIndex++){
+  const entry=result.determinantRoots[rootIndex];
+  if(entry.root.kind!=='irrational')continue;
+  const [lower,upper]=rootBounds(entry.root);
+  for(const edge of result.edgeEvents){
+   const value=asRational(edge.root.value);
+   assert.ok(compareRational(upper,value)<=0||compareRational(lower,value)>=0,
+    'determinant root '+rootIndex+' isolator overlaps rational edge '+edge.corner);
+  }
+  if(entry.domainClass==='interior'||entry.domainClass==='boundary-start'||entry.domainClass==='boundary-end'){
+   const published=result.orderedEvents.find(event=>
+    event.sources.some(source=>source.kind==='q-root'&&source.index===rootIndex));
+   assert.ok(published,'in-cell determinant root is present in ordered events');
+   assert.deepEqual(published.root,entry.root,
+    'determinantRoots and orderedEvents publish identical refined root bounds');
+  }
+ }
+};
 
 test('quadratic irrational roots are isolated and exactly interleaved with rational edge events',()=>{
  const result=analyzeTrilinearSweepEventOrder(R2,'x');
@@ -177,3 +196,33 @@ test('positive-leading polynomial normalization preserves the original determina
  assert.equal(result.polynomial.qSignMultiplier,-1);
  assert.ok(BigInt(result.polynomial.coefficients[0])>0n);
 });
+ 
+test('rational event display approximation remains finite at the full Float64 exponent span',()=>{
+ const maximum=Number.MAX_VALUE;
+ const minimum=Number.MIN_VALUE;
+ const result=analyzeTrilinearSweepEventOrder(
+  [maximum,1,1,-minimum,1,1,1,1],
+  'x',
+ );
+ const event=result.edgeEvents.find(item=>item.corner===0);
+ assert.ok(event,'extreme edge event exists');
+ assert.equal(event.root.kind,'rational');
+ assert.ok(BigInt(event.root.value.numerator)<BigInt(event.root.value.denominator),
+  'the exact event remains strictly inside the open unit interval');
+ assert.equal(event.root.approximation,1,
+  'the display approximation may round to the boundary without changing exact identity');
+ assert.ok(Number.isFinite(event.root.approximation));
+ assert.ok(result.orderedEvents.some(item=>
+  item.kinds.includes('edge-crossing')&&item.root.value.numerator===event.root.value.numerator
+  &&item.root.value.denominator===event.root.value.denominator
+ ));
+}); 
+test('published determinant root isolators are refined against every rational edge event on X/Y/Z',()=>{
+ for(const axis of AXES){
+  const result=analyzeTrilinearSweepEventOrder(R2,axis);
+  assertDeterminantIsolatorsExcludeEdgeEvents(result);
+  assertOrderedDisjointIntervals(result.orderedEvents);
+ }
+}); 
+
+

@@ -3,7 +3,7 @@
 **Date:** 2026-12-06 (Europe/Warsaw)  
 **Repository:** Jozzpoly/planet-matter-lab  
 **Branch:** revival/boot-to-planet-v0  
-**Parent source baseline:** 4980261d3ae15433be0151d8e13cd9e133dcd78c  
+**Parent source baseline:** 10fa6223e1c26d68fa570f09ce387f1a0d59c9bc  
 **Scope:** independent value-only event analysis. The existing `trilinearSliceSweep.js` remains unchanged by this subgate; no renderer, mesh, matter authority, or event graph was modified.
 
 ## 1. Purpose
@@ -18,8 +18,8 @@ This primitive is intentionally independent of the legacy sweep until the next s
 
 ## 2. New artifacts
 
-- `src/core/surface/trilinearSweepEventOrder.js` — blob `3aa60b92452a815af22d1a7e24e28155eb5532a4`.
-- `tests/trilinear-sweep-event-order.test.js` — blob `f2e4885a0d81fbc57338e041a0f8fa28cc1247cf`.
+- `src/core/surface/trilinearSweepEventOrder.js` — current source blob `62d46e8fc7887a1dd5063276caa5725c6dbd4a35`.
+- `tests/trilinear-sweep-event-order.test.js` — current test blob `cf8d1b08affc4580e3b0e4d85d5a662f422d2f42`.
 
 The module has no external runtime dependency.
 
@@ -67,11 +67,17 @@ The nine focused tests cover:
 
 **Sub-ulp witness:** the two edge levels are exactly `1/2` and `4503599627370496/9007199254740993`. Both have the same Float64 approximation `0.5`; the fractions are not equal and the event order preserves both. Their separation is smaller than one binary64 machine epsilon and far below the legacy `EVENT_MERGE_TOLERANCE` used in the existing sweep.
 
-**Focused result:** 9/9 test bodies passed in an isolated V8 harness after re-fetching the exact source/test blobs from GitHub. This is not native Node `node --test`, not full `npm test`, not `npm run check`, and not a build receipt.
+**Focused result:** 12/12 test bodies passed in an isolated V8 harness after re-fetching the exact current source/test blobs from GitHub. This is not native Node `node --test`, not full `npm test`, not `npm run check`, and not a build receipt.
 
 **Deterministic stress result:** 600 finite random cells with binary exponents selected from [-900,900] were analyzed on X/Y/Z (1,800 cell-axis cases). The harness checked exact non-overlap/order of every pair of published isolating intervals. It processed 8,894 ordered events, at most eight events per axis, with zero ordering failures and zero execution failures. This is an isolated deterministic V8 stress run, not a committed native test receipt.
 
-## 5. What this does not establish
+## 5. Additional API-consistency corrections (2026-12-06)
+
+- Public determinant-root descriptors are now serialized only after irrational isolating intervals have been refined against all rational edge events. A regression confirms that determinantRoots and orderedEvents expose identical refined bounds and that no irrational isolator overlaps a rational edge event.
+- The diagnostic Float64 approximation of an exact rational event now scales BigInt mantissas before division, preventing Infinity/Infinity NaN for valid events built from extreme finite Float64 endpoint values. The exact rational remains authoritative; a value extremely close to 1 can correctly display as 1.
+- Rational/irrational slab witnesses use adaptive dyadic candidates checked by the internal exact algebraic-root comparator rather than a fixed 8,192-step midpoint bisection. The current 65,536-bit ceiling is conservative and failure remains unresolved.
+
+## 6. What this does not establish
 
 - The new analyzer is not yet wired into `trilinearSliceSweep.js`; the legacy `EVENT_MERGE_TOLERANCE` remains in use there.
 - It does not yet produce a rational witness and exact bilinear contour signature for every open slab.
@@ -82,12 +88,15 @@ The nine focused tests cover:
 
 The result is a project-owned exact event-identity and ordering prototype, not a C0-S0b topology PASS.
 
-## 6. Next subgate — C0-S0b.3
+## 7. Next subgate — C0-S0b.4
 
-For every adjacent pair of exact event records, construct a rational witness strictly inside the open slab. Use the event isolating intervals to guarantee strict placement. Evaluate all four affine slice-corner functions and the determinant polynomial exactly at that witness. If no corner function and no determinant root lies in the slab, their signs are invariant throughout it; derive the bilinear slice signature from these signs. Any persistent zero-edge, identically-zero determinant, singular or unsupported stratum must return an explicit non-ordinary/unresolved result.
+The slab-signature gate is now implemented as a diagnostic; its 11/11 suite and independent classifier/stress receipts are recorded in the certified slab-signature note. Next implement the Grosso opposite-face quadratic reference and exact q-root/eta/saddle classification, then add provenance-qualified MCPro/C-MC33 fixtures. Only after those agree should the sweep be integrated and event transitions/adjacency graph be built. See the continuation readiness plan.
 
-Only after this slab-signature gate passes should the exact order source the production sweep partition and the event-adjacency graph. Six-face attachment and X/Y/Z component reconciliation remain later gates.
-
-## 7. Operating boundary
+## 8. Operating boundary
 
 Only `revival/boot-to-planet-v0` is writable. `main` and `research/track-c-c0` remain read-only. No Actions workflow or Owner launch/test action was triggered.
+
+
+## 9. Continuation entry point
+
+The evidence ledger, exact current blob IDs, independent reference plan and next-session boot sequence are consolidated in the [continuation readiness plan](2026-12-06-continuation-readiness-and-c0-s0b4-plan.md).

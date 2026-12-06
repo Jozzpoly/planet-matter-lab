@@ -53,6 +53,16 @@ const sliceValuesAt=(values,axis,w)=>SLICE_CORNERS.map(([u,v])=>{
 const signatureCounts=result=>result.slabs.map(slab=>[
  slab.signature.kind,slab.signature.contourComponentCount,slab.crossingEdges.length,
 ]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+const exactRational=value=>({
+ numerator:BigInt(value.numerator),denominator:BigInt(value.denominator),
+});
+const compareExactRational=(left,right)=>{
+ const difference=left.numerator*right.denominator-right.numerator*left.denominator;
+ return difference<0n?-1:difference>0n?1:0;
+};
+const exactRootBounds=root=>root.kind==='rational'
+ ?[exactRational(root.value),exactRational(root.value)]
+ :[exactRational(root.lower),exactRational(root.upper)];
 
 test('R2 X/Y/Z slabs receive exact witnesses and certified bilinear contour signatures',()=>{
  for(const axis of AXES){
@@ -217,3 +227,36 @@ test('R1 and R2 slab descriptors are covariant across all 48 cube symmetries and
  }
 });
 
+test('each exact rational witness lies strictly between its adjacent algebraic events',()=>{
+ const polynomialSign=(polynomial,witness)=>{
+  const [a,b,c]=polynomial.coefficients.map(BigInt);
+  const n=witness.numerator,d=witness.denominator;
+  const value=a*n*n+b*n*d+c*d*d;
+  return value<0n?-1:value>0n?1:0;
+ };
+ for(const axis of AXES){
+  const result=analyzeTrilinearSweepSlabSignatures(R2,axis);
+  assert.equal(result.kind,'certified-slab-signatures',axis);
+  for(const slab of result.slabs){
+   const left=result.eventOrder.orderedEvents[slab.fromEvent];
+   const right=result.eventOrder.orderedEvents[slab.toEvent];
+   const witness=exactRational(slab.witness);
+   if(left.root.kind==='rational'){
+    assert.ok(compareExactRational(witness,exactRational(left.root.value))>0,
+     axis+'/slab='+slab.index+'/after rational left event');
+   }else{
+    const sign=polynomialSign(result.eventOrder.polynomial,witness);
+    assert.equal(sign,left.root.index===0?-1:1,
+     axis+'/slab='+slab.index+'/after irrational left event');
+   }
+   if(right.root.kind==='rational'){
+    assert.ok(compareExactRational(witness,exactRational(right.root.value))<0,
+     axis+'/slab='+slab.index+'/before rational right event');
+   }else{
+    const sign=polynomialSign(result.eventOrder.polynomial,witness);
+    assert.equal(sign,right.root.index===0?1:-1,
+     axis+'/slab='+slab.index+'/before irrational right event');
+   }
+  }
+ }
+});

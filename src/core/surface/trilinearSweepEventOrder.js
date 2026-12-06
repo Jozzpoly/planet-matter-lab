@@ -44,7 +44,29 @@ const rationalText = value => ({
   numerator:value.numerator.toString(),
   denominator:value.denominator.toString(),
 });
-const rationalToNumber = value => Number(value.numerator)/Number(value.denominator);
+const rationalToNumber = value => {
+  const numerator=value.numerator;
+  const denominator=value.denominator;
+  if(numerator===0n)return 0;
+  const negative=(numerator<0n)!==(denominator<0n);
+  const n=abs(numerator),d=abs(denominator);
+  const nBits=n.toString(2).length;
+  const dBits=d.toString(2).length;
+  const nShift=Math.max(0,nBits-53);
+  const dShift=Math.max(0,dBits-53);
+  const nTop=Number(n>>BigInt(nShift));
+  const dTop=Number(d>>BigInt(dShift));
+  const mantissa=nTop/dTop;
+  const exponent=nShift-dShift;
+  if(exponent>1023)return negative?-Infinity:Infinity;
+  if(exponent< -1075)return negative?-0:0;
+  if(exponent===-1075){
+    const rounded=mantissa>1?Number.MIN_VALUE:0;
+    return negative?-rounded:rounded;
+  }
+  const approximation=mantissa*Math.pow(2,exponent);
+  return negative?-approximation:approximation;
+};
 
 const exactBinaryParts = value => {
   FLOAT64_VIEW.setFloat64(0,value,false);
@@ -305,14 +327,15 @@ export const analyzeTrilinearSweepEventOrder = (values,axis) => {
     {root:{kind:'rational',value:zero},kinds:new Set(['cell-boundary']),sources:[]},
     {root:{kind:'rational',value:one},kinds:new Set(['cell-boundary']),sources:[]},
   ];
-  const outsideRoots=[];
-  const determinantRoots=[];
+  const outsideRootRecords=[];
+  const determinantRootRecords=[];
   for(let index=0;index<rootSet.roots.length;index++){
     const root=rootSet.roots[index];
     const domainClass=classifyRootDomain(root);
-    determinantRoots.push({domainClass,root:rootDescriptor(root)});
+    const record={domainClass,root};
+    determinantRootRecords.push(record);
     if(domainClass==='outside-below'||domainClass==='outside-above'){
-      outsideRoots.push({domainClass,root:rootDescriptor(root)});
+      outsideRootRecords.push(record);
       continue;
     }
     events.push({root,kinds:new Set(['determinant-root']),sources:[{kind:'q-root',index}]});
@@ -371,8 +394,16 @@ export const analyzeTrilinearSweepEventOrder = (values,axis) => {
       rootKind:rootSet.kind,
       ...(rootSet.discriminant===undefined?{}:{discriminant:rootSet.discriminant.toString()}),
     },
-    determinantRoots,
-    outsideRoots,
+    // Serialize only after root isolators have been refined against all
+    // rational edge events; every public root view must carry the same bounds.
+    determinantRoots:determinantRootRecords.map(record=>({
+      domainClass:record.domainClass,
+      root:rootDescriptor(record.root),
+    })),
+    outsideRoots:outsideRootRecords.map(record=>({
+      domainClass:record.domainClass,
+      root:rootDescriptor(record.root),
+    })),
     edgeEvents:edgeResult.events.map(event=>({
       kind:event.kind,corner:event.corner,u:event.u,v:event.v,root:rootDescriptor(event.root),
     })),
@@ -393,7 +424,20 @@ const eventRootBounds = root => root.kind==='rational'
 const polynomialSignAt = (polynomial,value) =>
   signBigInt(evaluatePolynomialNumerator(polynomial,value)*BigInt(polynomial.orientation??1));
 
-const witnessBetweenEvents = (leftEvent,rightEvent,polynomial) => {
+const firstDyadicStrictlyAbove = (value,bits) => {
+  const scale=1n<<BigInt(bits);
+  const scaled=value.numerator*scale;
+  const floor=scaled/value.denominator;
+  return rational(floor+1n,scale);
+};
+const firstDyadicStrictlyBelow = (value,bits) => {
+  const scale=1n<<BigInt(bits);
+  const scaled=value.numerator*scale;
+  const ceil=(scaled+value.denominator-1n)/value.denominator;
+  return rational(ceil-1n,scale);
+};
+
+const witnessBetweenEvents = (leftEvent,rightEvent) => {
   const left=leftEvent.root;
   const right=rightEvent.root;
   if(left.kind==='rational'&&right.kind==='rational'){
@@ -401,39 +445,19 @@ const witnessBetweenEvents = (leftEvent,rightEvent,polynomial) => {
   }
   if(left.kind==='rational'&&right.kind==='irrational'){
     const leftValue=rationalFromText(left.value);
-    let lower=rationalFromText(right.lower);
-    let upper=rationalFromText(right.upper);
-    const lowerOrder=compareRational(lower,leftValue);
-    if(lowerOrder>0)return midpoint(leftValue,lower);
-    if(lowerOrder<0)throw new Error('Right root isolator overlaps the previous event.');
-    const leftSign=polynomialSignAt(polynomial,leftValue);
-    if(leftSign===0)throw new Error('A rational event at the slab boundary is also an irrational root.');
-    for(let iteration=0;iteration<8192;iteration++){
-      const candidate=midpoint(lower,upper);
-      const candidateSign=polynomialSignAt(polynomial,candidate);
-      if(candidateSign===0)throw new Error('An irrational determinant root was found at a rational witness.');
-      if(candidateSign===leftSign)return candidate;
-      upper=candidate;
+    for(let bits=1;bits<=65536;bits*=2){
+      const candidate=firstDyadicStrictlyAbove(leftValue,bits);
+      if(rootCompareRational(right,candidate)>0)return candidate;
     }
-    throw new Error('Could not construct a witness before an irrational right event.');
+    throw new Error('Could not isolate a rational witness before the irrational right event.');
   }
   if(left.kind==='irrational'&&right.kind==='rational'){
-    let lower=rationalFromText(left.lower);
-    let upper=rationalFromText(left.upper);
     const rightValue=rationalFromText(right.value);
-    const upperOrder=compareRational(upper,rightValue);
-    if(upperOrder<0)return midpoint(upper,rightValue);
-    if(upperOrder>0)throw new Error('Left root isolator overlaps the next event.');
-    const rightSign=polynomialSignAt(polynomial,rightValue);
-    if(rightSign===0)throw new Error('A rational event at the slab boundary is also an irrational root.');
-    for(let iteration=0;iteration<8192;iteration++){
-      const candidate=midpoint(lower,upper);
-      const candidateSign=polynomialSignAt(polynomial,candidate);
-      if(candidateSign===0)throw new Error('An irrational determinant root was found at a rational witness.');
-      if(candidateSign===rightSign)return candidate;
-      lower=candidate;
+    for(let bits=1;bits<=65536;bits*=2){
+      const candidate=firstDyadicStrictlyBelow(rightValue,bits);
+      if(rootCompareRational(left,candidate)<0)return candidate;
     }
-    throw new Error('Could not construct a witness after an irrational left event.');
+    throw new Error('Could not isolate a rational witness after the irrational left event.');
   }
   const leftUpper=rationalFromText(left.upper);
   const rightLower=rationalFromText(right.lower);
@@ -528,13 +552,27 @@ export const analyzeTrilinearSweepSlabSignatures = (values,axis) => {
     };
   }
   const polynomial=exactPolynomial(values,projection);
+  const rootSet=isolatePolynomialRoots(polynomial);
+  const internalEvents=eventOrder.orderedEvents.map(event=>{
+    const determinantSource=event.sources.find(source=>source.kind==='q-root');
+    let root;
+    if(determinantSource){
+      root=rootSet.roots[determinantSource.index];
+      if(!root)throw new Error('Ordered determinant event has no matching exact root.');
+    }else if(event.root.kind==='rational'){
+      root={kind:'rational',value:rationalFromText(event.root.value)};
+    }else{
+      throw new Error('An irrational ordered event has no determinant-root identity.');
+    }
+    return {...event,root};
+  });
   const slabs=[];
-  for(let index=0;index<eventOrder.orderedEvents.length-1;index++){
-    const leftEvent=eventOrder.orderedEvents[index];
-    const rightEvent=eventOrder.orderedEvents[index+1];
+  for(let index=0;index<internalEvents.length-1;index++){
+    const leftEvent=internalEvents[index];
+    const rightEvent=internalEvents[index+1];
     let witness;
     try{
-      witness=witnessBetweenEvents(leftEvent,rightEvent,polynomial);
+      witness=witnessBetweenEvents(leftEvent,rightEvent);
     }catch(error){
       return {
         kind:'unresolved',

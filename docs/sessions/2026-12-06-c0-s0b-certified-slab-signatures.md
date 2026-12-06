@@ -3,7 +3,7 @@
 **Date:** 2026-12-06 (Europe/Warsaw)  
 **Repository:** Jozzpoly/planet-matter-lab  
 **Branch:** revival/boot-to-planet-v0  
-**Parent source baseline:** b3c69b871a71a5e3db6c27dfc1564e45a345693a  
+**Parent source baseline:** 10fa6223e1c26d68fa570f09ce387f1a0d59c9bc  
 **Scope:** independent value-only certification of bilinear contour signatures within open coordinate-sweep slabs. No modification to the legacy sweep, renderer, mesh publication, matter authority, or event-adjacency graph.
 
 ## 1. Scientific question
@@ -16,9 +16,9 @@ If an open slab contains no root of any of these functions, then none of their s
 
 ## 2. New artifacts
 
-- `src/core/surface/trilinearSweepEventOrder.js` — updated source blob `0f655a184af5d0c910d291a1e58719bd2d2e6af1`.
-- `tests/trilinear-sweep-event-order.test.js` — updated test blob `4bfcbdde078eb5ac0aa1d366caf38ac44cc44dc0`.
-- `tests/trilinear-sweep-slab-signatures.test.js` — current test blob `542b63ef818ab9d33b40fe3d7e6aa0fc5fb27332`.
+- `src/core/surface/trilinearSweepEventOrder.js` — current source blob `62d46e8fc7887a1dd5063276caa5725c6dbd4a35`.
+- `tests/trilinear-sweep-event-order.test.js` — current test blob `cf8d1b08affc4580e3b0e4d85d5a662f422d2f42`.
+- `tests/trilinear-sweep-slab-signatures.test.js` — current test blob `3f7bb07d1dbf1e8b4749358c803ff8eaa7a14e3c`.
 
 The module exports `analyzeTrilinearSweepSlabSignatures(values, axis)` in addition to the event-order API.
 
@@ -26,7 +26,7 @@ The module exports `analyzeTrilinearSweepSlabSignatures(values, axis)` in additi
 
 ### 3.1 Rational witness
 
-For two rational events, use their exact rational midpoint. For a rational/irrational pair, start with the isolating interval of the irrational root and refine by exact rational bisection/sign tests until a rational point is strictly between the event and the root. If both events are the two irrational roots of the same quadratic, their exact rational vertex is between them. The output witness is a reduced numerator/denominator pair; its decimal approximation is not used to establish placement.
+For two rational events, use their exact rational midpoint. For a rational/irrational pair, construct dyadic candidates immediately above or below the rational event, increase dyadic precision and compare each candidate to the internal exact irrational-root object. If both events are the two irrational roots of the same quadratic, their exact rational vertex lies between them. The search doubles its bit precision up to a conservative 65,536-bit ceiling; an exceeded ceiling returns unresolved. The witness is a reduced numerator/denominator pair; its decimal approximation does not establish placement.
 
 ### 3.2 Exact affine-corner signs
 
@@ -53,8 +53,8 @@ All checks below used exact source/test blobs fetched from GitHub and an isolate
 
 | Check | Result | Evidence class |
 |---|---:|---|
-| Event-order suite | 10/10 | Isolated V8 source-blob harness |
-| Slab-signature suite | 10/10 | Isolated V8 source-blob harness |
+| Event-order suite | 12/12 | Isolated V8 source-blob harness |
+| Slab-signature suite | 11/11 | Isolated V8 source-blob harness |
 | Previous legacy-sweep regression suite | 11/11 | Isolated V8 source-blob harness |
 | R2 slab witness/classifier comparison | X/Y/Z all certified | Focused source-blob harness |
 | R1/R2 × three source axes × 48 cube symmetries | 1,728 descriptor comparisons, zero mismatches | Focused source-blob harness |
@@ -66,7 +66,7 @@ All checks below used exact source/test blobs fetched from GitHub and an isolate
 
 The 500-cell comparison used a deterministic PRNG and moderate random Float64 values. Each rational witness was converted to a numeric coordinate for the independent face classifier; the exact analyzer's own witness/sign predicate remains rational/BigInt. All 5,694 comparisons agreed on every regular pairing and contour component count; 834 empty signatures agreed as empty.
 
-The full R1/R2 covariance test compares each fixture on every source sweep axis with all six axis permutations and eight coordinate reflections; the transformed sweep axis is mapped explicitly and descriptors are compared using slab category/component/crossing counts, event/stratum counts and unresolved status. All 1,728 comparisons match. The separate exponent stress generated 10 cells with binary scalar exponents in [-700,700] and tested all three axes, producing 30/30 certified results and 125 slabs. A larger run exceeded the isolated harness time limit and is not counted as evidence.
+The full R1/R2 covariance test compares each fixture on every source sweep axis with all six axis permutations and eight coordinate reflections; the transformed sweep axis is mapped explicitly and descriptors are compared using slab category/component/crossing counts, event/stratum counts and unresolved status. All 1,728 comparisons match. Current additional stress on the revised source: 120 deterministic cells with exponents in [-700,700] across X/Y/Z produced 360/360 certified cell-axis cases and 1,419 slabs. A separate 24-cell sample spanning the full finite Float64 exponent range, including subnormals, produced 72/72 certified cell-axis cases and 302 slabs. A previous 300-cell extreme run exceeded the isolated harness time limit and is not counted as evidence.
 
 ### Sub-ulp slab witness
 
@@ -79,6 +79,8 @@ Both round to the same Float64 approximation, 0.5, although their exact rational
 ## 5. What this does not establish
 
 - The event-order/slab analyzer is not integrated into `trilinearSliceSweep.js`; its `EVENT_MERGE_TOLERANCE` and three-probe diagnostic remain.
+- The current exact event/slab tests have not been run with native Node or the full repository test/check/build gate.
+- The rational/irrational witness search uses a conservative 65,536-bit ceiling and returns unresolved if exceeded; stress coverage is broad but does not replace a derived worst-case separation proof.
 - The prototype has not passed the entire R1/R2 and MCPro singular/tunnel/exact-isovalue adversarial battery.
 - Persistent zero edges, identically-zero q, singular faces, anchor lines and some non-manifold strata remain explicit unresolved cases rather than resolved topology.
 - The slab result certifies a bilinear slice arrangement along one coordinate sweep. It does not determine how contours connect through the 3D trilinear cell interior.
@@ -87,17 +89,24 @@ Both round to the same Float64 approximation, 0.5, although their exact rational
 
 This is a meaningful C0-S0b.3 proof primitive, not a C0-S0b topology PASS.
 
-## 6. Next campaign — C0-S0b.4 adversarial certification
+## 6. Next campaign — C0-S0b.4 independent analytical reference and adversarial certification
 
-1. Run every R1/R2 fixture through event ordering and slab signatures on X/Y/Z, including all 48 cube symmetries and positive scale/sign transforms.
-2. Add MCPro MC13/tunnel, singular-face and exact-isovalue edge/corner/wedge fixtures with explicit unresolved expectations where semantics require a stratified resolver.
+1. Freeze a provenance-qualified fixture envelope, then run every R1/R2 fixture through event ordering and slab signatures on X/Y/Z, including all 48 cube symmetries and positive scale/sign transforms.
+2. Import MCPro MC13/tunnel, singular-face and exact-isovalue edge/corner/wedge fixtures only after auditing its original corner order and source commit; add corrected-MC33 13.5 and public datasets.
 3. Add near-singular coefficient and discriminant stress; confirm event roots remain distinct, isolators disjoint and witness placement exact.
 4. Test adjacent-cell shared-face cases and verify their boundary events/signatures agree under opposite face orientations.
-5. Verify anchor-line and identically-zero q outcomes remain conservative; do not infer a 3D connection from projection landmarks.
-6. Only after the battery passes, integrate the exact event-order and slab-signature path into the legacy sweep. Retain the old probe signatures as a comparison diagnostic until parity is reviewed, then remove epsilon merging.
-7. Build typed event transitions and attach the first/last slab contour components to canonical six-face boundary-loop identities.
-8. Reconcile X/Y/Z decompositions as physical connected-component evidence and compare against an independent trilinear reference. Do not use Lewiner as truth and do not infer component count from landmark count.
+5. Re-derive the Grosso (2016) opposite-face hyperbola/quadratic classifier as an independent whole-cell reference; compare the three opposite-face-pair roots, unit-square membership and same-side-of-asymptote condition to the sweep descriptor.
+6. Classify q-roots exactly using the mixed coefficient eta and saddle coordinates; noncritical, boundary, repeated and singular roots need typed outcomes.
+7. Verify anchor-line and identically-zero q outcomes remain conservative; do not infer a 3D connection from projection landmarks.
+8. Only after the independent reference, event-stratum classification and adversarial battery pass, integrate the exact event-order/slab path into the legacy sweep in shadow-comparison mode. Retain the old probe signatures until parity is reviewed, then remove epsilon merging.
+9. Build typed event transitions and attach the first/last slab contour components to canonical six-face boundary-loop identities.
+10. Reconcile X/Y/Z decompositions as coordinate-chart covariance evidence, compare against the Grosso reference and corrected-MC33 datasets, and use analytic PML fixtures as truth. Do not use Lewiner as truth and do not infer component count from landmark count.
 
 ## 7. Operating boundary
 
 Only `revival/boot-to-planet-v0` is writable. `main` and `research/track-c-c0` remain read-only. No Actions workflow or Owner launch/test action was triggered.
+
+
+## 8. Continuation entry point
+
+The wider research context, the reason for choosing an opposite-face analytical reference before graph construction, the exact next-session boot sequence and Campaign 0/EVD prerequisites are consolidated in the [continuation readiness plan](2026-12-06-continuation-readiness-and-c0-s0b4-plan.md).
