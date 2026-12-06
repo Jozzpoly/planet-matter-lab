@@ -61,6 +61,7 @@ test('a complete manifest, evidence-layer set and section coordinate round-trip 
     manifest,
     layers: ['candidate', 'samples'],
     section: -3.125,
+    camera: { yaw: 2.4, pitch: -0.65, zoom: 1.25 },
   }, registry);
 
   const result = parseWorkbenchLink(search, registry);
@@ -69,6 +70,7 @@ test('a complete manifest, evidence-layer set and section coordinate round-trip 
   assert.deepEqual(result.manifest, manifest);
   assert.deepEqual(result.layers, ['candidate', 'samples']);
   assert.equal(result.section, -3.125);
+  assert.deepEqual(result.camera, { yaw: 2.4, pitch: -0.65, zoom: 1.25 });
 });
 
 test('manifest validation runs after structural validation and invalid manifests are rejected atomically', () => {
@@ -84,6 +86,7 @@ test('manifest validation runs after structural validation and invalid manifests
 test('unknown experiment keys and duplicate control parameters are rejected', () => {
   for (const search of [
     '?pmlw=1&experiment=UNKNOWN%401',
+    '?pmlw=1&experiment=TEST-001%401&camera=0,0,1&camera=1,0,1',
     '?pmlw=1&experiment=TEST-001%401&experiment=TEST-001%401',
     '?pmlw=1&experiment=TEST-001%401&layers=truth&layers=candidate',
   ]) {
@@ -169,6 +172,27 @@ test('layer lists reject unknown or duplicate IDs but permit an explicit empty s
   assert.deepEqual(empty.layers, []);
   assert.equal(unknown.status, 'invalid');
   assert.equal(duplicate.status, 'invalid');
+});
+
+test('Workbench camera pose is finite, bounded and versioned', () => {
+  const valid = parseWorkbenchLink('?pmlw=1&experiment=TEST-001%401&camera=2.4%2C-0.65%2C1.25', registry);
+  assert.equal(valid.status, 'applied');
+  assert.deepEqual(valid.camera, { yaw: 2.4, pitch: -0.65, zoom: 1.25 });
+
+  for (const search of [
+    '?pmlw=1&experiment=TEST-001%401&camera=NaN,0,1',
+    '?pmlw=1&experiment=TEST-001%401&camera=0,1.5,1',
+    '?pmlw=1&experiment=TEST-001%401&camera=0,0,2',
+    '?experiment=TEST-001%401&camera=0,0,1',
+  ]) {
+    assert.equal(parseWorkbenchLink(search, registry).status, 'invalid', search);
+  }
+
+  assert.throws(() => serializeWorkbenchLink({
+    key: 'TEST-001@1',
+    manifest: clone(template),
+    camera: { yaw: 0, pitch: 0, zoom: 2 },
+  }, registry), /camera pose/i);
 });
 
 test('section coordinates must be finite and bounded', () => {
