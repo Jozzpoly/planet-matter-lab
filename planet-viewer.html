@@ -46,9 +46,10 @@
 
         <section class="control-group" id="explore-control">
           <div class="section-heading"><span>02</span><h2>Explore the body</h2></div>
-          <div class="button-row">
-            <button id="view-outside" class="secondary">Outside</button>
-            <button id="view-tunnel" class="secondary">Inside tunnel</button>
+          <div class="button-row cave-view-buttons" aria-label="CAVE-001 camera presets">
+            <button id="view-outside" class="secondary" type="button" aria-pressed="false">Planet overview</button>
+            <button id="view-entrance" class="secondary" type="button" aria-pressed="true">Entrance</button>
+            <button id="view-tunnel" class="secondary" type="button" aria-pressed="false">Chamber interior</button>
           </div>
           <div class="control-note"><b>Mouse</b> drag to orbit · right drag to pan · wheel to zoom</div>
           <div class="control-note"><b>Orbit</b> Mouse drag rotates · right drag pans · wheel zooms</div>
@@ -200,8 +201,9 @@
           <div class="evidence-metric"><span>Floor-side air</span><b id="cave-probe-floor-air">—</b></div>
           <div class="evidence-metric"><span>Below floor</span><b id="cave-probe-below-floor">—</b></div>
           <div class="contract-row"><span>Projection topology</span><b id="cave-projection-topology">—</b></div>
-          <div class="contract-row"><span>Max vertex residual</span><b id="cave-projection-residual">—</b></div>
-          <p class="hint">Probe values come from the stored trilinear sample query. The mesh is a separate six-tetrahedron projection. Neither is the persistent matter authority yet. Gravity is not supplied by this geometry fixture.</p>
+          <div class="contract-row"><span>Implicit residual · max / RMS</span><b id="cave-projection-residual">—</b></div>
+          <div class="contract-row"><span>Entrance opening</span><b id="cave-opening-size">—</b></div>
+          <p class="hint">One blind chamber connects to the exterior through one small radial entrance. This is not a tunnel through the planet. Probe values come from stored trilinear samples; the mesh is only a disposable projection. Gravity and persistent matter ownership are not supplied by this fixture.</p>
         </section>
         <section class="warning-card" id="warning-card">
           <div class="eyebrow">INTERPRETATION GUARDRAIL</div>
