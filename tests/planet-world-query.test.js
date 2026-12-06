@@ -1,8 +1,8 @@
 // @ts-check
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCavePlanetTruth } from '../geometry/caveWorldTruth.js';
-import { createPlanetWorldQuery } from '../core/world/PlanetWorldQuery.js';
+import { createCavePlanetTruth } from '../src/core/geometry/caveWorldTruth.js';
+import { createPlanetWorldQuery } from '../src/core/world/PlanetWorldQuery.js';
 
 const normalize = (v) => {
   const n = Math.hypot(...v);
