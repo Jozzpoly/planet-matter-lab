@@ -238,5 +238,11 @@
     "worldMutationByUrl": false,
     "defaultBranchWritesAllowed": false,
     "note": "Use typed, validated URL parameters as reproducible state declarations, never as a generic command interpreter."
+  },
+  "selfValidation": {
+    "testFile": "tests/agent-capabilities.test.js",
+    "authoredCases": 2,
+    "nativeExecution": "not-run",
+    "purpose": "Checks that this map, entrypoints, link contracts, evidence labels, and its own advertised test count still match the source tree; also verifies the local server route."
   }
 }
