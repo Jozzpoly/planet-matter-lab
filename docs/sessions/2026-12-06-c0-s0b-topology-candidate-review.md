@@ -271,7 +271,7 @@ The 18 tests cover:
 - all eight R2 Lewiner-kill boundary edge-set partitions;
 - positive scalar-rescaling and sign-complement invariance on the regular R1/R2 fixtures;
 - all 48 cube symmetries on the 14 R1/R2 fixtures (672 transformed cells);
-- one exact singular shared face and 2,000 deterministic random adjacent-cell shared-face comparisons.
+- one exact singular shared face on each of X/Y/Z and 6,000 deterministic random adjacent-cell shared-face comparisons (2,000 per axis).
 
 This is a focused isolated-source receipt, not the complete repository `npm test`, `npm run check` or `npm run build`. The prototype has not been wired into the production plane-section renderer or any whole-grid mesh path.
 
