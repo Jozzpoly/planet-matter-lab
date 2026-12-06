@@ -85,7 +85,7 @@ test('open intervals have stable bilinear contour topology at quarter, midpoint 
    const result=analyzeTrilinearSliceSweep(values,axis);
    assert.notEqual(result.kind,'unresolved',id+'/'+axis+': '+result.reason);
    for(const interval of result.intervals){
-    assert.equal(interval.stable,true,id+'/'+axis+'/'+interval.start+'..'+interval.end);
+    assert.equal(interval.sampledTopologyConsistent,true,id+'/'+axis+'/'+interval.start+'..'+interval.end);
     const kinds=new Set(interval.samples.map(sample=>sample.kind));
     assert.equal(kinds.size,1,id+'/'+axis);
    }
@@ -142,6 +142,31 @@ test('vertical-edge events identify exact cube edges and coincident cell strata 
  assert.equal(coincident.kind,'coincident-cell');
  assert.throws(()=>analyzeTrilinearSliceSweep([1,2,3,4,5,6,7],'x'),/eight finite/);
  assert.throws(()=>analyzeTrilinearSliceSweep([1,2,3,4,5,6,7,8],'q'),/axis/);
+});
+
+test('exact repeated determinant roots and degenerate zero-slice strata are not confused',()=>{
+ const repeated=analyzeTrilinearSliceSweep(R1[0][1],'x');
+ assert.equal(repeated.quadratic.rootKind,'repeated');
+ assert.equal(repeated.noncriticalDeterminantRoots.length,1);
+ assert.equal(repeated.projectionCandidates.length,0);
+ assert.equal(repeated.kind,'slice-sweep-diagnostic');
+
+ const degenerate=analyzeTrilinearSliceSweep(R1[2][1],'z');
+ assert.equal(degenerate.degenerateSlices.length,1);
+ assert.equal(degenerate.degenerateSlices[0].faceClassification.kind,'degenerate-boundary');
+ near(degenerate.degenerateSlices[0].w,0.6);
+ assert.ok(degenerate.eventLevels.some(level=>Math.abs(level-0.6)<1e-12));
+ assert.equal(degenerate.kind,'stratified-sweep');
+});
+
+test('sweep intervals disclose that topology consistency is checked at probes, not formally certified',()=>{
+ const result=analyzeTrilinearSliceSweep(R2[1][1],'x');
+ for(const interval of result.intervals){
+  assert.equal(interval.probeFractions.length,3);
+  assert.deepEqual(interval.probeFractions,[0.25,0.5,0.75]);
+  assert.equal(typeof interval.sampledTopologyConsistent,'boolean');
+ }
+ assert.ok(result.samplingLimitations.includes('not a formal proof'));
 });
 
 test('a constant nonzero bilinear determinant has no projection event',()=>{
