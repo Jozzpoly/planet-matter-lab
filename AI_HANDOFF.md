@@ -34,11 +34,11 @@ The contracts are read-only with respect to world matter. They do not execute ar
 
 **Full release gates still open:** exact-checkout native `npm test`, `npm run check`, `npm run build`; package/launcher for the exact build; live Opera/Chrome restoration of both link contracts; and Owner acceptance. The sandbox could not resolve `github.com` to obtain a complete checkout for these native gates. No GitHub Actions workflow was triggered.
 
-## Shared Medium / Jaskinia / Commons learning
+## Cross-project collaboration learning
 
 The cross-ecosystem review informed the small capability-map addition, not a transfer of product ownership or architecture. The reusable lessons are: environment-generated capability rather than a prescriptive workflow; distinguish a documented capability from a path actually reachable in this session; a door must be fresh, permitted and lead to an observed effect; keep raw evidence and provenance; and metabolize existing material into one living entry instead of producing parallel handoff documents.
 
-The public Jaskinia environment and Start pages requested an access key unavailable to this session; no attempt was made to bypass their boundary. Its public “Do obejrzenia” page showed that an empty “Czeka na Ciebie” list had not been refreshed for 17 days, a concrete reminder that an exposed page is not proof of freshness. Private Commons material was read only as inspiration; no private Owner wording, paths, or records were copied into this PML repository. PML remains its own research project.
+The public Jaskinia environment and Start pages requested an access key unavailable to this session; no attempt was made to bypass their boundary. Its public “Do obejrzenia” page showed that an empty “Czeka na Ciebie” list had not been refreshed for 17 days, a concrete reminder that an exposed page is not proof of freshness. Additional private collaboration context was treated only as background; no private Owner wording, paths, or records were copied into this PML repository. PML remains its own research project.
 
 ## Durable navigation
 
