@@ -5,6 +5,7 @@ import { hashJson } from '../core/reports/stableHash.js';
 import { serializeReport } from '../core/reports/serializeReport.js';
 import { EvidenceViewport } from '../render/EvidenceViewport.js';
 import { coerceControlValue } from './controlCodec.js';
+import { parseWorkbenchLink, serializeWorkbenchLink } from '../core/workbenchLinkState.js';
 
 const $ = (id) => {
   const element = document.getElementById(id);
@@ -24,12 +25,18 @@ export class LabApp {
   /** @param {HTMLElement} root */
   constructor(root) {
     this.root = root;
-    const requestedKey = new URLSearchParams(location.search).get('experiment');
-    this.activeKey = requestedKey && experimentRegistry.list().some((descriptor) => descriptor.key === requestedKey) ? requestedKey : experimentRegistry.list()[0].key;
+    this.linkState = parseWorkbenchLink(location.search, experimentRegistry);
+    this.linkError = this.linkState.status === 'invalid' ? [...this.linkState.errors] : null;
+    this.activeKey = this.linkState.key;
     this.descriptor = experimentRegistry.get(this.activeKey);
-    this.draft = experimentRegistry.createManifest(this.activeKey);
+    this.draft = this.linkState.manifest;
     this.record = experimentRegistry.run(this.activeKey, this.draft);
     this.layers = this.defaultLayers();
+    if (this.linkState.layers !== null) {
+      for (const layerId of Object.keys(this.layers)) this.layers[layerId] = this.linkState.layers.includes(layerId);
+    }
+    this.requestedSection = this.linkState.section;
+    this.sectionCoordinate = null;
     this.runId = 0;
     this.controlElements = new Map();
   }
@@ -41,7 +48,7 @@ export class LabApp {
     this.root.innerHTML = `
       <header class="top-bar">
         <div class="brand"><b>PML</b><span><strong>Planet Matter Lab</strong><small>Deterministic research instrument</small><nav class="lab-links" aria-label="Research workspaces"><a href="./index.html" aria-current="page">Workbench</a><a href="./foundation-grounding.html">Grounding</a><a href="./transition-stress.html">Transitions</a><a href="./feature-projection.html">Features</a><a href="./planet-viewer.html">Planet</a></nav></span></div>
-        <div class="experiment-switch"><label for="experiment-select">ACTIVE EXPERIMENT</label><select id="experiment-select"></select><small id="experiment-summary"></small></div>
+        <div class="experiment-switch"><label for="experiment-select">ACTIVE EXPERIMENT</label><select id="experiment-select"></select><small id="experiment-summary"></small><a id="share-manifest-link" class="workbench-share-link" href="./index.html">Open this manifest as a direct link ↗</a><small id="share-manifest-status" class="workbench-share-status"></small></div>
         <div class="commands"><span id="status" class="status"></span><button id="reset">Reset</button><button id="export">Export JSON</button><button id="cancel" disabled>Cancel</button><button id="run" class="primary">Run experiment</button></div>
       </header>
       <div class="workspace">
@@ -60,6 +67,7 @@ export class LabApp {
     this.bindGlobal();
     this.renderDescriptor();
     this.renderRecord();
+    this.syncWorkbenchLink(false);
   }
 
   renderExperimentSelect() {
@@ -77,7 +85,7 @@ export class LabApp {
     $('experiment-select').addEventListener('change', () => this.selectExperiment(/** @type {HTMLSelectElement} */ ($('experiment-select')).value));
     $('run').addEventListener('click', () => this.run());
     $('cancel').addEventListener('click', () => this.cancel());
-    $('reset').addEventListener('click', () => { this.draft = experimentRegistry.createManifest(this.activeKey); this.renderDescriptor(); this.run(); });
+    $('reset').addEventListener('click', () => { this.draft = experimentRegistry.createManifest(this.activeKey); this.requestedSection = null; this.linkError = null; this.renderDescriptor(); this.run(); });
     $('export').addEventListener('click', () => this.export());
   }
 
@@ -87,9 +95,12 @@ export class LabApp {
     this.descriptor = experimentRegistry.get(key);
     this.draft = experimentRegistry.createManifest(key);
     this.layers = this.defaultLayers();
+    this.requestedSection = null;
+    this.sectionCoordinate = null;
+    this.linkError = null;
     this.record = experimentRegistry.run(key, this.draft);
-    const url = new URL(location.href); url.searchParams.set('experiment', key); history.replaceState(null, '', url);
     this.renderDescriptor(); this.renderRecord();
+    this.syncWorkbenchLink();
   }
 
   renderDescriptor() {
@@ -137,7 +148,7 @@ export class LabApp {
   renderLayerControls() {
     $('layer-controls').innerHTML = this.descriptor.layers.length ? this.descriptor.layers.map((layer) => `<label class="check"><input data-layer="${layer.id}" type="checkbox" ${this.layers[layer.id] ? 'checked' : ''}>${escapeHtml(layer.label)}</label>`).join('') : '<p class="quiet">This experiment exposes structured records rather than switchable geometric layers.</p>';
     for (const element of document.querySelectorAll('[data-layer]')) element.addEventListener('change', () => {
-      const input = /** @type {HTMLInputElement} */ (element); this.layers[input.dataset.layer] = input.checked; this.viewport.set(this.record, this.layers);
+      const input = /** @type {HTMLInputElement} */ (element); this.layers[input.dataset.layer] = input.checked; this.viewport.set(this.record, this.layers); this.linkError = null; this.syncWorkbenchLink();
     });
   }
 
@@ -156,8 +167,16 @@ export class LabApp {
         next = setPath(next, control.path, coerceControlValue(control, raw));
       });
       this.draft = next;
+      const validationErrors = experimentRegistry.validate(this.activeKey, this.draft);
       this.renderValidation();
       $('run').classList.toggle('dirty', hashJson(this.draft) !== this.record.manifestHash);
+      if (validationErrors.length === 0) {
+        this.linkError = null;
+        this.syncWorkbenchLink();
+      } else {
+        $('share-manifest-status').textContent = 'Draft invalid. The direct link remains on the last valid manifest.';
+        $('share-manifest-status').dataset.state = 'error';
+      }
     } catch (error) {
       const block = $('invalid'); block.hidden = false; block.innerHTML = `<h2>Control value invalid</h2><p>${escapeHtml(error instanceof Error ? error.message : String(error))}</p>`;
       /** @type {HTMLButtonElement} */ ($('run')).disabled = true;
@@ -178,7 +197,7 @@ export class LabApp {
       if (token !== this.runId) return;
       try { this.record = experimentRegistry.run(this.activeKey, this.draft); $('status').textContent = 'COMPLETE'; }
       catch (error) { $('status').textContent = `ERROR · ${error instanceof Error ? error.message : String(error)}`; }
-      $('run').removeAttribute('disabled'); $('cancel').setAttribute('disabled', ''); this.renderRecord();
+      $('run').removeAttribute('disabled'); $('cancel').setAttribute('disabled', ''); this.renderRecord(); this.syncWorkbenchLink();
     });
   }
 
@@ -193,6 +212,11 @@ export class LabApp {
     const host = $('section-controls');
     const section = this.record.evidence?.section;
     if (!section?.truthPrimitives?.length || section.viewOnlyMovable === false || !this.record.evidence?.trianglePositions) {
+      if (this.requestedSection !== null) {
+        this.linkError = [...(this.linkError ?? []), 'This experiment does not expose a movable section.'];
+        this.requestedSection = null;
+      }
+      this.sectionCoordinate = null;
       host.hidden = true;
       host.replaceChildren();
       return;
@@ -210,15 +234,55 @@ export class LabApp {
     const slider = /** @type {HTMLInputElement} */ ($('section-position'));
     const output = $('section-position-value');
     const display = (value) => `${section.axis.toUpperCase()} = ${Number(value).toFixed(3)} wu`;
-    output.textContent = display(section.coordinate);
+    let initialCoordinate = section.coordinate;
+    if (this.requestedSection !== null) {
+      if (Math.abs(this.requestedSection) > halfRange) {
+        this.linkError = [...(this.linkError ?? []), 'Requested section coordinate is outside this experiment extent.'];
+      } else initialCoordinate = this.requestedSection;
+      this.requestedSection = null;
+    }
+    this.sectionCoordinate = this.viewport.setSectionCoordinate(initialCoordinate);
+    slider.value = String(this.sectionCoordinate);
+    output.textContent = display(this.sectionCoordinate);
     slider.addEventListener('input', () => {
       output.textContent = display(slider.value);
     });
     slider.addEventListener('change', () => {
       const coordinate = this.viewport.setSectionCoordinate(Number(slider.value));
+      this.sectionCoordinate = coordinate;
       output.textContent = display(coordinate);
+      this.linkError = null;
+      this.syncWorkbenchLink();
     });
     host.hidden = false;
+  }
+
+  syncWorkbenchLink(updateAddress = true) {
+    const selectedLayers = Object.keys(this.layers).filter((layerId) => this.layers[layerId]);
+    try {
+      const search = serializeWorkbenchLink({
+        key: this.activeKey,
+        manifest: this.draft,
+        layers: selectedLayers,
+        section: this.sectionCoordinate,
+      }, experimentRegistry);
+      const url = new URL(location.href);
+      url.search = search;
+      url.hash = '';
+      $('share-manifest-link').href = url.pathname + url.search;
+      if (updateAddress) history.replaceState(null, '', url);
+      const invalid = this.linkError?.length;
+      $('share-manifest-status').dataset.state = invalid ? 'error' : 'valid';
+      $('share-manifest-status').textContent = invalid
+        ? 'Link warnings: ' + this.linkError.join(' ')
+        : 'Validated direct link · ' + this.activeKey + ' · ' + search.length + ' characters';
+      document.documentElement.dataset.pmlWorkbenchLinkState = search.slice(1);
+      return search;
+    } catch (error) {
+      $('share-manifest-status').dataset.state = 'error';
+      $('share-manifest-status').textContent = 'Direct link unavailable: ' + (error instanceof Error ? error.message : String(error));
+      return null;
+    }
   }
 
   renderRecord() {
