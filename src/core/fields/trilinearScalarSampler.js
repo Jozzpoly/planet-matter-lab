@@ -5,7 +5,7 @@ const axes = ['x', 'y', 'z'];
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const mix = (a, b, t) => a + (b - a) * t;
 
-const validateGrid = (grid) => {
+export const validateScalarVertexGrid = (grid) => {
   const n = grid?.cellResolution;
   if (!Number.isInteger(n) || n < 1 || grid.vertexResolution !== n + 1
     || !(grid.cellSize > 0) || !Number.isFinite(grid.cellSize)
@@ -28,7 +28,7 @@ const validateGrid = (grid) => {
  * @param {{x:number,y:number,z:number}} point Global Cartesian point.
  */
 export const sampleTrilinearScalarField = (grid, point) => {
-  validateGrid(grid);
+  validateScalarVertexGrid(grid);
   if (!point || !axes.every((axis) => Number.isFinite(point[axis]))) {
     throw new Error('Field sample position must contain three finite coordinates.');
   }
