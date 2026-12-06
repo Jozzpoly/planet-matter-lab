@@ -144,7 +144,7 @@ This is committed implementation plus static source inspection—not a runtime P
 ## 6. Cross-ecosystem inspiration metabolized into PML capability map
 
 **Date:** 2026-12-06 (Europe/Warsaw)  
-**Scope:** inspect public Shared Work Medium and public Jaskinia, plus separately held collaboration context as read-only inspiration; implement only the PML-specific environment improvement. No files or branches in Medium, Jaskinia, or Commons were changed.
+**Scope:** inspect public Shared Work Medium and public Jaskinia, plus separately held collaboration context as read-only inspiration; implement only the PML-specific environment improvement. No files or branches in any external source project were changed.
 
 ### Current-source check against Medium's old snapshot
 
