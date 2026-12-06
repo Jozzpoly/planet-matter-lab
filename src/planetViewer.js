@@ -1,5 +1,9 @@
 // @ts-check
 import { createPlanetSpecimen } from './core/planetSpecimen.js';
+import { createCavePlanetSpecimen } from './core/world/CavePlanetSpecimen.js';
+import { createCavePlanetProjection } from './core/world/CavePlanetProjection.js';
+import { createCavePlanetViewerSpecimen } from './core/world/CavePlanetViewerSpecimen.js';
+import { createTrilinearWorldQuery } from './core/world/createTrilinearWorldQuery.js';
 import { probePlanetSpecimen } from './core/planetFieldProbe.js';
 import { parsePlanetViewerLink, serializePlanetViewerLink } from './core/planetViewerLinkState.js';
 import { PlanetVolumeViewport } from './render/PlanetVolumeViewport.js';
@@ -10,14 +14,20 @@ import {
 } from './core/geometry/planetaryPresence.js';
 
 const byId=(id)=>{const el=document.getElementById(id);if(!el)throw new Error(`Missing #${id}`);return el;};
-const BUILD_ID='PML-PLANET-001-PRESENCE-V0';
+const isCaveMode=new URLSearchParams(location.search).get('world')==='CAVE-001';
+const BUILD_ID=isCaveMode?'PML-CAVE-001-INSPECT-V0':'PML-PLANET-001-PRESENCE-V0';
 const format=(value,digits=3)=>Number(value).toFixed(digits);
 document.documentElement.dataset.pmlBuildId=BUILD_ID;
 
 const canvas=/** @type {HTMLCanvasElement} */(byId('planet-canvas'));
 const status=byId('renderer-status');
 const state=byId('frame-info');
-const specimen=createPlanetSpecimen({radius:10,cellResolution:40,paddingCells:5,tunnelRadiusCells:2,offsetFractions:[0,0,0]});
+const caveSource=isCaveMode?createCavePlanetSpecimen():null;
+const caveProjection=isCaveMode?createCavePlanetProjection(caveSource):null;
+const specimen=isCaveMode
+  ? createCavePlanetViewerSpecimen(caveSource,caveProjection)
+  : createPlanetSpecimen({radius:10,cellResolution:40,paddingCells:5,tunnelRadiusCells:2,offsetFractions:[0,0,0]});
+const caveQuery=isCaveMode?createTrilinearWorldQuery({specimen:caveSource}):null;
 const meta=specimen.metadata;
 let viewport;
 try{viewport=new PlanetVolumeViewport(canvas,specimen);}
@@ -28,6 +38,100 @@ catch(error){
   throw error;
 }
 const stats=viewport.getStats();
+const bootCaveViewer=()=>{
+  const hide=(id)=>byId(id).hidden=true;
+  const title=document.querySelector('.brand-lockup h1');
+  if(title)title.textContent='CAVE-001 · Planet interior';
+  const eyebrow=document.querySelector('.brand-lockup .eyebrow');
+  if(eyebrow)eyebrow.textContent='PLANET MATTER LAB · WORLD INSPECT';
+  byId('build-stamp').textContent=BUILD_ID;
+  byId('footer-build-stamp').textContent='CAVE-001@1 · STORED F64 FIELD + SIX-TET PL PROJECTION · '+BUILD_ID;
+  status.textContent=stats.softwareRenderer?'WEBGL2 · SOFTWARE BACKEND':'WEBGL2 READY';
+  status.previousElementSibling?.classList.add('ready');
+  document.documentElement.dataset.viewerState='ready';
+  document.documentElement.dataset.pmlWorldId='CAVE-001';
+  state.textContent=`${meta.vertexResolution}³ FLOAT64 SAMPLES · ${stats.meshTriangles.toLocaleString()} TRIANGLES · ${(stats.gpuFieldBytes/1024).toFixed(0)} KiB GPU COPY · ${stats.softwareRenderer?'LOW-RES MODE':'INSPECT VIEW'}`;
+  byId('view-label').textContent='SIX-TETRAHEDRON PIECEWISE-LINEAR MESH';
+  byId('camera-label').textContent='CAVE INTERIOR · WORLD SPACE';
+  byId('frame-info').textContent='CAVE-001 · STORED F64 SAMPLES · DISPOSABLE SURFACE PROJECTION';
+  byId('stat-radius').textContent=`${format(meta.planetRadius)} wu`;
+  byId('stat-resolution').textContent=`${meta.cellResolution}³`;
+  byId('stat-cell').textContent=`${format(meta.cellSize,4)} wu`;
+  byId('stat-vertices').textContent=(meta.vertexResolution ** 3).toLocaleString();
+  byId('stat-triangles').textContent=stats.meshTriangles.toLocaleString();
+  byId('mesh-triangles').textContent=stats.meshTriangles.toLocaleString();
+  const specimenLabel=document.querySelector('.specimen-name');
+  if(specimenLabel)specimenLabel.textContent='CAVE-001 · OFF-CENTRE CHAMBER';
+  const specimenEyebrow=document.querySelector('.specimen-card .eyebrow');
+  if(specimenEyebrow)specimenEyebrow.textContent='BOUNDED WORLD SPECIMEN';
+  byId('stat-resolution').textContent=`${meta.cellResolution}³`;
+  byId('surface-mode').value='mesh';
+  byId('surface-mode').querySelector('option[value="truth"]').disabled=true;
+  byId('surface-mode').addEventListener('change',()=>{
+    viewport.setMode(byId('surface-mode').value);
+    byId('view-label').textContent=byId('surface-mode').value==='field'
+      ? 'STORED TRILINEAR ZERO-SET'
+      : 'SIX-TETRAHEDRON PIECEWISE-LINEAR MESH';
+  });
+  viewport.setMode('mesh');
+  byId('view-outside').textContent='Exterior';
+  byId('view-tunnel').textContent='Cave chamber';
+  byId('view-tunnel').addEventListener('click',()=>{
+    viewport.caveView();
+    byId('camera-label').textContent='CAVE INTERIOR · WORLD SPACE';
+  });
+  byId('view-outside').addEventListener('click',()=>{
+    viewport.outsideView();
+    byId('camera-label').textContent='EXTERIOR ORBIT · WORLD SPACE';
+  });
+  byId('show-samples').addEventListener('change',(event)=>viewport.setSamples(event.currentTarget.checked));
+  hide('cut-control');
+  hide('presence-control');
+  hide('section-evidence');
+  hide('sample-probe-card');
+  hide('link-control-card');
+  byId('data-contract-card').querySelector('.section-heading h2').textContent='CAVE-001 data contract';
+  const contractRows=byId('data-contract-card').querySelectorAll('.contract-row');
+  const contractValues=[
+    ['Analytic truth','Sphere − chamber − entrance'],
+    ['Stored field','Float64 vertex samples'],
+    ['GPU upload','Float32 display copy'],
+    ['Mesh','Six-tet PL projection'],
+    ['Clipping','Not enabled in this scene'],
+  ];
+  contractRows.forEach((row,index)=>{
+    if(contractValues[index]){
+      row.querySelector('span').textContent=contractValues[index][0];
+      row.querySelector('b').textContent=contractValues[index][1];
+    }
+  });
+  const queryCard=byId('cave-query-card');
+  queryCard.hidden=false;
+  byId('cave-world-identity').textContent=`${caveQuery.world.id} · rev ${caveQuery.world.revision}`;
+  byId('cave-field-backend').textContent=caveQuery.fieldContract.backendId;
+  byId('cave-field-semantics').textContent=caveQuery.fieldContract.valueSemantics;
+  const radial=meta.radialDirection;
+  const radialPoint=(radius)=>({x:radial[0]*radius,y:radial[1]*radius,z:radial[2]*radius});
+  const formatProbe=(point)=>{
+    const result=caveQuery.samplePoint(point);
+    if(result.status!=='resolved')return result.status.toUpperCase();
+    return `${result.classification.toUpperCase()} · ${format(result.field.value,4)} · grad ${result.field.gradientStatus}`;
+  };
+  byId('cave-probe-exterior').textContent=formatProbe(radialPoint(10.1));
+  byId('cave-probe-entrance').textContent=formatProbe(radialPoint(9.7));
+  byId('cave-probe-chamber').textContent=formatProbe(radialPoint(meta.chamberDistance));
+  byId('cave-probe-floor-air').textContent=formatProbe(radialPoint(meta.chamberDistance-meta.chamberRadius+0.22));
+  byId('cave-probe-below-floor').textContent=formatProbe(radialPoint(meta.chamberDistance-meta.chamberRadius-0.22));
+  byId('cave-projection-topology').textContent=`${caveProjection.topology.connectedComponentCount} comp · χ ${caveProjection.topology.eulerCharacteristic} · 0 boundary`;
+  byId('cave-projection-residual').textContent=`max ${format(caveProjection.diagnostics.maximumVertexResidual,4)} wu · RMS ${format(caveProjection.diagnostics.rmsVertexResidual,5)} wu`;
+  byId('warning-card')?.querySelector('p')?.replaceChildren('CAVE-001 is a bounded specimen, not yet a playable or persistent world. Gravity is not supplied by this geometry fixture; material identity and edit ownership remain unavailable.');
+  byId('link-state-url').href='./planet-viewer.html?world=CAVE-001';
+  byId('link-state-url').textContent='Open the CAVE-001 Inspect view as a direct link';
+  byId('app-build-stamp')?.remove();
+  viewport.caveView();
+};
+
+const bootPlanetViewer=()=>{
 const initialLink=parsePlanetViewerLink(location.search,meta);
 
 byId('stat-radius').textContent=`${format(meta.radius)} wu`;
@@ -399,3 +503,8 @@ window.__planetViewer={
   exitPresence,
   resetPresencePawn,
 };
+
+};
+
+if(isCaveMode)bootCaveViewer();
+else bootPlanetViewer();
