@@ -1,30 +1,53 @@
 # Owner and AI Handoff — Planet Matter Lab
 
 **Last updated:** 2026-12-06, Europe/Warsaw  
-**Working branch:** `revival/boot-to-planet-v0`  
-**Source revision reviewed for this handoff:** `4f229003282d984bf0f530fafd17a46ae80a24d2`  
-**Read-only reference:** `main` remains `351f7005555b65e63d1f1fee501c6246c7ef9531`; do not write or merge into it.
+**Working branch:** \`revival/boot-to-planet-v0\`  
+**Source revision reviewed for this handoff:** \`PENDING_FINAL_HEAD\`  
+**Read-only reference:** \`main\` remains \`351f7005555b65e63d1f1fee501c6246c7ef9531\`; do not write or merge into it.
 
-**Latest agent-operable lab work:** two direct-link contracts are now present in branch source:
-- **PLANET-001 `pml=1`** restores representation, outside/tunnel/custom camera, orbit/pan/zoom pose, section coordinate/wall preset, clipping visibility/side, sample overlay and a read-only Y/Z sample probe.
-- **Workbench `pmlw=1`** restores a registered experiment's complete validated manifest, evidence-layer selection, section coordinate and EvidenceViewport yaw/pitch/zoom. Manual draft/layer/section/camera changes update a shareable URL. Registered experiment/candidate identity cannot be overridden. Invalid drafts preserve the last valid link.
+## Current mission
 
-The URL contracts are read-only with respect to world matter. They do not execute arbitrary code, edit material, transfer ownership, export reports or commit a world mutation. The Workbench link still lacks an exact source/build SHA and measurement-code version; that is a known provenance gap. See [LAB_LINK_CONTROL_CONTRACT_V1.md](docs/LAB_LINK_CONTROL_CONTRACT_V1.md).
+Continue the scientific research campaign, while improving the laboratory itself as an agent-operable research environment. The lab should make it easier for an agent to discover what exists, reach a real operation, reproduce a bounded state, inspect the resulting evidence, and leave the environment more legible for the next researcher. Do not turn this into a generic agent platform or let infrastructure work displace the active PML research gates.
 
-**Current browser truth:** the Owner's running local server was inspected in both Opera and Chrome, but it still serves the earlier `PML-PLANET-001-STRESS-SLICES-V1` build. Both browsers showed `WEBGL2 READY` and the populated 40³ sphere/through-tunnel specimen; Opera screenshot and Chrome DOM were inspected. URL probes against this older build remained at the default state. Neither the new Planet `LINK-CONTROL-V1` build nor the new Workbench `pmlw=1` integration has been loaded or browser-verified there. Do not claim otherwise or ask the Owner to test it before a complete exact-source release is ready.
+## Agent-operable laboratory
 
-**Workbench legacy deep-link browser test:** the existing `/?experiment=<registry-key>` path was used in Opera for all 15 registered default experiments. **15/15** generated their reports and showed `RUN INTEGRITY: Pass`. Candidate signals remained honest and separate: Pass, Neutral, Warning, or Fail. This confirms default experiment selection and execution by URL; it does not verify the new `pmlw=1` manifest/layer/section/camera restoration, draft editing, reset/export or every browser control.
+Two direct-link contracts are present in branch source:
 
-**PLANET-001 focused verification:** the exact committed link parser/serializer and its test file ran under Node v22.16.0: **10/10 tests passed**. Separately, **18/18 static source-wiring assertions** passed for the Planet Specimen link-control UI, parser, camera get/set/events, presets, probe profile, build identity and styling. These are bounded checks for the link helper and source wiring only; not full repository or new-build browser verification.
+- **PLANET-001 \`pml=1\`** restores representation, outside/tunnel/custom camera, orbit/pan/zoom pose, section coordinate/wall preset, clipping visibility/side, sample overlay and a read-only Y/Z sample probe.
+- **Workbench \`pmlw=1\`** restores a registered experiment's validated full manifest, evidence-layer selection, section coordinate and EvidenceViewport yaw/pitch/zoom. Manual valid-draft/layer/section/camera changes update a shareable URL. Registered experiment/candidate identity cannot be overridden. Invalid drafts preserve the last valid link.
 
-**Workbench current-source inspection:** **24/24 static source-contract assertions** passed against the current Workbench parser, LabApp, EvidenceViewport, styles, tests, Planet Specimen link implementation and README. The focused `workbench-link-state.test.js` now contains **12 authored test cases**; `workbench-link-wiring.test.js` is also committed. **Neither Workbench test file has been executed** in the native Node runner. This is source inspection, not runtime PASS.
+The laboratory now has a machine-readable [agent capability map](agent-capabilities.json). It lists instrument entrypoints, runtime/server contract, supported link schemas, evidence levels and known gaps. Five primary HTML instruments advertise it with a JSON alternate link; \`npm run serve\` prints its local address. The map uses a reachability ladder from documented/exposed/permitted through path-complete, executed, observed-effect and Owner-product-accepted. It is a committed snapshot, not an always-live monitoring probe.
 
-**Still open:** exact-checkout native `npm test`, `npm run check`, `npm run build`; native execution of the two Workbench link test files and updated Planet viewer build-contract test; exact-source package delivery; live Opera/Chrome restoration of both link contracts, especially Workbench manifest/camera state; and Owner acceptance. No GitHub Actions workflow was triggered.
+The contracts are read-only with respect to world matter. They do not execute arbitrary code, edit material, transfer ownership, export reports or commit a world mutation. The Workbench link still lacks an exact source/build SHA and measurement-code version; that is a known provenance gap. Full details: [LAB_LINK_CONTROL_CONTRACT_V1.md](docs/LAB_LINK_CONTROL_CONTRACT_V1.md).
 
-**Strategic plan:** [REVIVAL_CAMPAIGN_PLAN_V2_2026-12-06.md](docs/REVIVAL_CAMPAIGN_PLAN_V2_2026-12-06.md).  
-**Link-control contract:** [LAB_LINK_CONTROL_CONTRACT_V1.md](docs/LAB_LINK_CONTROL_CONTRACT_V1.md).  
-**Session record:** [agent-operable lab links and live browser exploration](docs/sessions/2026-12-06-agent-operable-lab-link-control.md).  
-**Campaign tracker:** [Issue #18](https://github.com/Jozzpoly/planet-matter-lab/issues/18)
+## Current evidence and verification boundary
+
+**Live legacy Workbench path:** in Opera, all 15 registered default experiment links were exercised; **15/15** generated their reports and showed \`RUN INTEGRITY: Pass\`. Candidate signals remained separate and retained Pass/Neutral/Warning/Fail. This verifies the default experiment deep link only.
+
+**Old Owner-local browser build:** Opera and Chrome were inspected on \`PML-PLANET-001-STRESS-SLICES-V1\`, with WebGL2 ready and the populated 40³ sphere/through-tunnel specimen. Both new link-control paths were absent from that build. The new \`PML-PLANET-001-LINK-CONTROL-V1\` and Workbench \`pmlw=1\` integration have **not** been loaded or browser-verified there. Do not claim otherwise.
+
+**Planet link helper:** exact focused Node v22.16.0 execution: **10/10 tests passed**. Separate static source-wiring assertions: **18/18**. This is not a full app/browser pass.
+
+**Workbench link wiring:** **24/24 static source-contract assertions** passed. \`tests/workbench-link-state.test.js\` contains 12 authored cases and \`tests/workbench-link-wiring.test.js\` is committed; neither has been executed by the native Node runner.
+
+**Agent capability map:** \`agent-capabilities.json\` and \`tests/agent-capabilities.test.js\` are committed. The new test contains two native cases: repository/map consistency and an HTTP GET/HEAD reachability check against the actual static server on an ephemeral port. **It has not been run.** The five HTML alternate-link hooks and server startup announcement are source changes, not yet live-browser verified.
+
+**Full release gates still open:** exact-checkout native \`npm test\`, \`npm run check\`, \`npm run build\`; package/launcher for the exact build; live Opera/Chrome restoration of both link contracts; and Owner acceptance. The sandbox could not resolve \`github.com\` to obtain a complete checkout for these native gates. No GitHub Actions workflow was triggered.
+
+## Shared Medium / Jaskinia / Commons learning
+
+The cross-ecosystem review informed the small capability-map addition, not a transfer of product ownership or architecture. The reusable lessons are: environment-generated capability rather than a prescriptive workflow; distinguish a documented capability from a path actually reachable in this session; a door must be fresh, permitted and lead to an observed effect; keep raw evidence and provenance; and metabolize existing material into one living entry instead of producing parallel handoff documents.
+
+The public Jaskinia environment and Start pages requested an access key unavailable to this session; no attempt was made to bypass their boundary. Its public “Do obejrzenia” page showed that an empty “Czeka na Ciebie” list had not been refreshed for 17 days, a concrete reminder that an exposed page is not proof of freshness. Private Commons material was read only as inspiration; no private Owner wording, paths, or records were copied into this PML repository. PML remains its own research project.
+
+## Durable navigation
+
+- **Research strategy:** [REVIVAL_CAMPAIGN_PLAN_V2_2026-12-06.md](docs/REVIVAL_CAMPAIGN_PLAN_V2_2026-12-06.md)
+- **Machine-readable entry:** [agent-capabilities.json](agent-capabilities.json)
+- **Direct-link contract:** [LAB_LINK_CONTROL_CONTRACT_V1.md](docs/LAB_LINK_CONTROL_CONTRACT_V1.md)
+- **Session record:** [agent-operable lab links and live browser exploration](docs/sessions/2026-12-06-agent-operable-lab-link-control.md)
+- **Campaign tracker:** [Issue #18](https://github.com/Jozzpoly/planet-matter-lab/issues/18)
+
 
 > Read this file first when opening a fresh conversation or resuming work. It is the live navigation and handoff record, not a replacement for the research documents linked below.
 
