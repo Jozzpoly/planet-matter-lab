@@ -126,6 +126,27 @@ test('unknown object keys, prototype keys and wrong value types are rejected', (
   assert.equal(polluted.status, 'invalid');
 });
 
+test('registered experiment and candidate identity fields cannot be overridden by a link', () => {
+  for (const [field, value] of [
+    ['experimentId', 'MAT-002'],
+    ['experimentVersion', 99],
+    ['candidateId', 'unregistered-candidate'],
+    ['candidateVersion', '9.9.9'],
+    ['title', 'Forged experiment title'],
+  ]) {
+    const manifest = clone(template);
+    manifest[field] = value;
+    const search = '?pmlw=1&experiment=TEST-001%401&manifest=' + encodeURIComponent(JSON.stringify(manifest));
+    const result = parseWorkbenchLink(search, registry);
+    assert.equal(result.status, 'invalid', field);
+    assert.deepEqual(result.manifest, template);
+  }
+
+  const manifest = clone(template);
+  manifest.candidateId = 'unregistered-candidate';
+  assert.throws(() => serializeWorkbenchLink({ key: 'TEST-001@1', manifest }, registry), /cannot change registered/);
+});
+
 test('oversized, malformed and non-finite manifest payloads are rejected', () => {
   for (const raw of [
     'x'.repeat(8193),
