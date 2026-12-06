@@ -112,3 +112,19 @@ Gate 0 for source snapshot `84a7f023ab752701f0177c81c77bd92fd59a718f` is now com
 ## 9. Long-horizon constraints remain
 
 One continuous globally curved 3D planet; genuine volumetric matter; no semantic seams; smooth and sharp/thin features; exact engineered structures independent from terrain discretization; sparse planetary-scale operation; local edits; persistent quantity/composition/ownership/provenance; topology and feature continuity across representation changes; explicit transitions among dormant, resolved, stressed, fragment, granular, fluid, settled and engineered matter. This first slice may implement very little of that list, but must not contradict it or falsely claim it is solved.
+
+## 10. CAVE-001 truth fixture — first implementation checkpoint
+
+**Implemented on this branch:**
+- `src/core/geometry/caveWorldTruth.js` — source blob `4e68955e03cdb988bd38c6be412f101635f1a2e0`.
+- `tests/cave-world-truth.test.js` — test blob `e59a181990c1e86b1400b3758e4f4faffb50f695`.
+
+The current fixture composes a spherical host, one off-centre spherical chamber and a finite capsule-shaped entrance shaft. It declares positive air / negative solid and explicitly labels the output `signed-implicit-not-distance`. The source also declares that it does not define a gravity field.
+
+**Focused local verification of these exact source/test blobs:** `node --test tests/cave-world-truth.test.js` — 4/4 PASS; `node --check` passes for both module and test. The test asserts the chamber and shaft are air, the surrounding shell remains solid, the shaft exits the planetary surface, the cave-floor implicit gradient points into the void, that its normal opposes a radial reference gravity vector, that a rotated placement preserves values, and that disconnected/out-of-shell inputs are rejected.
+
+### Scope limit — not yet a playable cave
+
+This is a geometry truth fixture, not a fully built CAVE-001 level. The first passage is a straight radial capsule/shaft; it does not yet prove that a player can walk through a natural sloped corridor, climb back out, or stand in a rendered scene. The floor test compares its normal against a declared radial reference vector; it does not solve the gravity field of the planet after excavation. The passage/chamber mass deficit is not yet represented by a physical density solver.
+
+Do not call this playable or Owner-accepted. The next integration should put this truth source behind the minimum sampled-field/World Query contract, add the declared gravity reference and its approximation limits, and test a character body in the same scene. Geometry and gravity must remain independently replaceable.
