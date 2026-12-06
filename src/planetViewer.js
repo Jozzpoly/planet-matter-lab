@@ -72,25 +72,54 @@ const bootCaveViewer=()=>{
   const specimenEyebrow=document.querySelector('.specimen-card .eyebrow');
   if(specimenEyebrow)specimenEyebrow.textContent='BOUNDED WORLD SPECIMEN';
   byId('stat-resolution').textContent=`${meta.cellResolution}³`;
-  byId('surface-mode').value='mesh';
+  const caveUrlParams=new URLSearchParams(location.search);
+  const allowedViews=new Set(['exterior','entrance','chamber']);
+  const allowedModes=new Set(['field','mesh']);
+  const requestedView=allowedViews.has(caveUrlParams.get('view'))?caveUrlParams.get('view'):'entrance';
+  const requestedMode=allowedModes.has(caveUrlParams.get('mode'))?caveUrlParams.get('mode'):'mesh';
+  let activeCaveView=requestedView;
+  const caveViewLabels={
+    exterior:['PLANET OVERVIEW · WORLD SPACE','Planet overview'],
+    entrance:['CAVE ENTRANCE · RADIAL APPROACH','Entrance'],
+    chamber:['CHAMBER INTERIOR · WORLD SPACE','Chamber interior'],
+  };
+  const syncCaveUrl=()=>{
+    const url=new URL(location.href);
+    url.searchParams.set('world','CAVE-001');
+    url.searchParams.set('view',activeCaveView);
+    url.searchParams.set('mode',byId('surface-mode').value);
+    history.replaceState(null,'',url);
+    byId('link-state-url').href=url.pathname+url.search;
+    byId('link-state-url').textContent='Open this exact CAVE-001 view as a direct link';
+  };
+  const setCaveView=(preset,{updateUrl=true}={})=>{
+    if(!allowedViews.has(preset))throw new Error('Unsupported CAVE-001 view preset: '+preset);
+    const pose=viewport.caveView(preset);
+    if(!pose)throw new Error('CAVE-001 camera preset could not be applied.');
+    activeCaveView=preset;
+    byId('camera-label').textContent=caveViewLabels[preset][0];
+    for(const [id,value] of [['view-outside','exterior'],['view-entrance','entrance'],['view-tunnel','chamber']]){
+      byId(id).setAttribute('aria-pressed',String(value===preset));
+    }
+    document.documentElement.dataset.pmlCameraPreset=preset;
+    if(updateUrl)syncCaveUrl();
+    return pose;
+  };
+  byId('surface-mode').value=requestedMode;
   byId('surface-mode').querySelector('option[value="truth"]').disabled=true;
-  byId('surface-mode').addEventListener('change',()=>{
-    viewport.setMode(byId('surface-mode').value);
-    byId('view-label').textContent=byId('surface-mode').value==='field'
+  const updateCaveMode=()=>{
+    const mode=byId('surface-mode').value;
+    viewport.setMode(mode);
+    byId('view-label').textContent=mode==='field'
       ? 'STORED TRILINEAR ZERO-SET'
       : 'SIX-TETRAHEDRON PIECEWISE-LINEAR MESH';
-  });
-  viewport.setMode('mesh');
-  byId('view-outside').textContent='Exterior';
-  byId('view-tunnel').textContent='Cave chamber';
-  byId('view-tunnel').addEventListener('click',()=>{
-    viewport.caveView();
-    byId('camera-label').textContent='CAVE INTERIOR · WORLD SPACE';
-  });
-  byId('view-outside').addEventListener('click',()=>{
-    viewport.outsideView();
-    byId('camera-label').textContent='EXTERIOR ORBIT · WORLD SPACE';
-  });
+    syncCaveUrl();
+  };
+  byId('surface-mode').addEventListener('change',updateCaveMode);
+  viewport.setMode(requestedMode);
+  byId('view-outside').addEventListener('click',()=>setCaveView('exterior'));
+  byId('view-entrance').addEventListener('click',()=>setCaveView('entrance'));
+  byId('view-tunnel').addEventListener('click',()=>setCaveView('chamber'));
   byId('show-samples').addEventListener('change',(event)=>viewport.setSamples(event.currentTarget.checked));
   hide('cut-control');
   hide('presence-control');
@@ -130,11 +159,14 @@ const bootCaveViewer=()=>{
   byId('cave-probe-floor-air').textContent=formatProbe(radialPoint(Math.hypot(...meta.chamberCenter)-meta.chamberRadius+0.22));
   byId('cave-probe-below-floor').textContent=formatProbe(radialPoint(Math.hypot(...meta.chamberCenter)-meta.chamberRadius-0.22));
   byId('cave-projection-topology').textContent=`${caveProjection.topology.connectedComponentCount} comp · χ ${caveProjection.topology.eulerCharacteristic} · 0 boundary`;
-  byId('cave-projection-residual').textContent=`max ${format(caveProjection.diagnostics.maximumVertexResidual,4)} wu · RMS ${format(caveProjection.diagnostics.rmsVertexResidual,5)} wu`;
-  byId('warning-card')?.querySelector('p')?.replaceChildren('CAVE-001 is a bounded specimen, not yet a playable or persistent world. Gravity is not supplied by this geometry fixture; material identity and edit ownership remain unavailable.');
-  byId('link-state-url').href='./planet-viewer.html?world=CAVE-001';
-  byId('link-state-url').textContent='Open the CAVE-001 Inspect view as a direct link';
-  viewport.caveView();
+  byId('cave-projection-residual').textContent=`max ${format(caveProjection.diagnostics.maximumVertexResidual,4)} · RMS ${format(caveProjection.diagnostics.rmsVertexResidual,5)} · implicit units`;
+  const openingDiameter=meta.passageRadius*2;
+  const openingRatio=100*openingDiameter/(meta.planetRadius*2);
+  byId('cave-opening-size').textContent=`${format(openingDiameter,2)} wu · ${format(openingRatio,1)}% of diameter`;
+  byId('warning-card')?.querySelector('p')?.replaceChildren('One blind chamber connects to the exterior through one small radial entrance. This is a bounded geometry specimen, not a playable or persistent world. Gravity is not supplied; material identity and edit ownership remain unavailable.');
+  byId('link-state-url').href='./planet-viewer.html?world=CAVE-001&view='+requestedView+'&mode='+requestedMode;
+  byId('link-state-url').textContent='Open this exact CAVE-001 view as a direct link';
+  setCaveView(requestedView);
   canvas.addEventListener('pml:viewchange',()=>{byId('camera-label').textContent='CUSTOM CAVE CAMERA · WORLD SPACE';});
   document.documentElement.dataset.pmlLinkContract='cave-inspect-v0';
   window.__planetViewer={
@@ -149,6 +181,15 @@ const bootCaveViewer=()=>{
     stats,
     sampleWorldPoint:(point)=>caveQuery.samplePoint(point),
     sampleGravity:(point)=>caveQuery.sampleGravity(point),
+    setCameraPreset:(preset)=>setCaveView(preset),
+    getCameraDiagnostics:()=>({
+      preset:activeCaveView,
+      position:viewport.camera().position,
+      target:viewport.camera().target,
+      mode:viewport.mode,
+      renderer:stats.renderer,
+      softwareRenderer:stats.softwareRenderer,
+    }),
   };
 };
 
