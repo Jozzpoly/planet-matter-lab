@@ -169,6 +169,23 @@ test('sweep intervals disclose that topology consistency is checked at probes, n
  assert.ok(result.samplingLimitations.includes('not a formal proof'));
 });
 
+test('R1 and R2 slice critical-event point sets are covariant under all 48 cube symmetries',()=>{
+ const fixtures=[...R1,...R2];
+ for(const [id,values] of fixtures){
+  const baseline=AXES.flatMap(axis=>analyzeTrilinearSliceSweep(values,axis).projectionCandidates)
+   .map(item=>item.localCoordinates);
+  const expected=sortPoints(baseline.map(localCoordinates=>({localCoordinates})));
+  for(const permutation of PERMUTATIONS)for(let mask=0;mask<8;mask++){
+   const flips=[mask&1,(mask>>1)&1,(mask>>2)&1];
+   const transformed=transformValues(values,permutation,flips);
+   const actual=AXES.flatMap(axis=>analyzeTrilinearSliceSweep(transformed,axis).projectionCandidates)
+    .map(item=>mapBack(item.localCoordinates,permutation,flips));
+   assert.deepEqual(sortPoints(actual.map(localCoordinates=>({localCoordinates}))),expected,
+    id+'/symmetry='+permutation.join('')+'/'+flips.join(''));
+  }
+ }
+});
+
 test('a constant nonzero bilinear determinant has no projection event',()=>{
  const values=[-7,-6,2,3,2,3,-7,-6];
  for(const axis of ['y','z']){
