@@ -1,9 +1,9 @@
 # Owner and AI Handoff — Planet Matter Lab
 
 **Last updated:** 2026-12-06, Europe/Warsaw  
-**Working branch:** \`revival/boot-to-planet-v0\`  
-**Source revision reviewed for this handoff:** \`PENDING_FINAL_HEAD\`  
-**Read-only reference:** \`main\` remains \`351f7005555b65e63d1f1fee501c6246c7ef9531\`; do not write or merge into it.
+**Working branch:** `revival/boot-to-planet-v0`  
+**Source revision reviewed for this handoff:** `PENDING_FINAL_HEAD`  
+**Read-only reference:** `main` remains `351f7005555b65e63d1f1fee501c6246c7ef9531`; do not write or merge into it.
 
 ## Current mission
 
@@ -13,26 +13,26 @@ Continue the scientific research campaign, while improving the laboratory itself
 
 Two direct-link contracts are present in branch source:
 
-- **PLANET-001 \`pml=1\`** restores representation, outside/tunnel/custom camera, orbit/pan/zoom pose, section coordinate/wall preset, clipping visibility/side, sample overlay and a read-only Y/Z sample probe.
-- **Workbench \`pmlw=1\`** restores a registered experiment's validated full manifest, evidence-layer selection, section coordinate and EvidenceViewport yaw/pitch/zoom. Manual valid-draft/layer/section/camera changes update a shareable URL. Registered experiment/candidate identity cannot be overridden. Invalid drafts preserve the last valid link.
+- **PLANET-001 `pml=1`** restores representation, outside/tunnel/custom camera, orbit/pan/zoom pose, section coordinate/wall preset, clipping visibility/side, sample overlay and a read-only Y/Z sample probe.
+- **Workbench `pmlw=1`** restores a registered experiment's validated full manifest, evidence-layer selection, section coordinate and EvidenceViewport yaw/pitch/zoom. Manual valid-draft/layer/section/camera changes update a shareable URL. Registered experiment/candidate identity cannot be overridden. Invalid drafts preserve the last valid link.
 
-The laboratory now has a machine-readable [agent capability map](agent-capabilities.json). It lists instrument entrypoints, runtime/server contract, supported link schemas, evidence levels and known gaps. Five primary HTML instruments advertise it with a JSON alternate link; \`npm run serve\` prints its local address. The map uses a reachability ladder from documented/exposed/permitted through path-complete, executed, observed-effect and Owner-product-accepted. It is a committed snapshot, not an always-live monitoring probe.
+The laboratory now has a machine-readable [agent capability map](agent-capabilities.json). It lists instrument entrypoints, runtime/server contract, supported link schemas, evidence levels and known gaps. Five primary HTML instruments advertise it with a JSON alternate link; `npm run serve` prints its local address. The map uses a reachability ladder from documented/exposed/permitted through path-complete, executed, observed-effect and Owner-product-accepted. It is a committed snapshot, not an always-live monitoring probe.
 
 The contracts are read-only with respect to world matter. They do not execute arbitrary code, edit material, transfer ownership, export reports or commit a world mutation. The Workbench link still lacks an exact source/build SHA and measurement-code version; that is a known provenance gap. Full details: [LAB_LINK_CONTROL_CONTRACT_V1.md](docs/LAB_LINK_CONTROL_CONTRACT_V1.md).
 
 ## Current evidence and verification boundary
 
-**Live legacy Workbench path:** in Opera, all 15 registered default experiment links were exercised; **15/15** generated their reports and showed \`RUN INTEGRITY: Pass\`. Candidate signals remained separate and retained Pass/Neutral/Warning/Fail. This verifies the default experiment deep link only.
+**Live legacy Workbench path:** in Opera, all 15 registered default experiment links were exercised; **15/15** generated their reports and showed `RUN INTEGRITY: Pass`. Candidate signals remained separate and retained Pass/Neutral/Warning/Fail. This verifies the default experiment deep link only.
 
-**Old Owner-local browser build:** Opera and Chrome were inspected on \`PML-PLANET-001-STRESS-SLICES-V1\`, with WebGL2 ready and the populated 40³ sphere/through-tunnel specimen. Both new link-control paths were absent from that build. The new \`PML-PLANET-001-LINK-CONTROL-V1\` and Workbench \`pmlw=1\` integration have **not** been loaded or browser-verified there. Do not claim otherwise.
+**Old Owner-local browser build:** Opera and Chrome were inspected on `PML-PLANET-001-STRESS-SLICES-V1`, with WebGL2 ready and the populated 40³ sphere/through-tunnel specimen. Both new link-control paths were absent from that build. The new `PML-PLANET-001-LINK-CONTROL-V1` and Workbench `pmlw=1` integration have **not** been loaded or browser-verified there. Do not claim otherwise.
 
 **Planet link helper:** exact focused Node v22.16.0 execution: **10/10 tests passed**. Separate static source-wiring assertions: **18/18**. This is not a full app/browser pass.
 
-**Workbench link wiring:** **24/24 static source-contract assertions** passed. \`tests/workbench-link-state.test.js\` contains 12 authored cases and \`tests/workbench-link-wiring.test.js\` is committed; neither has been executed by the native Node runner.
+**Workbench link wiring:** **24/24 static source-contract assertions** passed. `tests/workbench-link-state.test.js` contains 12 authored cases and `tests/workbench-link-wiring.test.js` is committed; neither has been executed by the native Node runner.
 
-**Agent capability map:** \`agent-capabilities.json\` and \`tests/agent-capabilities.test.js\` are committed. The new test contains two native cases: repository/map consistency and an HTTP GET/HEAD reachability check against the actual static server on an ephemeral port. **It has not been run.** The five HTML alternate-link hooks and server startup announcement are source changes, not yet live-browser verified.
+**Agent capability map:** `agent-capabilities.json` and `tests/agent-capabilities.test.js` are committed. The new test contains two native cases: repository/map consistency and an HTTP GET/HEAD reachability check against the actual static server on an ephemeral port. **It has not been run.** The five HTML alternate-link hooks and server startup announcement are source changes, not yet live-browser verified.
 
-**Full release gates still open:** exact-checkout native \`npm test\`, \`npm run check\`, \`npm run build\`; package/launcher for the exact build; live Opera/Chrome restoration of both link contracts; and Owner acceptance. The sandbox could not resolve \`github.com\` to obtain a complete checkout for these native gates. No GitHub Actions workflow was triggered.
+**Full release gates still open:** exact-checkout native `npm test`, `npm run check`, `npm run build`; package/launcher for the exact build; live Opera/Chrome restoration of both link contracts; and Owner acceptance. The sandbox could not resolve `github.com` to obtain a complete checkout for these native gates. No GitHub Actions workflow was triggered.
 
 ## Shared Medium / Jaskinia / Commons learning
 
