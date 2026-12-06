@@ -21,9 +21,13 @@ test('agent capability map is consistent with the source tree and evidence ledge
     'planet-viewer.html',
   ].map(read));
   const serverSource = await read('scripts/serve.mjs');
+  const capabilityTest = await read('tests/agent-capabilities.test.js');
 
   assert.equal(map.schema, 'pml.agent-capability-map');
   assert.equal(map.schemaVersion, 1);
+  assert.equal(map.selfValidation.testFile, 'tests/agent-capabilities.test.js');
+  assert.equal(map.selfValidation.authoredCases, (capabilityTest.match(/test\\(/g) ?? []).length);
+  assert.equal(map.selfValidation.nativeExecution, 'not-run');
   assert.equal(map.source.repository, 'Jozzpoly/planet-matter-lab');
   assert.equal(map.source.workingRef, 'revival/boot-to-planet-v0');
   assert.equal(map.source.defaultBranchPolicy, 'read-only');
