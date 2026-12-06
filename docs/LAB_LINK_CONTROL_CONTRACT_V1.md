@@ -70,7 +70,7 @@ The current parser limits the manifest payload to 8,192 characters, bounds nesti
 
 **State semantics:** opening a `pmlw=1` URL validates the manifest and runs a new report from that manifest during Workbench initialization. In an already-open Workbench, editing valid draft controls updates the shareable link but does not silently rewrite the currently committed report. The visible “Open this manifest as a direct link” anchor holds the URL for the current valid draft, selected layers, section and camera. Invalid drafts leave the last valid direct link intact and show an explicit status warning.
 
-The evidence viewport camera is a separate view state. Manual orbit/pan and zoom update the URL; camera restoration does not change the report manifest or report identity. Legacy `?experiment=<registry-key>` URLs remain supported and still run the registered default manifest.
+The evidence viewport camera is a separate view state. Manual orbit/pan and zoom update the URL; camera restoration does not change the report manifest or report identity. The viewport camera consists of yaw, pitch and zoom; this is sufficient for its current renderer, which has no pan target. Legacy `?experiment=<registry-key>` URLs remain supported and still run the registered default manifest.
 
 **Known limitation:** the Workbench URL currently does not bind the run to an exact repository commit/build SHA or measurement-code version. A future evidence-state contract must add that source provenance explicitly; do not present `pmlw=1` alone as sufficient cross-commit reproducibility. Export is also still a UI action, not a URL-triggered operation.
 
@@ -178,6 +178,12 @@ The following two committed Git blobs were materialized into a temporary isolate
 The fixture's Git blob SHA-1 values were checked against those exact blobs. Node v22.16.0 executed the focused test file: **10 tests passed, 0 failed**.
 
 This verifies the URL parser/serializer module and its ten focused tests. Separately, **18/18 static source-wiring assertions** passed against the current committed HTML, viewer, viewport, link-state helper, CSS and build-contract test blobs. Those assertions check build identity, control-card hooks, URL parsing/serialization, history updates, camera get/set and events, duplicate-parameter rejection, probe link and styling. They do not execute the full browser application. This is **not** the complete repository `npm test`, `npm run check`, `npm run build`, browser rendering of the new link-control build, or Owner acceptance.
+
+### Workbench source verification boundary
+
+The branch also implements the Workbench \`pmlw=1\` manifest/layer/section/camera link described above. **24/24 static source-contract assertions** passed against the current Workbench parser, LabApp, EvidenceViewport, styles, tests, Planet Specimen link implementation and README. The assertions cover initial URL parsing, manifest validation, immutable experiment/candidate identity, layer/section/camera restoration, camera events, URL updates, UI hooks and safety bounds.
+
+The Workbench focused test file contains **12 authored test cases**; the separate wiring test is also committed. Neither test file has been executed by the native Node runner. The new Workbench link integration has not been loaded in Opera/Chrome. These are source-inspection results only, not a runtime or browser PASS.
 
 ### Current release boundary
 
