@@ -2,12 +2,12 @@
 
 **Last updated:** 2026-12-06, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Working-branch HEAD observed on GitHub:** `e625690857a7a1e6a1c573586e783dde1043080f`  
+**Working-branch HEAD observed immediately before the Owner package check:** `e625690857a7a1e6a1c573586e783dde1043080f`  
 **Read-only reference:** `main` remains `351f7005555b65e63d1f1fee501c6246c7ef9531`; do not write or merge into it.
 
 ## Current mission
 
-Continue the scientific research campaign, while keeping the lab directly operable and evidence-aware. The immediate environment-preparation gate has advanced: the Owner started the GitHub branch package locally, and both new link contracts have now been exercised in Opera. Do not let the agent-operability work grow into a separate platform or displace the active scientific campaign.
+Continue the scientific research campaign, while keeping the lab directly operable and evidence-aware. The immediate environment-preparation gate has advanced: the Owner started the GitHub branch package locally, and both new link contracts have now been exercised in Opera. The browser does not expose the package's source commit SHA, so the build ID confirms the application revision family but does not attest the ZIP-to-commit mapping. Do not let the agent-operability work grow into a separate platform or displace the active scientific campaign.
 
 ## Live verification — Owner-local server
 
