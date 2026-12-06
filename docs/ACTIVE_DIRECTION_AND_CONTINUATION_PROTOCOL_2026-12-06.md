@@ -405,3 +405,37 @@ The repository has 21 refs. Pairwise comparisons show:
 The Owner's repository-wide target is no more than three branches. Temporary target: `main`, `revival/boot-to-planet-v0`, `research/track-c-c0`. Revival remains the only writable branch. After Track C's unique contributions are deliberately reconciled, the target can reduce to `main` plus revival.
 
 No branch has been deleted. Before pruning redundant ancestor refs, recheck live heads, open PRs, external links, automation references and uncommitted agent work. Do not force-push, rewrite history, or merge the divergent lineages wholesale.
+
+
+## 20. CAVE-001 browser observation and corrected immediate sequence — 2026-12-07
+
+The Owner did not need to upload a screenshot. A screenshot and accessibility tree were captured from the Owner-connected local Opera tab at `http://127.0.0.1:8123/planet-viewer.html?world=CAVE-001`.
+
+Observed:
+- Page loaded; status `WEBGL2 READY`; runtime ID `PML-CAVE-001-INSPECT-V0`.
+- CAVE query card populated: exterior AIR +0.3334; entrance AIR +0.3033; chamber AIR +1.1305; floor-side AIR +0.1971; below-floor SOLID −0.2412.
+- Mesh reports one component, Euler characteristic 2 and zero boundary edges.
+- Main viewport was dominated by a close brown surface; entrance and chamber were not visually legible as a coherent place. The capture did not exercise the field/mesh toggle, the Exterior button or return navigation.
+- The local page does not expose an exact source commit SHA; its build ID is not a cryptographic source identity.
+
+### Camera root cause
+
+The chamber centre is at radius 7.8 wu; the adapter's initial distance is 3.2 wu. The viewport places the camera at target + radial × distance, so the camera begins at radius 11.0 wu. The passage endpoint is at radius 10.7 wu with 0.5-wu radius, while the chamber radius is 1.4 wu. The camera is therefore in the passage end-cap region and outside the chamber. The “Cave chamber” button invokes the same `caveView()` state as boot, so it repeats the same framing.
+
+Fix the camera presentation before changing the cave geometry: introduce deterministic Exterior, Entrance and Chamber poses; place the Chamber camera inside the chamber volume and away from the narrow passage wall. Add a few visible query-point markers and correct the residual metric units. The displayed `wu` label is not justified: projection diagnostics evaluate the analytic signed-implicit function at mesh vertices, and the declared field is not an exact signed-distance field. Rename these as scalar implicit-function residuals, not geometric distances.
+
+Full observation and follow-up plan: [CAVE-001 Inspect Visual QA](CAVE_INSPECT_VISUAL_QA_2026-12-07.md).
+
+### Immediate order
+
+A. Correct Inspect camera presets and metric semantics; add exact source-commit identity to builds and a browser smoke path.  
+B. Re-capture the page and verify all three camera presets, field/mesh toggle, query markers and return navigation.  
+C. Only then judge whether to revise geometry. Preserve the current radial capsule as a deterministic diagnostic control; a curved/sloped cave entrance is a later world-delivery requirement, not a reason to discard the baseline.  
+D. Qualify player-sized clearance, stored-field support/collision, and gravity separately. The uniform-sphere reference ignores removed cave mass. Only after these contracts are measured should Presence v1 be implemented.  
+E. After the Owner can inhabit the cave, implement one bounded persistent excavation with spatial ownership, material balance/provenance, journal recovery and save/load.
+
+Do not start Presence v1, excavation, construction, or a new general kernel while the current Inspect view cannot communicate the place.
+
+### Track-C branch-count correction
+
+The statement “4 ahead / 2 behind” describes `research/track-c-c0` relative to `main` only. A direct compare against `revival/boot-to-planet-v0` reports **23 commits on the Track-C side not contained in revival**. The donor delta must therefore be inventoried against both histories; do not assume there are only four commits to reconcile with revival.
