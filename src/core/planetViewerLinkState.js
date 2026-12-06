@@ -1,7 +1,7 @@
 // @ts-check
 
 const MODES = new Set(['truth', 'field', 'mesh']);
-const VIEWS = new Set(['outside', 'tunnel']);
+const VIEWS = new Set(['outside', 'tunnel', 'custom']);
 const SIDES = new Set(['negative', 'positive']);
 const WALL_PRESETS = new Set(['1.5', '0.5', '0.1']);
 const SWITCHES = new Set(['on', 'off']);
@@ -9,6 +9,7 @@ const SWITCHES = new Set(['on', 'off']);
 const defaults = () => ({
   mode: 'field',
   view: 'outside',
+  camera: null,
   clipEnabled: false,
   clipX: null,
   side: 'negative',
@@ -51,6 +52,10 @@ export const parsePlanetViewerLink = (search, metadata) => {
   }
 
   const errors = [];
+  const controlKeys = ['pml', 'mode', 'view', 'camera', 'clip', 'wall', 'end', 'x', 'side', 'samples', 'probe'];
+  for (const key of controlKeys) {
+    if (params.getAll(key).length > 1) errors.push('Duplicate URL parameter: ' + key + '.');
+  }
   if (params.get('pml') !== '1') {
     errors.push('Unsupported PML link contract version: ' + params.get('pml') + '.');
   }
@@ -64,7 +69,30 @@ export const parsePlanetViewerLink = (search, metadata) => {
   const view = params.get('view');
   if (view !== null) {
     if (VIEWS.has(view)) state.view = view;
-    else errors.push('Invalid view "' + view + '". Use outside or tunnel.');
+    else errors.push('Invalid view "' + view + '". Use outside, tunnel, or custom.');
+  }
+
+  const camera = params.get('camera');
+  if (camera !== null) {
+    const values = camera.split(',').map(number);
+    if (values.length !== 6 || values.some((value) => value === null)) {
+      errors.push('Camera must contain six finite values: yaw,pitch,distance,targetX,targetY,targetZ.');
+    } else if (params.has('view') && state.view !== 'custom') {
+      errors.push('A camera pose requires view=custom.');
+    } else {
+      const [yaw, pitch, distance, tx, ty, tz] = values;
+      const targetLimit = metadata.radius * 10;
+      if (Math.abs(yaw) > 1e6 || pitch < -1.53 || pitch > 1.53
+        || distance < 0.35 || distance > metadata.radius * 10
+        || [tx, ty, tz].some((value) => Math.abs(value) > targetLimit)) {
+        errors.push('Camera pose is outside the supported orbit, distance, or target bounds.');
+      } else {
+        state.view = 'custom';
+        state.camera = Object.freeze({ yaw, pitch, distance, target: Object.freeze([tx, ty, tz]) });
+      }
+    }
+  } else if (state.view === 'custom') {
+    errors.push('view=custom requires a camera pose.');
   }
 
   const side = params.get('side');
@@ -87,6 +115,7 @@ export const parsePlanetViewerLink = (search, metadata) => {
 
   const hasWall = params.has('wall');
   const hasX = params.has('x');
+  if (params.has('end') && !hasWall) errors.push('The end parameter requires a wall preset.');
   if (hasWall && hasX) errors.push('Use either wall or x, not both.');
 
   if (hasWall) {
@@ -165,12 +194,26 @@ const compactNumber = (value) => {
 export const serializePlanetViewerLink = (state) => {
   if (!MODES.has(state.mode)) throw new Error('Invalid viewer mode.');
   if (!VIEWS.has(state.view)) throw new Error('Invalid camera view.');
+  if (state.view === 'custom' && !state.camera) throw new Error('A custom view needs a camera pose.');
+  if (state.view !== 'custom' && state.camera) throw new Error('A camera pose requires a custom view.');
   if (!SIDES.has(state.side)) throw new Error('Invalid clipping side.');
 
   const params = new URLSearchParams();
   params.set('pml', '1');
   params.set('mode', state.mode);
   params.set('view', state.view);
+  if (state.camera) {
+    const { yaw, pitch, distance, target } = state.camera;
+    if (!Array.isArray(target) || target.length !== 3) throw new Error('Camera target must contain three coordinates.');
+    const values = [yaw, pitch, distance, ...target];
+    if (values.some((value) => !Number.isFinite(value))) throw new Error('Camera pose values must be finite.');
+    if (Math.abs(yaw) > 1e6 || pitch < -1.53 || pitch > 1.53
+      || distance < 0.35 || distance > 10 * (state.radius ?? 10)
+      || target.some((value) => Math.abs(value) > 10 * (state.radius ?? 10))) {
+      throw new Error('Camera pose is outside the supported range.');
+    }
+    params.set('camera', values.map(compactNumber).join(','));
+  }
   params.set('clip', state.clipEnabled ? 'on' : 'off');
   params.set('side', state.side);
   params.set('samples', state.showSamples ? 'on' : 'off');
