@@ -50,13 +50,39 @@ export class EvidenceViewport {
       this.pitch = Math.max(-1.35, Math.min(1.35, this.drag.pitch + (event.clientY - this.drag.y) * 0.008));
       this.draw();
     });
-    this.canvas.addEventListener('pointerup', () => { this.drag = null; });
+    const endDrag = () => {
+      const changed = Boolean(this.drag);
+      this.drag = null;
+      if (changed) this.canvas.dispatchEvent(new CustomEvent('pml:viewchange'));
+    };
+    this.canvas.addEventListener('pointerup', endDrag);
+    this.canvas.addEventListener('pointercancel', endDrag);
     this.canvas.addEventListener('wheel', (event) => {
       if (!this.record || ['ownership-ledger', 'ownership-recovery', 'cartesian-slice'].includes(this.record.evidenceKind)) return;
       event.preventDefault();
       this.zoom = Math.max(0.42, Math.min(1.45, this.zoom * Math.exp(-event.deltaY * 0.001)));
       this.draw();
+      this.canvas.dispatchEvent(new CustomEvent('pml:viewchange'));
     }, { passive: false });
+  }
+
+  getCameraState() {
+    return { yaw: this.yaw, pitch: this.pitch, zoom: this.zoom };
+  }
+
+  setCameraState(state) {
+    const values = [state?.yaw, state?.pitch, state?.zoom];
+    if (values.some((value) => !Number.isFinite(value))) {
+      throw new Error('Workbench camera pose requires finite yaw, pitch and zoom.');
+    }
+    if (Math.abs(state.yaw) > 1e6 || state.pitch < -1.35 || state.pitch > 1.35
+      || state.zoom < 0.42 || state.zoom > 1.45) {
+      throw new Error('Workbench camera pose is outside the supported range.');
+    }
+    this.yaw = state.yaw;
+    this.pitch = state.pitch;
+    this.zoom = state.zoom;
+    this.draw();
   }
 
   set(record, layers) {
