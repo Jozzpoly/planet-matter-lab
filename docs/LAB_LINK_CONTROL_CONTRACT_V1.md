@@ -160,6 +160,18 @@ The parser accepts a small allow-list, checks finite values and explicit bounds,
 - `src/styles/planet-viewer.css` — profile link/status presentation.
 - `tests/planet-viewer-link-state.test.js` — parser/serializer bounds, duplicate rejection, wall/probe semantics and camera round-trip.
 - `tests/planet-viewer-build-contract.test.js` — build ID, URL contract and UI wiring assertions.
+- `src/core/workbenchLinkState.js` — `pmlw=1` parser/serializer for complete validated manifests, registered layers, section coordinates and camera view state.
+- `src/app/LabApp.js` — Workbench URL restoration and share-link synchronization after valid draft and view changes.
+- `src/render/EvidenceViewport.js` — Workbench yaw/pitch/zoom camera getter/setter and change events.
+- `tests/workbench-link-state.test.js` and `tests/workbench-link-wiring.test.js` — focused Workbench parser and integration tests.
+- `agent-capabilities.json` — machine-readable entry map, link-contract boundaries and evidence/reachability status.
+- `tests/agent-capabilities.test.js` — checks map/source consistency and that the map is served through the local static server as JSON.
+
+### Machine-readable agent entry
+
+\`agent-capabilities.json\` is the laboratory's compact proprioception surface: instrument entrypoints, direct-link schemas, verification evidence and known gaps in one machine-readable object. The primary instrument pages advertise it through an HTML \`rel="alternate"\` JSON link, and \`npm run serve\` prints its exact local URL at startup.
+
+The map is a **committed evidence snapshot**, not an execution-time health probe. It does not claim that a link works merely because its parser exists. Its stages follow the reachability distinction \`DOCUMENTED → EXPOSED → PERMITTED → PATH_COMPLETE → EXECUTION_PASS → EFFECT_PASS → OWNER_PRODUCT_PASS\`. The test checks referenced files and authored test counts against the repository and exercises the same local static-server route used by the instruments. The map still needs native \`npm test\` execution as part of Campaign 0.
 
 ## 7. Verification state
 
