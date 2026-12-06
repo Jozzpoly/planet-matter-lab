@@ -104,7 +104,11 @@ const solveQuadratic = (q0,q1,q2,axis) => {
   const a=q2/scale;
 
   if(q2===0){
-    if(q1===0)return {kind:'unresolved',reason:'slice-saddle-polynomial-has-no-determined-root'};
+    if(q1===0){
+      return q0===0
+        ? {kind:'unresolved',reason:'slice-saddle-polynomial-is-identically-zero'}
+        : {kind:'no-real-roots',roots:[]};
+    }
     const root=-c/b;
     if(!Number.isFinite(root))return {kind:'unresolved',reason:'linear-slice-saddle-root-is-not-finite'};
     return {kind:'linear',roots:[{value:root,error:ROOT_ERROR_FACTOR*EPSILON*(1+Math.abs(root))}]};
