@@ -35,6 +35,10 @@ test('PLANET-001 exposes a stable visible build identity and measurable section 
   assert.ok(viewer.includes('serializePlanetViewerLink(currentLinkState())'));
   assert.ok(viewer.includes('history.replaceState(null,\'\',url)'));
   assert.ok(viewer.includes('getShareUrl:'));
+  assert.ok(viewer.includes("camera:currentView==='custom'?viewport.getCameraState():null"));
+  assert.ok(viewer.includes("canvas.addEventListener('pml:viewchange'"));
+  assert.ok(viewer.includes('viewport.setCameraState(profile.camera)'));
+  assert.ok(html.includes('camera=') || html.includes('view=custom'));
   const radius = 10;
   const cellSize = 2 / 3;
   const tunnelRadius = 2 * cellSize;
