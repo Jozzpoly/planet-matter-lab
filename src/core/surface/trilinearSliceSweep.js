@@ -93,12 +93,13 @@ const unresolved = (axis,reason,extra={}) => ({
   outsideSaddles:[],edgeEvents:[],intervals:[],...extra,
 });
 
+const canonicalCoordinate = value => Object.is(value,-0)?0:value;
 const pointForSlice = (projection,u,v,w) => {
   const point=[0,0,0];
   point[projection.uAxis]=u;
   point[projection.vAxis]=v;
   point[projection.wAxis]=w;
-  return point;
+  return point.map(canonicalCoordinate);
 };
 
 const readSlice = (values,projection,w) => {
