@@ -138,11 +138,11 @@
       "verification": {
         "reachability": {
           "DOCUMENTED": "pass",
-          "EXPOSED": "branch-source-only",
-          "PERMITTED": "not-verified-on-new-build",
-          "PATH_COMPLETE": "not-verified",
-          "EXECUTION_PASS": "not-run",
-          "EFFECT_PASS": "not-observed",
+          "EXPOSED": "pass",
+          "PERMITTED": "observed",
+          "PATH_COMPLETE": "pass",
+          "EXECUTION_PASS": "pass",
+          "EFFECT_PASS": "manifest, evidence layers, section and report restored in Opera",
           "OWNER_PRODUCT_PASS": "not-assessed"
         },
         "staticSourceAssertions": "24/24 passed",
@@ -154,6 +154,43 @@
         "wiringTest": {
           "file": "tests/workbench-link-wiring.test.js",
           "status": "committed; not-run-in-native-node"
+        },
+        "browserObservation": {
+          "date": "2026-12-06",
+          "browser": "Opera",
+          "experiment": "TOP-004@2",
+          "manifestHash": "3d435d19",
+          "reportId": "top-004-3d435d19",
+          "manifestChange": {
+            "field": "parameters.radius",
+            "registeredDefault": 10,
+            "restoredValue": 11
+          },
+          "restoredLayers": [
+            "meshWireframe",
+            "sectionCandidate",
+            "sectionPartitions"
+          ],
+          "sectionCoordinate": 1.5,
+          "cameraLinkValue": "2.4,-0.65,1.25",
+          "linkLengthCharacters": 942,
+          "runIntegrity": "Pass",
+          "candidateSignal": "Pass",
+          "reportProduced": true,
+          "directLinkRegeneratedFromState": true,
+          "notes": [
+            "The URL restored the complete registered manifest, selected layers, section and camera tuple.",
+            "The browser showed the expected report identity and both independent status fields.",
+            "This proves the tested TOP-004 instance only; TOP-004 compares extraction partitions over one shared scalar grid."
+          ]
+        },
+        "invalidManifestObservation": {
+          "date": "2026-12-06",
+          "browser": "Opera",
+          "outcome": "rejected-atomically",
+          "reason": "Manifest shape or value types do not match the registered experiment schema.",
+          "fallback": "registered default manifest and default presentation state",
+          "partialPayloadApplied": false
         }
       },
       "boundaries": [
@@ -179,11 +216,11 @@
       "verification": {
         "reachability": {
           "DOCUMENTED": "pass",
-          "EXPOSED": "branch-source-only",
-          "PERMITTED": "not-verified-on-new-build",
-          "PATH_COMPLETE": "not-verified",
-          "EXECUTION_PASS": "helper-tests-only",
-          "EFFECT_PASS": "not-observed-in-browser",
+          "EXPOSED": "pass",
+          "PERMITTED": "observed",
+          "PATH_COMPLETE": "pass",
+          "EXECUTION_PASS": "pass",
+          "EFFECT_PASS": "presentation and read-only probe state restored in Opera",
           "OWNER_PRODUCT_PASS": "not-assessed"
         },
         "focusedUnitTests": {
@@ -196,6 +233,53 @@
         "buildContractTest": {
           "file": "tests/planet-viewer-build-contract.test.js",
           "status": "committed; not-run-in-native-node"
+        },
+        "browserObservation": {
+          "date": "2026-12-06",
+          "browser": "Opera",
+          "buildId": "PML-PLANET-001-LINK-CONTROL-V1",
+          "restoredState": {
+            "representation": "mesh",
+            "cameraPreset": "tunnel",
+            "clipping": true,
+            "clippingSide": "positive",
+            "wallThicknessCells": 0.1,
+            "sampleOverlay": true,
+            "probe": {
+              "y": 1.5,
+              "z": 0,
+              "worldPoint": [
+                9.9015,
+                1.5,
+                0
+              ],
+              "cell": [
+                34,
+                22,
+                20
+              ],
+              "cellFraction": [
+                0.8523,
+                0.25,
+                0
+              ],
+              "storedTrilinearF64": 0.08196758,
+              "analyticTruth": 0.0144895,
+              "difference": 0.06747808,
+              "nearestVertex": [
+                35,
+                22,
+                20
+              ],
+              "nearestVertexValue": 0.0884973,
+              "nearestUploadF32": 0.0884973034,
+              "uploadDelta": 3.15e-9
+            }
+          },
+          "visibleRestorationStatus": "RESTORED FROM LINK",
+          "webgl2": "ready",
+          "screenshotCaptured": true,
+          "readOnly": "no matter mutation"
         }
       },
       "boundaries": [
@@ -211,26 +295,30 @@
     "localAddress": "http://127.0.0.1:8123/",
     "browsersInspected": [
       "Opera",
-      "Chrome"
+      "secondary connected browser context"
     ],
-    "planetViewerBuildId": "PML-PLANET-001-STRESS-SLICES-V1",
-    "webgl2": "ready",
-    "newPlanetLinkControlLoaded": false,
-    "newWorkbenchPmlwLoaded": false,
-    "note": "This records a past observation, not a guarantee that the server is still running or that the current tab retains the same build."
+    "planetViewerBuildId": "PML-PLANET-001-LINK-CONTROL-V1",
+    "webgl2": {
+      "opera": "ready",
+      "secondaryConnectedBrowserContext": "unavailable"
+    },
+    "newPlanetLinkControlLoaded": true,
+    "newWorkbenchPmlwLoaded": true,
+    "secondaryContextObservation": "The same build was present, but that browser context reported: WebGL2 is unavailable. It is not counted as a cross-browser render pass."
   },
   "releaseGates": {
     "nativeTests": "not-run-on-exact-checkout",
     "nativeSyntaxCheck": "not-run-on-exact-checkout",
     "staticBuild": "not-run-on-exact-checkout",
-    "fullBrowserVerification": "pending",
+    "fullBrowserVerification": "partial: both new link contracts executed and observed in Opera; second connected browser context reports WebGL2 unavailable, cross-browser verification remains open",
     "ownerProductAcceptance": "pending",
     "githubActions": "not-triggered"
   },
   "knownGaps": [
     "Workbench links need additive source/build and measurement-implementation identity before cross-revision scientific reproduction can be claimed.",
     "Full native npm test, npm run check, and npm run build remain release gates.",
-    "The candidate link-control build must be loaded and exercised in Opera and Chrome before browser reachability can be promoted."
+    "The Workbench and Planet link contracts have live restoration evidence in Opera; a second connected browser context reports WebGL2 unavailable, so cross-browser rendering is not established.",
+    "Workbench pmlw=1 has not yet been natively unit-tested; full native npm test, npm run check and npm run build remain open."
   ],
   "safety": {
     "linkContractsAreReadOnly": true,
