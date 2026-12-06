@@ -315,3 +315,33 @@ Full working scope and acceptance detail: [First Playable World Slice](FIRST_PLA
 ### Stop condition
 
 Do not extend C0-S, add another isolated viewer, or expand the World Kernel merely because a technical path is available. Each new unit must remove a named obstacle to CAVE-001 or the first persistent world interaction. Presence v0 is retained as a tested/failable comparator, not polished into the final motor.
+
+## 15. CAVE-001 truth and minimum Planet World Query — integration boundary
+
+This section supersedes the older next-action lists above where they still say CAVE truth or World Query are unimplemented. It does not change the full Vision Contract.
+
+### Gate 0 is complete
+
+Owner ran ZIP/source snapshot `84a7f023ab752701f0177c81c77bd92fd59a718f` in PowerShell with Node v24.16.0: `npm test` 352/352 PASS, 0 skipped; `npm run check` syntax-checked 218 modules; `npm run build` succeeded. This closes Gate 0 for that exact delivered source. It is not a full-repository verification of the newer CAVE/WorldQuery source commits.
+
+### Implemented bounded foundations
+
+- `caveWorldTruth.js`: off-centre chamber and finite entrance passage inside spherical host; positive-air/negative-solid; signed implicit (not exact distance); analytic gradient on smooth active boundaries and explicit unresolved at CSG union seams.
+- `PlanetWorldQuery.js`: minimum point-query adapter that carries world identity/revision and field semantics; distinguishes air/solid/boundary/outside/unresolved; returns gradient status without fabricating a normal; explicitly reports unavailable material/feature identity; gravity is an independent optional query carrying source, quality and limitations.
+- Focused local test receipts on exact GitHub source/test blobs: CAVE tests 5/5; combined CAVE + World Query tests 11/11; WorldQuery source/test `node --check` passes.
+
+References: [First Playable World Slice](FIRST_PLAYABLE_WORLD_SLICE_2026-12-06.md), `src/core/geometry/caveWorldTruth.js`, `src/core/world/PlanetWorldQuery.js`.
+
+### What these results do not prove
+
+CAVE-001 is still only an analytic truth fixture. The entrance is a straight radial capsule/shaft, not yet a natural sloped walkable corridor or rendered level. The floor normal test compares to an approximate radial reference vector; it does not solve the gravity field after removing cave mass. World Query currently has only the analytic reference backend: no sampled/trilinear field adapter, no finite-shape sweep, no character motor, no material composition/spatial ownership, no persistent edits and no save/load.
+
+### Next work unit — make the cave data-backed
+
+Create one bounded Float64 sampled-field specimen from the same CAVE-001 analytic truth. Add a second World Query backend for its trilinear interpolant. Derive a disposable surface/render projection from the same sample snapshot. Keep the analytic and sampled values/gradients explicitly distinct; test floor clearance, cell-boundary gradient behavior, CSG unresolved seams, and where sampling shifts or removes thin geometry. Do not treat mesh projection as matter authority.
+
+This creates the real common source for future Play and Inspect. Only after both views query the same data-backed CAVE-001 world should Presence v1 be implemented against that contract. No new UI route is needed yet; no separate lab page; no generic World Kernel expansion.
+
+### Owner/delivery gate
+
+The new modules pass focused isolated tests only. Before a new package or Owner observation, run full `npm test`, `npm run check` and `npm run build` on one exact current commit, prepare a version-labelled ZIP and exact launch command, and then request a narrow browser/Owner observation. Do not ask the Owner to repeat Gate 0 on the old ZIP.
