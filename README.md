@@ -37,7 +37,7 @@ These links reconstruct experiment/inspection state. They do not automatically e
 
 The full parameter and safety contract, example links, browser limitations and current verification boundary are documented in [LAB_LINK_CONTROL_CONTRACT_V1.md](docs/LAB_LINK_CONTROL_CONTRACT_V1.md).
 
-For agent/tool clients, the machine-readable [agent capability map](agent-capabilities.json) exposes entrypoints, link schemas, evidence levels, test status, and known gaps. The primary instrument pages advertise the same JSON resource with `rel="alternate"`; `npm run serve` prints its exact local address at startup. The map is evidence-aware: it distinguishes the legacy route that was executed in a browser from new link code that is present in the branch but still awaits a native build and live browser verification.
+For agent/tool clients, the machine-readable [agent capability map](agent-capabilities.json) exposes entrypoints, link schemas, evidence levels, test status, and known gaps. The primary instrument pages advertise the same JSON resource with `rel="alternate"`; `npm run serve` prints its exact local address at startup. The map is evidence-aware: it distinguishes the legacy route that was executed in a browser from new link code that is present in the branch but still awaits a native build and live browser verification. Its default `127.0.0.1` address is local to the machine hosting the server; it does not automatically make the lab reachable from a remote/cloud agent.
 
 ## Start locally
 
