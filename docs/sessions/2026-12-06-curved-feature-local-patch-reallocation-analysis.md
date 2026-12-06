@@ -119,3 +119,62 @@ Next sequence:
 - Section metric blob: `b81b4491dbceffc47669d4d3c055a2d6c1f3051b`.
 
 The environment did not contain the previous temporary checkout and could not resolve GitHub from the local shell. No exact-source Node test was run against the new `90a6f4b` patch module in this session. The previous 3/3 patch-continuity result belongs to the earlier patch-module blob and must not be copied forward to the newer blob. No full repository `npm test`, `npm run check`, `npm run build`, browser/WebGL test, Actions workflow or Owner acceptance is claimed. `main` remains read-only and was observed at `351f7005555b65e63d1f1fee501c6246c7ef9531`.
+
+
+## 9. P1 exact-source JavaScript regression — 2026-12-06
+
+The independent Python study has now been promoted into the committed regression:
+
+`tests/curved-feature-patch-allocation.test.js`
+
+The test measures the actual Float32 geometry returned by the current JavaScript patch generator. It intersects that triangle soup with planes normal to the certified bore axis, measures both directions of sampled contour distance against the analytic circles, and checks section topology and triangle budget.
+
+### Exact-source execution method
+
+The committed module blobs were retrieved from `revival/boot-to-planet-v0` and evaluated in an isolated V8 harness with the test file's Node imports supplied as a minimal compatibility shim. The exact test bodies completed **2/2**. This is stronger than rerunning the independent Python formula, but it is **not** native `node --test`, not full `npm test`, and not a repository build.
+
+Source blobs used:
+- `src/core/reports/stableHash.js`: `598285e1df6cdaddeedf02b8d1e8ebb344f4fe0e`;
+- `src/core/features/CurvedFeatureCertificate.js`: `1de8a178edcdce0daccf207f6c748baaf69447eb`;
+- `src/core/features/CurvedFeaturePatchProjection.js`: `cd4621a60381cf4f1ea5926a4a61041fda6f1096`;
+- `src/core/surface/topologySection.js`: `e823ba947f3e83abed72c8a3bad2e60472de1379`;
+- `src/core/surface/sectionCircleMetrics.js`: `b81b4491dbceffc47669d4d3c055a2d6c1f3051b`.
+
+### One-sided sweep — X axis
+
+All integer `N=16..49` were tested in `[N,16,16,16]`, with angular budget 64. Each allocation measured three physical walls (1, 1/3, 1/15 wu) at both signed exits: **34 allocations × 6 sections = 204 sections**.
+
+| First-patch N | Faces | Negative exit, wall 1 wu | wall 1/3 wu | wall 1/15 wu | Positive exit |
+|---:|---:|---:|---:|---:|---|
+| 16 | 16,384 | 0.01219822 | 0.00596069 | 0.00838860 | baseline |
+| 18 | 16,896 | 0.00574793 | 0.00273111 | 0.00753095 | unchanged |
+| 24 | 18,432 | 0.00486443 | 0.00658997 | 0.00576608 | unchanged |
+| 32 | 20,480 | 0.00391860 | 0.00367951 | 0.00436449 | unchanged |
+| 49 | 24,832 | 0.00320265 | 0.00277859 | 0.00285999 | unchanged |
+
+Across all 34 allocations, all 204 measured sections retained exactly two closed loops, zero open components and zero branch points. The positive exit metric remained unchanged to the test's 1e-12 tolerance for all three walls.
+
+The mandatory falsifier is reproduced by current JavaScript:
+- baseline `N=16`, negative exit, 1/3 wu wall: `0.005960691378988914 wu`;
+- `N=24`: `0.006589966728188124 wu`;
+- increase: approximately **10.56%**.
+
+At `N=49`, negative-exit errors are `0.003202654149675688`, `0.002778585768069108`, and `0.002859985622225558 wu` for the three walls.
+
+### Symmetric two-exit matrix
+
+Allocations `[N,16,16,N]`, `N=16,18,24,32`, were tested on X, Y, oblique `[2,3,4]` and oblique `[-3,5,-2]) axes. This is **4 axes × 4 allocations × 6 sections = 96 sections**.
+
+All sections retained two closed loops, zero open components and zero branch points. All measured relative perimeter errors remained below 1%.
+
+At `N=32`, every orientation used 24,576 faces and stayed below 0.00437 wu worst bidirectional section error:
+- X: `0.004364487557299235 wu`;
+- Y: `0.004364487557299235 wu`;
+- oblique `[2,3,4]`: `0.0043647547129048725 wu`;
+- oblique `[-3,5,-2]`: `0.004364742813396383 wu`.
+
+### Interpretation and gate
+
+This establishes that the local allocation mechanism can be tuned to the physical section error for this one analytic sphere/centred-cylinder specimen, and that refining one end does not disturb the opposite end's measured output. It does **not** establish a universal allocation heuristic, a general curved-feature method, local cache reuse at runtime, field-derived patches, matter ownership, publication, or adaptive LOD.
+
+**P1 is not closed yet.** The next gate is native `node --test tests/curved-feature-patch-allocation.test.js` on the complete exact checkout, followed by Campaign 0's focused P0 regression and full `npm test`, `npm run check`, `npm run build`. Do not replace native test evidence with the V8 shim result. Retain the `N=24` regression even if a future allocation policy chooses not to use it.
