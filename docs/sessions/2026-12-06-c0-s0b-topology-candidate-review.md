@@ -194,7 +194,7 @@ The Owner-provided P1 native test receipt remains PASS (2/2). Campaign 0's compl
 The active branch now contains an isolated, value-only bilinear face classifier:
 
 - `src/core/surface/bilinearFaceTopology.js` — blob `9fdbb3f9f1efe0af5369a92763984ab6fed3fad4`;
-- `tests/bilinear-face-topology.test.js` — blob `ff031bc3ce2b90f7d7205a7b7dfecf57e41c3c88`.
+- `tests/bilinear-face-topology.test.js` — blob `d543fae1b13edb6bc85acae1d624025082afc559`.
 
 The module is intentionally not wired into the existing renderer, sampler or whole-grid extractor. It classifies:
 - no face contour (`empty`);
@@ -207,9 +207,9 @@ The module is intentionally not wired into the existing renderer, sampler or who
 
 For a regular four-crossing face, it evaluates the bilinear saddle determinant only after scale normalization. The sign of the represented normalized `Float64` products is obtained with exact `BigInt` arithmetic over the binary significands/exponents. If the ordinary floating result is too close to cancellation while the exact binary predicate says nonzero, the resolver returns `unresolved` rather than silently selecting a branch. It does not interpret a rounded floating zero as an exact singularity.
 
-The exact singular fixture `[1,-2,6,-3]` produces a central saddle at `(1/3,1/4)` and branch pairings `0↔2`, `1↔3`. Positive rescaling, global sign complement and all eight square symmetries are covered. The tests also include an adversarial near-saddle where ordinary Float64 multiplication rounds the determinant to zero even though the exact represented binary products differ.
+The exact singular fixture `[1,-2,6,-3]` produces a central saddle at `(1/3,1/4)` and branch pairings `0↔2`, `1↔3`. Positive rescaling, global sign complement and all eight square symmetries are covered. All 16 strict corner-sign patterns and all 15 non-empty exact-zero corner masks are enumerated. The tests also include an adversarial near-saddle where ordinary Float64 multiplication rounds the determinant to zero even though the exact represented binary products differ.
 
-**Local test receipt:** Node `v22.16.0`, `node --check` on both files and `node --test tests/bilinear-face-topology.test.js`: **8/8 pass**, 0 failures. The source and test files were checked against the GitHub blob hashes above. This is a local focused module test, not the complete repository `npm test` / `npm run check` / `npm run build` gate.
+**Local test receipt:** Node `v22.16.0`, `node --check` on both files and `node --test tests/bilinear-face-topology.test.js`: **10/10 pass**, 0 failures. The source and test files were checked against the GitHub blob hashes above. This is a local focused module test, not the complete repository `npm test` / `npm run check` / `npm run build` gate.
 
 ### Explicit limitations
 
