@@ -1,0 +1,106 @@
+# Current recovery, evidence and branch-consolidation state
+
+**Date:** 2026-12-07 (Europe/Warsaw)  
+**Repository:** Jozzpoly/planet-matter-lab  
+**Writable campaign:** `revival/boot-to-planet-v0`  
+**Owner-tested archive:** commit `224a1c8d761266ae5fc346a4a86d8a4673290981`
+
+This document is the current state overlay. Older handoff snapshots below it may contain earlier test counts, branch counts, and next actions. When they conflict with this record, this record wins.
+
+## 1. Owner package gate — passed
+
+The Owner supplied the complete Windows PowerShell output for the ZIP generated from commit `224a1c8d761266ae5fc346a4a86d8a4673290981`.
+
+- `npm test`: **374/374 passed**, 0 failed, 0 skipped.
+- `npm run check`: **231 JavaScript modules syntax-checked**.
+- `npm run build`: **passed**; output: research laboratory, existing instruments, and standalone Planet Specimen 001 built.
+
+This is a full native package gate for that exact delivered archive. It supersedes earlier statements that the CAVE Inspect source had not received a full package gate. The source-bearing implementation is at `028ce4d31081361d619dcb044a747183ee13058d`; `224a1c8` is a later documentation-only commit on top of it. GitHub compare confirms the four commits from `028ce4d` to `224a1c8` change only `AI_HANDOFF.md` and `docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md`.
+
+**What the gate does not prove:** real browser/WebGL execution of `planet-viewer.html?world=CAVE-001`, correct visual camera framing, working field/mesh switching, query panel usability, return navigation, or Owner acceptance of the experience. Do not call CAVE playable. The build output names the research lab/instruments/Planet Specimen 001; it does not itself establish that the CAVE route was visually exercised.
+
+## 2. Immediate next delivery
+
+The package gate has passed, so the next action is now a narrow local browser observation, not another full test cycle and not more feature development.
+
+Exact archive:
+`https://github.com/Jozzpoly/planet-matter-lab/archive/224a1c8d761266ae5fc346a4a86d8a4673290981.zip`
+
+After extracting it, from the project root:
+
+```powershell
+npm run serve
+```
+
+Open the exact local address printed by the server, then navigate to:
+
+```text
+http://127.0.0.1:8123/planet-viewer.html?world=CAVE-001
+```
+
+If the server prints a different port/address, use that printed address and append `/planet-viewer.html?world=CAVE-001`.
+
+Observe only:
+1. Does the page load and render without a blank/failed WebGL view?
+2. Is the off-centre chamber framed and visible?
+3. Can the view switch between the stored field and disposable mesh?
+4. Do exterior, entrance, chamber, floor and below-floor evidence probes return sensible classifications?
+5. Does return navigation restore PLANET-001?
+
+Do not assess player movement: CAVE-001 is Inspect-only. Capture visible failures and report them before any next implementation. Do not build Presence v1, excavation, save/load, or construction until this narrow observation is understood.
+
+## 3. Branch consolidation — verified genealogy
+
+GitHub currently exposes **21 branch refs**. Pairwise commit comparisons establish:
+
+- **17 historical refs are ancestors of `revival/boot-to-planet-v0`** (the revival branch is ahead of each with zero commits behind). Their histories are already reachable through revival.
+- `research/tournament-0-foundation` is an ancestor of `main` (zero unique commits ahead of main; seven behind).
+- `research/track-c-c0` is a genuinely divergent donor: four commits ahead and two behind `main`; it is not contained in revival.
+- `main` and `revival/boot-to-planet-v0` are the two major divergent lines, with merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`.
+
+The 17 historical refs that are ancestors of revival:
+
+| Branch | Ancestor checkpoint |
+|---|---|
+| `archive/first-research-run-2026-08-03` | `3fae5b4a46189e5d36e42f5bcda6e07de20208d3` |
+| `feature/plane-crease-certificate-v0` | `3fae5b4a46189e5d36e42f5bcda6e07de20208d3` |
+| `foundation/grounding-v0` | `f029b330b09a593356740d914fc769829dba40a2` |
+| `lab/cartesian-baseline-v0` | `dede6ac254e380216c9ba58658d9aada6d64a499` |
+| `lab/chunk-publication-v0` | `d4b89f61546ee97820e6a80a70c8eb8c7194400d` |
+| `lab/chunk-revision-race-v0` | `f421c7ff51ad62b1c5bce50af2a97c287723ba1` |
+| `lab/coarse-fine-baseline-v0` | `b6a9f38885cf43d72c64158199fd596dbe665811` |
+| `lab/coarse-fine-strategies-v0` | `e4fbbac7c693b447c805761243cb0839d782bda6` |
+| `lab/independent-chunks-v0` | `f5fd677e506dba0cb9bc8bd1069c62a621b45905` |
+| `lab/partial-publication-v0` | `be25c3f490c0346f579e37c72e9077b98b627461` |
+| `lab/scaffold-v0` | `ab89c2aae7b8c5df8c010a1565bfe9365c6abd7d` |
+| `lab/sdf-locality-v0` | `6ac327561f19f4fb4b01ff8a69d5025d74f700e3` |
+| `lab/surface-reconstruction-v0` | `a514bd43bebae7a31a029127b012062be76798db` |
+| `lab/topology-boundaries-v0` | `33b5d63b2e84d0212268dcb760140212cdb899fe` |
+| `lab/transition-slab-v0` | `c40fc18eaac9dd133e24bdd74fa6cc6421ecb330` |
+| `lab/transition-stress-v0` | `f47fbad32a8474d11e21d32d9c7ae893b05842da` |
+| `research/foundation-v0` | `df4ad586fbb1c9b4f3beb548620254770ecd160f` |
+
+These are branch-head checkpoints inferred from the compare merge bases where revival is ahead and zero commits behind. The two refs with the same SHA are duplicate pointers. Deleting these refs later would not delete the commits from revival's ancestry, but would remove convenient named bookmarks.
+
+## 4. Target branch topology
+
+The Owner's repository-wide target is **one to three branches maximum**.
+
+Recommended temporary three-ref topology:
+
+1. `main` — preserved default line; do not merge revival wholesale into it.
+2. `revival/boot-to-planet-v0` — sole writable product/campaign line.
+3. `research/track-c-c0` — temporary donor branch until its unique four commits and relevant evidence are deliberately reconciled.
+
+After Track C's unique contribution is either ported with provenance or explicitly rejected with reasons, reduce to two refs: `main` and `revival/boot-to-planet-v0`.
+
+The 17 ancestor refs plus `research/tournament-0-foundation` are cleanup candidates. No branch deletion has been performed. Before deletion, verify live heads again, ensure the inventory above is committed, check for open PRs, external links, automation references, and any unmerged agent work. Then delete only the verified redundant refs in a controlled batch. Never force-push or rewrite history as part of this cleanup.
+
+## 5. Agent handoff rules
+
+- Every new session must read this document, `AI_HANDOFF.md`, the Active Direction document, and the Vision Contract.
+- Treat `main` and Track C as read-only donor/reference lines; only revival is writable.
+- Do not interpret the 374-test PASS as browser or Owner product acceptance.
+- Do not create another branch for routine work.
+- Preserve exact source/build SHA, test scope, browser evidence and Owner observations separately.
+- The full repository is shared project infrastructure for the Owner and all authorized agents, not an exclusive workspace for one model or provider.
