@@ -1,0 +1,172 @@
+# Lab Link-Control Contract v1
+
+**Date:** 2026-12-06  
+**Branch:** \`revival/boot-to-planet-v0\`  
+**Scope:** browser navigation, deterministic experiment selection and read-only Planet Specimen 001 state restoration  
+**Status:** implementation committed; focused helper tests passed under Node 22.16.0 from exact source/test blobs; full repository test/check/build and new-build browser/Owner acceptance remain open.
+
+## 1. Why this exists
+
+The research laboratory must be operable by an agent that can open and inspect pages but may not have a browser action for every button, selector, slider or canvas interaction.
+
+A URL is therefore part of the laboratory's control surface, not merely a navigation address. It should let an agent:
+
+- select a known experiment;
+- restore a declared, bounded specimen state;
+- reproduce an important cross-section and representation;
+- restore a camera pose after orbit/pan/zoom;
+- request a read-only sample probe;
+- share a reproducible view with the Owner or another agent.
+
+The link contract does not replace the ordinary UI. Every state that can be represented by a link should also remain inspectable and changeable through the UI.
+
+## 2. Existing Workbench deep link
+
+The Workbench already accepts:
+
+\`\`\`text
+/?experiment=<registry-key>
+\`\`\`
+
+Examples:
+
+- \`/?experiment=GEO-003%401\`
+- \`/?experiment=MAT-001%401\`
+- \`/?experiment=TOP-006%401\`
+
+On page initialization, the Workbench validates the key against the experiment registry and creates the default run/report for that experiment. This is a useful existing agent path: selecting and running the registered default experiment does not require opening the selector and clicking Run.
+
+The key is the only supported Workbench state in this first deep-link path. It does **not** encode arbitrary draft controls, manifests, report edits, view layers, or a request to export. The fact that the page loaded and generated a report is not a browser interaction PASS for every other control.
+
+On the Owner's currently running local server, all 15 registered default experiment links were exercised in Opera. All 15 reported \`RUN INTEGRITY: Pass\`. Candidate signals remained distinct:
+- Pass for bounded candidates meeting their declared criteria;
+- Neutral where the experiment measures shared controls rather than ranking a candidate;
+- Warning or Fail where the measured candidate genuinely has a problem.
+
+Examples:
+- \`TOP-005@1\`: run integrity Pass; candidate signal Fail; 13/18 axial sections differ from analytic topology.
+- \`TOP-006@1\`: run integrity Pass; candidate signal Fail; source-field and mesh-section differences remain visible.
+- \`CAR-002@1\`: run integrity Pass; candidate signal Fail due to orientation sensitivity.
+- \`SUR-002@1\`: run integrity Pass; candidate signal Warning due to reconstructed area not aligned to cube-face normals.
+
+This is the correct separation between execution integrity and scientific candidate quality.
+
+## 3. Planet Specimen 001 URL contract
+
+The first stateful instrument is \`planet-viewer.html\`. Its query schema is versioned by \`pml=1\`.
+
+### Supported parameters
+
+| Parameter | Values | Meaning |
+|---|---|---|
+| \`pml\` | \`1\` | Required link-contract version |
+| \`mode\` | \`truth\`, \`field\`, \`mesh\` | Visible surface source |
+| \`view\` | \`outside\`, \`tunnel\`, \`custom\` | Named camera preset or explicit camera pose |
+| \`camera\` | six finite comma-separated numbers | \`yaw,pitch,distance,targetX,targetY,targetZ\`; required for \`view=custom\` |
+| \`clip\` | \`on\`, \`off\` | Visibility of the world-space clipping half-space |
+| \`wall\` | \`1.5\`, \`0.5\`, \`0.1\` | Remaining radial wall thickness in cells; derives the analytic X section coordinate |
+| \`end\` | \`positive\`, \`negative\` | Selects the signed tunnel exit for a wall preset |
+| \`x\` | finite world-space number | Explicit section coordinate when a preset is not used |
+| \`side\` | \`negative\`, \`positive\` | Which X half-space the clipping plane retains |
+| \`samples\` | \`on\`, \`off\` | Stored scalar-boundary sample overlay |
+| \`probe\` | \`Y,Z\` | Read-only probe on the selected X plane; requires \`clip=on\` |
+
+\`wall\` and \`x\` are mutually exclusive. \`end\` requires \`wall\`. A custom camera must use \`view=custom\`. Duplicate control parameters, invalid numbers, unsupported enum values and out-of-range values are rejected atomically; the parser does not silently choose one of two contradictory values.
+
+### The section plane is not the clipping toggle
+
+The section coordinate and clipping visibility are deliberately separate.
+
+For example, \`wall=0.1&clip=off\` keeps the 0.1-cell wall diagnostic section selected but does not hide half the rendered specimen. \`clip=on\` displays the corresponding cut. This avoids conflating a measurement with a visual operation.
+
+The read-only probe is stricter: it requires the clipping plane to be enabled because the current tool locates the probe by clicking the visible cut plane. The link can then restore the selected Y/Z point on the already selected X plane.
+
+### Camera restoration
+
+Named \`outside\` and \`tunnel\` links restore their established camera presets. A user orbit, pan, zoom or keyboard fly action switches the link to \`view=custom\` and adds the explicit camera tuple. The viewport exposes \`getCameraState()\` and \`setCameraState()\`; camera input emits \`pml:viewchange\`, which updates the canonical URL.
+
+This preserves the target point as well as orientation and distance. It is not a screenshot replay and does not encode transient pointer state.
+
+## 4. Example links
+
+These are relative to the local server root:
+
+\`\`\`text
+/planet-viewer.html?pml=1&mode=field&view=outside&wall=1.5&side=negative&samples=off
+
+/planet-viewer.html?pml=1&mode=field&view=outside&clip=on&wall=0.5&side=negative&samples=on
+
+/planet-viewer.html?pml=1&mode=mesh&view=outside&clip=on&wall=0.1&side=negative&samples=on
+
+/planet-viewer.html?pml=1&mode=field&view=outside&clip=on&wall=0.5&side=negative&samples=on&probe=1.5%2C0
+
+/planet-viewer.html?pml=1&mode=mesh&view=outside&clip=on&wall=0.1&end=negative&side=positive&samples=on
+
+/planet-viewer.html?pml=1&mode=mesh&view=custom&camera=2.4%2C-0.65%2C7.25%2C3.1%2C0.4%2C-2.2&clip=off&side=positive&samples=on&wall=1.5&end=negative
+\`\`\`
+
+The viewer's Direct Link Control card exposes these ready-made profiles. Every control change updates the address with \`history.replaceState\`, and the card's “Open the current view as a direct link” anchor holds the shareable path.
+
+## 5. Safety and authority boundary
+
+The URL is a **read-only presentation and inspection contract**.
+
+Allowed:
+- select one registered/known presentation mode;
+- choose a bounded section coordinate or preset;
+- change a clipping side;
+- show/hide sample overlays;
+- restore a bounded camera pose;
+- run the read-only sample probe at a validated point.
+
+Not allowed:
+- arbitrary JavaScript, module paths or executable expressions;
+- arbitrary serialized objects;
+- source edits or material mutations;
+- an ownership transfer, extraction, save, commit or destructive action;
+- a claim that the specimen is now authoritative matter.
+
+The parser accepts a small allow-list, checks finite values and explicit bounds, rejects duplicate control keys and returns either a complete valid state or defaults plus errors. It never evaluates link text as code.
+
+## 6. Implementation map
+
+- \`src/core/planetViewerLinkState.js\` — parse/validate and canonical serialization.
+- \`src/planetViewer.js\` — restore URL state, update it after control changes, and expose \`window.__planetViewer.getLinkState()\` / \`getShareUrl()\` for local diagnostics.
+- \`src/render/PlanetVolumeViewport.js\` — camera getter/setter and \`pml:viewchange\` events from pointer, wheel and keyboard camera changes.
+- \`planet-viewer.html\` — Direct Link Control card and named example profiles.
+- \`src/styles/planet-viewer.css\` — profile link/status presentation.
+- \`tests/planet-viewer-link-state.test.js\` — parser/serializer bounds, duplicate rejection, wall/probe semantics and camera round-trip.
+- \`tests/planet-viewer-build-contract.test.js\` — build ID, URL contract and UI wiring assertions.
+
+## 7. Verification state
+
+### Live Owner-local browser evidence — old build
+
+Before this link-control code was added, the Owner's local server was inspected in both Opera and Chrome. It was running \`PML-PLANET-001-STRESS-SLICES-V1\` and reported \`WEBGL2 READY\`. Opera's screenshot showed the populated sphere/tunnel specimen; Chrome's DOM exposed the same build and section evidence.
+
+I deliberately tested URL parameters against this old live build. Both an unversioned query resembling mode/view/clip/wall/samples/probe and a \`pml=1\` query loaded the default specimen state. Thus the absence of URL state restoration in that build is an observed fact, not an assumption.
+
+### Exact focused Node verification — new link helper
+
+The following two committed Git blobs were materialized into a temporary isolated test fixture:
+- helper blob \`d77e12c5a882327bb37a9e163810cc10d28abb7e\`;
+- test blob \`0f3c4679560914412fc216d99ea01aece3228983\`.
+
+The fixture's Git blob SHA-1 values were checked against those exact blobs. Node v22.16.0 executed the focused test file: **10 tests passed, 0 failed**.
+
+This verifies the URL parser/serializer module and its ten focused tests. It is **not** the complete repository \`npm test\`, \`npm run check\`, \`npm run build\`, browser rendering of the new link-control build, or Owner acceptance.
+
+### Current release boundary
+
+The branch source now declares \`PML-PLANET-001-LINK-CONTROL-V1\`. The Owner-local Opera/Chrome pages inspected in this session were still on \`PML-PLANET-001-STRESS-SLICES-V1\`; the new build has therefore **not** been live-browser verified. A full checkout/native test/check/build and a version-labelled delivery of the new exact commit remain release gates. No GitHub Actions workflow was triggered.
+
+## 8. Next capability steps
+
+Do not jump directly to a generic command bus. Grow the link contract through small, typed and auditable capabilities:
+
+1. **Validate this viewer contract end-to-end:** exact native build, link load in both browsers, camera restore, presets, clipping toggle, overlay and sample probe; inspect URL after manual orbit/pan/zoom.
+2. **Add capture/export of evidence state:** report/run identity, source build, experiment configuration, camera and selected layers. Export must not mutate scientific run identity.
+3. **Generalize to Workbench view state:** experiment key plus named validated manifest presets, layer selection and view/camera state. Keep scientific manifest/run state separate from camera/UI view state.
+4. **Only then consider bounded operations:** explicitly named actions with typed arguments, preconditions, idempotency, confirmation policy and audit record. Never use arbitrary URL strings as a command interpreter.
+
+The goal is not to make every button clickable by pretending a URL is a button. It is to make the experiment state declarative, reproducible and navigable so that an agent can use the browser as a reliable research instrument despite restricted pointer interaction.
