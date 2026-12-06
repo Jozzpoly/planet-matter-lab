@@ -49,7 +49,7 @@ let currentView='outside';
 let activeWallPreset=null;
 let activeWallEnd='positive';
 let probeWorldPoint=null;
-let linkProfileOrigin=initialLink.status==='applied'?'RESTORED FROM LINK':'DEFAULT VIEW';
+
 const sectionStats=()=>{
   const s=viewport.getStats().section;
   const topology=(value)=>value.closedLoopCount+' closed · '+value.openComponentCount+' open · '+value.branchPointCount+' branch';
@@ -157,9 +157,9 @@ const updateModeLabel=()=>{
 const sectionRange=meta.radius*0.999;
 clipInput.min=String(-sectionRange);clipInput.max=String(sectionRange);clipInput.step='any';clipInput.value=String(meta.cellSize*0.17320508075688773);
 clipValue.textContent=`+${format(Number(clipInput.value))} wu`;
-clipInput.addEventListener('input',()=>{activeWallPreset=null;updateClip();linkProfileOrigin='LIVE STATE · URL UPDATED';syncLinkState();});
-clipToggle.addEventListener('change',()=>{updateClip();linkProfileOrigin='LIVE STATE · URL UPDATED';syncLinkState();});
-clipSide.addEventListener('change',()=>{updateClip();linkProfileOrigin='LIVE STATE · URL UPDATED';syncLinkState();});
+clipInput.addEventListener('input',()=>{activeWallPreset=null;updateClip();syncLinkState();});
+clipToggle.addEventListener('change',()=>{updateClip();syncLinkState();});
+clipSide.addEventListener('change',()=>{updateClip();syncLinkState();});
 updateClip();
 const applyWallPreset=(thicknessCells)=>{
   const sign=Math.sign(Number(clipInput.value))||1;
@@ -169,7 +169,7 @@ const applyWallPreset=(thicknessCells)=>{
   activeWallPreset=String(thicknessCells);
   activeWallEnd=sign<0?'negative':'positive';
   updateClip();
-  linkProfileOrigin='LIVE STATE · URL UPDATED';
+  
   syncLinkState();
 };
 byId('wall-preset-15').addEventListener('click',()=>applyWallPreset(1.5));
@@ -177,17 +177,17 @@ byId('wall-preset-05').addEventListener('click',()=>applyWallPreset(0.5));
 byId('wall-preset-01').addEventListener('click',()=>applyWallPreset(0.1));
 modeSelect.addEventListener('change',()=>{
   viewport.setMode(modeSelect.value);updateModeLabel();
-  linkProfileOrigin='LIVE STATE · URL UPDATED';syncLinkState();
+  syncLinkState();
 });
 samplesToggle.addEventListener('change',()=>{
   viewport.setSamples(samplesToggle.checked);
-  linkProfileOrigin='LIVE STATE · URL UPDATED';syncLinkState();
+  syncLinkState();
 });
 probeToggle.addEventListener('change',()=>{
   clearProbePanel(probeToggle.checked
     ? 'Probe ready. Click a point on the visible cut plane, or load a link containing probe=Y,Z.'
     : 'Probe paused. Enable it to inspect a point on the cut plane.');
-  linkProfileOrigin='LIVE STATE · URL UPDATED';syncLinkState();
+  syncLinkState();
 });
 canvas.addEventListener('click',(event)=>{
   if(!probeToggle.checked||!clipToggle.checked)return;
@@ -199,21 +199,21 @@ canvas.addEventListener('click',(event)=>{
     return;
   }
   if(applyProbe(point)){
-    linkProfileOrigin='LIVE STATE · URL UPDATED';syncLinkState();
+    syncLinkState();
   }
 });
 byId('view-outside').addEventListener('click',()=>{
   currentView='outside';viewport.outsideView();byId('camera-label').textContent='EXTERIOR ORBIT · WORLD SPACE';
-  linkProfileOrigin='LIVE STATE · URL UPDATED';syncLinkState();
+  syncLinkState();
 });
 byId('view-tunnel').addEventListener('click',()=>{
   currentView='tunnel';viewport.tunnelView();clipToggle.checked=false;updateClip();byId('camera-label').textContent='TUNNEL INTERIOR · WORLD SPACE';
-  linkProfileOrigin='LIVE STATE · URL UPDATED';syncLinkState();
+  syncLinkState();
 });
 canvas.addEventListener('pml:viewchange',()=>{
   currentView='custom';
   byId('camera-label').textContent='CUSTOM CAMERA · WORLD SPACE';
-  linkProfileOrigin='LIVE CAMERA · URL UPDATED';
+  
   syncLinkState();
 });
 
@@ -253,11 +253,9 @@ const restoreLinkProfile=()=>{
       probeToggle.disabled=false;
       applyProbe({x:Number(clipInput.value),y:profile.probeYZ[0],z:profile.probeYZ[1]});
     }
-    linkProfileOrigin='RESTORED FROM LINK';
-    syncLinkState(true,linkProfileOrigin);
+    syncLinkState(true,'RESTORED FROM LINK');
   }else{
-    linkProfileOrigin='DEFAULT VIEW';
-    syncLinkState(false,linkProfileOrigin);
+    syncLinkState(false,'DEFAULT VIEW');
   }
 };
 restoreLinkProfile();
