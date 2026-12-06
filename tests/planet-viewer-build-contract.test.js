@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 test('PLANET-001 exposes a stable visible build identity and measurable section context', async () => {
-  const [html, viewer, css] = await Promise.all([
+  const [html, viewer, css, viewport, linkState] = await Promise.all([
     readFile(new URL('../planet-viewer.html', import.meta.url), 'utf8'),
     readFile(new URL('../src/planetViewer.js', import.meta.url), 'utf8'),
     readFile(new URL('../src/styles/planet-viewer.css', import.meta.url), 'utf8'),
+    readFile(new URL('../src/render/PlanetVolumeViewport.js', import.meta.url), 'utf8'),
+    readFile(new URL('../src/core/planetViewerLinkState.js', import.meta.url), 'utf8'),
   ]);
 
   const buildId = 'PML-PLANET-001-LINK-CONTROL-V1';
@@ -35,6 +37,14 @@ test('PLANET-001 exposes a stable visible build identity and measurable section 
   assert.ok(viewer.includes('serializePlanetViewerLink(currentLinkState())'));
   assert.ok(viewer.includes('history.replaceState(null,\'\',url)'));
   assert.ok(viewer.includes('getShareUrl:'));
+  assert.ok(viewer.includes("camera:currentView==='custom'?viewport.getCameraState():null"));
+  assert.ok(viewer.includes("canvas.addEventListener('pml:viewchange'"));
+  assert.ok(viewer.includes('viewport.setCameraState(profile.camera)'));
+  assert.ok(viewport.includes('getCameraState(){'));
+  assert.ok(viewport.includes('setCameraState(state){'));
+  assert.ok(viewport.includes("new CustomEvent('pml:viewchange')"));
+  assert.ok(linkState.includes("const controlKeys = ['pml', 'mode', 'view', 'camera'"));
+  assert.ok(html.includes('clip=on&amp;wall=0.5&amp;side=negative&amp;samples=on&amp;probe=1.5%2C0'));
   assert.ok(viewer.includes("camera:currentView==='custom'?viewport.getCameraState():null"));
   assert.ok(viewer.includes("canvas.addEventListener('pml:viewchange'"));
   assert.ok(viewer.includes('viewport.setCameraState(profile.camera)'));
