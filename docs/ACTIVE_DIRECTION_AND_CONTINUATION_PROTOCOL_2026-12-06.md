@@ -106,8 +106,8 @@ Do not jump to infinite procedural terrain, a full voxel engine, fluid simulatio
 **A. Deliver Planetary Presence v0.**  
 The first core mechanics now exist in `src/core/geometry/planetaryPresence.js`: stored-trilinear-field sampling with analytic local gradient, a centre-safe uniform-sphere gravity reference, tangent-heading transport, a deterministic fixed-step spherical pawn and field-based approximate collision. Its focused suite exercises surface support, deterministic replay and passage through the existing tunnel. It is not yet wired to the visible viewer; the next task is to render and control this pawn in PLANET-001.
 
-**B. Turn presence into a visible, controllable world.**  
-Integrate a distinct presence mode into the existing Planet viewer. Render a physically scaled pawn, provide keyboard/gamepad movement without conflating it with orbit-camera controls, follow the pawn with a gravity-relative camera, and expose deterministic reset/replay. Keep the existing renderer and specimen; no UI redesign.
+**B. Verify the visible Presence integration.**  
+The existing Planet viewer now has a separate Presence mode, a world-space spherical pawn, radial-gravity fixed-step movement, field-based approximate collision, tangent-relative follow camera, WASD movement, mouse orbit/zoom, and deterministic reset. Run syntax and focused regression checks on the exact committed source, then browser-verify the visible pawn on the outer surface and through the tunnel. Keep the established orbit/inspection mode intact.
 
 **C. Define authoritative persistent matter edits.**  
 Bind spatial regions, scalar/material state, ownership, revision, transactions, and save/load. Reuse the OwnershipLedger where it fits, but do not pretend its current batch ledger already owns geometric field regions. The first interaction should modify one bounded region and survive reload.
@@ -194,3 +194,14 @@ Limits are intentional and must remain visible:
 - no jump, dynamic rigid-body interactions, damage, inventory or persistent matter edit exists yet.
 
 This is the first actual game-facing mechanics foundation, not a claim that the planet is already playable.
+
+## 9. Visible Presence integration checkpoint — 2026-12-06
+
+The source integration is now committed in the existing PLANET-001 viewer:
+- `planet-viewer.html` exposes Enter/Exit Presence, Reset pawn, status, world position and contact readout;
+- `src/planetViewer.js` runs the deterministic fixed-step controller at 120 Hz, maps WASD independently of the orbit camera, supports reset and escape, and supplies the existing stored grid plus centre-safe sphere gravity to the controller;
+- `src/render/PlanetVolumeViewport.js` draws a player-sized world-space sphere and follows it with a camera whose up vector is the pawn's local gravity/contact frame. The old orbit camera is restored on exit; the read-only probe and link v1 contract are not repurposed as player state.
+
+This is source integration only at the time of this checkpoint. The viewer has **not yet received a new local/browser/Owner execution receipt**, and the repository's full native `npm test`, `npm run check`, and `npm run build` have not yet been rerun on this revision. Do not call the planet playable or Owner-accepted until visible browser behavior is observed.
+
+Known mechanics limits remain: spherical proxy pawn, uniform-sphere gravity ignores missing tunnel mass, first-order `F/|grad(F)|` collision estimate, and explicit unresolved zero-gradient contact. The pawn's visible marker and controller are a first presence experiment, not a production character or full rigid-body simulation.

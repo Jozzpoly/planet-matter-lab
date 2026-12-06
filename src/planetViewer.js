@@ -3,9 +3,14 @@ import { createPlanetSpecimen } from './core/planetSpecimen.js';
 import { probePlanetSpecimen } from './core/planetFieldProbe.js';
 import { parsePlanetViewerLink, serializePlanetViewerLink } from './core/planetViewerLinkState.js';
 import { PlanetVolumeViewport } from './render/PlanetVolumeViewport.js';
+import {
+  createPlanetaryPawn,
+  sampleUniformSphereGravity,
+  stepPlanetaryPawn,
+} from './core/geometry/planetaryPresence.js';
 
 const byId=(id)=>{const el=document.getElementById(id);if(!el)throw new Error(`Missing #${id}`);return el;};
-const BUILD_ID='PML-PLANET-001-LINK-CONTROL-V1';
+const BUILD_ID='PML-PLANET-001-PRESENCE-V0';
 const format=(value,digits=3)=>Number(value).toFixed(digits);
 document.documentElement.dataset.pmlBuildId=BUILD_ID;
 
@@ -39,6 +44,11 @@ const clipValue=byId('clip-position-value');
 const modeSelect=/** @type {HTMLSelectElement} */(byId('surface-mode'));
 const samplesToggle=/** @type {HTMLInputElement} */(byId('show-samples'));
 const probeToggle=/** @type {HTMLInputElement} */(byId('sample-probe-enabled'));
+const presenceToggle=byId('presence-toggle');
+const presenceReset=/** @type {HTMLButtonElement} */(byId('presence-reset'));
+const presenceStatus=byId('presence-status');
+const presencePosition=byId('presence-position');
+const presenceCollision=byId('presence-collision');
 const probeStatus=byId('sample-probe-status');
 const probeOutputIds=['probe-world','probe-cell','probe-fraction','probe-field','probe-truth','probe-delta','probe-nearest','probe-upload'];
 const probeOutputs=Object.fromEntries(probeOutputIds.map((id)=>[id,byId(id)]));
@@ -49,6 +59,25 @@ let currentView='outside';
 let activeWallPreset=null;
 let activeWallEnd='positive';
 let probeWorldPoint=null;
+const spawnPresencePawn=()=>createPlanetaryPawn({
+  position:[0,meta.radius+0.22,0],
+  forward:[1,0,0],
+  up:[0,1,0],
+  radius:0.22,
+});
+const gravityAt=(point)=>sampleUniformSphereGravity(point,{
+  radius:meta.radius,
+  surfaceGravity:9.81,
+});
+let pawnState=spawnPresencePawn();
+let presenceActive=false;
+let presenceFrame=0;
+let presenceLastTimestamp=null;
+let presenceAccumulator=0;
+let presenceLastReadout=0;
+let orbitCameraBeforePresence=null;
+const presenceKeys=new Set();
+const PRESENCE_FIXED_STEP=1/120;
 
 const sectionStats=()=>{
   const s=viewport.getStats().section;
@@ -153,6 +182,79 @@ const syncLinkState=(replaceAddress=true,label='LIVE STATE · URL UPDATED')=>{
 const updateModeLabel=()=>{
   byId('view-label').textContent=modeSelect.value==='truth'?'ANALYTIC TRUTH ZERO-SET':modeSelect.value==='field'?'STORED TRILINEAR ZERO-SET':'SIX-TETRAHEDRON PIECEWISE-LINEAR MESH';
 };
+const updatePresenceReadout=(timestamp)=>{
+  presencePosition.textContent=pawnState.position.map(value=>format(value,2)).join(', ')+' wu';
+  presenceCollision.textContent=pawnState.collisionStatus;
+  if(timestamp-presenceLastReadout>=120){
+    presenceLastReadout=timestamp;
+    presenceStatus.textContent=(pawnState.grounded?'GROUNDED':'AIRBORNE')+' · '+format(Math.hypot(...pawnState.velocity),2)+' wu/s · '+pawnState.collisionStatus;
+    presenceStatus.dataset.state=pawnState.collisionStatus.startsWith('unresolved')?'error':pawnState.grounded?'grounded':'active';
+  }
+};
+const resetPresencePawn=()=>{
+  pawnState=spawnPresencePawn();
+  presenceKeys.clear();
+  presenceAccumulator=0;
+  presenceLastTimestamp=null;
+  viewport.setPawnState(pawnState);
+  updatePresenceReadout(performance.now());
+};
+const presenceTick=(timestamp)=>{
+  if(!presenceActive)return;
+  if(presenceLastTimestamp===null)presenceLastTimestamp=timestamp;
+  const elapsed=Math.min(0.05,Math.max(0,(timestamp-presenceLastTimestamp)/1000));
+  presenceLastTimestamp=timestamp;
+  presenceAccumulator+=elapsed;
+  let steps=0;
+  try{
+    while(presenceAccumulator>=PRESENCE_FIXED_STEP&&steps<6){
+      const input={
+        forward:(presenceKeys.has('KeyW')?1:0)-(presenceKeys.has('KeyS')?1:0),
+        strafe:(presenceKeys.has('KeyD')?1:0)-(presenceKeys.has('KeyA')?1:0),
+      };
+      pawnState=stepPlanetaryPawn(pawnState,specimen.grid,gravityAt,input,PRESENCE_FIXED_STEP);
+      presenceAccumulator-=PRESENCE_FIXED_STEP;
+      steps++;
+    }
+    viewport.setPawnState(pawnState);
+    updatePresenceReadout(timestamp);
+  }catch(error){
+    presenceStatus.textContent='PRESENCE PAUSED · '+(error instanceof Error?error.message:String(error));
+    presenceStatus.dataset.state='error';
+    presenceFrame=0;
+    return;
+  }
+  presenceFrame=requestAnimationFrame(presenceTick);
+};
+const enterPresence=()=>{
+  if(presenceActive)return;
+  orbitCameraBeforePresence=viewport.getCameraState();
+  presenceActive=true;
+  resetPresencePawn();
+  viewport.setPresenceMode(true);
+  presenceToggle.textContent='Exit presence';
+  presenceReset.disabled=false;
+  presenceStatus.textContent='PRESENCE ACTIVE · WASD move · mouse drag orbit follow · wheel zoom · R reset · Esc exit';
+  presenceStatus.dataset.state='active';
+  presenceFrame=requestAnimationFrame(presenceTick);
+};
+const exitPresence=()=>{
+  if(!presenceActive)return;
+  presenceActive=false;
+  if(presenceFrame)cancelAnimationFrame(presenceFrame);
+  presenceFrame=0;
+  presenceKeys.clear();
+  viewport.setPresenceMode(false);
+  viewport.setPawnState(null);
+  if(orbitCameraBeforePresence)viewport.setCameraState(orbitCameraBeforePresence);
+  orbitCameraBeforePresence=null;
+  presenceToggle.textContent='Enter presence';
+  presenceReset.disabled=true;
+  presenceStatus.textContent='Presence paused. The research orbit camera is restored.';
+  presenceStatus.dataset.state='idle';
+  syncLinkState(false,'ORBIT VIEW RESTORED · PRESENCE PAUSED');
+};
+
 
 const sectionRange=meta.radius*0.999;
 clipInput.min=String(-sectionRange);clipInput.max=String(sectionRange);clipInput.step='any';clipInput.value=String(meta.cellSize*0.17320508075688773);
@@ -203,17 +305,39 @@ canvas.addEventListener('click',(event)=>{
   }
 });
 byId('view-outside').addEventListener('click',()=>{
+  if(presenceActive)exitPresence();
   currentView='outside';viewport.outsideView();byId('camera-label').textContent='EXTERIOR ORBIT · WORLD SPACE';
   syncLinkState();
 });
 byId('view-tunnel').addEventListener('click',()=>{
+  if(presenceActive)exitPresence();
   currentView='tunnel';viewport.tunnelView();clipToggle.checked=false;updateClip();byId('camera-label').textContent='TUNNEL INTERIOR · WORLD SPACE';
   syncLinkState();
 });
+presenceToggle.addEventListener('click',()=>{
+  if(presenceActive)exitPresence();
+  else{
+    byId('camera-label').textContent='GRAVITY-RELATIVE FOLLOW CAMERA · PRESENCE';
+    enterPresence();
+  }
+});
+presenceReset.addEventListener('click',resetPresencePawn);
+window.addEventListener('keydown',(event)=>{
+  if(!presenceActive)return;
+  if(event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement||event.target instanceof HTMLButtonElement)return;
+  if(event.code==='Escape'){event.preventDefault();exitPresence();return;}
+  if(event.code==='KeyR'){event.preventDefault();resetPresencePawn();return;}
+  if(['KeyW','KeyA','KeyS','KeyD'].includes(event.code)){
+    event.preventDefault();
+    presenceKeys.add(event.code);
+  }
+});
+window.addEventListener('keyup',(event)=>presenceKeys.delete(event.code));
+window.addEventListener('blur',()=>presenceKeys.clear());
 canvas.addEventListener('pml:viewchange',()=>{
+  if(presenceActive)return;
   currentView='custom';
   byId('camera-label').textContent='CUSTOM CAMERA · WORLD SPACE';
-  
   syncLinkState();
 });
 
@@ -268,4 +392,8 @@ window.__planetViewer={
   stats,
   getLinkState:currentLinkState,
   getShareUrl:()=>new URL(shareStateLink.href,location.href).href,
+  getPawnState:()=>pawnState,
+  enterPresence,
+  exitPresence,
+  resetPresencePawn,
 };

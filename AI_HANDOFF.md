@@ -444,4 +444,13 @@ The focused suite exercises the sphere surface, tangent replay, and traversal th
 
 Limits: spherical proxy only; no viewer/rendering integration yet; gravity ignores tunnel missing mass; field collision uses local first-order `F/|grad(F)|`, not an exact offset-surface solver; no full rigid-body interactions, jump or persistent edit. Not a full-repository test/check/build receipt.
 
-**Next action:** integrate this core into the existing Planet viewer as a distinct Presence mode, with a world-space pawn body, gravity-relative follow camera, and input independent from orbit-camera navigation.
+**Next action:** verify the committed visible Presence integration. Run syntax and focused tests on exact source blobs, then browser-verify player visibility, WASD movement, gravity-relative follow camera, reset, and tunnel traversal. The browser has not yet been executed on this revision.
+
+## Planetary Presence viewer integration — source checkpoint (2026-12-06)
+
+New viewer integration is committed:
+- `planet-viewer.html` adds Presence controls, reset, and position/contact status.
+- `src/planetViewer.js` wires the 120 Hz fixed-step pawn to the stored specimen grid and centre-safe sphere gravity; WASD is separate from orbit-camera movement; Esc exits; R resets.
+- `src/render/PlanetVolumeViewport.js` renders a scaled world-space pawn sphere and a gravity-relative follow camera; leaving Presence restores the prior orbit camera. Existing inspection, clip section, and read-only probe are preserved.
+
+This is not yet a browser-tested or Owner-accepted product result. Full repository npm test/check/build are also not yet run on the new revision. Immediate next action is exact-source syntax/focused test verification, then browser QA. The controller remains a spherical proxy with approximate first-order field collision and a uniform-sphere gravity reference that ignores missing tunnel mass.

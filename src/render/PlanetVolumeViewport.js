@@ -273,10 +273,14 @@ const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const normalize = (a) => {const n=Math.hypot(...a)||1;return [a[0]/n,a[1]/n,a[2]/n];};
 
-const lookAtView = (eye, target) => {
+const lookAtView = (eye, target, preferredUp=[0,1,0]) => {
   const forward = normalize(sub(target,eye));
-  let right = normalize(cross(forward,[0,1,0]));
-  if (Math.hypot(...right)<1e-5) right=normalize(cross(forward,[0,0,1]));
+  let rightVector = cross(forward,preferredUp);
+  if (Math.hypot(...rightVector)<1e-5) {
+    const fallback=Math.abs(forward[2])<0.9?[0,0,1]:[1,0,0];
+    rightVector=cross(forward,fallback);
+  }
+  const right=normalize(rightVector);
   const up = normalize(cross(right,forward));
   const view = new Float32Array(16);
   view[0]=right[0];view[1]=up[0];view[2]=-forward[0];view[3]=0;
@@ -336,6 +340,31 @@ const buildMeshData = (positions) => {
   return output;
 };
 
+
+const buildUnitSphereData = (longitudeSegments=16,latitudeSegments=10) => {
+  const output=[];
+  const point=(latitude,longitude)=>{
+    const y=Math.cos(latitude);
+    const ring=Math.sin(latitude);
+    return [ring*Math.cos(longitude),y,ring*Math.sin(longitude)];
+  };
+  const emit=(p)=>{
+    output.push(p[0],p[1],p[2],p[0],p[1],p[2]);
+  };
+  for(let latitude=0;latitude<latitudeSegments;latitude++){
+    const a=-Math.PI/2+Math.PI*latitude/latitudeSegments;
+    const b=-Math.PI/2+Math.PI*(latitude+1)/latitudeSegments;
+    for(let longitude=0;longitude<longitudeSegments;longitude++){
+      const c=2*Math.PI*longitude/longitudeSegments;
+      const d=2*Math.PI*(longitude+1)/longitudeSegments;
+      const p00=point(a,c),p01=point(a,d),p10=point(b,c),p11=point(b,d);
+      emit(p00);emit(p10);emit(p11);
+      emit(p00);emit(p11);emit(p01);
+    }
+  }
+  return new Float32Array(output);
+};
+
 const createBoundaryPoints = (grid) => {
   const out=[];const n=grid.vertexResolution;const threshold=grid.cellSize*0.78;
   for(let z=0;z<n;z++)for(let y=0;y<n;y++)for(let x=0;x<n;x++){
@@ -357,6 +386,7 @@ export class PlanetVolumeViewport {
       : this.gl.getParameter(this.gl.RENDERER) || 'WebGL2 renderer');
     this.softwareRenderer=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(this.rendererName);
     this.mode='field';this.clipEnabled=false;this.clipX=specimen.metadata.radius*0.3;this.clipSign=1;this.showSamples=false;this.probePoint=null;
+    this.presenceView=false;this.pawnState=null;this.pawnUnitData=null;
     this.target=[0,0,0];this.distance=specimen.metadata.radius*2.5;this.yaw=0.78;this.pitch=0.26;this.drag=null;
     this.near=0.03;this.far=specimen.metadata.radius*12;
     this.createPrograms();this.createBuffers();this.createFieldTexture();this.createGeometry();this.updateSection(this.clipX);this.resizeObserver=new ResizeObserver(()=>this.draw());this.resizeObserver.observe(canvas);
@@ -370,7 +400,7 @@ export class PlanetVolumeViewport {
     this.simpleProgram=createProgram(gl,SIMPLE_VERTEX,SIMPLE_FRAGMENT);
     this.capProgram=createProgram(gl,CAP_VERTEX,CAP_FRAGMENT);
     this.rayVao=gl.createVertexArray();
-    this.meshBuffer=gl.createBuffer();this.simpleBuffer=gl.createBuffer();this.capBuffer=gl.createBuffer();this.probeBuffer=gl.createBuffer();
+    this.meshBuffer=gl.createBuffer();this.simpleBuffer=gl.createBuffer();this.capBuffer=gl.createBuffer();this.probeBuffer=gl.createBuffer();this.pawnBuffer=gl.createBuffer();
     this.lineBuffers={truth:gl.createBuffer(),field:gl.createBuffer(),mesh:gl.createBuffer()};
     this.fieldTexture=gl.createTexture();
   }
@@ -401,6 +431,7 @@ export class PlanetVolumeViewport {
 
   createGeometry(){
     const gl=this.gl;const {mesh,grid}=this.specimen;
+    this.pawnUnitData=buildUnitSphereData(16,10);
     this.meshData=buildMeshData(mesh.positions);this.meshVertexCount=this.meshData.length/6;
     gl.bindBuffer(gl.ARRAY_BUFFER,this.meshBuffer);gl.bufferData(gl.ARRAY_BUFFER,this.meshData,gl.STATIC_DRAW);
     this.meshBoundaryPoints=createBoundaryPoints(grid);this.samplePointCount=this.meshBoundaryPoints.length/3;
@@ -423,14 +454,23 @@ export class PlanetVolumeViewport {
     });
     this.canvas.addEventListener('pointermove',(event)=>{
       if(!this.drag)return;const dx=event.clientX-this.drag.x,dy=event.clientY-this.drag.y;
-      if(this.drag.button===2||this.drag.shift){const camera=this.camera();const amount=this.distance*0.0017;this.target=this.clampCameraTarget(add(this.target,add(scale(camera.right,-dx*amount),scale(camera.up,dy*amount))));}
-      else{this.yaw-=dx*0.006;this.pitch=Math.max(-1.53,Math.min(1.53,this.pitch+dy*0.006));}
+      if(this.drag.button===2||this.drag.shift){
+        if(this.presenceView){
+          this.distance=Math.max(0.65,Math.min(this.specimen.metadata.radius*3,this.distance*Math.exp(dy*0.006)));
+        }else{
+          const camera=this.camera();const amount=this.distance*0.0017;
+          this.target=this.clampCameraTarget(add(this.target,add(scale(camera.right,-dx*amount),scale(camera.up,dy*amount))));
+        }
+      }else{
+        this.yaw-=dx*0.006;this.pitch=Math.max(-1.35,Math.min(1.35,this.pitch+dy*0.006));
+      }
       this.drag.x=event.clientX;this.drag.y=event.clientY;this.draw();
     });
-    const end=()=>{const changed=Boolean(this.drag);this.drag=null;if(changed)this.canvas.dispatchEvent(new CustomEvent('pml:viewchange'));};
+    const end=()=>{const changed=Boolean(this.drag);this.drag=null;if(changed&&!this.presenceView)this.canvas.dispatchEvent(new CustomEvent('pml:viewchange'));};
     this.canvas.addEventListener('pointerup',end);this.canvas.addEventListener('pointercancel',end);
-    this.canvas.addEventListener('wheel',(event)=>{event.preventDefault();this.distance=Math.max(0.35,Math.min(this.specimen.metadata.radius*10,this.distance*Math.exp(event.deltaY*0.001)));this.draw();this.canvas.dispatchEvent(new CustomEvent('pml:viewchange'));},{passive:false});
+    this.canvas.addEventListener('wheel',(event)=>{event.preventDefault();this.distance=Math.max(this.presenceView?0.65:0.35,Math.min(this.presenceView?this.specimen.metadata.radius*3:this.specimen.metadata.radius*10,this.distance*Math.exp(event.deltaY*0.001)));this.draw();if(!this.presenceView)this.canvas.dispatchEvent(new CustomEvent('pml:viewchange'));},{passive:false});
     window.addEventListener('keydown',(event)=>{
+      if(this.presenceView)return;
       if(!['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE'].includes(event.code))return;
       if(event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement||event.target instanceof HTMLButtonElement)return;
       event.preventDefault();const camera=this.camera();const step=this.specimen.metadata.cellSize*0.65;
@@ -446,15 +486,28 @@ export class PlanetVolumeViewport {
   }
 
   camera(){
+    if(this.presenceView&&this.pawnState){
+      const pawn=this.pawnState;
+      const up=normalize(pawn.up);
+      const forward=normalize(sub(pawn.forward,scale(up,dot(pawn.forward,up))));
+      const right=normalize(cross(forward,up));
+      const cp=Math.cos(this.pitch),sp=Math.sin(this.pitch);
+      const horizontal=add(scale(forward,-Math.cos(this.yaw)*cp),scale(right,Math.sin(this.yaw)*cp));
+      const target=add(pawn.position,scale(up,pawn.radius*0.25));
+      const offset=scale(add(horizontal,scale(up,sp)),this.distance);
+      const position=add(target,offset);
+      const basis=lookAtView(position,target,up);
+      return {position,target,forward:basis.forward,right:basis.right,up:basis.up};
+    }
     const cp=Math.cos(this.pitch),sp=Math.sin(this.pitch);
     const offset=[Math.sin(this.yaw)*cp*this.distance,sp*this.distance,Math.cos(this.yaw)*cp*this.distance];
     const position=add(this.target,offset);const basis=lookAtView(position,this.target);
-    return {position,forward:basis.forward,right:basis.right,up:basis.up};
+    return {position,target:[...this.target],forward:basis.forward,right:basis.right,up:basis.up};
   }
 
   viewProjection(){
     const camera=this.camera();const rect=this.canvas.getBoundingClientRect();const aspect=Math.max(0.1,rect.width/Math.max(1,rect.height));
-    const projection=perspective(Math.PI/4,aspect,this.near,this.far);const view=lookAtView(camera.position,this.target).view;
+    const projection=perspective(Math.PI/4,aspect,this.near,this.far);const view=lookAtView(camera.position,camera.target??this.target,camera.up).view;
     return {matrix:multiply4(projection,view),camera,aspect};
   }
 
@@ -468,6 +521,13 @@ export class PlanetVolumeViewport {
     this.yaw=state.yaw;this.pitch=state.pitch;this.distance=state.distance;this.target=[...state.target];this.draw();
   }
   setMode(mode){this.mode=mode;this.draw();}
+  setPresenceMode(enabled){
+    this.presenceView=Boolean(enabled);
+    this.drag=null;
+    if(this.presenceView){this.yaw=0;this.pitch=0.20;this.distance=3.4;}
+    this.draw();
+  }
+  setPawnState(state){this.pawnState=state;this.draw();}
   setClip(enabled,x=this.clipX,sign=this.clipSign){this.clipEnabled=enabled;this.clipX=x;this.clipSign=sign;this.updateSection(x);this.draw();}
   setSamples(enabled){this.showSamples=enabled;this.draw();}
   
@@ -590,6 +650,31 @@ export class PlanetVolumeViewport {
     gl.depthMask(true);
   }
 
+  drawPawn(matrix){
+    if(!this.presenceView||!this.pawnState||!this.pawnUnitData)return;
+    const pawn=this.pawnState;
+    const worldData=new Float32Array(this.pawnUnitData.length);
+    for(let i=0;i<this.pawnUnitData.length;i+=6){
+      worldData[i]=pawn.position[0]+this.pawnUnitData[i]*pawn.radius;
+      worldData[i+1]=pawn.position[1]+this.pawnUnitData[i+1]*pawn.radius;
+      worldData[i+2]=pawn.position[2]+this.pawnUnitData[i+2]*pawn.radius;
+      worldData[i+3]=this.pawnUnitData[i+3];
+      worldData[i+4]=this.pawnUnitData[i+4];
+      worldData[i+5]=this.pawnUnitData[i+5];
+    }
+    const gl=this.gl;const p=this.useProgram(this.geometryProgram);
+    this.setMatrix(p,matrix);this.setClipUniforms(p);
+    gl.uniform3f(this.uniform(p,'uColor'),0.98,0.57,0.20);
+    gl.bindBuffer(gl.ARRAY_BUFFER,this.pawnBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER,worldData,gl.DYNAMIC_DRAW);
+    const stride=6*4;
+    const pos=gl.getAttribLocation(p,'aPosition'),normal=gl.getAttribLocation(p,'aNormal');
+    gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,stride,0);
+    gl.enableVertexAttribArray(normal);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,stride,3*4);
+    gl.drawArrays(gl.TRIANGLES,0,worldData.length/6);
+    gl.disableVertexAttribArray(pos);gl.disableVertexAttribArray(normal);
+  }
+
   drawSamples(matrix){
     if(!this.showSamples||!this.samplePointCount)return;
     const gl=this.gl;const p=this.useProgram(this.simpleProgram);this.setMatrix(p,matrix);gl.uniform1f(this.uniform(p,'uPointSize'),3);gl.uniform4f(this.uniform(p,'uColor'),0.68,0.80,0.82,0.62);gl.uniform1i(this.uniform(p,'uRoundPoint'),1);
@@ -605,6 +690,7 @@ export class PlanetVolumeViewport {
     const view=this.viewProjection();
     if(this.mode==='mesh')this.drawMesh(view.matrix);else this.drawRaySurface(view.camera,view.aspect);
     if(this.clipEnabled){this.drawCap(view.matrix);gl.depthFunc(gl.LEQUAL);gl.depthMask(false);this.drawLines(view.matrix,'truth',[0.44,0.84,0.70,1],2);this.drawLines(view.matrix,'field',[0.40,0.70,0.95,1],1.7);this.drawLines(view.matrix,'mesh',[0.94,0.65,0.36,1],1.5);gl.depthMask(true);}
+    this.drawPawn(view.matrix);
     this.drawProbe(view.matrix);
     this.drawSamples(view.matrix);
   }

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="pl" data-pml-build-id="PML-PLANET-001-LINK-CONTROL-V1" data-pml-build-branch="revival/boot-to-planet-v0">
+<html lang="pl" data-pml-build-id="PML-PLANET-001-PRESENCE-V0" data-pml-build-branch="revival/boot-to-planet-v0">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#080d12" />
   <meta name="description" content="PLANET-001 — eksplorowalny, ograniczony okaz wolumetryczny z analityczną prawdą, zapisanym polem skalarnym i projekcją siatkową." />
-  <meta name="pml-build-id" content="PML-PLANET-001-LINK-CONTROL-V1" />
+  <meta name="pml-build-id" content="PML-PLANET-001-PRESENCE-V0" />
   <link rel="stylesheet" href="./src/styles/planet-viewer.css" />
   <title>Planet Matter Lab — Planet Specimen 001</title>
   <link rel="alternate" type="application/json" title="Planet Matter Lab agent capability map" href="./agent-capabilities.json" />
@@ -26,7 +26,7 @@
         <span class="meta-divider"></span>
         <span>RESEARCH SPECIMEN · NOT MATTER AUTHORITY</span>
         <span class="meta-divider"></span>
-        <span id="build-stamp" class="build-stamp" title="Stable viewer build identifier">PML-PLANET-001-LINK-CONTROL-V1</span>
+        <span id="build-stamp" class="build-stamp" title="Stable viewer build identifier">PML-PLANET-001-PRESENCE-V0</span>
       </div>
       <a class="back-link" href="./index.html">Workbench ↗</a>
     </header>
@@ -51,7 +51,17 @@
             <button id="view-tunnel" class="secondary">Inside tunnel</button>
           </div>
           <div class="control-note"><b>Mouse</b> drag to orbit · right drag to pan · wheel to zoom</div>
-          <div class="control-note"><b>Keyboard</b> W / A / S / D move · Q / E vertical</div>
+          <div class="control-note"><b>Orbit</b> Mouse drag rotates · right drag pans · wheel zooms</div>
+          <div class="presence-actions">
+            <button type="button" class="secondary" id="presence-toggle">Enter presence</button>
+            <button type="button" class="secondary" id="presence-reset" disabled>Reset pawn</button>
+          </div>
+          <p id="presence-status" class="presence-status" data-state="idle">The pawn uses field collision and radial sphere gravity. Enter presence to move across the surface and through the tunnel.</p>
+          <div class="presence-readout">
+            <div><span>Pawn position</span><b id="presence-position">—</b></div>
+            <div><span>Field contact</span><b id="presence-collision">—</b></div>
+          </div>
+          <div class="control-note"><b>Presence</b> W / A / S / D move tangentially · R reset · Esc exit · mouse drag orbits the follow camera</div>
         </section>
 
         <section class="control-group">
@@ -183,7 +193,7 @@
       </aside>
     </section>
     <footer class="app-footer">
-      <span id="footer-build-stamp">PLANET-001@1 · SECTION METRICS + DIRECT LINK CONTROL v1 · PML-PLANET-001-LINK-CONTROL-V1</span>
+      <span id="footer-build-stamp">PLANET-001@1 · SECTION METRICS + DIRECT LINK CONTROL v1 · PML-PLANET-001-PRESENCE-V0</span>
       <span>Mesh = projection · Scalar samples = stored evidence · Analytic function = truth reference</span>
     </footer>
   </main>
