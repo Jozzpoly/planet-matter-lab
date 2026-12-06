@@ -85,7 +85,7 @@ export class LabApp {
     $('experiment-select').addEventListener('change', () => this.selectExperiment(/** @type {HTMLSelectElement} */ ($('experiment-select')).value));
     $('run').addEventListener('click', () => this.run());
     $('cancel').addEventListener('click', () => this.cancel());
-    $('reset').addEventListener('click', () => { this.draft = experimentRegistry.createManifest(this.activeKey); this.requestedSection = null; this.linkError = null; this.renderDescriptor(); this.run(); });
+    $('reset').addEventListener('click', () => { this.draft = experimentRegistry.createManifest(this.activeKey); this.requestedSection = null; this.sectionCoordinate = null; this.linkError = null; this.renderDescriptor(); this.run(); });
     $('export').addEventListener('click', () => this.export());
   }
 
@@ -234,12 +234,15 @@ export class LabApp {
     const slider = /** @type {HTMLInputElement} */ ($('section-position'));
     const output = $('section-position-value');
     const display = (value) => `${section.axis.toUpperCase()} = ${Number(value).toFixed(3)} wu`;
-    let initialCoordinate = section.coordinate;
+    let initialCoordinate = this.sectionCoordinate ?? section.coordinate;
     if (this.requestedSection !== null) {
       if (Math.abs(this.requestedSection) > halfRange) {
         this.linkError = [...(this.linkError ?? []), 'Requested section coordinate is outside this experiment extent.'];
       } else initialCoordinate = this.requestedSection;
       this.requestedSection = null;
+    } else if (Math.abs(initialCoordinate) > halfRange) {
+      this.linkError = [...(this.linkError ?? []), 'Previous section coordinate is outside the new experiment extent; reset to its default.'];
+      initialCoordinate = section.coordinate;
     }
     this.sectionCoordinate = this.viewport.setSectionCoordinate(initialCoordinate);
     slider.value = String(this.sectionCoordinate);
