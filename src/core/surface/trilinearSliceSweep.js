@@ -1,0 +1,387 @@
+// @ts-check
+
+import { classifyBilinearFace } from './bilinearFaceTopology.js';
+
+// Track C / MC33 corner convention:
+// [F000,F010,F110,F100,F001,F011,F111,F101].
+const CORNER_COORDINATES = Object.freeze([
+  Object.freeze([0,0,0]), Object.freeze([0,1,0]),
+  Object.freeze([1,1,0]), Object.freeze([1,0,0]),
+  Object.freeze([0,0,1]), Object.freeze([0,1,1]),
+  Object.freeze([1,1,1]), Object.freeze([1,0,1]),
+]);
+const CORNER_INDEX = new Map(CORNER_COORDINATES.map((point,index)=>[point.join(''),index]));
+const PROJECTIONS = Object.freeze([
+  Object.freeze({axis:'x',uAxis:1,vAxis:2,wAxis:0}),
+  Object.freeze({axis:'y',uAxis:2,vAxis:0,wAxis:1}),
+  Object.freeze({axis:'z',uAxis:0,vAxis:1,wAxis:2}),
+]);
+const SLICE_CORNERS = Object.freeze([[0,0],[1,0],[1,1],[0,1]]);
+const EPSILON = Number.EPSILON;
+const ROOT_ERROR_FACTOR = 128;
+const EVENT_MERGE_TOLERANCE = 512 * EPSILON;
+
+const FLOAT64_VIEW = new DataView(new ArrayBuffer(8));
+const FRACTION_MASK = (1n << 52n) - 1n;
+const HIDDEN_BIT = 1n << 52n;
+
+const exactBinaryParts = (value) => {
+  FLOAT64_VIEW.setFloat64(0,value,false);
+  const bits=FLOAT64_VIEW.getBigUint64(0,false);
+  const negative=(bits>>63n)!==0n;
+  const exponentBits=Number((bits>>52n)&0x7ffn);
+  const fraction=bits&FRACTION_MASK;
+  if(exponentBits===0x7ff)throw new Error('Exact discriminant requires finite coefficients.');
+  if(exponentBits===0)return {significand:(negative?-1n:1n)*fraction,exponent:-1074};
+  return {
+    significand:(negative?-1n:1n)*(HIDDEN_BIT|fraction),
+    exponent:exponentBits-1023-52,
+  };
+};
+
+const exactProduct = (a,b) => {
+  const left=exactBinaryParts(a);
+  const right=exactBinaryParts(b);
+  return {significand:left.significand*right.significand,exponent:left.exponent+right.exponent};
+};
+
+const exactProductDifferenceSign = (a,b,c,d) => {
+  const left=exactProduct(a,b);
+  const right=exactProduct(c,d);
+  const commonExponent=Math.min(left.exponent,right.exponent);
+  const difference=
+    (left.significand<<BigInt(left.exponent-commonExponent))
+    -(right.significand<<BigInt(right.exponent-commonExponent));
+  return difference>0n?1:difference<0n?-1:0;
+};
+
+const unresolved = (axis,reason,extra={}) => ({
+  kind:'unresolved',axis,reason,projectionCandidates:[],interiorSaddles:[],
+  outsideSaddles:[],edgeEvents:[],intervals:[],...extra,
+});
+
+const pointForSlice = (projection,u,v,w) => {
+  const point=[0,0,0];
+  point[projection.uAxis]=u;
+  point[projection.vAxis]=v;
+  point[projection.wAxis]=w;
+  return point;
+};
+
+const readSlice = (values,projection,w) => {
+  const lower=[];
+  const upper=[];
+  for(const [u,v] of SLICE_CORNERS){
+    const lowerPoint=pointForSlice(projection,u,v,0);
+    const upperPoint=pointForSlice(projection,u,v,1);
+    lower.push(values[CORNER_INDEX.get(lowerPoint.join(''))]);
+    upper.push(values[CORNER_INDEX.get(upperPoint.join(''))]);
+  }
+  const delta=lower.map((value,index)=>upper[index]-value);
+  return {
+    lower,upper,delta,
+    values:lower.map((value,index)=>value+delta[index]*w),
+  };
+};
+
+const topologySignature = (face) => ({
+  kind:face.kind,
+  geometry:face.geometry??null,
+  pairs:face.segmentPairs.map(pair=>[...pair].sort((a,b)=>a-b).join(':')).sort(),
+  contourComponentCount:face.contourComponentCount??null,
+  branchCount:face.branchCount??null,
+});
+
+const classifySlice = (values,projection,w) => classifyBilinearFace(readSlice(values,projection,w).values);
+
+const solveQuadratic = (q0,q1,q2,axis) => {
+  const scale=Math.max(Math.abs(q0),Math.abs(q1),Math.abs(q2));
+  if(!(scale>0)||!Number.isFinite(scale)){
+    return {kind:'unresolved',reason:'slice-saddle-polynomial-is-identically-zero'};
+  }
+  const c=q0/scale;
+  const b=q1/scale;
+  const a=q2/scale;
+
+  if(q2===0){
+    if(q1===0)return {kind:'unresolved',reason:'slice-saddle-polynomial-has-no-determined-root'};
+    const root=-c/b;
+    if(!Number.isFinite(root))return {kind:'unresolved',reason:'linear-slice-saddle-root-is-not-finite'};
+    return {kind:'linear',roots:[{value:root,error:ROOT_ERROR_FACTOR*EPSILON*(1+Math.abs(root))}]};
+  }
+
+  const left=b*b;
+  const right=4*a*c;
+  const discriminant=left-right;
+  const exactSign=exactProductDifferenceSign(b,b,4*a,c);
+  const error=ROOT_ERROR_FACTOR*EPSILON*(Math.abs(left)+Math.abs(right));
+
+  if(exactSign===0){
+    return {kind:'repeated',roots:[{value:-b/(2*a),error:ROOT_ERROR_FACTOR*EPSILON*(1+Math.abs(b/(2*a)))}]};
+  }
+  if(exactSign<0)return {kind:'no-real-roots',roots:[]};
+  if(!(discriminant>error)){
+    return {
+      kind:'unresolved',
+      reason:'slice-saddle-discriminant-is-positive-but-ill-conditioned',
+      discriminant,discriminantError:error,exactDiscriminantSign:exactSign,
+    };
+  }
+
+  const squareRoot=Math.sqrt(discriminant);
+  const signedRoot=b>=0?squareRoot:-squareRoot;
+  const stableNumerator=-0.5*(b+signedRoot);
+  if(stableNumerator===0){
+    return {kind:'unresolved',reason:'slice-saddle-root-formula-cancelled'};
+  }
+  const roots=[stableNumerator/a,c/stableNumerator].sort((leftRoot,rightRoot)=>leftRoot-rightRoot);
+  return {
+    kind:'two-real-roots',
+    roots:roots.map(value=>{
+      const residual=Math.abs(a*value*value+b*value+c);
+      const derivative=Math.abs(2*a*value+b);
+      if(!Number.isFinite(value)||derivative<=ROOT_ERROR_FACTOR*EPSILON){
+        return {value,error:Infinity,unresolved:true};
+      }
+      return {
+        value,
+        error:residual/derivative+ROOT_ERROR_FACTOR*EPSILON*(1+Math.abs(value)),
+      };
+    }),
+  };
+};
+
+const evaluateSaddleCandidate = (values,projection,slice,w,rootError,axis) => {
+  const [s0,s1,s2,s3]=slice.values;
+  const eta=s0-s1-s3+s2;
+  const etaScale=Math.abs(s0)+Math.abs(s1)+Math.abs(s2)+Math.abs(s3);
+  if(Math.abs(eta)<=ROOT_ERROR_FACTOR*EPSILON*etaScale){
+    return {kind:'unresolved',axis,reason:'slice-saddle-mixed-coefficient-is-ill-conditioned',w,rootError};
+  }
+
+  const u=(s0-s3)/eta;
+  const v=(s0-s1)/eta;
+  if(!Number.isFinite(u)||!Number.isFinite(v)){
+    return {kind:'unresolved',axis,reason:'slice-saddle-coordinates-are-not-finite',w,rootError};
+  }
+
+  const basis=[
+    (1-u)*(1-v),
+    u*(1-v),
+    u*v,
+    (1-u)*v,
+  ];
+  const field=slice.values.reduce((sum,value,index)=>sum+value*basis[index],0);
+  const derivativeW=slice.delta.reduce((sum,value,index)=>sum+value*basis[index],0);
+  const derivativeU=(1-v)*(s1-s0)+v*(s2-s3);
+  const derivativeV=(1-u)*(s3-s0)+u*(s2-s1);
+  const residualScale=Math.max(1,...slice.values.map(Math.abs));
+  const residuals={
+    field:Math.abs(field)/residualScale,
+    derivativeU:Math.abs(derivativeU)/residualScale,
+    derivativeV:Math.abs(derivativeV)/residualScale,
+  };
+  if(Math.max(residuals.field,residuals.derivativeU,residuals.derivativeV)>1e-9){
+    return {kind:'unresolved',axis,reason:'slice-saddle-failed-trilinear-residual-check',w,u,v,residuals};
+  }
+
+  const localCoordinates=pointForSlice(projection,u,v,w);
+  const inside=localCoordinates.every(value=>value>=0&&value<=1);
+  const strictInside=localCoordinates.every(value=>value>0&&value<1);
+  const fwTolerance=ROOT_ERROR_FACTOR*EPSILON*Math.max(1,...slice.delta.map(Math.abs));
+  const etaPerDerivative=derivativeW!==0?-eta/derivativeW:null;
+  const morse=Number.isFinite(etaPerDerivative)&&Math.abs(derivativeW)>fwTolerance;
+  const candidateKind=!inside?'outside-cell-saddle':strictInside
+    ?morse?'interior-morse-saddle':'degenerate-volume-critical-point'
+    :'boundary-saddle';
+
+  return {
+    kind:candidateKind,
+    axis,
+    w,u,v,
+    localCoordinates,
+    rootError,
+    sliceSaddleValue:0,
+    mixedCoefficient:eta,
+    normalDerivative:derivativeW,
+    heightHessianOffDiagonal:etaPerDerivative,
+    morseIndex:morse?1:null,
+    residuals,
+  };
+};
+
+const collectEdgeEvents = (slice,projection,axis) => {
+  const events=[];
+  const boundaryStrata=[];
+  for(let corner=0;corner<4;corner++){
+    const lower=slice.lower[corner];
+    const upper=slice.upper[corner];
+    const [u,v]=SLICE_CORNERS[corner];
+    const lowerPoint=pointForSlice(projection,u,v,0);
+    const upperPoint=pointForSlice(projection,u,v,1);
+
+    if(lower===0&&upper===0){
+      boundaryStrata.push({
+        kind:'coincident-vertical-edge',
+        corner,
+        endpoints:[lowerPoint,upperPoint],
+      });
+      continue;
+    }
+    if(lower===0){
+      boundaryStrata.push({kind:'isovalue-cell-corner',point:lowerPoint,corner});
+      continue;
+    }
+    if(upper===0){
+      boundaryStrata.push({kind:'isovalue-cell-corner',point:upperPoint,corner});
+      continue;
+    }
+    if(Math.sign(lower)===Math.sign(upper))continue;
+
+    const w=lower/(lower-upper);
+    if(!Number.isFinite(w)||w<=0||w>=1)continue;
+    events.push({
+      kind:'vertical-edge-crossing',
+      axis,
+      w,
+      corner,
+      localCoordinates:pointForSlice(projection,u,v,w),
+      verticalEdge:[lowerPoint,upperPoint],
+    });
+  }
+  return {events,boundaryStrata};
+};
+
+/**
+ * Independently decompose one cube-trilinear cell into cross-sectional events
+ * for one coordinate sweep. For fixed w, the continuous trilinear interpolant
+ * restricts to a bilinear face; its contour topology can change only at a
+ * vertical-edge zero or a zero of the bilinear saddle determinant.
+ *
+ * This is a diagnostic event decomposition, not an interior component resolver.
+ *
+ * @param {number[]} values Eight finite corner values in Track C / MC33 order.
+ * @param {'x'|'y'|'z'} axis Sweep axis.
+ */
+export const analyzeTrilinearSliceSweep = (values,axis) => {
+  if(!Array.isArray(values)||values.length!==8||!values.every(Number.isFinite)){
+    throw new Error('Trilinear slice sweep requires eight finite corner values.');
+  }
+  const projection=PROJECTIONS.find(candidate=>candidate.axis===axis);
+  if(!projection)throw new Error('Slice sweep axis must be x, y, or z.');
+
+  const scale=Math.max(...values.map(Math.abs));
+  if(scale===0){
+    return {
+      kind:'coincident-cell',axis,reason:'the full trilinear cell lies on the isovalue',
+      projectionCandidates:[],interiorSaddles:[],outsideSaddles:[],edgeEvents:[],intervals:[],
+    };
+  }
+
+  const normalized=values.map(value=>value/scale);
+  if(normalized.some((value,index)=>value===0&&values[index]!==0)){
+    return unresolved(axis,'corner-value-dynamic-range-exceeds-float64',{scale});
+  }
+
+  const slice=readSlice(normalized,projection,0);
+  const delta=slice.delta;
+  const [a,b,c,d]=slice.lower;
+  const [da,db,dc,dd]=delta;
+
+  // q(w)=F00(w)F11(w)-F10(w)F01(w), the bilinear saddle determinant.
+  const q0=a*c-b*d;
+  const q1=a*dc+c*da-b*dd-d*db;
+  const q2=da*dc-db*dd;
+  const roots=solveQuadratic(q0,q1,q2,axis);
+  if(roots.kind==='unresolved'){
+    return unresolved(axis,roots.reason,{scale,quadratic:{q0,q1,q2},rootDiagnostics:roots});
+  }
+
+  const projectionCandidates=[];
+  const unresolvedCandidates=[];
+  for(const root of roots.roots){
+    if(root.unresolved){
+      unresolvedCandidates.push(root);
+      continue;
+    }
+    const candidateSlice=readSlice(normalized,projection,root.value);
+    const candidate=evaluateSaddleCandidate(normalized,projection,candidateSlice,root.value,root.error,axis);
+    if(candidate.kind==='unresolved')unresolvedCandidates.push(candidate);
+    else projectionCandidates.push(candidate);
+  }
+
+  const edgeResult=collectEdgeEvents(slice,projection,axis);
+  const eventLevels=[
+    ...edgeResult.events.map(event=>event.w),
+    ...projectionCandidates
+      .filter(candidate=>candidate.w>0&&candidate.w<1)
+      .map(candidate=>candidate.w),
+  ].sort((left,right)=>left-right);
+
+  const mergedLevels=[];
+  for(const level of eventLevels){
+    const previous=mergedLevels[mergedLevels.length-1];
+    if(previous===undefined||Math.abs(level-previous)>EVENT_MERGE_TOLERANCE*Math.max(1,Math.abs(level),Math.abs(previous))){
+      mergedLevels.push(level);
+    }
+  }
+
+  const levels=[0,...mergedLevels,1];
+  const intervals=[];
+  for(let index=0;index<levels.length-1;index++){
+    const start=levels[index];
+    const end=levels[index+1];
+    if(!(end>start))continue;
+    const fractions=[0.25,0.5,0.75];
+    const samples=fractions.map(fraction=>{
+      const w=start+(end-start)*fraction;
+      const signature=topologySignature(classifySlice(normalized,projection,w));
+      return {fraction,w,...signature};
+    });
+    const first=JSON.stringify(samples[0]&&{
+      kind:samples[0].kind,geometry:samples[0].geometry,
+      pairs:samples[0].pairs,contourComponentCount:samples[0].contourComponentCount,
+      branchCount:samples[0].branchCount,
+    });
+    const stable=samples.every(sample=>JSON.stringify({
+      kind:sample.kind,geometry:sample.geometry,pairs:sample.pairs,
+      contourComponentCount:sample.contourComponentCount,branchCount:sample.branchCount,
+    })===first);
+    intervals.push({start,end,samples,stable});
+  }
+
+  const interiorSaddles=projectionCandidates.filter(candidate=>candidate.kind==='interior-morse-saddle');
+  const outsideSaddles=projectionCandidates.filter(candidate=>candidate.kind==='outside-cell-saddle');
+  const boundarySaddles=projectionCandidates.filter(candidate=>candidate.kind==='boundary-saddle');
+  const degenerateVolumeCriticalPoints=projectionCandidates.filter(candidate=>candidate.kind==='degenerate-volume-critical-point');
+  const hasUnstableInterval=intervals.some(interval=>!interval.stable||interval.samples.some(sample=>sample.kind==='unresolved'));
+  const kind=unresolvedCandidates.length>0||hasUnstableInterval?'unresolved'
+    :edgeResult.boundaryStrata.length>0||boundarySaddles.length>0||degenerateVolumeCriticalPoints.length>0
+      ?'stratified-sweep':'sweep-descriptor';
+
+  return {
+    kind,axis,scale,
+    quadratic:{q0,q1,q2,rootKind:roots.kind},
+    projectionCandidates,
+    interiorSaddles,
+    outsideSaddles,
+    boundarySaddles,
+    degenerateVolumeCriticalPoints,
+    unresolvedCandidates,
+    edgeEvents:edgeResult.events,
+    boundaryStrata:edgeResult.boundaryStrata,
+    eventLevels:mergedLevels,
+    intervals,
+    // The sweep records how slice topology evolves; it does not yet join the
+    // resulting strips to the global face loops of the cube boundary.
+    boundaryLoopGrouping:'not-classified',
+  };
+};
+
+export const analyzeTrilinearSliceSweeps = (values) => ({
+  axes:PROJECTIONS.map(projection=>analyzeTrilinearSliceSweep(values,projection.axis)),
+  interiorSaddleCount:PROJECTIONS.reduce((sum,projection)=>{
+    const result=analyzeTrilinearSliceSweep(values,projection.axis);
+    return sum+result.interiorSaddles.length;
+  },0),
+});
