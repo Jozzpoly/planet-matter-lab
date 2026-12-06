@@ -88,6 +88,25 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(planet.verification.browserObservation.webgl2, 'ready');
   assert.equal(planet.verification.browserObservation.visibleRestorationStatus, 'RESTORED FROM LINK');
   assert.notEqual(planet.verification.reachability.OWNER_PRODUCT_PASS, 'pass');
+
+  const cave = map.linkContracts.find((contract) => contract.id === 'cave-001-inspect-world');
+  const caveEntry = map.entrypoints.find((entry) => entry.id === 'cave-001-inspect');
+  assert.ok(caveEntry);
+  assert.equal(caveEntry.path, './planet-viewer.html');
+  assert.equal(caveEntry.routeQuery, '?world=CAVE-001');
+  assert.equal(caveEntry.buildId, 'PML-CAVE-001-INSPECT-V0');
+  assert.ok(instrumentPages[4].includes('planet-viewer.html?world=CAVE-001'));
+  assert.ok(cave);
+  assert.equal(cave.contractVersion, 'world=CAVE-001');
+  assert.equal(cave.buildId, undefined);
+  assert.equal(cave.verification.reachability.EXPOSED, 'pass');
+  assert.equal(cave.verification.reachability.PATH_COMPLETE, 'not-assessed');
+  assert.equal(cave.verification.reachability.EXECUTION_PASS, 'not-run');
+  assert.equal(cave.verification.reachability.EFFECT_PASS, 'not-observed');
+  assert.equal(cave.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
+  assert.match(cave.boundaries.join(' '), /Inspect only/);
+  assert.match(map.releaseGates.nativeTests, /352\/352 PASS/);
+  assert.match(map.releaseGates.nativeTests, /full-repository native test run/);
   assert.match(planet.verification.browserObservation.scope, /Historical.*LINK-CONTROL-V1/i);
 
   const presence = map.latestOwnerObservation;
