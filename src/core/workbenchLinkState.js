@@ -73,6 +73,7 @@ const invalid = (key, manifest, errors) => Object.freeze({
   manifest,
   layers: null,
   section: null,
+  camera: null,
   errors: Object.freeze([...errors]),
 });
 
@@ -94,7 +95,7 @@ export const parseWorkbenchLink = (search, registry) => {
 
   const firstKey = descriptors[0].key;
   const errors = [];
-  const keys = ['pmlw', 'experiment', 'manifest', 'layers', 'section'];
+  const keys = ['pmlw', 'experiment', 'manifest', 'layers', 'section', 'camera'];
   for (const key of keys) {
     if (params.getAll(key).length > 1) errors.push('Duplicate Workbench URL parameter: ' + key + '.');
   }
@@ -111,8 +112,9 @@ export const parseWorkbenchLink = (search, registry) => {
   const hasManifest = params.has('manifest');
   const hasLayers = params.has('layers');
   const hasSection = params.has('section');
+  const hasCamera = params.has('camera');
 
-  if ((hasManifest || hasLayers || hasSection) && version === null) {
+  if ((hasManifest || hasLayers || hasSection || hasCamera) && version === null) {
     errors.push('Workbench manifest, layers and section parameters require pmlw=1.');
   } else if (version !== null && version !== '1') {
     errors.push('Unsupported Workbench link contract version: ' + version + '.');
@@ -163,6 +165,19 @@ export const parseWorkbenchLink = (search, registry) => {
     }
   }
 
+  let camera = null;
+  if (hasCamera) {
+    const values = params.get('camera').split(',').map((value) => value.trim() === '' ? NaN : Number(value));
+    if (values.length !== 3 || values.some((value) => !Number.isFinite(value))) {
+      errors.push('Camera must contain exactly three finite values: yaw,pitch,zoom.');
+    } else {
+      const [yaw, pitch, zoom] = values;
+      if (Math.abs(yaw) > 1e6 || pitch < -1.35 || pitch > 1.35 || zoom < 0.42 || zoom > 1.45) {
+        errors.push('Workbench camera pose is outside the supported yaw, pitch, or zoom bounds.');
+      } else camera = Object.freeze({ yaw, pitch, zoom });
+    }
+  }
+
   if (errors.length) return invalid(activeKey, defaultManifest, errors);
   return Object.freeze({
     status: version === null ? 'legacy-or-default' : 'applied',
@@ -170,6 +185,7 @@ export const parseWorkbenchLink = (search, registry) => {
     manifest,
     layers,
     section,
+    camera,
     errors: Object.freeze([]),
   });
 };
@@ -210,6 +226,16 @@ export const serializeWorkbenchLink = (state, registry) => {
       throw new Error('Section coordinate is outside the supported range.');
     }
     params.set('section', String(Number(state.section.toFixed(7))));
+  }
+
+  if (state.camera !== null && state.camera !== undefined) {
+    const values = [state.camera.yaw, state.camera.pitch, state.camera.zoom];
+    if (values.some((value) => !Number.isFinite(value)) || Math.abs(state.camera.yaw) > 1e6
+      || state.camera.pitch < -1.35 || state.camera.pitch > 1.35
+      || state.camera.zoom < 0.42 || state.camera.zoom > 1.45) {
+      throw new Error('Workbench camera pose is outside the supported range.');
+    }
+    params.set('camera', values.map((value) => String(Number(value.toFixed(7)))).join(','));
   }
 
   const result = '?' + params.toString();
