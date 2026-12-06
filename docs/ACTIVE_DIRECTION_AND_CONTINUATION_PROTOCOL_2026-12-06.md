@@ -56,7 +56,7 @@ The work already provides:
 
 These are supporting descriptions, not yet one integrated cell resolver. The legacy slice sweep still has its epsilon merge and three interior probes; the exact event-order/slab path remains separate. No transition graph or whole-cell connected-component resolver is complete.
 
-**The 2026-12-06 C0-S0b.4 package has been recovered and natively re-tested, but is not yet committed as an archive.** Its archive SHA-256 is `8ea46edf53cd804126a218791bb8f2c11299e05a9e96118e8fc853c628456d08`. The next persistence operation must put the archive into this repository before any new research begins. The package contains three source modules, four focused test files, two dated research notes, a README, and SHA256SUMS.
+**The 2026-12-06 C0-S0b.4 package is durably preserved in this repository as eight base64 shards** under `research-archives/c0-s0b4-review-2026-12-06.tar.gz.b64/`. Follow that directory's README to reconstruct the original gzip tar archive. Its SHA-256 is `8ea46edf53cd804126a218791bb8f2c11299e05a9e96118e8fc853c628456d08`. The package contains three source modules, four focused test files, two dated research notes, a README, and SHA256SUMS.
 
 The package's native Node 22.16.0 focused suite was rerun from a clean extracted directory: **49/49 passed**. It is an isolated package result, not a full-repository test/check/build result. The bridge tests use synthetic report contracts; an end-to-end integration test against the committed event-order module is still required.
 
@@ -165,7 +165,7 @@ If GitHub write operations fail, stop new research, preserve an exact recovery a
 
 ## 7. Immediate next action
 
-1. Commit the recovered archive `research-archives/c0-s0b4-review-2026-12-06.tar.gz` into the repository, preserving its SHA-256 and contents. In the next continuation, extract it into ordinary tracked source/tests/docs.
+1. Reconstruct the archive from the eight committed base64 shards using the recovery README, verify its SHA-256, and extract the source/tests/notes into ordinary tracked paths.
 2. Add the event-order source as the explicit dependency for a true integration test; the current archived bridge test suite is contract-level, not end-to-end.
 3. Commit the restored source/test/note files and update `AI_HANDOFF.md`.
 4. Then begin Planetary Presence v0 from the current PLANET-001 viewer and field. Do not add a new algorithmic research lane in between.

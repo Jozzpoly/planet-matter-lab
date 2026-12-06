@@ -417,3 +417,16 @@ See [Branch Lineage and Evidence Audit](docs/REVIVAL_LINEAGE_AUDIT.md) and [Rese
 
 
 **Continuation entry:** the current evidence ledger, exact source blob IDs, independent reference strategy, C0-S0b.4 dependency order, EVD/Campaign 0 gates and next-session boot sequence are consolidated in docs/sessions/2026-12-06-continuation-readiness-and-c0-s0b4-plan.md. Read it after resolving the live branch ref.
+
+
+## Current continuation override — 2026-12-06
+
+**Read next:** [Active Direction and Continuation Protocol](docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md).
+
+The project's destination is a genuinely volumetric, globally curved planet that can become a game world. The research laboratory and C0-S algorithms are enabling tools, not the deliverable. The next product milestone is Planetary Presence v0: a player-sized body, radial gravity, tangent movement, field-derived collision and deterministic traversal on the existing PLANET-001 specimen, followed by one persistent local matter edit.
+
+The uncommitted C0-S0b.4 package recovered from the previous session is now durably preserved in this repository as eight base64 shards under `research-archives/c0-s0b4-review-2026-12-06.tar.gz.b64/`. Reconstruction instructions and the exact archive SHA-256 are in that directory's README. Expected reconstructed archive SHA-256: `8ea46edf53cd804126a218791bb8f2c11299e05a9e96118e8fc853c628456d08`. The isolated package suite was rerun on Node v22.16.0: 49/49. The bridge tests use synthetic report contracts; true integration against the committed event-order module remains open. This package result is not a full-repository test/check/build receipt.
+
+**Operating change:** no substantial work may end with unique material only in conversation, sandbox files or a temporary package. Commit source, tests, fixtures and the research decision to the campaign branch before switching tasks; then update this handoff and Issue #18. If persistence fails, stop new research and recover/persist the existing work first.
+
+Immediate next action: reconstruct and verify the archived package, extract its sources/tests/notes into ordinary tracked project paths, add one real event-order ↔ saddle ↔ bridge integration test, and commit. Then begin Planetary Presence v0. This override changes immediate sequencing; the detailed older C0-S notes remain useful technical history, not permission to start another independent diagnostic branch.

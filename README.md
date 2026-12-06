@@ -2,7 +2,9 @@
 
 ## Start here — Owner and new AI sessions
 
-Read [AI_HANDOFF.md](AI_HANDOFF.md) first when resuming work or opening a fresh conversation. It records the current working branch, Owner collaboration contract, verified versus unverified state, active blockers and next action. It points to the canonical research documents rather than duplicating them. For the branch genealogy and synthesis of older and newer research, continue with [Branch Lineage Audit](docs/REVIVAL_LINEAGE_AUDIT.md) and [Research Convergence Map](docs/RESEARCH_CONVERGENCE_MAP.md).
+Read [AI_HANDOFF.md](AI_HANDOFF.md) first when resuming work or opening a fresh conversation.
+
+**Current direction:** read [Active Direction and Continuation Protocol](docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md) immediately after the handoff. The recovered C0-S0b.4 package is durably preserved as eight base64 shards; reconstruction instructions and the expected SHA-256 are in `research-archives/c0-s0b4-review-2026-12-06.tar.gz.b64/README.md`. The immediate product objective is a playable planetary presence, not another disconnected diagnostic campaign. It records the current working branch, Owner collaboration contract, verified versus unverified state, active blockers and next action. It points to the canonical research documents rather than duplicating them. For the branch genealogy and synthesis of older and newer research, continue with [Branch Lineage Audit](docs/REVIVAL_LINEAGE_AUDIT.md) and [Research Convergence Map](docs/RESEARCH_CONVERGENCE_MAP.md).
 
 A web-first research laboratory for globally curved, adaptive, editable planetary matter.
 
