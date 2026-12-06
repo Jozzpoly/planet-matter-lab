@@ -99,6 +99,28 @@ test('exact-zero strata and ill-conditioned saddles remain explicit', () => {
   assert.throws(() => classifyBilinearFace([1, -1, Number.NaN, 1]), /four finite corner values/);
 });
 
+test('all sixteen strict corner-sign patterns produce an explicit face classification', () => {
+  for (let mask = 0; mask < 16; mask += 1) {
+    const values = Array.from({ length: 4 }, (_, index) => (mask & (1 << index)) ? 2 + index : -(2 + index));
+    const result = classifyBilinearFace(values);
+    assert.ok(['empty', 'regular', 'singular-cross'].includes(result.kind), `mask=${mask}`);
+    assert.ok(result.contourComponentCount >= 0, `mask=${mask}`);
+    if (result.kind === 'regular') {
+      assert.ok(result.segmentPairs.length === 1 || result.segmentPairs.length === 2, `mask=${mask}`);
+    }
+  }
+});
+
+test('all non-empty exact-zero corner masks remain explicitly stratified', () => {
+  for (let mask = 1; mask < 15; mask += 1) {
+    const values = Array.from({ length: 4 }, (_, index) => (mask & (1 << index)) ? 0 : (index % 2 ? -1 : 1));
+    const result = classifyBilinearFace(values);
+    assert.equal(result.kind, 'degenerate-boundary', `mask=${mask}`);
+    assert.ok(result.zeroCorners.length > 0, `mask=${mask}`);
+  }
+  assert.equal(classifyBilinearFace([0, 0, 0, 0]).kind, 'coincident-face');
+});
+
 test('rounded floating-point determinant zero is not mistaken for an exact saddle', () => {
   const epsilon = 2 ** -52;
   const values = [1, -(1 + epsilon), 1, -(1 - epsilon)];
