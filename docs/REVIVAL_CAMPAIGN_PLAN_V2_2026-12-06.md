@@ -117,7 +117,13 @@ Maintain one navigable Workbench with distinct instruments and honest scope labe
 - analytic truth, input samples and candidate output as separate views;
 - topology, geometric error, feature fidelity, performance and raw evidence;
 - reproducible parameters/seed and a saved report;
-- a direct Windows launch route, exact browser URL and stop instruction.
+- a direct Windows launch route, exact browser URL and stop instruction;
+- a versioned URL contract for every important experiment state that must be reproducible without pointer interaction;
+- a direct evidence-state link containing the relevant source/build identity, experiment/manifest, selected representation, view/camera, cut, overlays and read-only probes where supported.
+
+**Agent-operability principle:** a research URL should be a typed, validated declaration of a bounded view or experiment state, not a command interpreter. A link may select a registered experiment or restore read-only specimen state. It must not carry arbitrary JavaScript, implicit source edits, destructive operations, or material commits. Manual controls should update a canonical shareable address. If a browser connector cannot click a control, the lab should expose an equivalent state transition through a documented and testable link when that transition is safe and deterministic.
+
+The first implementation is deliberately narrow: Workbench `?experiment=<registry-key>` selects/runs a registered default experiment; Planet Specimen 001 uses `pml=1` for mode, section, clipping, sample overlay, read-only probe and complete orbit camera restoration. This first layer is documented in [LAB_LINK_CONTROL_CONTRACT_V1.md](LAB_LINK_CONTROL_CONTRACT_V1.md). It does not yet encode arbitrary Workbench drafts/manifests, export actions, or any world mutation.
 
 Do not redesign the entire UI during foundational work. Improve it only when a new research gate needs a meaningful view or the current instrument blocks Owner inspection. The goal is a low-friction living laboratory, not visual polish for its own sake.
 
@@ -381,7 +387,8 @@ Never promote results across source blobs. Keep the following separate:
 2. **Campaign 1 / P1:** run the allocation/error/topology matrix against exact current JavaScript source, with \`N=24\` retained as a mandatory non-monotonic falsifier. Do not expand the analytic API before this result.
 3. **EVD:** design and add the minimal additive source/build/information/measurement provenance envelope before cross-line C0 comparisons. Preserve old report IDs.
 4. **Campaign 2:** start C0-S0b from R0/R1/R2 and the eight kill fixtures; do not start adaptive code.
-5. **Lane L:** after Campaign 0 passes, prepare a complete version-labelled Windows release of that exact commit. Only then invite a narrow Owner review of the current Workbench/Planet Specimen interactions.
+5. **Lane L / agent-operable lab:** preserve the existing Workbench `?experiment=` path and verify the Planet Specimen `pml=1` contract (including camera round-trip) on the exact new build. The current Owner-local server still serves the pre-link-control build; do not claim new-build browser verification. See [LAB_LINK_CONTROL_CONTRACT_V1.md](LAB_LINK_CONTROL_CONTRACT_V1.md).
+6. **Lane L release:** after Campaign 0 passes, prepare a complete version-labelled Windows release of that exact commit. Only then invite a narrow Owner review of the current Workbench/Planet Specimen interactions.
 6. **Post-P1 decision:** choose whether P2/P3 are immediately needed for a real local patch use case or should wait until C0-E is requalified. P2/P3 must precede field-derived patch reuse, but they must not displace C0-S/C0-H without a concrete reason.
 
 ---
