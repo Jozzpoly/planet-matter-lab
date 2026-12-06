@@ -187,3 +187,37 @@ PML remains a scientific world-lab for globally curved, editable volumetric matt
 Jaskinia is the environment in which agents and the Owner can enter, inspect and work with that lab. Medium is the evolving shared substrate that makes independent exploration, action, continuity and cross-project discovery possible without requiring the Owner to orchestrate every step. The PML implementation should expose trustworthy experiments and provenance to that environment; it should not absorb a generic task manager, memory dump or agent-runtime framework.
 
 The Owner-provided P1 native test receipt remains PASS (2/2). Campaign 0's complete repository baseline, evidence-provenance gate, current-build cross-browser verification and product acceptance remain independently open. No user launch/server action is requested by this note.
+
+
+## 7. First project-owned face-local topology primitive
+
+The active branch now contains an isolated, value-only bilinear face classifier:
+
+- `src/core/surface/bilinearFaceTopology.js` — blob `9fdbb3f9f1efe0af5369a92763984ab6fed3fad4`;
+- `tests/bilinear-face-topology.test.js` — blob `ff031bc3ce2b90f7d7205a7b7dfecf57e41c3c88`.
+
+The module is intentionally not wired into the existing renderer, sampler or whole-grid extractor. It classifies:
+- no face contour (`empty`);
+- one regular arc (two strict-sign edge crossings);
+- two regular arcs (four crossings and a non-singular bilinear saddle);
+- an exact singular cross (one connected zero set with two crossing branches);
+- a fully coincident zero face;
+- exact-zero-corner boundary strata;
+- numerically unresolved / ill-conditioned cases.
+
+For a regular four-crossing face, it evaluates the bilinear saddle determinant only after scale normalization. The sign of the represented normalized `Float64` products is obtained with exact `BigInt` arithmetic over the binary significands/exponents. If the ordinary floating result is too close to cancellation while the exact binary predicate says nonzero, the resolver returns `unresolved` rather than silently selecting a branch. It does not interpret a rounded floating zero as an exact singularity.
+
+The exact singular fixture `[1,-2,6,-3]` produces a central saddle at `(1/3,1/4)` and branch pairings `0↔2`, `1↔3`. Positive rescaling, global sign complement and all eight square symmetries are covered. The tests also include an adversarial near-saddle where ordinary Float64 multiplication rounds the determinant to zero even though the exact represented binary products differ.
+
+**Local test receipt:** Node `v22.16.0`, `node --check` on both files and `node --test tests/bilinear-face-topology.test.js`: **8/8 pass**, 0 failures. The source and test files were checked against the GitHub blob hashes above. This is a local focused module test, not the complete repository `npm test` / `npm run check` / `npm run build` gate.
+
+### Explicit limitations
+
+- The helper is face-local only. It does not decide which boundary loops connect through a trilinear cell interior.
+- It does not resolve exact-zero corners/edges (it labels them `degenerate-boundary`) or all singular/coincident 3D strata.
+- It does not triangulate, create a mesh, validate mesh vertices against the zero set or establish inter-cell manifoldness.
+- It is not connected to the active plane-section path, which remains a separate implementation.
+
+The existing `src/core/surface/trilinearPlaneSection.js` currently replaces a near-zero bilinear saddle value with a small parity-selected `±zeroTolerance` based on the plane-cell indices, then emits one of the two regular pairings. That is a deterministic display/section policy, not an explicit singular-cross descriptor. Do not treat its tie output as the authoritative representation of an exact bilinear singularity. Its scalar `zeroTolerance` is also derived from `grid.cellSize`; the validity of that scale depends on the scalar sampler's units and remains an information-contract question.
+
+**Status:** the first face-local primitive and focused battery exist. C0-S0b remains open; interior grouping is the next scientific dependency.
