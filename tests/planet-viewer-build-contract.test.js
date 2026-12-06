@@ -11,7 +11,7 @@ test('PLANET-001 exposes a stable visible build identity and measurable section 
     readFile(new URL('../src/core/planetViewerLinkState.js', import.meta.url), 'utf8'),
   ]);
 
-  const buildId = 'PML-PLANET-001-LINK-CONTROL-V1';
+  const buildId = 'PML-PLANET-001-PRESENCE-V0';
   assert.match(html, new RegExp('data-pml-build-id="' + buildId + '"'));
   assert.match(html, new RegExp('id="build-stamp"[^>]*>' + buildId));
   assert.ok(html.includes('id="footer-build-stamp">PLANET-001@1 · SECTION METRICS + DIRECT LINK CONTROL v1 · ' + buildId));

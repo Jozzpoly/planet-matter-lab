@@ -2,8 +2,31 @@
 
 **Last updated:** 2026-12-06, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Source baseline inspected before this handoff update:** `10fa6223e1c26d68fa570f09ce387f1a0d59c9bc` (2026-12-06 14:42:54Z). This update creates a newer branch HEAD; resolve the live ref before source-sensitive work.  
+**Source baseline for the Owner Presence run:** the delivered revival branch snapshot ending in `9cae85b7c64186eb93c243c966eef58d678d9099`; the Owner's local output did not include a machine-attested package SHA.  
 **Read-only reference:** `main` remains `351f7005555b65e63d1f1fee501c6246c7ef9531`; do not write or merge into it.
+
+ 
+## Current authoritative state — 2026-12-06 evening
+
+This section supersedes earlier session snapshots below whenever they conflict. The branch is a world-building project, not an endless research campaign. The long-term destination remains the full [Vision Contract](docs/01_VISION_CONTRACT.md) and [Matter Ontology](docs/02_TERMS_AND_ONTOLOGY.md).
+
+**Owner observation:** Planetary Presence v0 responds and is a first minimal step. The Owner explicitly reports that its movement, gravity and physics are rough and faulty. It is not accepted as playable mechanics and must not be hardened into the future architecture.
+
+**Owner-provided local checks on the delivered Presence source snapshot:** 352 tests, 349 pass and 3 fail; `npm run check` passed 218 JavaScript modules; `npm run build` succeeded. The three failure causes are recorded in the Owner review. The evidence-repair commit now updates both stale build-ID contracts and corrects the genuinely versionless Workbench negative fixture. Fresh native verification on the repaired commit is still required.
+
+**Latest local browser inspection:** Chrome shows build `PML-PLANET-001-PRESENCE-V0` and `WEBGL2 READY`; Opera's current accessibility tree exposes the same build and Presence controls. The browser connector did not execute the Presence input matrix. Do not claim browser interaction QA beyond what was observed. The Owner's own report establishes that the mode responds.
+
+**Do not polish v0 into the final controller.** Retain it and its known defects as a disposable comparison prototype. The new sequence is:
+1. Gate 0 — align test and capability evidence, then rerun native suite/check/build.
+2. Planet World Query — a representation-neutral query boundary that names field semantics, validity, material/feature data, revisions and uncertainty; gravity remains an independent query.
+3. Presence v1 — stronger shape-based character movement with separate gravity-up and contact support, deterministic replay, explicit unresolved results and meaningful collision evidence.
+4. One persistent excavation transaction tied to region revisions, material ownership/provenance, journal recovery and save/load.
+5. Only then promote chunk/refinement/LOD and dynamic matter into the live world path as demanded by the vertical slice.
+
+**Long-horizon requirements are not deferred or weakened:** true global 3D curvature; volumetric matter; no semantic seams; smooth and exact sharp/thin forms; independent exact structures; sparse planetary-scale storage; persistent edits; quantity/composition/ownership/provenance; topology and feature survival across LOD and representation changes; and future transitions among dormant, resolved, stressed, fragment, granular, fluid, settled and engineered matter. The current Vision Contract, Ontology and Geometry Model remain authoritative; current prototypes may be replaced.
+
+Detailed source review: [Owner review and World Kernel direction](docs/OWNER_REVIEW_AND_WORLD_KERNEL_DIRECTION_2026-12-06.md). Active sequencing: [Active Direction](docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md).
+
 
 ## Current mission
 
@@ -30,7 +53,7 @@ The local server at `http://127.0.0.1:8123/` served the new build and capability
 
 **Capability map:** `/agent-capabilities.json` is served as valid JSON from the running local server. It remains a committed snapshot, not a live health probe. Its status ladder separates documentation, exposure, permission, complete path, execution, observed effect and Owner acceptance.
 
-## Verification still open
+## Historical verification snapshot — before Presence v0 (superseded)
 
 - Full native `npm test`, `npm run check`, and `npm run build` on the exact checkout.
 - EVD source audit: run records retain experiment/candidate/config/metrics but not commit/build/runtime/truth/information/measurement identity. `manifestHash` is FNV-1a 32-bit, not a cryptographic digest; the build/serve path emits no source/build manifest. See `docs/sessions/2026-12-06-evd-run-identity-audit.md`. This is source-inspected, not a test result.
@@ -72,7 +95,7 @@ Across 300 measured sections, the two test cases preserve the expected two close
 
 Do not dispatch manual-only GitHub Actions without explicit Owner approval. Keep the N=24 regression permanently visible.
 
-## Next scientific gate — C0-S0b candidate selection
+## Historical next scientific gate — C0-S0b candidate selection (superseded by current authoritative state)
 
 The candidate audit is now underway and the first four isolated research layers exist: (1) scale-aware bilinear face topology, (2) a six-face cell-boundary graph, (3) trilinear zero-surface graph-projection critical-point diagnostics for X/Y/Z, and (4) an independent X/Y/Z cross-sectional event sweep. None is a whole-cell topology resolver. Do not start a whole-cell triangulator.
 
@@ -471,7 +494,7 @@ Two integration corrections are present: the pawn sphere now covers both hemisph
 **Next action:** execute the current local/browser revision and observe that the rendered pawn is visible and controllable on both the spherical surface and through the tunnel. Keep the distinction between source checks, browser evidence and Owner acceptance.
 
 
-## Local/browser handoff for Presence v0 — exact Owner gate
+## Historical local/browser handoff for Presence v0 — superseded by Owner execution (2026-12-06 evening)
 
 The connected localhost tab was checked and is stale: it still reports build `PML-PLANET-001-LINK-CONTROL-V1`, not the current Presence build. Its extracted page text includes `WebGL2 is unavailable`; this is only an observation from the old build/browser context, not a verdict on the new source.
 

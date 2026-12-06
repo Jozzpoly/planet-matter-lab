@@ -221,25 +221,19 @@ The pawn UV sphere parameterization was corrected to cover both hemispheres. Ent
 **Still open:** native `node --check` / full `npm run check`, full `npm test`, `npm run build`, actual browser/WebGL execution on this revision, and Owner observation. Do not claim visible presence works until the browser has actually rendered and accepted input.
 
 
-## 10. Owner local verification gate — exact handoff
+## 10. Owner local verification gate — completed historical checkpoint
 
-The connected browser tab at `http://127.0.0.1:8123/planet-viewer.html` was read on 2026-12-06. It still serves build `PML-PLANET-001-LINK-CONTROL-V1`, which predates the Presence commits. Its extracted page text also reports `WebGL2 is unavailable`; because this is the old build and a browser-context observation, it is not evidence about the new build or a universal WebGL defect. No new Presence browser or Owner acceptance receipt exists yet.
+The former instructions in this section were completed by the Owner on the Presence v0 source package. They are retained as history only; do not ask the Owner to repeat them.
 
-**Exact current source:** branch `revival/boot-to-planet-v0`, HEAD `0033b2344343751ce4f176e17ff54e516980483a`. Download the branch ZIP here:
-https://github.com/Jozzpoly/planet-matter-lab/archive/refs/heads/revival/boot-to-planet-v0.zip
+Owner-provided result:
+- `npm test`: 352 total, 349 pass, 3 fail.
+- `npm run check`: 218 JavaScript modules syntax-checked.
+- `npm run build`: success.
+- The Owner confirmed that Presence responds as a first minimal step, while judging movement, gravity and physics rough and faulty.
 
-After extracting:
-1. Stop the old local server in its PowerShell window with `Ctrl+C`.
-2. Open PowerShell in the extracted repository root (the directory containing `package.json`).
-3. Confirm runtime with `node --version` (project requires Node `>=22.12.0`).
-4. Run `npm run check`, then `npm test`, then `npm run build`. Stop at the first failure and preserve the output.
-5. If all three pass, start `npm run serve`.
-6. Open `http://127.0.0.1:8123/planet-viewer.html`. Confirm the build ID is `PML-PLANET-001-PRESENCE-V0`, WebGL2 is ready, and the Presence controls appear.
+The exact three failing assertions are recorded in [Owner review and World Kernel direction](OWNER_REVIEW_AND_WORLD_KERNEL_DIRECTION_2026-12-06.md). The first two were stale Presence build-ID contracts; the third used a valid `pmlw=1` URL as an invalid fixture. The parser contract is not to be weakened to satisfy that incorrect test.
 
-**Browser acceptance sequence:** enter Presence; verify the amber pawn is visible at the north-pole specimen start; press W and confirm pawn position changes while the orbit target is not moved by the old keyboard camera controls; orbit/zoom with the mouse; reset with R/button; traverse the existing tunnel and verify it exits the far side; exit with Esc and confirm the prior orbit camera returns. Capture any error status or failed step. Do not infer success from the source badge or a green test count.
-
-The first Owner task is now specific and finite: deliver a fresh browser observation of this commit. Do not ask for more topology work or a new algorithm until this gate is closed.
-
+The previous ZIP/head instructions below this section are superseded. Current evidence and sequencing are recorded in section 11 and the current `AI_HANDOFF.md`.
 
 ## 11. Owner execution — Presence v0 observed (2026-12-06 evening)
 
@@ -264,3 +258,11 @@ Browser inspection on 2026-12-06:
 **Sequencing correction:** the earlier instruction to move directly from Presence v0 to persistent editing is superseded. The controller is too weak to become the base for future physics. Keep v0 as a replaceable integration experiment. First repair the evidence snapshot, then define the minimal Planet World Query contract and rewrite Presence v1 around separate world query, gravity, collision support and character orientation. Add one persistent excavation soon after the new query/motor can be tested end-to-end.
 
 The detailed source review, reusable asset boundaries and proposed campaign are in [Owner review and World Kernel direction](OWNER_REVIEW_AND_WORLD_KERNEL_DIRECTION_2026-12-06.md). The next concrete work unit is Gate 0 repository evidence repair, followed by Planet World Query v1 and Presence v1. Do not expand topology research unless a measured failure blocks one of those capabilities.
+
+## 12. Long-horizon requirement preservation
+
+The project must remember the complete destination without forcing every capability into the next prototype. The Vision Contract and Terms/Ontology remain the source of long-term requirements: one continuous globally curved 3D world; real volumetric matter; no semantic seams; smooth and sharp/thin features; exact engineered structures; sparse planetary scale; persistent local edits; representation-independent matter meaning; explicit ownership and conservation; and later static, stressed, fragmented, granular, fluid, settled and engineered states.
+
+Presence v0 is deliberately replaceable. Do not treat its pawn shape, movement equations, gravity approximation, contact estimate, tangent-frame policy, renderer or current sample grid as permanent interfaces. Preserve its tests and observed failure modes as historical evidence. Future prototypes may be discarded, but the requirements, raw evidence and decisions must remain durable.
+
+Immediate sequencing remains bounded: repair the current evidence snapshot; define a representation-neutral Planet World Query contract; build a stronger Presence v1 against it; then demonstrate one persistent excavation and save/load transaction. Do not make a universal physics engine, storage format, mesher, LOD system or all matter states a prerequisite for that vertical slice.

@@ -212,7 +212,7 @@
         "src/render/PlanetVolumeViewport.js",
         "planet-viewer.html"
       ],
-      "buildId": "PML-PLANET-001-LINK-CONTROL-V1",
+      "buildId": "PML-PLANET-001-PRESENCE-V0",
       "verification": {
         "reachability": {
           "DOCUMENTED": "pass",
@@ -232,7 +232,7 @@
         "staticSourceAssertions": "18/18 passed",
         "buildContractTest": {
           "file": "tests/planet-viewer-build-contract.test.js",
-          "status": "committed; not-run-in-native-node"
+          "status": "updated in Gate 0 evidence-repair commit; native rerun pending"
         },
         "browserObservation": {
           "date": "2026-12-06",
@@ -279,14 +279,15 @@
           "visibleRestorationStatus": "RESTORED FROM LINK",
           "webgl2": "ready",
           "screenshotCaptured": true,
-          "readOnly": "no matter mutation"
+          "readOnly": "no matter mutation",
+          "scope": "Historical pml=1 restoration observation on LINK-CONTROL-V1; it does not verify Presence v0."
         }
       },
       "boundaries": [
-        "Read-only presentation and sample inspection; no matter writes.",
+        "The pml=1 link restores read-only presentation and sample-inspection state; it does not restore or execute Presence movement state.",
         "A probe requires clipping to be enabled.",
         "The selected section coordinate and clipping visibility are independent.",
-        "The new build has not been loaded in the Owner-local browsers."
+        "The browserObservation below is historical evidence for LINK-CONTROL-V1, not a Presence v0 movement test."
       ]
     }
   ],
@@ -304,21 +305,23 @@
     },
     "newPlanetLinkControlLoaded": true,
     "newWorkbenchPmlwLoaded": true,
-    "secondaryContextObservation": "The same build was present, but that browser context reported: WebGL2 is unavailable. It is not counted as a cross-browser render pass."
+    "secondaryContextObservation": "The same build was present, but that browser context reported: WebGL2 is unavailable. It is not counted as a cross-browser render pass.",
+    "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0."
   },
   "releaseGates": {
-    "nativeTests": "not-run-on-exact-checkout",
-    "nativeSyntaxCheck": "not-run-on-exact-checkout",
-    "staticBuild": "not-run-on-exact-checkout",
-    "fullBrowserVerification": "partial: both new link contracts executed and observed in Opera; second connected browser context reports WebGL2 unavailable, cross-browser verification remains open",
-    "ownerProductAcceptance": "pending",
+    "nativeTests": "Owner-reported 349/352 before Gate 0 corrections; full rerun on the corrected commit is pending.",
+    "nativeSyntaxCheck": "Owner-reported pass: 218 JavaScript modules; rerun after Gate 0 changes is pending.",
+    "staticBuild": "Owner-reported pass before Gate 0 corrections; rerun on the corrected commit is pending.",
+    "fullBrowserVerification": "partial: Presence v0 build ID observed in Chrome and Opera; Chrome reports WebGL2 READY; Owner reports the mode responds; browser input-matrix execution is not independently established.",
+    "ownerProductAcceptance": "Presence v0 is an observed experimental step; movement/physics quality is not accepted as playable.",
     "githubActions": "not-triggered"
   },
   "knownGaps": [
     "Workbench links need additive source/build and measurement-implementation identity before cross-revision scientific reproduction can be claimed.",
-    "Full native npm test, npm run check, and npm run build remain release gates.",
-    "The Workbench and Planet link contracts have live restoration evidence in Opera; a second connected browser context reports WebGL2 unavailable, so cross-browser rendering is not established.",
-    "Workbench pmlw=1 has not yet been natively unit-tested; full native npm test, npm run check and npm run build remain open."
+    "The 349/352 Owner test result predates Gate 0 corrections; native tests/check/build must be rerun on one exact corrected commit.",
+    "Presence v0 is a replaceable spherical-proxy experiment, not final character movement, collision, gravity or matter authority.",
+    "The pml=1 and pmlw=1 browser observations belong to earlier link-control behavior and do not establish Presence input correctness.",
+    "Spatially authoritative matter, persistent local edits, save/load, material ownership and rebuildable projections are not yet integrated."
   ],
   "safety": {
     "linkContractsAreReadOnly": true,
@@ -332,5 +335,58 @@
     "authoredCases": 2,
     "nativeExecution": "not-run",
     "purpose": "Checks that this map, entrypoints, link contracts, evidence labels, and its own advertised test count still match the source tree; also verifies the local server route."
+  },
+  "latestOwnerObservation": {
+    "date": "2026-12-06",
+    "buildId": "PML-PLANET-001-PRESENCE-V0",
+    "ownerReport": {
+      "presence": "The first minimal Presence mode responds and works as an initial step.",
+      "quality": "Movement, physics and gravity are rough, faulty and not accepted as finished or playable mechanics."
+    },
+    "browserInspection": {
+      "chrome": {
+        "buildId": "PML-PLANET-001-PRESENCE-V0",
+        "webgl2": "ready",
+        "presenceControls": "present",
+        "inputMatrix": "not independently executed by the browser connector"
+      },
+      "opera": {
+        "buildId": "PML-PLANET-001-PRESENCE-V0",
+        "presenceControls": "present in accessibility tree",
+        "webgl2": "not confirmed by the extracted accessibility tree",
+        "inputMatrix": "not independently executed by the browser connector"
+      }
+    },
+    "ownerLocalChecks": {
+      "npmTest": {
+        "status": "failed-before-Gate-0-repair",
+        "passed": 349,
+        "failed": 3,
+        "total": 352
+      },
+      "npmRunCheck": {
+        "status": "passed",
+        "javascriptModules": 218
+      },
+      "npmRunBuild": {
+        "status": "passed"
+      },
+      "packageToCommitMapping": "The supplied branch ZIP was tested locally; the local checkout did not report a machine-attested source SHA in the supplied output."
+    },
+    "diagnosedFailures": [
+      {
+        "test": "tests/agent-capabilities.test.js",
+        "cause": "agent-capabilities.json still advertised LINK-CONTROL-V1 while the HTML exposes PRESENCE-V0."
+      },
+      {
+        "test": "tests/planet-viewer-build-contract.test.js",
+        "cause": "The test still hardcoded LINK-CONTROL-V1."
+      },
+      {
+        "test": "tests/workbench-link-state.test.js",
+        "cause": "A pmlw=1 URL with valid layers and section parameters was incorrectly included among invalid negative fixtures."
+      }
+    ],
+    "ownerProductAcceptance": "Presence v0 is an Owner-observed first step; its mechanics quality is explicitly not accepted as playable."
   }
 }

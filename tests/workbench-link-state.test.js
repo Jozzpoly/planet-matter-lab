@@ -97,15 +97,23 @@ test('unknown experiment keys and duplicate control parameters are rejected', ()
   }
 });
 
-test('unsupported versions and versionless manifest parameters are rejected', () => {
+test('unsupported versions and versionless state parameters are rejected while versioned state is accepted', () => {
   for (const search of [
     '?pmlw=2&experiment=TEST-001%401',
     '?experiment=TEST-001%401&manifest=%7B%7D',
-    '?pmlw=1&experiment=TEST-001%401&layers=truth&section=0',
+    '?experiment=TEST-001%401&layers=truth&section=0',
   ]) {
     const result = parseWorkbenchLink(search, registry);
     assert.equal(result.status, 'invalid', search);
   }
+
+  const versionedState = parseWorkbenchLink(
+    '?pmlw=1&experiment=TEST-001%401&layers=truth&section=0',
+    registry,
+  );
+  assert.equal(versionedState.status, 'applied');
+  assert.deepEqual(versionedState.layers, ['truth']);
+  assert.equal(versionedState.section, 0);
 });
 
 test('unknown object keys, prototype keys and wrong value types are rejected', () => {

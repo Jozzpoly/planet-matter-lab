@@ -241,3 +241,21 @@ The common layer is interoperability through explicit contracts and durable arti
 7. Keep Planet Matter Lab decoupled from Jaskinia, ReflexBrain and game-world consumers while making its evidence and interfaces portable.
 
 **Next concrete work unit:** Gate 0 repository evidence repair, followed by a minimal Planet World Query v1 contract and a rewritten Presence motor. No further Owner test request should be made until a new exact commit has passed its full local check/build and is ready for a focused product observation.
+
+
+## 10. Gate 0 — evidence repair prepared (2026-12-06)
+
+The Owner's supplied PowerShell output has now been inspected directly. It confirms 352 tests, 349 passing, 3 failing; the check script passed 218 JavaScript modules and the build completed.
+
+The three failures are exactly:
+1. `tests/agent-capabilities.test.js`: the capability map advertises LINK-CONTROL-V1 while `planet-viewer.html` contains PRESENCE-V0;
+2. `tests/planet-viewer-build-contract.test.js`: its expected build ID is still LINK-CONTROL-V1;
+3. `tests/workbench-link-state.test.js`: a supposed versionless negative URL actually includes `pmlw=1`, so the parser correctly accepts it.
+
+The Gate 0 patch updates the capability map and two build-ID contracts, changes the negative fixture to omit `pmlw=1`, and adds a positive assertion that the correctly versioned URL is accepted. The Owner-provided 349/352 result remains the evidence for the pre-patch checkout; no fresh native run on the corrected commit is claimed here.
+
+The current Chrome tab exposes PRESENCE-V0 and reports WEBGL2 READY; the current Opera accessibility tree exposes the same build and Presence controls. The browser connector did not execute the Presence input matrix. The Owner's direct use is the evidence that the mode responds, while its quality is explicitly not accepted.
+
+The strategic rule is now explicit: prototypes can be replaced; their evidence and the long-horizon requirements cannot be lost. The Vision Contract, Ontology and Geometry Model continue to hold the full destination. Near-term code must remain small enough to test and discard without locking the project into a pawn, gravity, collision, field or storage choice.
+
+**After this patch:** rerun the complete native test suite, check and build on the exact branch ZIP. Then create the neutral World Query adapter and Presence v1; persistent excavation follows once those read/query contracts are usable. The old Presence v0 remains a comparison baseline, not a production dependency.
