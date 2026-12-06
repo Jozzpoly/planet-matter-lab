@@ -1,0 +1,420 @@
+# Planet Matter Lab — Strategic Research and Delivery Campaign Plan v2
+
+**Date:** 2026-12-06 (Europe/Warsaw)  
+**Status:** sequencing proposal; not a final representation decision or an Owner-approved architecture change  
+**Working branch:** \`revival/boot-to-planet-v0\`  
+**Snapshot reviewed:** \`7a77bb90678ef45b30bbea994cce2b505dffaa48\`  
+**Read-only lineages:** \`main\`, \`research/track-c-c0\`, and the historical donor refs  
+**Tracker:** [Issue #18](https://github.com/Jozzpoly/planet-matter-lab/issues/18)
+
+> This document coordinates the existing research and delivery lines. It does not replace the Research Charter, Vision Contract, Ontology, Assumption Register, Failure Atlas, Decision Log, or AI_HANDOFF. If evidence or explicit Owner intent conflicts with this plan, the higher-precedence source wins.
+
+---
+
+## 1. Executive direction
+
+Planet Matter Lab should not be run as one long meshing project. It is a research-and-product program with several coupled but independently falsifiable responsibilities:
+
+1. **World meaning:** what matter exists, what material it contains, what features/topology matter, and who owns it.
+2. **Information and representation:** what data a candidate receives, what it can reconstruct, what it loses, and how its result is measured.
+3. **Spatial organization:** how planetary-scale information is stored, addressed, refined, and updated locally.
+4. **Interfaces and publication:** how independently computed regions meet, how changes become visible, and how late or failed work is rejected safely.
+5. **Planetary geometry:** how global identity, local frames, orientation, precision, and curvature remain continuous.
+6. **Physical regimes and structures:** how static matter, fragments, granular/fluid matter, and exact engineered objects coexist.
+7. **The research instrument:** how the Owner can open, explore, inspect, falsify, and understand the current result.
+
+No one of these responsibilities is the whole project. A mesh can be correct while the stored field is wrong; a feature can have exact geometry without owning the cut material; a chunk can publish deterministically without preserving matter through save/load; a browser page can render while the current source is not fully validated.
+
+**Strategic recommendation:** keep the existing P0 patch-artifact work bounded and finish its immediate P1 gate. In parallel, re-establish the complete native repository baseline and close the evidence-provenance gap. Then resume the broader Track C uniform projection program (C0-S, C0-H, C0-E) before adaptive integration. Matter authority must be made concrete before any operation is called a real world edit. The browser laboratory remains a continuous delivery track throughout.
+
+This preserves the value of the current curved-feature work without allowing one analytic sphere-and-cylinder specimen to determine the planet architecture.
+
+## 2. Snapshot: what exists and what it proves
+
+### 2.1 Repository and delivery reality
+
+At the reviewed snapshot:
+
+- \`revival/boot-to-planet-v0\` was at \`7a77bb90678ef45b30bbea994cce2b505dffaa48\`.
+- \`main\` was at \`351f7005555b65e63d1f1fee501c6246c7ef9531\` and remains read-only by explicit Owner rule.
+- The branch inventory contained 21 refs. The API reported \`protected=false\` for all of them; process discipline, not assumed server protection, must enforce the no-write rule.
+- The live comparison was \`diverged\`: revival 539 commits ahead and 21 behind main, with merge base \`3150013aa9def4dd6be966bdca4c1f5752e07b6a\`. These counts are a dated observation, not a permanent branch property.
+- No active pull request was found. Issue #18 is the campaign tracker.
+- The reviewed HEAD had no reported commit status checks. The repository workflow is manual-only (\`workflow_dispatch\`); do not run it without explicit Owner approval.
+
+Do not merge the research histories to make the branch graph look tidy. The first application line and the v2/Track C line are different evidence lineages. Reuse their knowledge and bounded implementations; do not make either lineage the default architecture by ancestry.
+
+### 2.2 First application line
+
+The older line provides real and useful donors:
+
+- a browser-based laboratory and Foundation Grounding's draft/committed/evidence/view separation;
+- analytic truth scenes, scalar sampling, cross-sections, topology reports and repeatable experiments;
+- chunk addressing, local revisions, dependency-scoped publication and late-result rejection contracts;
+- a finite 2:1 transition slab with bounded exact-exit and smooth/topology evidence;
+- plane/crease certificates and a bounded full-fine feature-constrained projection;
+- a later experimental sphere-minus-coaxial-cylinder certificate/projection path.
+
+These are not a completed editable planetary matter system. Their scope and failures remain part of the evidence.
+
+### 2.3 Research Reset v2 and Track C
+
+The read-only v2 line contributes a better comparison method:
+
+- shared truth scenes and candidate-specific information contracts;
+- separation of authority (A), storage (B), projection (C), adaptivity/interfaces (D), planetary geometry (E), and dynamic regimes (F);
+- Tournament 0 truth/session/evidence pilots;
+- Track C R0/R1/R2 single-cell and topology reference fixtures;
+- S0a, a bounded whole-grid Marching Tetrahedra control over stored samples.
+
+The line does **not** contain a completed corrected-MC33 whole-grid extractor or a component-aware uniform Dual Contouring implementation. A0 is a wrapper over analytic truth, not a mature editable operation authority. B0 samples a bounded dense lattice and aggregates occupancy counts into blocks; it is not proof of sparse planet-scale material storage.
+
+### 2.4 Current Owner-visible specimen
+
+The historical PLANET-001 page inspected in Opera is explicitly labelled **“RESEARCH SPECIMEN · NOT MATTER AUTHORITY.”** It displays a sphere with a through-tunnel, lets the viewer choose analytic truth / stored trilinear field / Marching Tetrahedra mesh, and exposes clipping, sample-probe and section-evidence panels.
+
+The recorded specimen has a 10 wu sphere, 40³ cells, 68,921 stored vertices, 25,072 mesh triangles and a 269 KiB GPU copy. Its example panel shows 2 analytic contours, 128 stored-field segments and 449 mesh-plane segments. The UI correctly warns that segment counts belong to different representations and are not comparable geometric errors.
+
+This is a valuable explorable instrument, not an editable planet. The open Opera tab is a historical/local page; its presence does not prove that the local server is currently running or that the page corresponds to the latest GitHub HEAD. Prior Owner/Issue #18 records document a successful WebGL2 render in both Opera and Chrome after a sampler-precision correction, but interaction QA and current-HEAD browser acceptance remain open.
+
+### 2.5 Most important geometric evidence
+
+The following bounded results should remain visible in every future campaign:
+
+- TOP-005: 13/18 analytic-versus-mesh section topology mismatches, despite every tested full mesh remaining one closed genus-one component.
+- TOP-006: stored trilinear field differs from analytic truth in 12/18 sections; mesh differs from truth in 13/18; mesh and stored field differ in 4/18. Independent checks later showed the mesh section agreed with an independently reconstructed six-tetrahedron piecewise-linear field on the tested 18 cuts. The remaining difference is primarily a difference between two continuous interpolation models, not a demonstrated defect in the tested plane/triangle intersection routine.
+- TOP-007: keeping physical geometry fixed while changing grid phase/resolution showed non-monotonic recovery. A thin wall about 1.07 cells thick remained unstable at 160³ in the tested setup. This is not a universal cells-per-feature threshold.
+- Track C R0: 1,233 sign disagreements were measured across 56 bounded sampling rows before extraction. No extractor can restore information absent from its input.
+- Track C S0a: on the tested thin shell, trilinear and six-tetrahedron PL controls produced materially different topology at equal samples/resolution. MT is a useful secondary control, not the canonical trilinear reconstruction.
+- Track C R2: eight contemporary Lewiner pressure cases exposed five false splits and three false joins in the tested external implementation. Retain all eight as kill fixtures; do not treat the external implementation as a golden oracle.
+- Curved-feature patch research: unequal axial budgets can improve one end without changing the opposite end's local geometry. The error is phase-sensitive: \`[24,16,16,16]\` worsens the 1/3 wu cut by about 10.6% against the baseline. The independent Python sweep is not an exact-source Node result.
+
+### 2.6 P0 status
+
+P0 is implemented in the current branch source:
+
+- local patch geometry artifacts are separated from assembly placements/layout;
+- patch artifacts carry feature/certificate identity, projection version, canonical rational intervals, local configuration, geometry buffers, semantic surface IDs and exact boundary records;
+- cumulative indices and the global allocation plan live in assembly data;
+- equivalent rational boundaries such as 1/4 and 2/8 share an identity.
+
+The exact committed seven-test file was executed against exact GitHub source blobs in V8 with a minimal \`node:test\`/\`assert\` compatibility shim: 7/7 test bodies passed. This is **not** the native Node test runner or full repository validation. Typed arrays remain mutable; the current contract documents ownership and requires publication to copy buffers. FNV-1a 32-bit signatures are diagnostic identifiers, not collision-resistant authority.
+
+P0 proves a cleaner data contract for one analytic sphere/cylinder projection. It does not establish a cache, publication coordinator, sampled-field patch production, adaptive LOD, material ownership, persistence, browser correctness or Owner acceptance.
+
+---
+
+## 3. Program structure: two continuous lanes and six research tracks
+
+### Lane L — laboratory and Owner delivery (continuous)
+
+The laboratory is not a decorative front end to be postponed until the architecture is settled. It is the medium through which the research becomes inspectable and useful.
+
+Maintain one navigable Workbench with distinct instruments and honest scope labels. Every meaningful research delivery should expose:
+
+- exact source commit/build ID and experiment version;
+- current committed configuration versus editable draft;
+- analytic truth, input samples and candidate output as separate views;
+- topology, geometric error, feature fidelity, performance and raw evidence;
+- reproducible parameters/seed and a saved report;
+- a direct Windows launch route, exact browser URL and stop instruction.
+
+Do not redesign the entire UI during foundational work. Improve it only when a new research gate needs a meaningful view or the current instrument blocks Owner inspection. The goal is a low-friction living laboratory, not visual polish for its own sake.
+
+### Lane EVD — evidence identity and reproducibility (cross-cutting)
+
+Before results from different lineages or implementations are compared, every new run must bind:
+
+- repository, branch and exact source commit/build;
+- scene/truth version and scalar/material contract;
+- candidate ID and implementation version;
+- information contract (scalar, numeric Hermite, oracle Hermite, exact features, truth access);
+- interpolation and extraction contracts;
+- measurement implementation/version, units and tolerances;
+- canonical configuration and random seed;
+- canonical report digest using a stronger cryptographic digest, separate from a short UI label.
+
+Keep old report IDs intact. Add a verified provenance wrapper where the original source identity can be established; do not retroactively invent provenance. FNV-1a may remain a fast local diagnostic, but it must not be the authority for cross-line identity or conflict-resistant storage.
+
+### Track A — authoritative matter semantics
+
+Defines matter quantity, composition, physical state, provenance, persistent feature identity and exactly one authoritative owner per matter portion. It must remain independent of mesh, collider, particles and storage-provider identity.
+
+### Track B — storage and indexing
+
+Compares bounded roles for adaptive Cartesian fields, sparse block/tree hierarchies, BCC and other storage candidates. Evidence must measure memory, locality, update footprint, transform sensitivity and persistence—not surface quality that the storage candidate does not own.
+
+### Track C — surface projection
+
+Studies what surface can be reconstructed from declared information:
+
+- **C0-S:** scalar-only projection of an explicitly declared trilinear source field;
+- **C0-H:** Hermite-aware projection, distinguishing numeric normals from oracle normals;
+- **C0-E:** explicit semantic feature projection.
+
+These are information contracts, not merely competing mesh algorithms. Do not rank candidates that receive materially different information as if they were equivalent.
+
+### Track D — adaptivity and publication interfaces
+
+Tests local revisions, patch/chunk dependency closure, stale-result rejection, atomic publication, coarse/fine transitions, edges/corners and multi-region meetings. Use existing chunk contracts as donors; do not build a parallel generic chunk framework.
+
+### Track E — planetary geometry and coordinates
+
+Tests stable global identity separately from numerical working coordinates; local frames, precision/rebasing, geodesics, parallel transport/holonomy, sectoring and shape generalization from sphere to ellipsoid and perturbed implicit body.
+
+### Track F + exact structures — physical regimes and engineering
+
+Only after static meaning/ownership is credible: coherent fragments, granular matter, fluids, settling, reintegration and exact engineered solids/parts/joints. A tetrahedral surface extractor is not evidence that tetrahedral matter simulation is suitable. Render particles are not a material transfer.
+
+---
+
+## 4. Sequenced campaigns and promotion gates
+
+The sequence below is a dependency order, not a claim that every track must stop while another runs. Lane L and EVD continue throughout; the core scientific gates remain ordered where one depends on another.
+
+### Campaign 0 — re-establish source, runtime and delivery truth
+
+**Entry:** current HEAD and branch identified; main remains read-only.
+
+**Work:**
+1. Create/use a complete checkout of the exact current revival commit, with Node >=22.12.0 (prefer the established 22.16.0 or a pinned 22.x runtime).
+2. Run the exact focused P0 test under native \`node --test\`.
+3. Run full \`npm test\`, \`npm run check\` and \`npm run build\` on that same checkout; retain command, runtime, commit and exact result.
+4. Audit the source/build relationship and ensure the delivery contains the tested commit, not a hand-transported near-copy.
+5. Prepare a complete version-labelled Windows package/launcher only after those checks pass. The Owner controls when the local server starts.
+
+**Exit:** one exact SHA has reproducible native test/check/build evidence and a package that opens that same build. Then request a small, specific Owner browser review. Do not ask the Owner to repair the checkout, infer commands, install old overlays or discover which branch is current.
+
+**Reject:** no PASS inherited from the pre-section 178/178 baseline; no synthetic fixture described as full repository validation; no Actions run without explicit approval.
+
+### Campaign 1 — finish the curved-patch P1 geometry gate
+
+**Entry:** P0 source and seven-test file are the committed versions recorded in AI_HANDOFF.
+
+**Work:**
+1. Run the committed seven tests with native Node.
+2. Promote the independent numerical matrix to exact-source JavaScript regressions: \`[16,16,16,16]\`, known non-monotonic \`[24,16,16,16]\`, \`[49,16,16,16]\`, symmetric \`[32,16,16,32]\`.
+3. Retain all three physical wall thicknesses (1, 1/3, 1/15 wu), both signed exits, X/Y and the two oblique axes, section topology, bidirectional geometric error and face counts.
+4. Validate that the exact-source result agrees with the existing independent Python reproduction within declared tolerances.
+5. Report error and cost as a curve/table, not a single chosen winner. The 24-segment regression is a required falsification case.
+
+**Exit:** exact-source Node evidence reproduces the known non-monotonic behavior, unaffected patch identity, both-end geometry and topology. The tested allocation range and physical geometry remain explicit.
+
+**Decision after P1:** P2/P3 are not automatic architecture milestones. Continue them only as the smallest feature-patch-specific publication experiment required by a concrete local-update use case. Do not expand a perfect analytic patch publisher before the uniform field/projection contracts are grounded. P2/P3 remain prerequisites before this patch path is used for field-derived local edits (P4).
+
+### Campaign 2 — establish the C0-S uniform scalar reference
+
+**Entry:** EVD minimum is in place; R0/R1/R2 and S0a donors remain read-only.
+
+**Work:**
+1. Preserve R0 sampling and independent MC33 reference decisions, all R1 connectivity fixtures, and all eight R2 Lewiner kill cases.
+2. Implement S0b as a web-native trilinear topology resolver with three separately testable layers:
+   - exact edge crossings and face boundary loops;
+   - interior component grouping for the continuous trilinear cell;
+   - triangulation/decomposition as a downstream choice.
+3. Add sign-complement tests, deterministic adversarial/randomized cells and an intentionally broken interior policy that the fixtures must kill. Exclude refinement-unstable cells from hard oracle claims; record them as pressure evidence.
+4. Only after single-cell topology passes, implement a whole-grid scalar-only candidate and compare it with the same stored samples and analytic truth. Retain S0a MT as a secondary PL control.
+5. Distinguish sampling loss, trilinear interpolation, cell topology, triangulation and whole-mesh defects in every report.
+
+**Exit:** a project-owned uniform scalar candidate has explicit trilinear semantics and passes the reference/kill battery. No adaptive or feature-aided information is allowed inside C0-S.
+
+**Reject:** calling R0/R1/R2 a full MC33 extractor; using scikit-image as golden truth; hiding microloops; confusing MT's six-tet PL field with the cube-trilinear field.
+
+### Campaign 3 — ground C0-H numeric Hermite separately
+
+**Entry:** C0-S reference semantics and evidence pipeline are credible.
+
+**Work:**
+1. Define two input levels separately: **H-numeric** normals derived from stored samples and **H-oracle** normals from analytic truth.
+2. Keep scalar samples identical to C0-S. Record exactly where/when normals are generated and the permitted information.
+3. Classify boundary loops and interior components before QEF optimization.
+4. Explicitly test multiple disconnected surface components and multiple features inside a single cell; make one-versus-many dual vertices observable.
+5. Compare component-aware uniform DC against C0-S and MT using the same truth, samples, transforms, phase, metric and runtime budget.
+
+**Exit:** the experiment demonstrates what numeric Hermite information adds, what oracle normals add beyond it, and which multi-component cases remain unsolved.
+
+**Reject:** claiming full Manifold Dual Contouring from a bounded component-aware specimen; optimizing QEF while hiding component-classification failures.
+
+### Campaign 4 — requalify exact feature identity as C0-E
+
+**Entry:** C0-S and C0-H are grounded enough to provide meaningful scalar/Hermite controls.
+
+**Work:**
+1. Requalify the plane/crease Feature Certificate donor under the same evidence contract, truth scenes, transforms, source identity and section/topology metrics.
+2. Keep feature identity, output triangles and material ownership as three separate authorities.
+3. Then evaluate the sphere/coaxial-cylinder curved certificate as a **restricted analytic donor**. Preserve exact rim identity, host/bore material sides, both exits, arbitrary tested axis orientation, local section error and partition locality.
+4. Test feature/host incidence and revision changes. Explicitly state when the feature is exact analytic input rather than information reconstructed from a scalar field.
+5. Retain P0/P1 patch artifacts as a local geometry donor. If a concrete local update requires it, implement the narrow P2 dependency closure and atomic manifest publication, then P3 receive-time stale-result rejection using the existing chunk publication/revision contracts.
+
+**Exit:** a bounded feature contract shows why semantic features are needed beyond scalar/Hermite samples, what exact identity it preserves, and what it still does not own.
+
+**Reject:** treating a curved rim as a plane/crease; promoting the sphere-cylinder special case to general CSG; treating its mesh or certificate as ownership of removed matter.
+
+### Campaign 5 — define and prove one real matter transaction
+
+**Entry:** the project can describe its source information, feature identity, local geometry and publication boundaries without conflating them.
+
+**Work:**
+1. Specify the physical meaning of the test operation before mutating geometry. Keep separate cases for procedural void creation, excavation with recoverable material, displacement, and destructive removal; do not infer one from a bore mesh.
+2. Start with one bounded analytic region and a known material quantity/composition.
+3. Connect operation ID, source owner, destination owner, host-region revision, feature revision, transaction ID and spatial support.
+4. Validate before commit; prepare destination capacity before source authority is removed; commit atomically; reject duplicate or stale work; roll back or recover interrupted work.
+5. Prove single ownership and material balance, including composition, across extraction, fragment representation, settling/integration and save/unload/reload.
+6. Audit and repair the source-inspected partial-mutation risk in \`ChunkSemanticAuthority.commit()\` before relying on it as the transaction authority. Expand OwnershipLedger recovery tests beyond in-memory happy paths to process/disk-crash boundaries and overlapping transactions.
+
+**Exit:** one bounded end-to-end edit can be repeated, interrupted, recovered, saved, unloaded, reloaded and audited without matter loss, duplication or ambiguous ownership.
+
+**Reject:** “edit succeeded” based only on a changed mesh, a certificate or a successful ledger batch.
+
+### Campaign 6 — return to Track D: local publication and adaptive interfaces
+
+**Entry:** uniform C0-S/H and bounded C0-E causes are understood; at least one local matter state has a declared authority/revision model.
+
+**Work:**
+1. Derive dependency closure from the actual reconstruction stencil/support. Do not assume one-hop neighbors are sufficient for every future field/feature method.
+2. Validate target patch plus required immediate dependencies; unrelated distant failures must not block publication.
+3. Replace the target artifact in a new assembly manifest atomically. Keep the previous valid assembly visible until all dependencies pass.
+4. Race old/new tickets in both completion orders. Receive-time validation must reject late semantic or projection revisions. Cancellation is only an optimization.
+5. Revisit the six-tet/22-tet transition kernel from TOP-009 only after uniform source/interpolation/projection gates. It must use stored values, not a live sampler callback.
+6. Expand from the bounded transition face to rotated planes, both exits, edges, corners and multiple meeting regions. Measure feature fidelity separately from exact fine/coarse exit sets.
+7. Compare more than one adaptive strategy where justified. The old transition slab is a donor, not the assumed winner.
+
+**Exit:** a field/feature edit remains local and correct across publication, unload/reload and resolution changes without visible seams or stale replacement.
+
+**Reject:** adaptive labels based on the analytic patch prototype, a single 2:1 face, or a mesh-only seam test.
+
+### Campaign 7 — storage, global geometry and exact-structure interfaces
+
+These tracks can run as bounded independent studies in parallel once they have common truth/evidence envelopes; they do not have to wait for the full Track D program.
+
+**Track B / storage:**
+- Compare adaptive Cartesian, sparse hierarchical blocks/trees and BCC only under storage-owned measurements: memory, locality, update footprint, addressing stability, phase/orientation leakage and persistence.
+- Keep sparse occupancy counts distinct from actual per-cell/material payloads.
+- Do not select CVT/SVO/SVDAG merely because they are named candidates; first define the storage question and smallest falsifier.
+
+**Track E / global geometry:**
+- Complete GEO-002/003 path-wise transport/holonomy tests, not just pointwise tangent-frame round trips.
+- Separate expected geometric rotation from frame-switching artifacts.
+- Add origin-rebasing/precision ladders, stable global IDs and sector-translation invariance.
+- Progress from sphere (G0) to ellipsoid (G1), then perturbed implicit body (G2). Do not use a sphere-only pass as general planetary proof.
+
+**Exact engineered structures:**
+- Keep exact solids/parts/joints authoritative independently of terrain discretization.
+- Test foundations, embedment, support, undercutting, contact and load transfer against natural matter without forcing terrain cells to define structural geometry.
+
+**Exit:** each track has a bounded, reproducible contract and a declared interface to the others; no candidate is promoted outside the role it tested.
+
+### Campaign 8 — dynamic regimes, scale and hardening
+
+**Entry:** static authority, material accounting, local publication and persistence are credible.
+
+**Work:**
+- test coherent fragments, fracture, granularization, fluids, settling and reintegration as explicit matter-state transitions;
+- preserve mass, composition, provenance and relevant topology;
+- measure scale, active-region count, edit radius, memory, compute time, publication latency and recovery;
+- introduce workers/GPU backends only behind a deterministic CPU/reference contract and source-bound evidence;
+- repeat current-build browser and Owner verification for delivery-relevant changes.
+
+**Exit:** at least one realistic local scenario can be edited, physically transformed, persisted, reloaded and explored while the untouched planet remains sparse and continuous.
+
+---
+
+## 5. Campaign dependency map
+
+\`\`\`text
+Exact source/runtime baseline ───────────────┐
+                                             ├─> trusted release + EVD envelope
+Cross-line EVD / information contracts ─────┘
+
+C0-S reference ──> C0-H numeric/oracle ──> C0-E exact features
+                                          │
+P0 patch layout ──> P1 exact geometry ─────┘
+                         │
+                         └─> (when required) P2 atomic publication
+                                      └─> P3 stale-result rejection
+                                                   │
+Matter meaning + owner/revision model ────────────┤
+                                                   v
+                                       field-derived local edit
+                                                   │
+Uniform projection + C0-E + stored-value kernel ──┘
+                                                   v
+                                     Track D adaptive interfaces
+                                                   │
+Storage B + global geometry E + exact structures
+                                                   │
+                                                   v
+                                   dynamic matter F + scale hardening
+\`\`\`
+
+The laboratory/Owner-delivery lane runs continuously alongside every gate. It does not wait for the final architecture.
+
+## 6. Evidence rules for every campaign
+
+Every campaign card, source change and report must state:
+
+1. **Question:** one uncertainty being resolved.
+2. **Truth:** exact analytic/committed reference and version.
+3. **Input privilege:** samples, interpolation, normals, exact features and truth access.
+4. **Candidate:** source commit, algorithm version and configuration.
+5. **Protocol:** transforms, phases, scale ratios, boundaries and seeds.
+6. **Metrics:** topology, geometric error, feature error, matter quantities, cost and reproducibility as relevant.
+7. **Result class:** confirmed requirement, implemented, source-inspected, isolated check, repository test, build, browser loaded, browser interaction, or Owner verified.
+8. **Falsifier:** what result would reject or revise the candidate.
+9. **Limit:** what the result explicitly does not prove.
+10. **Next decision:** one evidence-dependent decision, not an automatic implementation chain.
+
+Never promote results across source blobs. Keep the following separate:
+
+- whole-mesh watertightness vs local section topology;
+- analytic truth vs stored sampled/interpolated field vs extracted mesh;
+- trilinear source field vs tetrahedral piecewise-linear source field;
+- exact feature geometry vs ownership of material removed by a feature;
+- artifact completion vs accepted publication;
+- publication correctness vs durable persistence;
+- browser initialization vs user interaction;
+- automated PASS vs Owner acceptance.
+
+## 7. Immediate execution queue
+
+1. **Campaign 0:** obtain a complete checkout of the exact current revival HEAD and run native Node focused P0 tests plus full \`npm test\`, \`npm run check\`, \`npm run build\`. Keep the server stopped.
+2. **Campaign 1 / P1:** run the allocation/error/topology matrix against exact current JavaScript source, with \`N=24\` retained as a mandatory non-monotonic falsifier. Do not expand the analytic API before this result.
+3. **EVD:** design and add the minimal additive source/build/information/measurement provenance envelope before cross-line C0 comparisons. Preserve old report IDs.
+4. **Campaign 2:** start C0-S0b from R0/R1/R2 and the eight kill fixtures; do not start adaptive code.
+5. **Lane L:** after Campaign 0 passes, prepare a complete version-labelled Windows release of that exact commit. Only then invite a narrow Owner review of the current Workbench/Planet Specimen interactions.
+6. **Post-P1 decision:** choose whether P2/P3 are immediately needed for a real local patch use case or should wait until C0-E is requalified. P2/P3 must precede field-derived patch reuse, but they must not displace C0-S/C0-H without a concrete reason.
+
+---
+
+## 8. Operating guardrails
+
+- \`main\` is read-only. Do not merge, reset, rebase, clean up or write there.
+- All source/document writes must explicitly target \`revival/boot-to-planet-v0\`; verify the resulting commit ref.
+- \`research/track-c-c0\` and \`main\` are read-only research donors.
+- GitHub Actions remains manual-only. No run without explicit Owner approval.
+- Do not use GDP / Git Diff Patcher Bridge.
+- Do not ask the Owner to discover branches, repair Node, install packages, edit files or guess how to launch.
+- Never assume a localhost server is active. Deliver the exact tested branch/commit, complete package, extraction/root instruction, exact launch command or double-click launcher, Node requirement, browser URL and \`Ctrl+C\` stop instruction before requesting Owner testing.
+- Do not request Owner acceptance for an old or partially applied overlay. The Owner's observed product failure overrides internal PASS until retested and accepted.
+- Keep research instruments independently scoped. Shared navigation is not shared scientific authority.
+- Do not design a universal candidate interface that forces A/B/C/D/E/F to expose cells, chunks, meshes, SDFs or LOD data they do not own.
+
+## 9. Deliberately unresolved architecture choices
+
+This campaign does **not** decide:
+
+- one universal field, grid, cell, mesh, solver or matter representation;
+- corrected MC33 vs component-aware DC vs feature-constrained projection as the final surface system;
+- Cartesian vs BCC vs sparse hierarchy as final storage;
+- transition slab vs another adaptive strategy as final LOD;
+- whether all edits are excavation, procedural voids, displacement or destructive removal;
+- whether semantic matter needs per-portion identities everywhere or hierarchical provenance/aggregate ownership;
+- WebGPU/Worker adoption or final browser runtime strategy.
+
+Each remains open until the relevant track has comparable evidence. The target is a coherent, testable system, not an early winner.
+
+## 10. Final campaign principle
+
+Build the smallest experiment that can change an important decision; preserve its raw evidence; make the result explorable; and do not let an implementation earn capabilities that its information contract and tests have not demonstrated.
+
+The laboratory should become more useful with every campaign, while the planet's meaning remains independent of the tools used to inspect and compute it.
