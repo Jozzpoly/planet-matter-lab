@@ -127,17 +127,30 @@ test('all 48 cube symmetries preserve the full physical projection-saddle candid
 });
 
 test('vertical-edge events identify exact cube edges and coincident cell strata stay explicit',()=>{
- const values=[-1,1,1,-1,1,-1,-1,1];
+ const values=R2[1][1][1];
  for(const axis of AXES){
   const result=analyzeTrilinearSliceSweep(values,axis);
-  assert.notEqual(result.kind,'unresolved');
+  assert.notEqual(result.kind,'unresolved',axis);
+  assert.ok(result.edgeEvents.length>0,axis+'/expected vertical edge crossings');
   for(const event of result.edgeEvents){
    assert.equal(event.verticalEdge.length,2);
    assert.ok(event.localCoordinates.every(value=>value>=0&&value<=1));
+   assert.ok(event.w>0&&event.w<1);
   }
  }
  const coincident=analyzeTrilinearSliceSweep([0,0,0,0,0,0,0,0],'x');
  assert.equal(coincident.kind,'coincident-cell');
  assert.throws(()=>analyzeTrilinearSliceSweep([1,2,3,4,5,6,7],'x'),/eight finite/);
  assert.throws(()=>analyzeTrilinearSliceSweep([1,2,3,4,5,6,7,8],'q'),/axis/);
+});
+
+test('a constant nonzero bilinear determinant has no projection event',()=>{
+ const values=[-7,-6,2,3,2,3,-7,-6];
+ for(const axis of ['y','z']){
+  const result=analyzeTrilinearSliceSweep(values,axis);
+  assert.notEqual(result.kind,'unresolved',axis);
+  assert.equal(result.quadratic.rootKind,'no-real-roots',axis);
+  assert.equal(result.projectionCandidates.length,0,axis);
+  assert.equal(result.unresolvedCandidates.length,0,axis);
+ }
 });
