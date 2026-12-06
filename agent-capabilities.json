@@ -33,8 +33,16 @@
       "id": "planet-specimen-001",
       "path": "./planet-viewer.html",
       "kind": "html",
-      "buildId": "PML-PLANET-001-LINK-CONTROL-V1",
-      "purpose": "A hands-on volumetric sphere/tunnel specimen with analytic, stored-field, and mesh-section views."
+      "buildId": "PML-PLANET-001-PRESENCE-V0",
+      "purpose": "Existing Planet Specimen 001 viewer with analytic/stored-field/mesh representations, sections and the experimental Presence v0 baseline."
+    },
+    {
+      "id": "cave-001-inspect",
+      "path": "./planet-viewer.html",
+      "routeQuery": "?world=CAVE-001",
+      "kind": "html",
+      "buildId": "PML-CAVE-001-INSPECT-V0",
+      "purpose": "Off-centre cave Inspect view in the existing Planet Viewer; uses the same stored CAVE-001 Float64 grid as its trilinear query and a separately labelled disposable surface projection."
     },
     {
       "id": "foundation-grounding",
@@ -289,6 +297,55 @@
         "The selected section coordinate and clipping visibility are independent.",
         "The browserObservation below is historical evidence for LINK-CONTROL-V1, not a Presence v0 movement test."
       ]
+    },
+    {
+      "id": "cave-001-inspect-world",
+      "contractVersion": "world=CAVE-001",
+      "address": "/planet-viewer.html?world=CAVE-001",
+      "purpose": "Open the existing Planet Viewer in Inspect mode for the data-backed CAVE-001 specimen. It exposes the same stored field/query and a separate non-authoritative mesh projection.",
+      "sourcePaths": [
+        "planet-viewer.html",
+        "src/planetViewer.js",
+        "src/render/PlanetVolumeViewport.js",
+        "src/core/world/CavePlanetSpecimen.js",
+        "src/core/world/CavePlanetViewerSpecimen.js",
+        "src/core/world/CavePlanetProjection.js",
+        "src/core/world/createTrilinearWorldQuery.js",
+        "src/core/fields/trilinearScalarSampler.js"
+      ],
+      "parameters": [
+        "world"
+      ],
+      "verification": {
+        "reachability": {
+          "DOCUMENTED": "pass",
+          "EXPOSED": "pass",
+          "PERMITTED": "not-assessed",
+          "PATH_COMPLETE": "not-assessed",
+          "EXECUTION_PASS": "not-run",
+          "EFFECT_PASS": "not-observed",
+          "OWNER_PRODUCT_PASS": "not-assessed"
+        },
+        "focusedUnitTests": {
+          "file": "tests/cave-planet-inspect-contract.test.js",
+          "authoredCases": 1,
+          "status": "committed; full package run pending"
+        },
+        "focusedSourceTests": {
+          "cases": "32/32 PASS across CAVE truth, World Query, specimen sampling, projection, viewer adapter and Presence v0 regression",
+          "status": "local focused exact-blob fixture; not a current full-repository run"
+        },
+        "browserObservation": {
+          "status": "not-run",
+          "note": "CAVE-001 viewer route has not yet been opened in a real browser; WebGL rendering and Owner experience remain unverified."
+        }
+      },
+      "boundaries": [
+        "Inspect only; it is not a playable character controller or a Play mode.",
+        "The stored trilinear field and six-tetrahedron mesh are distinct representations; the mesh is disposable and not matter authority.",
+        "Gravity, material composition, feature ownership, persistence and save/load are not provided by this route.",
+        "Do not infer browser rendering, path completion, effect or Owner acceptance from source presence or focused local tests."
+      ]
     }
   ],
   "lastObservedBrowserBuild": {
@@ -309,19 +366,19 @@
     "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0."
   },
   "releaseGates": {
-    "nativeTests": "Owner-reported 349/352 before Gate 0 corrections; full rerun on the corrected commit is pending.",
-    "nativeSyntaxCheck": "Owner-reported pass: 218 JavaScript modules; rerun after Gate 0 changes is pending.",
-    "staticBuild": "Owner-reported pass before Gate 0 corrections; rerun on the corrected commit is pending.",
-    "fullBrowserVerification": "partial: Presence v0 build ID observed in Chrome and Opera; Chrome reports WebGL2 READY; Owner reports the mode responds; browser input-matrix execution is not independently established.",
-    "ownerProductAcceptance": "Presence v0 is an observed experimental step; movement/physics quality is not accepted as playable.",
-    "githubActions": "not-triggered"
+    "nativeTests": "Gate 0 closed for the Owner-delivered source snapshot 84a7f023ab752701f0177c81c77bd92fd59a718f: Node v24.16.0, npm test 352/352 PASS, 0 failures/skips. The later CAVE-001 Inspect integration has not yet had a full-repository native test run.",
+    "nativeSyntaxCheck": "Gate 0 closed for the Owner-delivered snapshot: 218 JavaScript modules syntax-checked. Re-run on the current CAVE-001 branch HEAD before delivery.",
+    "staticBuild": "Gate 0 build passed on the Owner-delivered snapshot 84a7f023ab752701f0177c81c77bd92fd59a718f. The current CAVE-001 integration has not yet had a fresh full build.",
+    "fullBrowserVerification": "partial: historical PLANET-001 link-control and Presence v0 observations exist; the new CAVE-001 Inspect route is source-integrated but has not been opened/rendered in a real browser.",
+    "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
+    "githubActions": "not-triggered; manual-only"
   },
   "knownGaps": [
-    "Workbench links need additive source/build and measurement-implementation identity before cross-revision scientific reproduction can be claimed.",
-    "The 349/352 Owner test result predates Gate 0 corrections; native tests/check/build must be rerun on one exact corrected commit.",
-    "Presence v0 is a replaceable spherical-proxy experiment, not final character movement, collision, gravity or matter authority.",
-    "The pml=1 and pmlw=1 browser observations belong to earlier link-control behavior and do not establish Presence input correctness.",
-    "Spatially authoritative matter, persistent local edits, save/load, material ownership and rebuildable projections are not yet integrated."
+    "Workbench links still need additive source/build and measurement-implementation identity before cross-revision scientific reproduction can be claimed.",
+    "The 352/352 Gate 0 receipt belongs to source snapshot 84a7f023ab752701f0177c81c77bd92fd59a718f; full npm test/check/build must run on the newer CAVE-001 integration before packaging.",
+    "Presence v0 is a replaceable spherical-proxy experiment; its movement, collision and gravity are not accepted as playable mechanics.",
+    "CAVE-001 Inspect is integrated into the existing viewer but has not yet received real-browser/WebGL verification or Owner review.",
+    "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction."
   ],
   "safety": {
     "linkContractsAreReadOnly": true,
@@ -391,5 +448,22 @@
       }
     ],
     "ownerProductAcceptance": "Presence v0 is an Owner-observed first step; its mechanics quality is explicitly not accepted as playable."
-  }
+  },
+  "historicalGate0Repairs": [
+    {
+      "test": "tests/agent-capabilities.test.js",
+      "cause": "The capability map used a stale LINK-CONTROL build identifier while the viewer had advanced to Presence v0.",
+      "repair": "Updated the capability map and retained stable PLANET-001 build identity; CAVE-001 uses a separate runtime build identity."
+    },
+    {
+      "test": "tests/planet-viewer-build-contract.test.js",
+      "cause": "The test still hardcoded the older LINK-CONTROL build identifier.",
+      "repair": "Kept the original PLANET-001 stable build ID in source and static HTML; CAVE-001 changes the active runtime identifier only when the CAVE route is selected."
+    },
+    {
+      "test": "tests/workbench-link-state.test.js",
+      "cause": "A valid pmlw=1 URL was incorrectly included among negative fixtures.",
+      "repair": "Gate 0 evidence-repair commit e68c08b1a7c97ad5c04c1fd690bf43573047a971 corrected the versionless negative case and added a positive assertion."
+    }
+  ]
 }
