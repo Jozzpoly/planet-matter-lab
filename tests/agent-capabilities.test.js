@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import { access, readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { PROJECT_ROOT, createStaticServer } from '../scripts/serve.mjs';
+
+const read = (path) => readFile(new URL('../' + path, import.meta.url), 'utf8');
+const readMap = async () => JSON.parse(await read('agent-capabilities.json'));
+
+test('agent capability map is consistent with the source tree and evidence ledger', async () => {
+  const map = await readMap();
+  const packageJson = JSON.parse(await read('package.json'));
+  const readme = await read('README.md');
+  const viewerHtml = await read('planet-viewer.html');
+  const workbenchTests = await read('tests/workbench-link-state.test.js');
+  const planetTests = await read('tests/planet-viewer-link-state.test.js');
+
+  assert.equal(map.schema, 'pml.agent-capability-map');
+  assert.equal(map.schemaVersion, 1);
+  assert.equal(map.source.repository, 'Jozzpoly/planet-matter-lab');
+  assert.equal(map.source.workingRef, 'revival/boot-to-planet-v0');
+  assert.equal(map.source.defaultBranchPolicy, 'read-only');
+  assert.equal(map.runtime.node, packageJson.engines.node);
+  assert.equal(map.runtime.startCommand, 'npm run serve');
+  assert.equal(map.runtime.defaultAddress, 'http://127.0.0.1:8123/');
+  assert.ok(readme.includes('agent-capabilities.json'));
+
+  const entryIds = map.entrypoints.map((entry) => entry.id);
+  assert.equal(new Set(entryIds).size, entryIds.length);
+  for (const entry of map.entrypoints) {
+    const file = entry.path === './' ? 'index.html' : entry.path.replace(/^\.\//, '');
+    assert.ok(!file.startsWith('/') && !file.split('/').includes('..'), entry.id);
+    await access(new URL('../' + file, import.meta.url));
+  }
+
+  const contractIds = map.linkContracts.map((contract) => contract.id);
+  assert.equal(new Set(contractIds).size, contractIds.length);
+  for (const contract of map.linkContracts) {
+    assert.ok(contract.sourcePaths.length > 0, contract.id);
+    for (const sourcePath of contract.sourcePaths) {
+      assert.ok(!sourcePath.startsWith('/') && !sourcePath.split('/').includes('..'), sourcePath);
+      await access(new URL('../' + sourcePath, import.meta.url));
+    }
+  }
+
+  const workbench = map.linkContracts.find((contract) => contract.id === 'workbench-full-state');
+  assert.equal(workbench.contractVersion, 'pmlw=1');
+  assert.equal(workbench.verification.focusedUnitTests.authoredCases, (workbenchTests.match(/test\(/g) ?? []).length);
+  assert.equal(workbench.verification.focusedUnitTests.status, 'not-run-in-native-node');
+  assert.equal(workbench.verification.reachability.EXECUTION_PASS, 'not-run');
+  assert.notEqual(workbench.verification.reachability.OWNER_PRODUCT_PASS, 'pass');
+
+  const planet = map.linkContracts.find((contract) => contract.id === 'planet-specimen-view-state');
+  assert.equal(planet.contractVersion, 'pml=1');
+  assert.equal(planet.buildId, 'PML-PLANET-001-LINK-CONTROL-V1');
+  assert.equal(planet.verification.focusedUnitTests.passed, (planetTests.match(/test\(/g) ?? []).length);
+  assert.ok(viewerHtml.includes(planet.buildId));
+  assert.equal(planet.verification.reachability.PATH_COMPLETE, 'not-verified');
+  assert.notEqual(planet.verification.reachability.OWNER_PRODUCT_PASS, 'pass');
+
+  const defaultRun = map.linkContracts.find((contract) => contract.id === 'workbench-default-experiment');
+  assert.equal(defaultRun.verification.liveObservation.registeredDefaultRuns, 15);
+  assert.equal(defaultRun.verification.liveObservation.runIntegrity, '15/15 Pass');
+  assert.equal(defaultRun.verification.reachability.EFFECT_PASS, 'report-produced');
+  assert.equal(defaultRun.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
+
+  assert.equal(map.lastObservedBrowserBuild.newPlanetLinkControlLoaded, false);
+  assert.equal(map.lastObservedBrowserBuild.newWorkbenchPmlwLoaded, false);
+  assert.equal(map.releaseGates.fullBrowserVerification, 'pending');
+  assert.equal(map.safety.linkContractsAreReadOnly, true);
+});
+
+test('the agent capability map is reachable through the laboratory static server', async () => {
+  const server = createStaticServer({ root: PROJECT_ROOT });
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+
+  try {
+    const address = server.address();
+    assert.ok(address && typeof address === 'object');
+    const url = 'http://127.0.0.1:' + address.port + '/agent-capabilities.json';
+    const response = await fetch(url);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type') ?? '', /^application\/json\b/);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+
+    const served = await response.json();
+    const disk = await readMap();
+    assert.deepEqual(served, disk);
+
+    const head = await fetch(url, { method: 'HEAD' });
+    assert.equal(head.status, 200);
+    assert.match(head.headers.get('content-type') ?? '', /^application\/json\b/);
+  } finally {
+    await new Promise((resolve, reject) => {
+      server.close((error) => error ? reject(error) : resolve());
+    });
+  }
+});
