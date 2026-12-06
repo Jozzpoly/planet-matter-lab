@@ -196,3 +196,23 @@ test('a constant nonzero bilinear determinant has no projection event',()=>{
   assert.equal(result.unresolvedCandidates.length,0,axis);
  }
 });
+ 
+test('degenerate determinant roots outside the cell do not partition its sweep domain',()=>{
+ const fixtures=[
+  ['above-cell',[1,2,1,0.5,3,4,2,1.5],2],
+  ['below-cell-reflected',[0.5,1,2,1,1.5,2,4,3],-1],
+ ];
+ for(const [id,values,expectedW] of fixtures){
+  const result=analyzeTrilinearSliceSweep(values,'x');
+  assert.equal(result.kind,'slice-sweep-diagnostic',id+'/kind');
+  assert.equal(result.degenerateSlices.length,1,id+'/diagnostic candidate retained');
+  assert.equal(result.outOfCellDegenerateSlices.length,1,id+'/outside candidate classified');
+  near(result.outOfCellDegenerateSlices[0].w,expectedW,1e-12);
+  assert.deepEqual(result.eventLevels,[],id+'/no out-of-cell event levels');
+  assert.equal(result.intervals.length,1,id+'/one in-cell interval');
+  near(result.intervals[0].start,0);
+  near(result.intervals[0].end,1);
+  assert.equal(result.intervals[0].sampledTopologyConsistent,true,id+'/in-cell probes');
+ }
+});
+

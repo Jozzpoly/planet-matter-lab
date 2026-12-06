@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-06, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Source baseline inspected before this handoff update:** `4d4442fc3cc903052163339e29b63413ceabac77` (2026-12-06 01:52:56Z). This documentation update creates a newer branch HEAD; resolve the live ref before source-sensitive work.  
+**Source baseline inspected before this handoff update:** `bacc2662aa209e66c05dfe7c3bc36bc2a9efe242` (2026-12-06 12:41:12Z). This update creates a newer branch HEAD; resolve the live ref before source-sensitive work.  
 **Read-only reference:** `main` remains `351f7005555b65e63d1f1fee501c6246c7ef9531`; do not write or merge into it.
 
 ## Current mission
@@ -104,7 +104,11 @@ A fourth independent layer now exists:
 
 For each X/Y/Z sweep it constructs the exact dyadic quadratic event polynomial of the bilinear slice determinant `q(w)`, adds sweep-parallel edge crossings, distinguishes noncritical determinant roots and degenerate zero-slice strata, and classifies saddle coordinates with propagated root error. It reproduces the previous R2 projection candidates and passes 10/10 tests in an isolated V8 harness using the actual GitHub source/test blobs with a compatibility adapter. This is not a native Node test-runner or full-repository PASS. The interval field is `sampledTopologyConsistent` at three probes, explicitly not a formal interval-topology proof. Read section 10 of the dated C0-S0b review.
 
-The sweep still does not construct an event/Reeb adjacency graph, connect interval contours to the six cell boundary faces, or classify surface-component connectivity. That is the next subgate.
+**Follow-up source audit and correction (2026-12-06):** the exact current sweep blobs were replayed in an isolated V8 harness. The original 10 tests passed, then a new exact repeated-root witness exposed a domain bug: a coincident zero-slice at sweep coordinate w=2 (and its X-reflected counterpart at w=-1) was added to eventLevels, creating invalid intervals [0,2] and [-1,1]. The sweep now keeps these roots as explicit outOfCellDegenerateSlices diagnostics but excludes them from the in-cell event partition and from the in-cell stratified result kind. The expanded source-blob V8 suite passes **11/11**. This is an isolated compatibility-harness result, not native Node or full-repository verification.
+
+**Corrected next subgate:** certify the sweep domain and event ordering before building an event/Reeb graph. eventLevels must contain only distinct events in the closed unit cell; endpoints are boundary strata, not interior split events. Exact root isolation and event equality/order come next; the three-probe interval signature remains diagnostic only.
+
+The sweep still does not construct an event/Reeb adjacency graph, connect interval contours to the six cell boundary faces, or classify surface-component connectivity.
 
 Do not port MCPro source unchanged: its current `1e-6` absolute face threshold fails positive scalar-rescaling invariance; exact zero tests, iso-face/edge handling, denominator cases and inner-point clamping require independent treatment. Preserve the MIT notice if any code is reused, and do not copy paper figures/text.
 

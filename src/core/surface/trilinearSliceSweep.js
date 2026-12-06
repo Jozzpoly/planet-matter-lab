@@ -411,9 +411,16 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
   }
 
   const edgeResult=collectEdgeEvents(slice,projection,axis);
+  // A determinant root outside the unit cube is a projection diagnostic, not
+  // an event in this cell's sweep domain. Keep it visible without allowing it
+  // to reorder the [0,1] interval partition.
+  const inCellDegenerateSlices=degenerateSlices.filter(event=>event.w>=0&&event.w<=1);
+  const outOfCellDegenerateSlices=degenerateSlices.filter(event=>event.w<0||event.w>1);
   const eventLevels=[
     ...edgeResult.events.map(event=>event.w),
-    ...degenerateSlices.map(event=>event.w),
+    ...inCellDegenerateSlices
+      .filter(event=>event.w>0&&event.w<1)
+      .map(event=>event.w),
     ...projectionCandidates
       .filter(candidate=>candidate.w>0&&candidate.w<1)
       .map(candidate=>candidate.w),
@@ -461,7 +468,7 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
   const degenerateVolumeCriticalPoints=projectionCandidates.filter(candidate=>candidate.kind==='degenerate-volume-critical-point');
   const hasUnstableInterval=intervals.some(interval=>!interval.sampledTopologyConsistent||interval.samples.some(sample=>sample.kind==='unresolved'));
   const kind=unresolvedCandidates.length>0||hasUnstableInterval?'unresolved'
-    :edgeResult.boundaryStrata.length>0||degenerateSlices.length>0||boundarySaddles.length>0||degenerateVolumeCriticalPoints.length>0
+    :edgeResult.boundaryStrata.length>0||inCellDegenerateSlices.length>0||boundarySaddles.length>0||degenerateVolumeCriticalPoints.length>0
       ?'stratified-sweep':'slice-sweep-diagnostic';
 
   return {
@@ -470,6 +477,7 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
     projectionCandidates,
     noncriticalDeterminantRoots,
     degenerateSlices,
+    outOfCellDegenerateSlices,
     interiorSaddles,
     outsideSaddles,
     boundarySaddles,
