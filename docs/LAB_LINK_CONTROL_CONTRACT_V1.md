@@ -154,7 +154,7 @@ The following two committed Git blobs were materialized into a temporary isolate
 
 The fixture's Git blob SHA-1 values were checked against those exact blobs. Node v22.16.0 executed the focused test file: **10 tests passed, 0 failed**.
 
-This verifies the URL parser/serializer module and its ten focused tests. It is **not** the complete repository `npm test`, `npm run check`, `npm run build`, browser rendering of the new link-control build, or Owner acceptance.
+This verifies the URL parser/serializer module and its ten focused tests. Separately, **18/18 static source-wiring assertions** passed against the current committed HTML, viewer, viewport, link-state helper, CSS and build-contract test blobs. Those assertions check build identity, control-card hooks, URL parsing/serialization, history updates, camera get/set and events, duplicate-parameter rejection, probe link and styling. They do not execute the full browser application. This is **not** the complete repository `npm test`, `npm run check`, `npm run build`, browser rendering of the new link-control build, or Owner acceptance.
 
 ### Current release boundary
 
