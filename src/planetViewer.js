@@ -15,11 +15,12 @@ import {
 
 const byId=(id)=>{const el=document.getElementById(id);if(!el)throw new Error(`Missing #${id}`);return el;};
 const isCaveMode=new URLSearchParams(location.search).get('world')==='CAVE-001';
-const BUILD_ID=isCaveMode?'PML-CAVE-001-INSPECT-V0':'PML-PLANET-001-PRESENCE-V0';
+const BUILD_ID='PML-PLANET-001-PRESENCE-V0';
+const ACTIVE_BUILD_ID=isCaveMode?'PML-CAVE-001-INSPECT-V0':BUILD_ID;
 const format=(value,digits=3)=>Number(value).toFixed(digits);
-document.documentElement.dataset.pmlBuildId=BUILD_ID;
+document.documentElement.dataset.pmlBuildId=ACTIVE_BUILD_ID;
 const buildMeta=document.querySelector('meta[name="pml-build-id"]');
-if(buildMeta)buildMeta.setAttribute('content',BUILD_ID);
+if(buildMeta)buildMeta.setAttribute('content',ACTIVE_BUILD_ID);
 if(isCaveMode)document.title='Planet Matter Lab — CAVE-001 Inspect';
 if(isCaveMode){const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.setAttribute('content','CAVE-001 — off-centre planetary cave specimen with shared stored-field Inspect view.');}
 
@@ -48,9 +49,9 @@ const bootCaveViewer=()=>{
   if(title)title.textContent='CAVE-001 · Planet interior';
   const eyebrow=document.querySelector('.brand-lockup .eyebrow');
   if(eyebrow)eyebrow.textContent='PLANET MATTER LAB · WORLD INSPECT';
-  byId('build-stamp').textContent=BUILD_ID;
+  byId('build-stamp').textContent=ACTIVE_BUILD_ID;
   const backLink=byId('viewer-back-link');backLink.href='./planet-viewer.html';backLink.textContent='Planet Specimen 001 ↗';
-  byId('footer-build-stamp').textContent='CAVE-001@1 · STORED F64 FIELD + SIX-TET PL PROJECTION · '+BUILD_ID;
+  byId('footer-build-stamp').textContent='CAVE-001@1 · STORED F64 FIELD + SIX-TET PL PROJECTION · '+ACTIVE_BUILD_ID;
   status.textContent=stats.softwareRenderer?'WEBGL2 · SOFTWARE BACKEND':'WEBGL2 READY';
   status.previousElementSibling?.classList.add('ready');
   document.documentElement.dataset.viewerState='ready';
@@ -136,7 +137,7 @@ const bootCaveViewer=()=>{
   canvas.addEventListener('pml:viewchange',()=>{byId('camera-label').textContent='CUSTOM CAVE CAMERA · WORLD SPACE';});
   document.documentElement.dataset.pmlLinkContract='cave-inspect-v0';
   window.__planetViewer={
-    buildId:BUILD_ID,
+    buildId:ACTIVE_BUILD_ID,
     buildBranch:'revival/boot-to-planet-v0',
     worldId:'CAVE-001',
     specimen,
