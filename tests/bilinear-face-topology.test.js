@@ -94,6 +94,19 @@ test('exact-zero strata and ill-conditioned saddles remain explicit', () => {
   assert.throws(() => classifyBilinearFace([1, -1, Number.NaN, 1]), /four finite corner values/);
 });
 
+test('rounded floating-point determinant zero is not mistaken for an exact saddle', () => {
+  const epsilon = 2 ** -52;
+  const values = [1, -(1 + epsilon), 1, -(1 - epsilon)];
+  const normalized = values.map((value) => value / Math.max(...values.map(Math.abs)));
+  const [a, b, c, d] = normalized;
+  assert.equal(a * c - b * d, 0, 'ordinary Float64 products cancel to zero');
+  const result = classifyBilinearFace(values);
+  assert.equal(result.kind, 'unresolved');
+  assert.equal(result.reason, 'bilinear-saddle-classification-is-ill-conditioned');
+  assert.notEqual(result.exactDeterminantSign, 0,
+    'the exact binary-rational products have a nonzero difference');
+});
+
 test('deterministic random regular faces preserve pairings under rescaling and sign complement', () => {
   let state = 0x71b1face;
   const random = () => {
