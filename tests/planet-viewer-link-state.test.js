@@ -45,14 +45,19 @@ test('a manual world-space clipping coordinate can be linked at either tunnel en
   assert.equal(negative.state.clipX, -9.724);
 });
 
-test('wall presets imply an enabled clipping plane unless explicitly disabled', () => {
-  const implied = parsePlanetViewerLink('?pml=1&wall=1.5', metadata);
-  const contradictory = parsePlanetViewerLink('?pml=1&clip=off&wall=1.5', metadata);
-  assert.equal(implied.status, 'applied');
-  assert.equal(implied.state.clipEnabled, true);
-  assert.equal(contradictory.status, 'invalid');
+test('section wall presets preserve the measurement plane independently of render clipping', () => {
+  const defaultClip = parsePlanetViewerLink('?pml=1&wall=1.5', metadata);
+  const noCap = parsePlanetViewerLink('?pml=1&clip=off&wall=1.5', metadata);
+  const visibleCap = parsePlanetViewerLink('?pml=1&clip=on&wall=1.5', metadata);
+  assert.equal(defaultClip.status, 'applied');
+  assert.equal(defaultClip.state.clipEnabled, false);
+  assert.equal(noCap.status, 'applied');
+  assert.equal(noCap.state.clipEnabled, false);
+  assert.equal(visibleCap.status, 'applied');
+  assert.equal(visibleCap.state.clipEnabled, true);
+  assert.equal(defaultClip.state.clipX, noCap.state.clipX);
+  assert.equal(noCap.state.clipX, visibleCap.state.clipX);
 });
-
 test('invalid or ambiguous links are rejected atomically', () => {
   for (const search of [
     '?pml=2&mode=mesh',
