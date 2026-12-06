@@ -18,6 +18,20 @@ Campaign tracker: https://github.com/Jozzpoly/planet-matter-lab/issues/18
 
 The main Workbench and the Grounding, Transition Stress, and Feature Projection instruments link to one another. Each remains a separate research instrument with independent state and explicit scope; the links are navigation, not a claim that the tools share one runtime or scientific authority.
 
+## Agent-operable research links
+
+The Workbench can open and run a registered default experiment from a direct URL:
+
+```text
+/?experiment=TOP-006%401
+```
+
+This deep link selects one known registry key and runs its default manifest. It does not encode arbitrary draft controls or export/commit actions.
+
+Planet Specimen 001 has a separate, versioned, read-only view contract. Use `pml=1` to restore the visible representation, section preset/coordinate, clipping state, sample overlay, read-only probe, and camera pose. The Direct Link Control card on the specimen page exposes example profiles; manual UI changes update the shareable address.
+
+The full parameter and safety contract, example links, browser limitations and current verification boundary are documented in [LAB_LINK_CONTROL_CONTRACT_V1.md](docs/LAB_LINK_CONTROL_CONTRACT_V1.md). These links restore inspection state; they do not edit or commit matter.
+
 ## Start locally
 
 Requirements: Node.js `>=22.12.0`. From the repository root:
