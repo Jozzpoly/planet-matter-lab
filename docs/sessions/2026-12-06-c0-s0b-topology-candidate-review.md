@@ -221,3 +221,62 @@ The exact singular fixture `[1,-2,6,-3]` produces a central saddle at `(1/3,1/4)
 The existing `src/core/surface/trilinearPlaneSection.js` currently replaces a near-zero bilinear saddle value with a small parity-selected `±zeroTolerance` based on the plane-cell indices, then emits one of the two regular pairings. That is a deterministic display/section policy, not an explicit singular-cross descriptor. Do not treat its tie output as the authoritative representation of an exact bilinear singularity. Its scalar `zeroTolerance` is also derived from `grid.cellSize`; the validity of that scale depends on the scalar sampler's units and remains an information-contract question.
 
 **Status:** the first face-local primitive and focused battery exist. C0-S0b remains open; interior grouping is the next scientific dependency.
+
+
+## 8. Six-face trilinear boundary assembly
+
+The face-local helper has now been extended into a six-face boundary-graph assembler. This remains a boundary-only result; it is **not** the interior topology resolver.
+
+### Current source artifacts
+
+- `src/core/surface/bilinearFaceTopology.js` — blob `ec0657c32f6d7810c71918a3124a7f58d1c16053`.
+- `src/core/surface/trilinearCellBoundary.js` — blob `7e757ee7d5b8bd837be67eb7327e4300b0f92de1`.
+- `tests/bilinear-face-topology.test.js` — blob `d543fae1b13edb6bc85acae1d624025082afc559`.
+- `tests/trilinear-cell-boundary.test.js` — blob `0aa9f06588adeabf1976fb49b898d5af1377c113`.
+
+The cell assembler uses the Track C / MC33 corner convention `[F000,F010,F110,F100,F001,F011,F111,F101]`. It classifies all six bilinear faces, maps local face segments to the twelve cube-edge tokens, assembles their graph and reports connected boundary components, regular closed cycles and explicit singular face branch points.
+
+Return categories are deliberately limited to:
+- `regular-boundary`: all boundary components are closed cycles;
+- `singular-boundary`: a face contains an exact bilinear saddle cross, represented by a degree-four saddle node rather than an arbitrary tie-pairing;
+- `boundary-empty`: no contour reaches the cell boundary (this does **not** prove that the cell interior has no zero set);
+- `degenerate-boundary`: exact-zero corner or coincident-face strata need a later stratified resolver;
+- `unresolved`: a numerical or graph-consistency condition cannot be decided safely.
+
+The descriptor always marks `interiorGrouping: 'not-classified'`. No triangles, interior component grouping, matter state or render mesh are created.
+
+### A correction found by the larger fixture battery
+
+The first face prototype selected a regular pairing using the sign of `q/eta`, where `q = a*c-b*d` and `eta` is the bilinear mixed coefficient. The expanded R1/R2 and 48-symmetry battery exposed this as wrong for some sign configurations. The correct asymptotic connectivity predicate is the sign of `q` alone; `eta` locates the saddle but does not alter the connectivity decision. The implementation and tests were corrected before this six-face checkpoint. This is why the initial 10-test face battery was not treated as sufficient evidence for S0b.
+
+### Focused local test receipt
+
+On Node `v22.16.0`, from an isolated project-layout scratch directory:
+
+```text
+node --check src/core/surface/bilinearFaceTopology.js
+node --check src/core/surface/trilinearCellBoundary.js
+node --check tests/bilinear-face-topology.test.js
+node --check tests/trilinear-cell-boundary.test.js
+node --test tests/*.test.js
+tests 18
+pass 18
+fail 0
+```
+
+The 18 tests cover:
+- all sixteen strict face sign patterns and all non-empty exact-zero face-corner masks;
+- positive scale, sign complement, all eight face symmetries and a rounded-determinant cancellation adversary;
+- five regular R1 boundary-cycle fixtures and the Figure 8 exact singular face;
+- all eight R2 Lewiner-kill boundary edge-set partitions;
+- positive scalar-rescaling and sign-complement invariance on the regular R1/R2 fixtures;
+- all 48 cube symmetries on the 14 R1/R2 fixtures (672 transformed cells);
+- one exact singular shared face and 2,000 deterministic random adjacent-cell shared-face comparisons.
+
+This is a focused isolated-source receipt, not the complete repository `npm test`, `npm run check` or `npm run build`. The prototype has not been wired into the production plane-section renderer or any whole-grid mesh path.
+
+### Interpretation
+
+The six-face boundary graph now has a stronger independent footing. It can tell us what contour loops reach a cell boundary and can preserve a true bilinear saddle singularity instead of silently choosing a regular pairing. It still cannot answer the decisive S0b question: **which of these boundary loops belong to the same connected component of the continuous trilinear zero set inside the cube?**
+
+That is the next scientific dependency. MCPro's anchor-line / inner-hexagon idea remains a candidate for that interior grouping, but it must be tested against the existing R1/R2 fixtures and independent trilinear pressure evidence. Do not equate boundary graph PASS with cell topology PASS.
