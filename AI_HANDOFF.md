@@ -1,5 +1,31 @@
 ## CURRENT OVERRIDE — 2026-12-07
 
+**Read this before relying on older snapshots below.** Current source/evidence records:
+- [Current Recovery, Evidence and Branch Consolidation](docs/CURRENT_STATE_AND_BRANCH_CONSOLIDATION_2026-12-07.md)
+- [CAVE-001 Inspect Visual QA](docs/CAVE_INSPECT_VISUAL_QA_2026-12-07.md)
+
+### Current evidence
+- Owner's exact package gate on ZIP commit `224a1c8d761266ae5fc346a4a86d8a4673290981`: `npm test` **374/374 PASS**, `npm run check` **231 modules**, `npm run build` **PASS**.
+- A screenshot was captured from the Owner-connected local browser at `127.0.0.1:8123/planet-viewer.html?world=CAVE-001`. Runtime reported `WEBGL2 READY` and `PML-CAVE-001-INSPECT-V0`, but the viewport was dominated by a close brown surface; the chamber/entrance was not legible as a place.
+- Camera source diagnosis: chamber centre radius 7.8, initial camera offset 3.2 => camera radius 11.0; passage endpoint radius 10.7 and radius 0.5. The default camera is in the passage end-cap region, outside the chamber radius 1.4. The “Cave chamber” button repeats the same `caveView()` pose.
+- The displayed `wu` unit on max/RMS vertex residual is invalid as a geometric distance claim: the source field is explicitly signed-implicit, not exact signed distance.
+- Local runtime does not expose a source commit SHA. Treat the screenshot as a runtime observation, not cryptographic proof that the local server was built from a particular commit.
+- No complete browser interaction matrix or Owner product acceptance is established.
+
+### Next work
+1. Fix and test distinct Exterior / Entrance / Chamber camera presets; make Chamber camera start inside the chamber volume.
+2. Correct residual labels/units and add visible reference markers for query points.
+3. Add exact source commit identity to builds and a focused browser smoke/evidence path.
+4. Only then judge whether cave geometry itself needs revision. Preserve the current radial capsule as a deterministic diagnostic control.
+5. Do not implement Presence v1 or persistent matter edits before the cave is visibly understandable and its support/gravity contracts are measured.
+
+### Branch caution
+There are 21 refs and no currently open PRs. Seventeen historical refs are ancestors of revival; `research/tournament-0-foundation` is an ancestor of main. `research/track-c-c0` is 4 ahead / 2 behind main, but a direct comparison against revival reports **23 commits on the Track-C side not contained in revival**. Do not describe the donor delta as only four commits. Keep it as the temporary third branch pending a full unique-commit/file/provenance inventory. Revival is the only writable branch. No refs have yet been deleted.
+
+---
+
+## CURRENT OVERRIDE — 2026-12-07
+
 **Read this before relying on older snapshots below.** The detailed current record is [Current Recovery, Evidence and Branch Consolidation](docs/CURRENT_STATE_AND_BRANCH_CONSOLIDATION_2026-12-07.md).
 
 - Owner's exact package gate on ZIP commit `224a1c8d761266ae5fc346a4a86d8a4673290981`: `npm test` **374/374 PASS**, `npm run check` **231 modules**, `npm run build` **PASS**. This supersedes older pending-gate language below.
