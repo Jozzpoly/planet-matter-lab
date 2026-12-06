@@ -21,6 +21,7 @@ document.documentElement.dataset.pmlBuildId=BUILD_ID;
 const buildMeta=document.querySelector('meta[name="pml-build-id"]');
 if(buildMeta)buildMeta.setAttribute('content',BUILD_ID);
 if(isCaveMode)document.title='Planet Matter Lab — CAVE-001 Inspect';
+if(isCaveMode){const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.setAttribute('content','CAVE-001 — off-centre planetary cave specimen with shared stored-field Inspect view.');}
 
 const canvas=/** @type {HTMLCanvasElement} */(byId('planet-canvas'));
 const status=byId('renderer-status');
@@ -132,6 +133,21 @@ const bootCaveViewer=()=>{
   byId('link-state-url').href='./planet-viewer.html?world=CAVE-001';
   byId('link-state-url').textContent='Open the CAVE-001 Inspect view as a direct link';
   viewport.caveView();
+  canvas.addEventListener('pml:viewchange',()=>{byId('camera-label').textContent='CUSTOM CAVE CAMERA · WORLD SPACE';});
+  document.documentElement.dataset.pmlLinkContract='cave-inspect-v0';
+  window.__planetViewer={
+    buildId:BUILD_ID,
+    buildBranch:'revival/boot-to-planet-v0',
+    worldId:'CAVE-001',
+    specimen,
+    analyticTruth:caveSource.analyticTruth,
+    projection:caveProjection,
+    query:caveQuery,
+    viewport,
+    stats,
+    sampleWorldPoint:(point)=>caveQuery.samplePoint(point),
+    sampleGravity:(point)=>caveQuery.sampleGravity(point),
+  };
 };
 
 const bootPlanetViewer=()=>{
