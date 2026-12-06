@@ -42,6 +42,9 @@ test('PLANET-001 exposes a stable visible build identity and measurable section 
   assert.ok(viewer.includes('viewport.setCameraState(profile.camera)'));
   assert.ok(viewport.includes('getCameraState(){'));
   assert.ok(viewport.includes('setCameraState(state){'));
+  assert.ok(viewport.includes('clampCameraTarget(target){'));
+  assert.ok(viewport.includes('this.target=this.clampCameraTarget('));
+  assert.ok(!viewer.includes('linkProfileOrigin'));
   assert.ok(viewport.includes("new CustomEvent('pml:viewchange')"));
   assert.ok(linkState.includes("const controlKeys = ['pml', 'mode', 'view', 'camera'"));
   assert.ok(html.includes('clip=on&amp;wall=0.5&amp;side=negative&amp;samples=on&amp;probe=1.5%2C0'));
