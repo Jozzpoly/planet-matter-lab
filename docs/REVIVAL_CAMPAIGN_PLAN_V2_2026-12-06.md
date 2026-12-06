@@ -197,7 +197,7 @@ The sequence below is a dependency order, not a claim that every track must stop
 
 ### Campaign 1 — curved-patch P1 geometry gate
 
-<badge>FOCUSED NATIVE GATE PASSED — OWNER RECEIPT</badge>
+**Status: FOCUSED NATIVE GATE PASSED — OWNER RECEIPT (2026-12-06).**
 
 **Owner execution, 2026-12-06:** Windows PowerShell 5.1 ran `node --test tests/curved-feature-patch-allocation.test.js`; 2 tests passed, 0 failed, in 3322.878 ms. The Node version was not included in the transcript. The output is native Node test-runner evidence, not the earlier isolated V8 shim result.
 
