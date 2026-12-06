@@ -266,3 +266,12 @@ The project must remember the complete destination without forcing every capabil
 Presence v0 is deliberately replaceable. Do not treat its pawn shape, movement equations, gravity approximation, contact estimate, tangent-frame policy, renderer or current sample grid as permanent interfaces. Preserve its tests and observed failure modes as historical evidence. Future prototypes may be discarded, but the requirements, raw evidence and decisions must remain durable.
 
 Immediate sequencing remains bounded: repair the current evidence snapshot; define a representation-neutral Planet World Query contract; build a stronger Presence v1 against it; then demonstrate one persistent excavation and save/load transaction. Do not make a universal physics engine, storage format, mesher, LOD system or all matter states a prerequisite for that vertical slice.
+
+
+## 13. World Kernel contract map and Gate 0 patch
+
+The representation-neutral boundaries are now written in [World Kernel requirements and query contracts v0](WORLD_KERNEL_REQUIREMENTS_AND_QUERY_CONTRACTS_V0.md). It is a requirements/meaning contract, not a selected data structure or implementation API. It explicitly separates matter authority, field semantics, world query, gravity, collision shape queries, character up/support policy, persistence transactions, spatial publication and projections.
+
+The Gate 0 test/evidence patch is committed as `e68c08b1a7c97ad5c04c1fd690bf43573047a971`. It updates the current build identity in the capability map and build contract test, changes the incorrect versionless Workbench fixture to omit `pmlw=1`, and checks that the valid versioned state is accepted. The Owner's earlier 349/352, 218-module check and successful build results remain pre-patch evidence. **No fresh native run on the Gate 0 commit has yet been reported.**
+
+Do not start the next source implementation until the repaired branch has a fresh native test/check/build receipt. Then implement the smallest World Query adapter for analytic truth and stored-field reference data, preserving their different semantics and explicitly marking both as specimen/reference backends rather than persistent matter authority.
