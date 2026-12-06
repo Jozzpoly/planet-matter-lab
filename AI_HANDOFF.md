@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-06, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Source baseline inspected before this handoff update:** `d8d7087a123bc6d9435d100aaaf77223bab89665` (2026-12-06 13:53:49Z). This update creates a newer branch HEAD; resolve the live ref before source-sensitive work.  
+**Source baseline inspected before this handoff update:** `f5e0d867e668d1d6966e3a982ec87155e02258e6` (2026-12-06 13:58:51Z). This update creates a newer branch HEAD; resolve the live ref before source-sensitive work.  
 **Read-only reference:** `main` remains `351f7005555b65e63d1f1fee501c6246c7ef9531`; do not write or merge into it.
 
 ## Current mission
@@ -33,6 +33,7 @@ The local server at `http://127.0.0.1:8123/` served the new build and capability
 ## Verification still open
 
 - Full native `npm test`, `npm run check`, and `npm run build` on the exact checkout.
+- EVD source audit: run records retain experiment/candidate/config/metrics but not commit/build/runtime/truth/information/measurement identity. `manifestHash` is FNV-1a 32-bit, not a cryptographic digest; the build/serve path emits no source/build manifest. See `docs/sessions/2026-12-06-evd-run-identity-audit.md`. This is source-inspected, not a test result.
 - Native execution of `tests/workbench-link-state.test.js`, `tests/workbench-link-wiring.test.js`, `tests/agent-capabilities.test.js`, and the Planet build-contract test.
 - Cross-browser render verification: the second connected browser context reports WebGL2 unavailable.
 - Owner product acceptance is not inferred from browser execution; only the Owner can assign it.
