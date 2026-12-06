@@ -106,12 +106,47 @@ This is source-contract inspection in the current V8 tool context. It is not a n
 
 No GitHub Actions workflow was triggered. `main` was not modified.
 
+## 4.1 Workbench full-state links — branch implementation
+
+The second Workbench link layer now exists in source:
+
+- \`src/core/workbenchLinkState.js\` — \`pmlw=1\` parser/serializer for complete registered manifests, evidence layers, section coordinates and camera state;
+- \`src/app/LabApp.js\` — initial run from validated linked manifest; shareable link generated from valid draft and presentation state;
+- \`src/render/EvidenceViewport.js\` — camera getter/setter and \`pml:viewchange\` events after orbit/pan and zoom;
+- \`src/styles/global.css\` — visible link/status styling;
+- \`tests/workbench-link-state.test.js\` — 12 authored unit cases;
+- \`tests/workbench-link-wiring.test.js\` — static application wiring checks.
+
+The \`pmlw=1\` link can restore:
+- registered experiment key;
+- complete JSON manifest (seed, scale class, parameters and tolerances);
+- registered evidence-layer selection;
+- movable section coordinate where supported by that report;
+- EvidenceViewport yaw, pitch and zoom.
+
+Security/integrity restrictions:
+- complete manifest structure must match the selected experiment's registered default schema;
+- the experiment's own validator must accept the manifest;
+- registered experiment/candidate identity fields are immutable;
+- unknown/prototype keys, wrong primitive types, non-finite numbers, oversized/deep structures, duplicate URL parameters and unknown layer IDs are rejected;
+- camera and section values are bounded;
+- opening a valid link initializes a new run from its manifest;
+- manual draft changes update the shareable link but do not silently rewrite the committed report in the already-open session.
+
+The Workbench camera is view state, not scientific run identity. Workbench links currently **do not yet bind an exact source/build SHA or measurement-code version**; do not treat them as sufficient cross-commit evidence provenance.
+
+### Verification boundary for Workbench pmlw
+
+The current branch source was inspected in full. **21/21 static source-contract assertions** passed for parser integration, manifest/layer/section/camera restoration, URL updates, identity/prototype validation, camera events, UI links, CSS and test coverage. The focused \`workbench-link-state.test.js\` now contains 12 tests, and \`workbench-link-wiring.test.js\` was added. **Neither Workbench test file has been executed** in the native Node runner yet. The current live Owner-local server still serves the pre-link-control source and therefore does not contain this Workbench integration.
+
+This is committed implementation plus static source inspection—not a runtime PASS, not a browser PASS, and not Owner acceptance.
+
 ## 5. Next work
 
 1. Obtain a complete checkout of the exact current branch HEAD and run native tests/check/build.
 2. Only after those pass, prepare one complete version-labelled Windows delivery of `PML-PLANET-001-LINK-CONTROL-V1`.
 3. Reopen that exact build in Opera and Chrome. Test the five ready-made profiles, each mode, clip toggle and side, sample overlay, read-only probe, camera presets, and manual orbit/pan/zoom followed by link restoration.
-4. Preserve Workbench `?experiment=` as the existing first layer. A future Workbench v2 link should encode validated named manifests, view/layer state and evidence identity, while keeping draft state separate from committed scientific run identity.
+4. Preserve legacy Workbench `?experiment=` compatibility and validate the new `pmlw=1` full-manifest/layers/section/camera restoration on the exact new build. Add source/build and measurement identity to links only as a separate additive provenance step; do not conflate camera view state with the scientific run.
 5. Do not turn the URL parser into an arbitrary command bus. Any future operation beyond read-only view restoration needs typed arguments, explicit preconditions, idempotency, confirmation policy and an audit record.
 
 **Durable contract:** [LAB_LINK_CONTROL_CONTRACT_V1.md](../LAB_LINK_CONTROL_CONTRACT_V1.md)  
