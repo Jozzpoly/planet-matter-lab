@@ -88,6 +88,12 @@ The face-local primitive now feeds an isolated six-face boundary-graph assembler
 
 This is a six-face boundary PASS only. It does not solve trilinear cell-interior grouping, exact-zero edge/corner strata, triangulation, mesh geometry, renderer integration or whole-grid extraction. The expanded fixtures found and corrected the earlier q/eta pairing error; the initial face-only 10-test result must not be used as current evidence. Read the dated C0-S0b review for full scope. The existing `trilinearPlaneSection.js` parity tie remains a separate diagnostic path and is not the authoritative singular-face resolver.
 
+A third isolated layer now exists:
+- `src/core/surface/trilinearSurfaceCriticalPoints.js` (blob `610fe71c0d4ceffd82aee2318b4bba1eb4d91d76`);
+- `tests/trilinear-surface-critical-points.test.js` (blob `4c45ddf8faaa8ad376a2e5304d10884a782d1d21`).
+
+It solves the graph-projection stationarity equations for X/Y/Z, reports up to six critical-point candidates, and marks near-zero numerator/denominator pairs as possible anchor lines requiring exact/interval confirmation. These are stationary points of the zero-surface graph charts, not scalar critical points `grad(F)=0`; they do not prove component connectivity. Local isolated overlay receipt: 26/26 tests on Node v22.16.0 (10 face + 8 boundary + 8 projection diagnostic), 0 failed. The ZIP is not a byte-for-byte source attestation. The R2 diagnostic found six in-cell projection points in kill-001/002/003/005/006, none in kill-004/007, and six outside-cell candidates in kill-008. This is candidate evidence only. Read section 9 of the dated C0-S0b review.
+
 Do not port MCPro source unchanged: its current `1e-6` absolute face threshold fails positive scalar-rescaling invariance; exact zero tests, iso-face/edge handling, denominator cases and inner-point clamping require independent treatment. Preserve the MIT notice if any code is reused, and do not copy paper figures/text.
 
 The read-only Track C donor remains read-only. Campaign 0's full native baseline and the EVD provenance envelope continue alongside this work. Do not start adaptive LOD or field-derived feature publication ahead of the uniform scalar reference.
