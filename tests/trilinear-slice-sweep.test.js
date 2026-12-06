@@ -22,7 +22,7 @@ const R2 = [
 ];
 
 const AXES=['x','y','z'];
-const sortPoints=points=>points.map(point=>point.localCoordinates.map(value=>value.toFixed(8)).join(',')).sort();
+const sortPoints=points=>points.map(point=>point.localCoordinates.map(value=>(Math.abs(value)<5e-9?0:value).toFixed(8)).join(',')).sort();
 const near=(a,b,tolerance=1e-8)=>assert.ok(Math.abs(a-b)<=tolerance,a+' != '+b);
 const edgeSignature=event=>event.verticalEdge.map(point=>point.map(value=>value.toFixed(8)).join(',')).sort().join('|');
 const CORNER_COORDS=[[0,0,0],[0,1,0],[1,1,0],[1,0,0],[0,0,1],[0,1,1],[1,1,1],[1,0,1]];
