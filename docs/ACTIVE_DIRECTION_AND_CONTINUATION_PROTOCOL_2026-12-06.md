@@ -205,3 +205,17 @@ The source integration is now committed in the existing PLANET-001 viewer:
 This is source integration only at the time of this checkpoint. The viewer has **not yet received a new local/browser/Owner execution receipt**, and the repository's full native `npm test`, `npm run check`, and `npm run build` have not yet been rerun on this revision. Do not call the planet playable or Owner-accepted until visible browser behavior is observed.
 
 Known mechanics limits remain: spherical proxy pawn, uniform-sphere gravity ignores missing tunnel mass, first-order `F/|grad(F)|` collision estimate, and explicit unresolved zero-gradient contact. The pawn's visible marker and controller are a first presence experiment, not a production character or full rigid-body simulation.
+
+
+### Exact-source integration checks — 2026-12-06
+
+Latest source checkpoint: `094196527f54f9c47d3da5c7402714ea86f6c3d7`.
+
+- JavaScript parser pass using an isolated V8 syntax harness on the exact GitHub blobs for `planetaryPresence.js`, `planetViewer.js`, and `PlanetVolumeViewport.js`. This strips only module import/export declarations before parsing; it is **not** a native `node --check` or `npm run check` receipt.
+- Static viewer wiring audit: every literal `byId(...)` reference in `planetViewer.js` resolves to an HTML element ID; no duplicate HTML IDs; HTML and JS build IDs both equal `PML-PLANET-001-PRESENCE-V0`.
+- Isolated V8 execution of exact GitHub blobs for `ScalarVertexGrid.js` and `planetaryPresence.js`: 12 focused invariant assertions passed, covering affine interpolation/gradient, gravity at centre/surface, field grounding, deterministic 240-step replay, movement over the curved surface, tunnel far-side exit and clearance. The tunnel sampler in this harness is synthetic analytic sphere-minus-bore truth. This is not the committed native Node test runner and not full-repository verification.
+- Existing native focused Node suite remains 11/11 on Node v22.16.0 from the earlier isolated package run; it is not a full-repository result.
+
+The pawn UV sphere parameterization was corrected to cover both hemispheres. Entering Presence now focuses the canvas so WASD starts controlling the pawn immediately; resetting the pawn restores canvas focus; exiting Presence restores both the orbit camera and its label.
+
+**Still open:** native `node --check` / full `npm run check`, full `npm test`, `npm run build`, actual browser/WebGL execution on this revision, and Owner observation. Do not claim visible presence works until the browser has actually rendered and accepted input.

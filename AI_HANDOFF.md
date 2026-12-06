@@ -454,3 +454,18 @@ New viewer integration is committed:
 - `src/render/PlanetVolumeViewport.js` renders a scaled world-space pawn sphere and a gravity-relative follow camera; leaving Presence restores the prior orbit camera. Existing inspection, clip section, and read-only probe are preserved.
 
 This is not yet a browser-tested or Owner-accepted product result. Full repository npm test/check/build are also not yet run on the new revision. Immediate next action is exact-source syntax/focused test verification, then browser QA. The controller remains a spherical proxy with approximate first-order field collision and a uniform-sphere gravity reference that ignores missing tunnel mass.
+
+
+## Presence source integration — follow-up validation (2026-12-06)
+
+Latest branch checkpoint at this note: `094196527f54f9c47d3da5c7402714ea86f6c3d7`.
+
+Exact-source checks:
+- V8 syntax parsing passed for the exact GitHub blobs of the Presence core, Planet viewer and WebGL viewport after stripping only ESM import/export declarations. This is not native `node --check`.
+- All literal DOM IDs referenced by `planetViewer.js` exist exactly once in `planet-viewer.html`; the HTML and viewer build IDs agree on `PML-PLANET-001-PRESENCE-V0`.
+- Twelve focused V8 invariants passed against exact GitHub blobs of `ScalarVertexGrid.js` and `planetaryPresence.js`, using a synthetic analytic sphere/tunnel sampler. They cover interpolation and gradient, centre/surface gravity, grounding, deterministic replay, curved-surface movement, tunnel exit and clearance. Not the native Node test runner and not a full repository gate.
+- The previous isolated native Node run for the Presence core test file was 11/11. Full native repository tests/check/build remain open.
+
+Two integration corrections are present: the pawn sphere now covers both hemispheres, and the canvas receives focus when Presence is entered or reset, so movement keys are not swallowed by the control buttons.
+
+**Next action:** execute the current local/browser revision and observe that the rendered pawn is visible and controllable on both the spherical surface and through the tunnel. Keep the distinction between source checks, browser evidence and Owner acceptance.
