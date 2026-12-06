@@ -68,7 +68,7 @@ const resolvePatchAxialSegments = (axialSegments, patchCount, supplied) => {
     return Object.freeze([...supplied]);
   }
   if (axialSegments % patchCount !== 0) {
-    throw new Error('axialSegments must be divisible by patchCount when patchAxialSegments is omitted.');
+    throw new Error('axialSegments must be a positive divisor-compatible total when patchAxialSegments is omitted.');
   }
   return Object.freeze(Array(patchCount).fill(axialSegments / patchCount));
 };
