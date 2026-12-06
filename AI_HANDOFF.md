@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-06, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Source revision reviewed for this handoff:** `c8ac16b5dc46e8a3a36212934126bab679e3ab66`  
+**Source revision reviewed for this handoff:** `4f229003282d984bf0f530fafd17a46ae80a24d2`  
 **Read-only reference:** `main` remains `351f7005555b65e63d1f1fee501c6246c7ef9531`; do not write or merge into it.
 
 **Latest agent-operable lab work:** two direct-link contracts are now present in branch source:
