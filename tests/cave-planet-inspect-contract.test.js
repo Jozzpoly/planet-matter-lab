@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stored world specimen', async () => {
-  const [html, viewer, viewport, caveSource, caveProjection, caveAdapter, queryBackend, css] = await Promise.all([
+  const [html, viewer, viewport, caveSource, caveProjection, caveAdapter, queryBackend, cameraPresets, css] = await Promise.all([
     readFile(new URL('../planet-viewer.html', import.meta.url), 'utf8'),
     readFile(new URL('../src/planetViewer.js', import.meta.url), 'utf8'),
     readFile(new URL('../src/render/PlanetVolumeViewport.js', import.meta.url), 'utf8'),
@@ -11,6 +11,7 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
     readFile(new URL('../src/core/world/CavePlanetProjection.js', import.meta.url), 'utf8'),
     readFile(new URL('../src/core/world/CavePlanetViewerSpecimen.js', import.meta.url), 'utf8'),
     readFile(new URL('../src/core/world/createTrilinearWorldQuery.js', import.meta.url), 'utf8'),
+    readFile(new URL('../src/core/world/CaveCameraPresets.js', import.meta.url), 'utf8'),
     readFile(new URL('../src/styles/planet-viewer.css', import.meta.url), 'utf8'),
   ]);
 
@@ -22,29 +23,42 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewer.includes("createCavePlanetViewerSpecimen(caveSource,caveProjection)"));
   assert.ok(viewer.includes("createTrilinearWorldQuery({specimen:caveSource})"));
   assert.ok(viewer.includes("sampleWorldPoint:(point)=>caveQuery.samplePoint(point)"));
+  assert.ok(viewer.includes("const requestedView=allowedViews.has(caveUrlParams.get('view'))?caveUrlParams.get('view'):'entrance';"));
+  assert.ok(viewer.includes("const requestedMode=allowedModes.has(caveUrlParams.get('mode'))?caveUrlParams.get('mode'):'mesh';"));
+  assert.ok(viewer.includes("setCameraPreset:(preset)=>setCaveView(preset)"));
+  assert.ok(viewer.includes("getCameraDiagnostics:()=>({"));
   assert.ok(viewer.includes("if(isCaveMode)bootCaveViewer();"));
   assert.ok(viewer.includes("else bootPlanetViewer();"));
 
   assert.ok(caveSource.includes("samplingMethod: 'uniform-cartesian-vertex-samples-f64'"));
   assert.ok(caveProjection.includes("extractMarchingTetrahedra(grid)"));
   assert.ok(caveProjection.includes("disposable-projection-not-matter-authority"));
+  assert.ok(caveProjection.includes("implicit-field-unit-not-geometric-distance"));
   assert.ok(caveAdapter.includes("grid: specimen.grid"));
   assert.ok(caveAdapter.includes("mesh: projection.mesh"));
   assert.ok(queryBackend.includes("sampleTrilinearScalarField(grid, point)"));
 
+  assert.ok(cameraPresets.includes("preset === 'exterior'"));
+  assert.ok(cameraPresets.includes("preset === 'entrance'"));
+  assert.ok(cameraPresets.includes("preset === 'chamber'"));
   assert.ok(viewport.includes("this.meshOnly=specimen.metadata.viewerProfile==='cave-inspect-v0'"));
   assert.ok(viewport.includes("this.sectionBuffers=this.meshOnly?null:this.updateSection(this.clipX)"));
   assert.ok(viewport.includes("CAVE-001 Inspect supports stored field or its disposable mesh projection."));
-  assert.ok(viewport.includes("caveView(){"));
-  assert.ok(viewport.includes("if(this.meshOnly)return null;"));
+  assert.ok(viewport.includes("caveView(preset='chamber')"));
+  assert.ok(viewport.includes("createCaveCameraPreset(this.specimen.metadata,preset)"));
+  assert.ok(viewport.includes("setCameraPose(position,target)"));
 
   assert.match(html, /id="cave-query-card"/);
   assert.match(html, /id="cave-world-identity"/);
   assert.match(html, /id="cave-field-backend"/);
+  assert.match(html, /id="cave-opening-size"/);
+  assert.match(html, /id="view-entrance"/);
   assert.match(html, /id="warning-card"/);
   assert.match(html, /id="viewer-back-link"/);
+  assert.match(html, /aria-label="CAVE-001 camera presets"/);
   assert.ok(html.includes('planet-viewer.html?world=CAVE-001'));
   assert.ok(css.includes('[hidden]{display:none!important}'));
+  assert.ok(css.includes('.cave-view-buttons button[aria-pressed=true]'));
 
   // The legacy specimen route retains its original stable HTML build contract.
   assert.match(html, /data-pml-build-id="PML-PLANET-001-PRESENCE-V0"/);
