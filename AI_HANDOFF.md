@@ -707,7 +707,7 @@ The implemented view is **Inspect only**. There is still no player movement in C
 
 ## 18. Recovery snapshot after interrupted session — current remote truth
 
-**Snapshot time:** 2026-12-06 22:51 UTC / 23:51 Europe/Warsaw.  
+**Snapshot time:** 2026-12-06 21:51 UTC / 22:51 Europe/Warsaw.  
 **Working ref:** `revival/boot-to-planet-v0`.  
 **Exact HEAD at this snapshot:** `e613733fa24c96e02459718367032ec769e805e0`.
 
