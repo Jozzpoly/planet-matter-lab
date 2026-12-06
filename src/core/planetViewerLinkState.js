@@ -107,7 +107,6 @@ export const parsePlanetViewerLink = (search, metadata) => {
           state.wallPreset = wall;
           state.end = end;
           state.clipX = (end === 'negative' ? -1 : 1) * Math.sqrt(radicand);
-          state.clipEnabled = true;
         }
       }
     }
@@ -120,10 +119,6 @@ export const parsePlanetViewerLink = (search, metadata) => {
     } else {
       state.clipX = x;
     }
-  }
-
-  if (state.clipX !== null && !state.clipEnabled) {
-    errors.push('A clipping coordinate requires clip=on.');
   }
 
   const probe = params.get('probe');
@@ -181,17 +176,15 @@ export const serializePlanetViewerLink = (state) => {
   params.set('side', state.side);
   params.set('samples', state.showSamples ? 'on' : 'off');
 
-  if (state.clipEnabled) {
-    if (state.wallPreset !== null && state.wallPreset !== undefined) {
+  if (state.wallPreset !== null && state.wallPreset !== undefined) {
       const wall = String(state.wallPreset);
       if (!WALL_PRESETS.has(wall)) throw new Error('Invalid wall preset.');
       params.set('wall', wall);
       params.set('end', state.end === 'negative' ? 'negative' : 'positive');
-    } else if (state.clipX !== null && state.clipX !== undefined) {
-      params.set('x', compactNumber(state.clipX));
-    } else {
-      throw new Error('An enabled clipping plane needs a wall preset or x coordinate.');
-    }
+  } else if (state.clipX !== null && state.clipX !== undefined) {
+    params.set('x', compactNumber(state.clipX));
+  } else {
+    throw new Error('A viewer link needs a section coordinate or wall preset.');
   }
 
   if (state.probeYZ !== null && state.probeYZ !== undefined) {
