@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-06, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Source revision reviewed for this handoff:** `e7c0672d93ac22ef7e447fd3abd86dc21c377bf4`  
+**Source revision reviewed for this handoff:** `e52c780c440c8bc785da78db012c49a3b66136d8`  
 **Read-only reference:** `main` remains `351f7005555b65e63d1f1fee501c6246c7ef9531`; do not write or merge into it.
 
 ## Current mission
@@ -16,7 +16,7 @@ Two direct-link contracts are present in branch source:
 - **PLANET-001 `pml=1`** restores representation, outside/tunnel/custom camera, orbit/pan/zoom pose, section coordinate/wall preset, clipping visibility/side, sample overlay and a read-only Y/Z sample probe.
 - **Workbench `pmlw=1`** restores a registered experiment's validated full manifest, evidence-layer selection, section coordinate and EvidenceViewport yaw/pitch/zoom. Manual valid-draft/layer/section/camera changes update a shareable URL. Registered experiment/candidate identity cannot be overridden. Invalid drafts preserve the last valid link.
 
-The laboratory now has a machine-readable [agent capability map](agent-capabilities.json). It lists instrument entrypoints, runtime/server contract, supported link schemas, evidence levels and known gaps. Five primary HTML instruments advertise it with a JSON alternate link; `npm run serve` prints its local address. The map uses a reachability ladder from documented/exposed/permitted through path-complete, executed, observed-effect and Owner-product-accepted. It is a committed snapshot, not an always-live monitoring probe.
+The laboratory now has a machine-readable [agent capability map](agent-capabilities.json). It lists instrument entrypoints, runtime/server contract, supported link schemas, evidence levels and known gaps. Five primary HTML instruments advertise it with a JSON alternate link; `npm run serve` prints its local address. The map uses a reachability ladder from documented/exposed/permitted through path-complete, executed, observed-effect and Owner-product-accepted. It is a committed snapshot, not an always-live monitoring probe. Resolve the current branch HEAD and revalidate referenced files/tests before acting. Its `127.0.0.1` address is local to the machine hosting the server; a remote/cloud agent needs an explicitly shared browser session or another authorized reachable endpoint.
 
 The contracts are read-only with respect to world matter. They do not execute arbitrary code, edit material, transfer ownership, export reports or commit a world mutation. The Workbench link still lacks an exact source/build SHA and measurement-code version; that is a known provenance gap. Full details: [LAB_LINK_CONTROL_CONTRACT_V1.md](docs/LAB_LINK_CONTROL_CONTRACT_V1.md).
 
