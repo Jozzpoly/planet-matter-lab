@@ -178,3 +178,22 @@ At `N=32`, every orientation used 24,576 faces and stayed below 0.00437 wu worst
 This establishes that the local allocation mechanism can be tuned to the physical section error for this one analytic sphere/centred-cylinder specimen, and that refining one end does not disturb the opposite end's measured output. It does **not** establish a universal allocation heuristic, a general curved-feature method, local cache reuse at runtime, field-derived patches, matter ownership, publication, or adaptive LOD.
 
 **P1 is not closed yet.** The next gate is native `node --test tests/curved-feature-patch-allocation.test.js` on the complete exact checkout, followed by Campaign 0's focused P0 regression and full `npm test`, `npm run check`, `npm run build`. Do not replace native test evidence with the V8 shim result. Retain the `N=24` regression even if a future allocation policy chooses not to use it.
+
+
+## 10. Owner-native P1 execution receipt — 2026-12-06
+
+The Owner supplied the native Windows execution result at 2026-12-06 02:04 UTC (03:04 Europe/Warsaw). In Windows PowerShell 5.1, from the project checkout, the Owner ran:
+
+```text
+node --test tests/curved-feature-patch-allocation.test.js
+✔ P1: one-sided axial allocation sweep preserves topology and exposes the N=24 non-monotonic failure
+✔ P1: symmetric two-exit allocations retain topology and improve across four bore orientations
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+ℹ duration_ms 3322.878
+```
+
+**Receipt: focused P1 native Node test PASS (2/2).** The Node runtime version was not included in the transcript; PowerShell 5.1 is not the Node version. Do not infer the required Node >=22.12 from this output.
+
+This Owner execution supersedes the earlier statement in section 9 that native execution was still pending. It does not claim that the full repository `npm test`, `npm run check`, `npm run build`, other focused tests, source-to-package SHA attestation, cross-browser WebGL2 or overall Owner product acceptance have passed. The result remains bounded to the analytic sphere/centred-cylinder specimen and the 300 sections represented by the two committed test cases.
