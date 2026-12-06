@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-06, Europe/Warsaw  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Working-branch HEAD observed immediately before the Owner package check:** `e625690857a7a1e6a1c573586e783dde1043080f`  
+**Source baseline inspected before this handoff update:** `4d4442fc3cc903052163339e29b63413ceabac77` (2026-12-06 01:52:56Z). This documentation update creates a newer branch HEAD; resolve the live ref before source-sensitive work.  
 **Read-only reference:** `main` remains `351f7005555b65e63d1f1fee501c6246c7ef9531`; do not write or merge into it.
 
 ## Current mission
@@ -40,18 +40,47 @@ The local server at `http://127.0.0.1:8123/` served the new build and capability
 - No GitHub Actions workflow was triggered. CI is manual-only; do not dispatch it without explicit Owner approval.
 - The sandbox's earlier Git clone attempt failed because it could not resolve `github.com`; do not claim native checks were run here.
 
-## Active scientific gate — P1 curved-feature patch allocation
+## P1 result — native Owner execution recorded 2026-12-06
 
-The P1 regression now exists at `tests/curved-feature-patch-allocation.test.js`. It evaluates actual Float32 patch geometry and section intersections, not the independent Python reproduction.
+The Owner ran the committed regression from the Windows project checkout using Windows PowerShell 5.1:
 
-Coverage:
+```text
+node --test tests/curved-feature-patch-allocation.test.js
+tests 2
+pass 2
+fail 0
+duration_ms 3322.878
+```
+
+**Focused P1 native Node gate: PASS, based on the Owner-provided execution output.** The transcript does not include `node --version`; PowerShell 5.1 is the shell version, not the Node version, so the project's Node >=22.12 runtime requirement is not independently confirmed by this receipt.
+
+The regression measures actual Float32 patch geometry and section intersections, not the independent Python reproduction. It covers:
 - one-sided allocations `[N,16,16,16]`, every integer N=16..49, three physical wall thicknesses and both signed exits;
-- the positive exit must remain unchanged when only the negative-side patch is refined;
-- the known `N=24` one-third-wu negative-exit regression must remain visible (0.0065899667 wu versus 0.0059606914 wu baseline, about +10.6%);
-- `N=49` expected negative-exit errors are 0.0032026541 / 0.0027785858 / 0.0028599856 wu;
+- invariance of the positive exit when only the negative-side patch is refined;
+- the mandatory N=24 one-third-wu negative-exit regression (0.0065899667 wu versus 0.0059606914 wu baseline, about +10.56%);
 - symmetric `[N,16,16,N]`, N=16/18/24/32, on X, Y, [2,3,4] and [-3,5,-2] axes, retaining topology, bidirectional error, perimeter error and face counts.
 
-The exact committed test file was executed with the exact branch source modules in an isolated V8 compatibility harness: **2/2 test bodies passed**. This is exact-source V8 evidence, **not** native Node execution. The next required gate is `node --test tests/curved-feature-patch-allocation.test.js` under Node >=22.12 on the complete checkout, then full `npm test`, `npm run check`, `npm run build`. P1 is not closed until native execution is recorded. Do not drop or soften the N=24 regression.
+Across 300 measured sections, the two test cases preserve the expected two closed loops with no open components or branch points. The one-sided positive exit is unchanged within the test tolerance. The result is bounded to this analytic sphere/centred-cylinder specimen; it does not establish a universal allocation heuristic, field-derived edits, runtime cache reuse, matter ownership, publication or adaptive LOD.
+
+**P1's focused geometry gate is closed.** This does not close Campaign 0. Still open:
+- native full `npm test`, `npm run check` and `npm run build` on one exact complete checkout;
+- focused native P0, Workbench link-state/wiring, capability-map and Planet build-contract tests;
+- explicit Node runtime version and exact package-to-commit/source attestation;
+- second-browser WebGL2 rendering;
+- Owner product acceptance of the overall lab (never inferred from test PASS).
+
+Do not dispatch manual-only GitHub Actions without explicit Owner approval. Keep the N=24 regression permanently visible.
+
+## Next scientific gate — C0-S0b
+
+Resume the read-only Track C research donor at `research/track-c-c0`; do not merge or write to it. S0b is a project-owned, web-native resolver for the topology of the continuous cube-trilinear interpolant, decomposed into:
+1. exact edge crossings and six-face bilinear boundary loops;
+2. interior grouping of boundary loops into continuous trilinear surface components;
+3. downstream triangulation/decomposition that preserves the required connectivity.
+
+Start with cell-level fixtures. Retain every R1 connectivity fixture, all eight R2 Lewiner kill cases, sign complements, randomized cells against the refinement pressure oracle (excluding refinement-unstable cases from hard claims), and a deliberately broken interior policy that the tests must reject. Do not treat scikit-image/Lewiner as a golden oracle, do not call R0/R1/R2 a complete extractor, and do not build a whole-scene mesher until the cell resolver passes.
+
+Campaign 0's complete repository baseline and the minimum source/build/information/measurement provenance envelope must be advanced alongside this work. Do not start adaptive LOD or field-derived feature publication ahead of the uniform scalar reference.
 
 ## Agent-operable laboratory
 
