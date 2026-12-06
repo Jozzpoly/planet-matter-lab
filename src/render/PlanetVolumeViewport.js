@@ -385,11 +385,16 @@ export class PlanetVolumeViewport {
       ? this.gl.getParameter(debugRenderer.UNMASKED_RENDERER_WEBGL)
       : this.gl.getParameter(this.gl.RENDERER) || 'WebGL2 renderer');
     this.softwareRenderer=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(this.rendererName);
-    this.mode='field';this.clipEnabled=false;this.clipX=specimen.metadata.radius*0.3;this.clipSign=1;this.showSamples=false;this.probePoint=null;
+    this.meshOnly=specimen.metadata.viewerProfile==='cave-inspect-v0';
+    this.mode=this.meshOnly?'mesh':'field';this.clipEnabled=false;this.clipX=specimen.metadata.radius*0.3;this.clipSign=1;this.showSamples=false;this.probePoint=null;
     this.presenceView=false;this.pawnState=null;this.pawnUnitData=null;
-    this.target=[0,0,0];this.distance=specimen.metadata.radius*2.5;this.yaw=0.78;this.pitch=0.26;this.drag=null;
+    this.target=Array.isArray(specimen.metadata.initialTarget)?[...specimen.metadata.initialTarget]:[0,0,0];
+    this.distance=specimen.metadata.initialDistance??specimen.metadata.radius*2.5;
+    this.yaw=specimen.metadata.initialYaw??0.78;this.pitch=specimen.metadata.initialPitch??0.26;this.drag=null;
     this.near=0.03;this.far=specimen.metadata.radius*12;
-    this.createPrograms();this.createBuffers();this.createFieldTexture();this.createGeometry();this.updateSection(this.clipX);this.resizeObserver=new ResizeObserver(()=>this.draw());this.resizeObserver.observe(canvas);
+    this.createPrograms();this.createBuffers();this.createFieldTexture();this.createGeometry();
+    this.sectionBuffers=this.meshOnly?null:this.updateSection(this.clipX);
+    this.resizeObserver=new ResizeObserver(()=>this.draw());this.resizeObserver.observe(canvas);
     this.bindInput();this.draw();
   }
 
@@ -520,7 +525,7 @@ export class PlanetVolumeViewport {
       ||state.target.some((value)=>Math.abs(value)>radius*10))throw new Error('Camera pose is outside the supported range.');
     this.yaw=state.yaw;this.pitch=state.pitch;this.distance=state.distance;this.target=[...state.target];this.draw();
   }
-  setMode(mode){this.mode=mode;this.draw();}
+  setMode(mode){if(this.meshOnly&&!['field','mesh'].includes(mode))throw new Error('CAVE-001 Inspect supports stored field or its disposable mesh projection.');this.mode=mode;this.draw();}
   setPresenceMode(enabled){
     this.presenceView=Boolean(enabled);
     this.drag=null;
@@ -528,7 +533,7 @@ export class PlanetVolumeViewport {
     this.draw();
   }
   setPawnState(state){this.pawnState=state;this.draw();}
-  setClip(enabled,x=this.clipX,sign=this.clipSign){this.clipEnabled=enabled;this.clipX=x;this.clipSign=sign;this.updateSection(x);this.draw();}
+  setClip(enabled,x=this.clipX,sign=this.clipSign){if(this.meshOnly){this.clipEnabled=false;this.draw();return null;}this.clipEnabled=enabled;this.clipX=x;this.clipSign=sign;this.updateSection(x);this.draw();return this.sectionBuffers;}
   setSamples(enabled){this.showSamples=enabled;this.draw();}
   
   pointOnClipPlaneFromClient(clientX,clientY){
@@ -561,9 +566,19 @@ export class PlanetVolumeViewport {
   }
 
   outsideView(){this.target=[0,0,0];this.distance=this.specimen.metadata.radius*2.5;this.yaw=0.78;this.pitch=0.26;this.draw();}
-  tunnelView(){this.target=[5.0,0.40,0.20];this.distance=5.0;this.yaw=-Math.PI/2;this.pitch=0;this.clipEnabled=false;this.draw();}
+  tunnelView(){if(this.meshOnly){this.caveView();return;}this.target=[5.0,0.40,0.20];this.distance=5.0;this.yaw=-Math.PI/2;this.pitch=0;this.clipEnabled=false;this.draw();}
+  caveView(){
+    if(!this.meshOnly||!Array.isArray(this.specimen.metadata.radialDirection)||!Array.isArray(this.specimen.metadata.chamberCenter))return;
+    const radial=this.specimen.metadata.radialDirection;
+    this.target=[...this.specimen.metadata.chamberCenter];
+    this.distance=this.specimen.metadata.initialDistance??3.2;
+    this.yaw=Math.atan2(radial[0],radial[2]);
+    this.pitch=Math.asin(Math.max(-1,Math.min(1,radial[1])));
+    this.clipEnabled=false;this.draw();
+  }
 
   updateSection(x){
+    if(this.meshOnly)return null;
     const {metadata,grid,mesh}=this.specimen;const safeX=Math.max(this.gridOrigin[0]+metadata.cellSize*0.01,Math.min(this.gridMax[0]-metadata.cellSize*0.01,x));
     const tolerance=metadata.cellSize*1e-5;
     const field=extractTrilinearPlaneSegments(grid,{axis:'x',coordinate:safeX,tolerance});
