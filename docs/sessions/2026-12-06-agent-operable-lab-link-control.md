@@ -207,3 +207,47 @@ On the exact complete checkout, run the focused `tests/agent-capabilities.test.j
 
 **Durable contract:** [LAB_LINK_CONTROL_CONTRACT_V1.md](../LAB_LINK_CONTROL_CONTRACT_V1.md)  
 **Strategic plan:** [REVIVAL_CAMPAIGN_PLAN_V2_2026-12-06.md](../REVIVAL_CAMPAIGN_PLAN_V2_2026-12-06.md)
+
+
+## 5. Owner-started package — live verification of new contracts
+
+The Owner downloaded the working-branch package from GitHub and started its local server. The local process was then reachable in the connected Opera browser at `127.0.0.1:8123`.
+
+### 5.1 Capability map
+
+`/agent-capabilities.json` returned the complete `pml.agent-capability-map` JSON document through the Owner-local static server. This proves route reachability and valid JSON delivery in that session. It does not make the snapshot a live process/health probe or provide remote agents with automatic loopback access.
+
+### 5.2 PLANET-001 `pml=1`
+
+Opera loaded `PML-PLANET-001-LINK-CONTROL-V1`, reported `WEBGL2 READY`, and restored:
+- mesh representation;
+- tunnel camera preset;
+- clipping enabled, keeping the positive X half-space;
+- 0.1-cell wall preset;
+- boundary sample overlay;
+- read-only probe at Y=1.5, Z=0.
+
+The UI displayed `RESTORED FROM LINK`. The probe showed world point approximately `(9.9015, 1.5, 0)`, cell `[34,22,20]`, stored trilinear F64 `0.08196758`, analytic truth `0.01448950`, and difference `0.06747808`. The nearest stored vertex was `[35,22,20]`; its GPU upload F32 difference was approximately `3.15e-9`. This was a read-only observation; no matter mutation occurred.
+
+### 5.3 Workbench `pmlw=1`
+
+A valid TOP-004@2 URL restored a full manifest with radius 11 (registered default 10), layers `meshWireframe`, `sectionCandidate`, `sectionPartitions`, section X=1.5 and camera tuple `2.4,-0.65,1.25`. The UI generated report `top-004-3d435d19`, displayed `Validated direct link`, and showed `RUN INTEGRITY: Pass` and `CANDIDATE SIGNAL: Pass`.
+
+A second URL supplied an incomplete manifest with a forged candidate identity. The parser rejected it with `Manifest shape or value types do not match the registered experiment schema.` It retained the registered default manifest (radius 10), default view state and a warning; the partial payload was not applied.
+
+The tested TOP-004 report is still only a shared-grid extraction partition comparison. It is not evidence for independent chunk ownership or multi-owner consistency.
+
+### 5.4 Second connected browser context
+
+A second connected browser context opened the same Planet build identifier but reported `WebGL2 is unavailable`. This is a blocked renderer check in that context, not a confirmed product defect and not a second-browser PASS. Opera was the only context in this round with confirmed WebGL2 readiness and successful direct-link restoration.
+
+### 5.5 Updated gate status
+
+- Capability map endpoint: **observed reachable**.
+- Planet `pml=1`: **execution and effect observed in Opera**.
+- Workbench `pmlw=1`: **execution and effect observed in Opera**.
+- Invalid Workbench manifest: **rejected atomically in Opera**.
+- Native unit/wiring/build-contract tests and full test/check/build: **not run**.
+- Cross-browser render verification: **partial; second context lacked WebGL2**.
+- Owner product acceptance: **not assessed**.
+
