@@ -93,8 +93,8 @@ test('agent capability map is consistent with the source tree and evidence ledge
   const presence = map.latestOwnerObservation;
   assert.equal(presence.buildId, 'PML-PLANET-001-PRESENCE-V0');
   assert.equal(presence.ownerLocalChecks.npmTest.total, 352);
-  assert.equal(presence.ownerLocalChecks.npmTest.passed, 349);
-  assert.equal(presence.ownerLocalChecks.npmTest.failed, 3);
+  assert.equal(presence.ownerLocalChecks.npmTest.passed, 352);
+  assert.equal(presence.ownerLocalChecks.npmTest.failed, 0);
   assert.equal(presence.ownerLocalChecks.npmRunCheck.javascriptModules, 218);
   assert.equal(presence.ownerLocalChecks.npmRunBuild.status, 'passed');
   assert.equal(presence.browserInspection.chrome.webgl2, 'ready');
