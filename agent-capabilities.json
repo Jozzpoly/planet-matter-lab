@@ -8,7 +8,9 @@
     "workingRef": "revival/boot-to-planet-v0",
     "defaultBranch": "main",
     "defaultBranchPolicy": "read-only",
-    "releaseStatus": "research-branch; not a promoted or Owner-accepted build"
+    "releaseStatus": "research-branch; not a promoted or Owner-accepted build",
+    "snapshotPolicy": "This is a committed capability snapshot, not an execution-time probe. Resolve the current HEAD of workingRef and revalidate the referenced source/tests before acting; never infer execution, permission, or effect from source presence alone.",
+    "mainWritePolicy": "Never write to main."
   },
   "runtime": {
     "node": ">=22.12.0",
