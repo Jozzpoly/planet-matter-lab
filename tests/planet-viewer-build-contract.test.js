@@ -9,10 +9,10 @@ test('PLANET-001 exposes a stable visible build identity and measurable section 
     readFile(new URL('../src/styles/planet-viewer.css', import.meta.url), 'utf8'),
   ]);
 
-  const buildId = 'PML-PLANET-001-STRESS-SLICES-V1';
+  const buildId = 'PML-PLANET-001-LINK-CONTROL-V1';
   assert.match(html, new RegExp('data-pml-build-id="' + buildId + '"'));
   assert.match(html, new RegExp('id="build-stamp"[^>]*>' + buildId));
-  assert.ok(html.includes('id="footer-build-stamp">PLANET-001@1 · SECTION METRICS + STRESS SLICES v1 · ' + buildId));
+  assert.ok(html.includes('id="footer-build-stamp">PLANET-001@1 · SECTION METRICS + DIRECT LINK CONTROL v1 · ' + buildId));
   assert.match(html, /id="section-context"/);
   assert.match(html, /Field → truth \/ truth → field/);
   assert.match(html, /Mesh → truth \/ truth → mesh/);
@@ -29,6 +29,12 @@ test('PLANET-001 exposes a stable visible build identity and measurable section 
   assert.ok(viewer.includes('byId(\'wall-preset-15\').addEventListener'));
   assert.ok(viewer.includes('byId(\'wall-preset-05\').addEventListener'));
   assert.ok(viewer.includes('byId(\'wall-preset-01\').addEventListener'));
+  assert.ok(html.includes('id="link-profile-status"'));
+  assert.ok(html.includes('id="link-state-url"'));
+  assert.ok(viewer.includes('parsePlanetViewerLink(location.search,meta)'));
+  assert.ok(viewer.includes('serializePlanetViewerLink(currentLinkState())'));
+  assert.ok(viewer.includes('history.replaceState(null,\'\',url)'));
+  assert.ok(viewer.includes('getShareUrl:'));
   const radius = 10;
   const cellSize = 2 / 3;
   const tunnelRadius = 2 * cellSize;
