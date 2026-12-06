@@ -104,3 +104,9 @@ The 17 ancestor refs plus `research/tournament-0-foundation` are cleanup candida
 - Do not create another branch for routine work.
 - Preserve exact source/build SHA, test scope, browser evidence and Owner observations separately.
 - The full repository is shared project infrastructure for the Owner and all authorized agents, not an exclusive workspace for one model or provider.
+
+## 6. Latest browser QA record
+
+The first Owner-connected local browser screenshot is recorded in [CAVE-001 Inspect Visual QA](CAVE_INSPECT_VISUAL_QA_2026-12-07.md). Runtime loaded with `WEBGL2 READY` and populated the query evidence, but the default camera showed a close brown surface rather than a legible chamber. Source inspection identifies a camera-placement issue: the initial camera sits at radial distance 11.0 wu, at the passage endpoint region, outside the chamber. The “Cave chamber” button repeats the same camera pose.
+
+The max/RMS residual display also labels a signed-implicit scalar residual as `wu`; it must not be interpreted as geometric distance. Next work is camera presets, metric correction, query markers and source-commit identification, followed by browser re-verification. No Presence v1 or persistent edit is authorized by the current evidence.
