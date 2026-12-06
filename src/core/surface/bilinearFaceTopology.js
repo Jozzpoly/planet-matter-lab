@@ -205,8 +205,11 @@ export const classifyBilinearFace = (values) => {
     };
   }
 
-  const saddleSign = determinantSign * Math.sign(mixedCoefficient);
-  const segmentPairs = saddleSign === Math.sign(a)
+  // The asymptotic connectivity predicate is q = a*c - b*d.
+  // eta locates the saddle (q/eta) but must not alter the sign test.
+  // q > 0 joins the diagonal carrying corner 0's sign; q < 0 joins
+  // the opposite diagonal. q === 0 was already returned as a singular cross.
+  const segmentPairs = determinantSign > 0
     ? [[0, 1], [2, 3]]
     : [[3, 0], [1, 2]];
 
