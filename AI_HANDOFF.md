@@ -73,9 +73,11 @@ Do not dispatch manual-only GitHub Actions without explicit Owner approval. Keep
 
 ## Next scientific gate — C0-S0b candidate selection
 
-The next step is a **cell-topology candidate audit**, then a topology-only resolver. Do not start a whole-cell triangulator yet.
+The candidate audit is now underway and the first three isolated research layers exist: (1) scale-aware bilinear face topology, (2) a six-face cell-boundary graph, and (3) trilinear zero-surface graph-projection critical-point diagnostics for X/Y/Z. None is a whole-cell topology resolver. Do not start a whole-cell triangulator.
 
-Read `docs/sessions/2026-12-06-c0-s0b-topology-candidate-review.md` before implementation. It records the inspected MCPro (2025) paper/source, exact scale-invariance counterexample for its current absolute epsilon, exact-zero-strata gaps, code limitations, DUNE TPMC's distinct dual-domain role and the private adjacent-face donor result.
+Read `docs/sessions/2026-12-06-c0-s0b-topology-candidate-review.md` before implementation. It records the Track C and MCPro audits, the scale-invariance and geometry-clamp falsifiers in MCPro, the six-face boundary battery, projection-critical-point results across R1/R2 and the current evidence limits.
+
+**Next exact gate:** build a projection/anchor arrangement descriptor. Reconcile the three graph charts as descriptions of one continuous trilinear zero set; separate chart-specific critical points from distinct physical points; certify anchor-line candidates with exact/interval predicates; then determine how the resulting monotonic patches attach to the six-face boundary loops. Only after that can the resolver claim interior component grouping. Keep triangulation as a separate later gate.
 
 Candidate A is the MCPro-style anchor-line / inner-hexagon skeleton. It is an important procedural topology donor, not a production dependency and not accepted as correct. Candidate B is the read-only Track C R1/R2/MC33 comparison set; it is evidence, not a completed extractor. Candidate C is the independent trilinear refinement/analytic pressure reference.
 
