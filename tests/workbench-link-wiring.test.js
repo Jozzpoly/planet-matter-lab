@@ -16,8 +16,8 @@ test('Workbench restores a validated manifest link and exposes a shareable draft
   assert.ok(app.includes("this.requestedSection = this.linkState.section"));
   assert.ok(app.includes('serializeWorkbenchLink({'));
   assert.ok(app.includes("history.replaceState(null, '', url)"));
-  assert.ok(app.includes("id=\\"share-manifest-link\\""));
-  assert.ok(app.includes("id=\\"share-manifest-status\\""));
+  assert.ok(app.includes('id="share-manifest-link"'));
+  assert.ok(app.includes('id="share-manifest-status"'));
   assert.ok(app.includes("this.syncWorkbenchLink();"));
   assert.ok(app.includes("Draft invalid. The direct link remains on the last valid manifest."));
 
