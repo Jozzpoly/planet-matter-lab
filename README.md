@@ -20,17 +20,22 @@ The main Workbench and the Grounding, Transition Stress, and Feature Projection 
 
 ## Agent-operable research links
 
-The Workbench can open and run a registered default experiment from a direct URL:
+The Workbench supports two levels of direct links.
 
+Legacy default experiment:
 ```text
 /?experiment=TOP-006%401
 ```
 
-This deep link selects one known registry key and runs its default manifest. It does not encode arbitrary draft controls or export/commit actions.
+This selects a registered experiment and runs its default manifest.
+
+Full validated Workbench state uses `pmlw=1`: a URL can carry the registered experiment key, the complete schema-checked manifest, selected evidence layers, a movable section coordinate and the EvidenceViewport yaw/pitch/zoom pose. Editing a valid draft, changing layers, moving the section or rotating/zooming the viewport updates the shareable URL. The manifest identity fields are locked to the selected registry entry; unknown keys, prototype keys, duplicate parameters and invalid values are rejected.
 
 Planet Specimen 001 has a separate, versioned, read-only view contract. Use `pml=1` to restore the visible representation, section preset/coordinate, clipping state, sample overlay, read-only probe, and camera pose. The Direct Link Control card on the specimen page exposes example profiles; manual UI changes update the shareable address.
 
-The full parameter and safety contract, example links, browser limitations and current verification boundary are documented in [LAB_LINK_CONTROL_CONTRACT_V1.md](docs/LAB_LINK_CONTROL_CONTRACT_V1.md). These links restore inspection state; they do not edit or commit matter.
+These links reconstruct experiment/inspection state. They do not automatically export reports, edit matter, transfer ownership or commit world mutations. The Workbench link does not yet include an exact source/build SHA or measurement-code version; use the documented provenance boundary when comparing results across revisions.
+
+The full parameter and safety contract, example links, browser limitations and current verification boundary are documented in [LAB_LINK_CONTROL_CONTRACT_V1.md](docs/LAB_LINK_CONTROL_CONTRACT_V1.md).
 
 ## Start locally
 
