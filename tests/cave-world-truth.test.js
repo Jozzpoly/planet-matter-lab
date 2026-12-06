@@ -38,17 +38,16 @@ test('CAVE-001 truth separates chamber, entrance passage, material shell and ext
   assert.equal(truth.metadata.valueSemantics, 'signed-implicit-not-distance');
 });
 
-test('the inner cave floor has a normal opposing radial reference gravity', () => {
+test('the inner cave floor exposes a normal opposing radial reference gravity', () => {
   const radial = normalize([3, 2, 6]);
   const truth = makeTruth(radial);
   const center = scale(radial, 7.8);
   const floor = sub(center, scale(radial, 1.4));
-  const epsilon = 1e-4;
-  const plus = truth.sample(point(add(floor, scale(radial, epsilon))));
-  const minus = truth.sample(point(sub(floor, scale(radial, epsilon))));
-  const derivative = (plus - minus) / (2 * epsilon);
-  assert.ok(derivative > 0.99 && derivative < 1.01, 'implicit gradient points into cave air');
-  const caveNormal = radial;
+  const detailed = truth.sampleDetailed(point(floor));
+  assert.equal(detailed.gradientStatus, 'resolved');
+  assert.equal(detailed.activeBoundary, 'cave-interior');
+  assert.ok(dot(detailed.gradient, radial) > 0.999999, 'gradient points from material into cave air');
+  const caveNormal = detailed.gradient;
   const gravity = scale(radial, -9.81);
   assert.ok(dot(gravity, caveNormal) < -9.8, 'gravity presses the body onto the inner cave floor');
 });
@@ -68,6 +67,19 @@ test('CAVE-001 is invariant under a rigid rotation of the cave placement', () =>
   for (const p of probes) {
     assert.ok(Math.abs(a.sample(point(p)) - b.sample(point(rotate(p)))) < 1e-12);
   }
+});
+
+test('CAVE-001 marks the chamber/entrance union seam as an unresolved gradient', () => {
+  const radial = normalize([3, 2, 6]);
+  const truth = makeTruth(radial);
+  const perpendicular = normalize([-radial[1], radial[0], 0]);
+  const center = scale(radial, 7.8);
+  const along = Math.sqrt(2.12 * 0.34 + 1.06 ** 2);
+  const seam = add(add(center, scale(radial, along)), scale(perpendicular, 0.34));
+  const sample = truth.sampleDetailed(point(seam));
+  assert.ok(Math.abs(sample.value) < 1e-10, 'the point lies on both cave primitives');
+  assert.equal(sample.gradient, null);
+  assert.equal(sample.gradientStatus, 'unresolved-csg-tie');
 });
 
 test('CAVE-001 rejects disconnected or unbounded cave inputs and invalid samples', () => {
