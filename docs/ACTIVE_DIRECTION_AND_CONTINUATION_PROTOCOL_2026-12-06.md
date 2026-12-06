@@ -378,3 +378,30 @@ The campaign record says all implementation writes were committed directly throu
 Do not extend the feature set yet. Obtain one exact checkout/archive of source checkpoint `028ce4d31081361d619dcb044a747183ee13058d` (the latest code-bearing tree; later commits are documentation-only) and run `npm test`, `npm run check`, and `npm run build` on that exact tree. Diagnose failures before preparing a ZIP or asking the Owner to launch anything. Do not dispatch manual GitHub Actions.
 
 After a successful exact-commit package gate, prepare a labelled ZIP, one PowerShell launch command and a narrow browser-only Inspect observation request. Only after that observation should we decide whether to design CAVE Presence v1 or first correct discrepancies. Keep gravity-up, contact normal and support classification distinct. Persistent excavation follows only after the Owner can inhabit the cave.
+
+
+## 19. Owner package gate and repository branch consolidation — 2026-12-07
+
+This section supersedes earlier pending-package-gate and 21-branch cleanup planning where they conflict. The full inventory and exact branch ancestry checkpoints are in [Current Recovery, Evidence and Branch Consolidation](CURRENT_STATE_AND_BRANCH_CONSOLIDATION_2026-12-07.md).
+
+### Owner gate
+
+Owner ran the exact delivered ZIP from commit `224a1c8d761266ae5fc346a4a86d8a4673290981` in Windows PowerShell:
+- `npm test`: **374/374 PASS**, 0 failures, 0 skipped;
+- `npm run check`: **231 JavaScript modules** syntax-checked;
+- `npm run build`: **PASS**.
+
+The four commits from source checkpoint `028ce4d31081361d619dcb044a747183ee13058d` to `224a1c8` were documentation-only, confirmed by GitHub compare. The full package gate is now closed for the delivered `224a1c8` archive.
+
+This does not prove browser/WebGL execution or Owner acceptance. The next step is the narrow CAVE-001 Inspect browser observation on that exact archive using `npm run serve`, then opening `planet-viewer.html?world=CAVE-001`. Do not repeat the package gate without a source change. Do not call CAVE playable.
+
+### Branch policy and verified ancestry
+
+The repository has 21 refs. Pairwise comparisons show:
+- 17 historical refs are ancestors of `revival/boot-to-planet-v0`;
+- `research/tournament-0-foundation` is an ancestor of `main`;
+- `research/track-c-c0` is divergent and carries four commits ahead / two behind `main`.
+
+The Owner's repository-wide target is no more than three branches. Temporary target: `main`, `revival/boot-to-planet-v0`, `research/track-c-c0`. Revival remains the only writable branch. After Track C's unique contributions are deliberately reconciled, the target can reduce to `main` plus revival.
+
+No branch has been deleted. Before pruning redundant ancestor refs, recheck live heads, open PRs, external links, automation references and uncommitted agent work. Do not force-push, rewrite history, or merge the divergent lineages wholesale.
