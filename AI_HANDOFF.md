@@ -584,3 +584,38 @@ The Owner's reported 349/352 PASS, 3 FAIL, 218-module syntax check and successfu
 Gate 0 remains a necessary evidence check before product-source implementation. However, do not ask the Owner to run a package or server until the current branch/commit and exact package/launch instructions have been re-established after this direction review. The previous assistant's instruction to run the c2c0f6c ZIP immediately is superseded by this re-evaluation.
 
 Update this handoff whenever the canonical branch map, Owner direction, or verified source evidence changes. Do not claim to have inspected private agent chats or unprovided local worktrees; shared repository access does not make those states observable.
+
+
+## 15. Owner execution receipt — Gate 0 fully passed and next game-first work unit
+
+**Exact Owner-run source snapshot:** `84a7f023ab752701f0177c81c77bd92fd59a718f`, downloaded as the correspondingly named ZIP. Product source in the two later handoff-only commits remains unchanged.
+
+Owner-provided Windows PowerShell receipt, 2026-12-06:
+- Node `v24.16.0` (satisfies package engine `>=22.12.0`).
+- `npm test`: **352 tests, 352 pass, 0 fail, 0 skipped, 0 cancelled**.
+- `npm run check`: `Syntax checked 218 JavaScript modules.`
+- `npm run build`: success; `Built the research laboratory, existing instruments, and standalone Planet Specimen 001.`
+
+**Gate 0 is closed for this exact delivered source snapshot.** This is stronger evidence than the former pre-fix 349/352 run. It is not browser QA of a new slice and does not overturn the Owner's judgement that Presence v0 movement/gravity/physics is rough and not product-accepted.
+
+### Current product direction
+
+Game-first, research-supporting. Play and Inspect are two views of the same world/session and same authority. The first deliverable should be one coherent place, not another lab route or an abstract kernel.
+
+See [docs/FIRST_PLAYABLE_WORLD_SLICE_2026-12-06.md](docs/FIRST_PLAYABLE_WORLD_SLICE_2026-12-06.md). Proposed first scene CAVE-001 is an off-centre natural chamber with a traversable entrance in the planet crust. The existing through-bore stays a geometry/traversal benchmark, not the first cave floor/support test.
+
+### One next work unit
+
+Design and implement CAVE-001 as the first shared world fixture: a declared implicit truth function, explicit material/air sign, one natural connected route from exterior into a supported cave floor, and measured gravity-reference limits. Build the minimum point/field and gravity queries used by that scene and by Play/Inspect. Do not introduce a universal World Kernel API or expand unrelated topology work.
+
+After CAVE-001 is stable, replace Presence v0 with a new bounded motor: character up comes from an explicit orientation policy, not the contact gradient; contact normal and walkable support remain distinct; movement includes intentional braking/friction; unsupported contact is explicit. Prove the exterior → cave → exterior path before persistent excavation.
+
+Once Owner can inhabit that place, add one recoverable excavation/material batch/save-load, then one physical construction using the recovered material.
+
+### Delivery/evidence guardrails
+
+- Do not ask the Owner to run the old build again; Gate 0 is complete.
+- Do not start the server or request product acceptance for Presence v0 as if it were the new cave milestone.
+- Before a new Owner observation, provide exact branch/commit ZIP, one launch command and a narrow Play/Inspect observation request.
+- `main` remains read-only; `revival/boot-to-planet-v0` remains the only writable campaign branch; no branch deletion, force-push, blind merge or manual-only Actions dispatch.
+- Do not claim a new game slice passes until its exact source has native tests/check/build, rendered browser QA, and then Owner experience review.
