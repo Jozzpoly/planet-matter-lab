@@ -171,7 +171,7 @@ The parser accepts a small allow-list, checks finite values and explicit bounds,
 
 `agent-capabilities.json` is the laboratory's compact proprioception surface: instrument entrypoints, direct-link schemas, verification evidence and known gaps in one machine-readable object. The primary instrument pages advertise it through an HTML `rel="alternate"` JSON link, and `npm run serve` prints its exact local URL at startup.
 
-The map is a **committed evidence snapshot**, not an execution-time health probe. It does not claim that a link works merely because its parser exists. Its stages follow the reachability distinction `DOCUMENTED → EXPOSED → PERMITTED → PATH_COMPLETE → EXECUTION_PASS → EFFECT_PASS → OWNER_PRODUCT_PASS`. The test checks referenced files and authored test counts against the repository and exercises the same local static-server route used by the instruments. The map still needs native `npm test` execution as part of Campaign 0.
+The map is a **committed evidence snapshot**, not an execution-time health probe. It does not claim that a link works merely because its parser exists. Its local `127.0.0.1` address is only reachable from the machine hosting the server and browser contexts attached to that machine; remote/cloud agents do not inherit that loopback route automatically. Its stages follow the reachability distinction `DOCUMENTED → EXPOSED → PERMITTED → PATH_COMPLETE → EXECUTION_PASS → EFFECT_PASS → OWNER_PRODUCT_PASS`. The test checks referenced files and authored test counts against the repository and exercises the same local static-server route used by the instruments. The map still needs native `npm test` execution as part of Campaign 0.
 
 ## 7. Verification state
 
