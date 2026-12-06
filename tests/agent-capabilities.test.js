@@ -67,7 +67,13 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(workbench.contractVersion, 'pmlw=1');
   assert.equal(workbench.verification.focusedUnitTests.authoredCases, (workbenchTests.match(/test\(/g) ?? []).length);
   assert.equal(workbench.verification.focusedUnitTests.status, 'not-run-in-native-node');
-  assert.equal(workbench.verification.reachability.EXECUTION_PASS, 'not-run');
+  assert.equal(workbench.verification.reachability.PERMITTED, 'observed');
+  assert.equal(workbench.verification.reachability.PATH_COMPLETE, 'pass');
+  assert.equal(workbench.verification.reachability.EXECUTION_PASS, 'pass');
+  assert.match(workbench.verification.reachability.EFFECT_PASS, /manifest.*layers.*section.*report/i);
+  assert.equal(workbench.verification.browserObservation.reportId, 'top-004-3d435d19');
+  assert.equal(workbench.verification.browserObservation.runIntegrity, 'Pass');
+  assert.equal(workbench.verification.invalidManifestObservation.outcome, 'rejected-atomically');
   assert.notEqual(workbench.verification.reachability.OWNER_PRODUCT_PASS, 'pass');
 
   const planet = map.linkContracts.find((contract) => contract.id === 'planet-specimen-view-state');
@@ -75,7 +81,12 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(planet.buildId, 'PML-PLANET-001-LINK-CONTROL-V1');
   assert.equal(planet.verification.focusedUnitTests.passed, (planetTests.match(/test\(/g) ?? []).length);
   assert.ok(viewerHtml.includes(planet.buildId));
-  assert.equal(planet.verification.reachability.PATH_COMPLETE, 'not-verified');
+  assert.equal(planet.verification.reachability.PERMITTED, 'observed');
+  assert.equal(planet.verification.reachability.PATH_COMPLETE, 'pass');
+  assert.equal(planet.verification.reachability.EXECUTION_PASS, 'pass');
+  assert.match(planet.verification.reachability.EFFECT_PASS, /probe state restored/i);
+  assert.equal(planet.verification.browserObservation.webgl2, 'ready');
+  assert.equal(planet.verification.browserObservation.visibleRestorationStatus, 'RESTORED FROM LINK');
   assert.notEqual(planet.verification.reachability.OWNER_PRODUCT_PASS, 'pass');
 
   const defaultRun = map.linkContracts.find((contract) => contract.id === 'workbench-default-experiment');
@@ -84,9 +95,9 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(defaultRun.verification.reachability.EFFECT_PASS, 'report-produced');
   assert.equal(defaultRun.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
 
-  assert.equal(map.lastObservedBrowserBuild.newPlanetLinkControlLoaded, false);
-  assert.equal(map.lastObservedBrowserBuild.newWorkbenchPmlwLoaded, false);
-  assert.equal(map.releaseGates.fullBrowserVerification, 'pending');
+  assert.equal(map.lastObservedBrowserBuild.newPlanetLinkControlLoaded, true);
+  assert.equal(map.lastObservedBrowserBuild.newWorkbenchPmlwLoaded, true);
+  assert.match(map.releaseGates.fullBrowserVerification, /^partial:/);
   assert.equal(map.safety.linkContractsAreReadOnly, true);
 });
 
