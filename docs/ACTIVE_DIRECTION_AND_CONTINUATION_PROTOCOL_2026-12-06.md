@@ -219,3 +219,23 @@ Latest source checkpoint: `094196527f54f9c47d3da5c7402714ea86f6c3d7`.
 The pawn UV sphere parameterization was corrected to cover both hemispheres. Entering Presence now focuses the canvas so WASD starts controlling the pawn immediately; resetting the pawn restores canvas focus; exiting Presence restores both the orbit camera and its label.
 
 **Still open:** native `node --check` / full `npm run check`, full `npm test`, `npm run build`, actual browser/WebGL execution on this revision, and Owner observation. Do not claim visible presence works until the browser has actually rendered and accepted input.
+
+
+## 10. Owner local verification gate — exact handoff
+
+The connected browser tab at `http://127.0.0.1:8123/planet-viewer.html` was read on 2026-12-06. It still serves build `PML-PLANET-001-LINK-CONTROL-V1`, which predates the Presence commits. Its extracted page text also reports `WebGL2 is unavailable`; because this is the old build and a browser-context observation, it is not evidence about the new build or a universal WebGL defect. No new Presence browser or Owner acceptance receipt exists yet.
+
+**Exact current source:** branch `revival/boot-to-planet-v0`, HEAD `0033b2344343751ce4f176e17ff54e516980483a`. Download the branch ZIP here:
+https://github.com/Jozzpoly/planet-matter-lab/archive/refs/heads/revival/boot-to-planet-v0.zip
+
+After extracting:
+1. Stop the old local server in its PowerShell window with `Ctrl+C`.
+2. Open PowerShell in the extracted repository root (the directory containing `package.json`).
+3. Confirm runtime with `node --version` (project requires Node `>=22.12.0`).
+4. Run `npm run check`, then `npm test`, then `npm run build`. Stop at the first failure and preserve the output.
+5. If all three pass, start `npm run serve`.
+6. Open `http://127.0.0.1:8123/planet-viewer.html`. Confirm the build ID is `PML-PLANET-001-PRESENCE-V0`, WebGL2 is ready, and the Presence controls appear.
+
+**Browser acceptance sequence:** enter Presence; verify the amber pawn is visible at the north-pole specimen start; press W and confirm pawn position changes while the orbit target is not moved by the old keyboard camera controls; orbit/zoom with the mouse; reset with R/button; traverse the existing tunnel and verify it exits the far side; exit with Esc and confirm the prior orbit camera returns. Capture any error status or failed step. Do not infer success from the source badge or a green test count.
+
+The first Owner task is now specific and finite: deliver a fresh browser observation of this commit. Do not ask for more topology work or a new algorithm until this gate is closed.

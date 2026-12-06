@@ -469,3 +469,24 @@ Exact-source checks:
 Two integration corrections are present: the pawn sphere now covers both hemispheres, and the canvas receives focus when Presence is entered or reset, so movement keys are not swallowed by the control buttons.
 
 **Next action:** execute the current local/browser revision and observe that the rendered pawn is visible and controllable on both the spherical surface and through the tunnel. Keep the distinction between source checks, browser evidence and Owner acceptance.
+
+
+## Local/browser handoff for Presence v0 — exact Owner gate
+
+The connected localhost tab was checked and is stale: it still reports build `PML-PLANET-001-LINK-CONTROL-V1`, not the current Presence build. Its extracted page text includes `WebGL2 is unavailable`; this is only an observation from the old build/browser context, not a verdict on the new source.
+
+Current branch/HEAD: `revival/boot-to-planet-v0` / `0033b2344343751ce4f176e17ff54e516980483a`.
+
+ZIP: https://github.com/Jozzpoly/planet-matter-lab/archive/refs/heads/revival/boot-to-planet-v0.zip
+
+After extraction into a new clean folder, open PowerShell in the folder containing `package.json`. Stop the old server first with Ctrl+C. Run, in order:
+```powershell
+node --version
+npm run check
+npm test
+npm run build
+npm run serve
+```
+Only start the server if the three validation commands succeed. Then open `http://127.0.0.1:8123/planet-viewer.html`.
+
+Browser acceptance: verify build ID `PML-PLANET-001-PRESENCE-V0`, WebGL2 READY, visible amber pawn, W/A/S/D movement (not orbit-target movement), mouse orbit/zoom, reset, travel through the tunnel to the far side, then Esc restoring the previous orbit camera. Owner/browser acceptance is still open; do not describe the commit as playable before this observation.
