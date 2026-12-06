@@ -21,3 +21,5 @@
 .presence-readout>div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--soft)}
 .presence-readout span{color:var(--quiet);font-size:9px}
 .presence-readout b{color:#d5e0e5;font:9px ui-monospace,monospace;text-align:right}
+
+[hidden]{display:none!important}
