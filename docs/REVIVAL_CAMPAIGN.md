@@ -7,6 +7,8 @@
 **Base:** `archive/first-research-run-2026-08-03` at `3fae5b4a46189e5d36e42f5bcda6e07de20208d3`  
 **Authority:** GitHub source and frozen evidence; Owner-observed product behavior remains the final delivery authority.
 
+**Live sequencing note (2026-12-06):** the broad mission and phase responsibilities in this document remain valid. For the current exact gate order after the later TOP-005..009 work and P0 patch-artifact completion, use [REVIVAL_CAMPAIGN_PLAN_V2_2026-12-06.md](docs/REVIVAL_CAMPAIGN_PLAN_V2_2026-12-06.md) together with [AI_HANDOFF.md](../AI_HANDOFF.md). This newer plan supersedes only older immediate sequencing recommendations where they conflict; it does not select a final representation.
+
 ## Mission
 
 Recover and advance the full Planet Matter Lab vision: one genuinely continuous, globally curved, three-dimensional planet whose volumetric matter can be inspected, edited, removed, added, reshaped, extracted, fractured, transported, settled, and represented at different scales without exposing implementation seams or changing the meaning of matter.
