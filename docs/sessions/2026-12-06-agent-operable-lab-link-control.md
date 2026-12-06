@@ -141,6 +141,49 @@ The current branch source was inspected in full. **24/24 static source-contract 
 
 This is committed implementation plus static source inspection—not a runtime PASS, not a browser PASS, and not Owner acceptance.
 
+## 6. Cross-ecosystem inspiration metabolized into PML capability map
+
+**Date:** 2026-12-06 (Europe/Warsaw)  
+**Scope:** inspect public Shared Work Medium and public Jaskinia, plus the private Commons as a reading source; implement only the PML-specific environment improvement. No files or branches in Medium, Jaskinia, or Commons were changed.
+
+### What transferred
+
+1. **Environment-generated capability, not a workflow imposed on the agent.** The Medium North Star describes a legible/actionable environment that lets an agent discover useful paths from a broad goal. PML already has meaningful HTML instruments, registered experiments, stable query contracts, and a dependency-free local server. The missing layer was a small index joining them.
+2. **Proprioception and the reachability ladder.** A capability must not be reported as merely “available” because a module exists. The map separates:
+   \`DOCUMENTED → EXPOSED → PERMITTED → PATH_COMPLETE → EXECUTION_PASS → EFFECT_PASS → OWNER_PRODUCT_PASS\`.
+   A browser-read report, a server route, a passing parser test, an observed scientific effect, and Owner acceptance are different kinds of evidence.
+3. **A door must actually lead somewhere.** Public Jaskinia exposes entrypoints and a living “Do obejrzenia” route. The live private Workbench/Start surfaces requested an access key unavailable to this session; no attempt was made to bypass it. The public “Czeka na Ciebie” panel also disclosed that its empty list had not been refreshed for 17 days, while the visible cards were dated 14 November. This is a useful real-world falsifier: a page being exposed is not proof that its contents are current or that the next action is permitted.
+4. **Preserve the domain instrument's own epistemology.** PML's established draft / validation / committed-run / view separation remains intact. The capability map describes the state and boundaries; it does not become an alternative run authority or command API.
+5. **Do not create a documentation silo.** The map is one bounded JSON index linked from existing README, link-control contract, and instrument entrypoints. It is not a second handoff, event bus, autonomous scheduler, or universal agent framework.
+
+### Implemented in PML branch source
+
+- \`agent-capabilities.json\`: versioned machine-readable entry map for five primary instruments, runtime/server contract, two read-only state-link contracts plus the legacy experiment deep-link, reachability stages, evidence status, known gaps and safety boundaries.
+- Five root HTML instruments advertise the JSON with \`<link rel="alternate" type="application/json" ...>\`.
+- \`scripts/serve.mjs\` prints the exact local capability-map URL at startup.
+- \`tests/agent-capabilities.test.js\` adds two native tests:
+  1. check map schema/statuses against the real package, linked files, HTML entrypoints, build ID and authored test counts;
+  2. start the actual static server on an ephemeral loopback port and verify \`GET\` and \`HEAD\` of \`/agent-capabilities.json\`, including HTTP 200, JSON content type, \`no-store\`, and body equality with the source file.
+- README and [LAB_LINK_CONTROL_CONTRACT_V1.md](../LAB_LINK_CONTROL_CONTRACT_V1.md) now expose the map and its role.
+
+### Evidence boundary
+
+**Source-level presence and references:** inspected on the current GitHub branch after writing.  
+**Native execution of the two new map tests:** not run.  
+**Full \`npm test\`, \`npm run check\`, \`npm run build\`:** not run on the exact branch checkout.  
+**New link-control browser paths:** still not tested against a complete new build.  
+**Owner acceptance:** not claimed.
+
+The current sandbox could not resolve \`github.com\` for a complete branch checkout, so no honest exact-HEAD native test/build could be performed in this session. This is an environment limitation, not a PML runtime failure. No GitHub Actions workflow was triggered.
+
+### What deliberately remains outside the map
+
+The map is a source-controlled snapshot, not an always-live monitoring service. It must not infer that a browser route is accessible merely from HTML, or that a user interaction works merely from an event handler. New evidence must update its declared state after actual execution. Adding automatic probes, a general command bus, write actions, credentials, or world mutation would be a separate design decision and is not justified by this small improvement.
+
+### Next use
+
+On the exact complete checkout, run the focused \`tests/agent-capabilities.test.js\` first, then the native repository test/check/build gates. Only after a packaged build passes should the new \`pmlw=1\` and \`pml=1\` paths be exercised in Opera and Chrome. Preserve the reachability ladder when updating the map; do not promote source presence to browser PASS.
+
 ## 5. Next work
 
 1. Obtain a complete checkout of the exact current branch HEAD and run native tests/check/build.
