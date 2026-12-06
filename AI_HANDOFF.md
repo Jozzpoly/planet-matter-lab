@@ -552,15 +552,15 @@ The old section-10 local gate above is historical. The Owner has now executed th
 
 **Owner clarification, 2026-12-06 20:53 UTC:** the target of **a maximum of 1–3 branches applies to the entire Planet Matter Lab repository**, not FrameMatter. The prior assistant misread an Owner typo and recorded the wrong repository. All Owner repositories are shared resources available to all agents within their granted tools/permissions; no repository is exclusively assigned to one agent. PML is the primary repository in this assistant's scope.
 
-### Current PML branch map (live GitHub snapshot)
+### PML branch map (timestamped GitHub comparison)
 
 - 21 branch refs are visible.
 - 18 refs are checkpoints/ancestors of the first application line, including the archive/feature duplicate pointer, Foundation Grounding and the lab stages.
 - 3 refs belong to Research Reset v2: main, research/tournament-0-foundation and research/track-c-c0. The Tournament 0 ref is an ancestor of main.
 - archive/first-research-run-2026-08-03 and feature/plane-crease-certificate-v0 point to the same commit: 3fae5b4a46189e5d36e42f5bcda6e07de20208d3.
-- revival/boot-to-planet-v0 is 598 commits after that archive tip.
+- At parent snapshot c2c0f6c, revival was 598 commits after that archive tip. The handoff clarification commit 6a0592203bd41426fb4a459aeed22be5be96a2f0 added one documentation-only commit, so the parent of this update is 599 commits after the archive tip.
 - research/track-c-c0 is 4 commits ahead and 2 behind main; it retains R0/R1/R2/S0a reference fixtures and outcome evidence.
-- main and revival are diverged: 736 commits unique to revival, 21 unique to main, merge base 3150013aa9def4dd6be966bdca4c1f5752e07b6a.
+- At source snapshot c2c0f6c, main and revival were diverged by 736 commits unique to revival and 21 unique to main. The later handoff-only commit 6a0592203bd41426fb4a459aeed22be5be96a2f0 made that parent comparison 737 ahead / 21 behind. This document-only update adds one more revival-side commit; its resulting HEAD therefore advances the comparison by one again. No product source changes are part of these handoff updates.
 - Their current trees share only six blob paths: AI_PROJECT_MEMORY.md, README.md, index.html, package.json, scripts/check.mjs and scripts/serve.mjs. T0/Track C code largely occupies separate paths, so selected evidence can be ported deliberately without merging 736 commits wholesale.
 
 ### Branch-reduction target
