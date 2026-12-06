@@ -166,6 +166,8 @@ This is committed implementation plus static source inspection—not a runtime P
   2. start the actual static server on an ephemeral loopback port and verify `GET` and `HEAD` of `/agent-capabilities.json`, including HTTP 200, JSON content type, `no-store`, and body equality with the source file.
 - README and [LAB_LINK_CONTROL_CONTRACT_V1.md](../LAB_LINK_CONTROL_CONTRACT_V1.md) now expose the map and its role.
 
+**Reachability boundary:** the server's `127.0.0.1` address is local to the machine hosting the server. A remote/cloud agent does not inherit that route automatically; it needs an explicitly shared browser session or a separately authorized reachable endpoint. Discovering the JSON link is not proof of permission or connectivity.
+
 ### Evidence boundary
 
 **Source-level presence and references:** inspected on the current GitHub branch after writing.  
