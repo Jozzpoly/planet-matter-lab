@@ -348,7 +348,7 @@ The new modules pass focused isolated tests only. Before a new package or Owner 
 
 ## 16. CAVE-001 Inspect integrated — recovery and next full-package gate
 
-**Live remote snapshot verified 2026-12-07:** `revival/boot-to-planet-v0` at `028ce4d31081361d619dcb044a747183ee13058d`. The repository has 21 branch refs. Exact comparison to `main` is **791 commits ahead / 21 behind**, merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`. `main` remains read-only.
+**Latest code-bearing source checkpoint verified 2026-12-07:** `028ce4d31081361d619dcb044a747183ee13058d` on `revival/boot-to-planet-v0`. At that checkpoint the repository had 21 branch refs and compared to `main` as **791 commits ahead / 21 behind**, merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`. `main` remains read-only. Later branch commits may update documentation only; resolve the live branch ref at the start of each session.
 
 ### Implemented and committed
 
@@ -359,7 +359,7 @@ The new modules pass focused isolated tests only. Before a new package or Owner 
 
 ### Recovery and write status
 
-The previous recovery checkpoint was `e613733fa24c96e02459718367032ec769e805e0`. Three commits follow it. GitHub's exact compare confirms that they modify only `AI_HANDOFF.md` and this active-direction document; the product source and tests are unchanged. The current HEAD is therefore the exact source tree from the previous checkpoint plus documentation corrections.
+The previous recovery checkpoint was `e613733fa24c96e02459718367032ec769e805e0`. Three commits followed it (`189e38c`, `6de3a832`, `028ce4d`), then two further documentation corrections were committed as `7d7df657` and `df04bbe7`. GitHub's exact compare confirms that the three commits after `e613733` modify only `AI_HANDOFF.md` and this active-direction document; product source and tests are unchanged. The exact source tree to gate is therefore the code-bearing checkpoint `028ce4d`, not an older Owner ZIP.
 
 The campaign record says all implementation writes were committed directly through GitHub Contents API and the clone attempt failed before checkout due DNS resolution. No separate unpushed worktree changes were recorded. The Owner's local filesystem is not observable from GitHub.
 
@@ -375,6 +375,6 @@ The campaign record says all implementation writes were committed directly throu
 
 ### Next operation
 
-Do not extend the feature set yet. Obtain one exact checkout/archive of `028ce4d31081361d619dcb044a747183ee13058d` and run `npm test`, `npm run check`, and `npm run build` on that exact tree. Diagnose failures before preparing a ZIP or asking the Owner to launch anything. Do not dispatch manual GitHub Actions.
+Do not extend the feature set yet. Obtain one exact checkout/archive of source checkpoint `028ce4d31081361d619dcb044a747183ee13058d` (the latest code-bearing tree; later commits are documentation-only) and run `npm test`, `npm run check`, and `npm run build` on that exact tree. Diagnose failures before preparing a ZIP or asking the Owner to launch anything. Do not dispatch manual GitHub Actions.
 
 After a successful exact-commit package gate, prepare a labelled ZIP, one PowerShell launch command and a narrow browser-only Inspect observation request. Only after that observation should we decide whether to design CAVE Presence v1 or first correct discrepancies. Keep gravity-up, contact normal and support classification distinct. Persistent excavation follows only after the Owner can inhabit the cave.
