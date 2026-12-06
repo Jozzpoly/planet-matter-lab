@@ -33,7 +33,7 @@
 
     <section class="workspace">
       <aside class="controls-panel">
-        <section class="control-group">
+        <section class="control-group" id="representation-control">
           <div class="section-heading"><span>01</span><h2>Representation</h2></div>
           <label class="field-label" for="surface-mode">Surface source</label>
           <select id="surface-mode">
@@ -44,7 +44,7 @@
           <p class="hint">The three modes share the same world coordinates but do not represent the same interpolant.</p>
         </section>
 
-        <section class="control-group">
+        <section class="control-group" id="explore-control">
           <div class="section-heading"><span>02</span><h2>Explore the body</h2></div>
           <div class="button-row">
             <button id="view-outside" class="secondary">Outside</button>
@@ -52,7 +52,7 @@
           </div>
           <div class="control-note"><b>Mouse</b> drag to orbit · right drag to pan · wheel to zoom</div>
           <div class="control-note"><b>Orbit</b> Mouse drag rotates · right drag pans · wheel zooms</div>
-          <div class="presence-actions">
+          <div id="presence-control">\n          <div class="presence-actions">
             <button type="button" class="secondary" id="presence-toggle">Enter presence</button>
             <button type="button" class="secondary" id="presence-reset" disabled>Reset pawn</button>
           </div>
@@ -61,10 +61,10 @@
             <div><span>Pawn position</span><b id="presence-position">—</b></div>
             <div><span>Field contact</span><b id="presence-collision">—</b></div>
           </div>
-          <div class="control-note"><b>Presence</b> W / A / S / D move tangentially · R reset · Esc exit · mouse drag orbits the follow camera</div>
+          <div class="control-note"><b>Presence</b> W / A / S / D move tangentially · R reset · Esc exit · mouse drag orbits the follow camera</div>\n          </div>
         </section>
 
-        <section class="control-group">
+        <section class="control-group" id="cut-control">
           <div class="section-heading"><span>03</span><h2>World-space cut</h2></div>
           <label class="toggle-row">
             <input id="clip-enabled" type="checkbox" />
@@ -90,7 +90,7 @@
           <p class="hint">The filled cut cap uses the stored scalar field. Three independent contour traces remain visible for comparison.</p>
         </section>
 
-        <section class="control-group">
+        <section class="control-group" id="sample-control">
           <div class="section-heading"><span>04</span><h2>Evidence overlays</h2></div>
           <label class="toggle-row">
             <input id="show-samples" type="checkbox" />
@@ -129,7 +129,7 @@
       </section>
 
       <aside class="evidence-panel">
-        <section class="evidence-card">
+        <section class="evidence-card" id="section-evidence">
           <div class="section-heading"><span>05</span><h2>Section evidence</h2></div>
           <p id="section-context" class="section-context">X = initializing · full plane</p>
           <div class="evidence-metric"><span>Analytic boundary</span><b id="analytic-contours">2 contours</b></div>
@@ -144,7 +144,7 @@
           <div class="evidence-metric"><span>Mesh perimeter error</span><b id="mesh-perimeter-error">—</b></div>
           <p class="hint">Topology counts show closed loops, open components and branch points. Distances are sampled in both directions between candidate segments and exact analytic circles; they are not formal continuous Hausdorff bounds. Perimeter errors are measured independently.</p>
         </section>
-        <section class="evidence-card">
+        <section class="evidence-card" id="data-contract-card">
           <div class="section-heading"><span>06</span><h2>Data contract</h2></div>
           <div class="contract-row"><span>Analytic truth</span><b>Sphere − X tunnel</b></div>
           <div class="contract-row"><span>Stored field</span><b>Float64 vertex samples</b></div>
@@ -152,7 +152,7 @@
           <div class="contract-row"><span>Mesh</span><b>Six-tet PL projection</b></div>
           <div class="contract-row"><span>Clipping</span><b>World-space X plane</b></div>
         </section>
-        <section class="evidence-card">
+        <section class="evidence-card" id="sample-probe-card">
           <div class="section-heading"><span>07</span><h2>Stored sample probe</h2></div>
           <label class="toggle-row">
             <input id="sample-probe-enabled" type="checkbox" disabled />
@@ -185,6 +185,20 @@
             <a href="./planet-viewer.html?pml=1&amp;mode=mesh&amp;view=custom&amp;camera=2.4%2C-0.65%2C7.25%2C3.1%2C0.4%2C-2.2&amp;clip=off&amp;side=positive&amp;samples=on&amp;wall=1.5&amp;end=negative">Custom orbit + pan · camera restore</a>
           </div>
           <p class="hint">PML link contract v1 restores presentation and read-only sample inspection. It does not edit matter or change experiment evidence.</p>
+        </section>
+        <section class="evidence-card" id="cave-query-card" hidden>
+          <div class="section-heading"><span>05</span><h2>CAVE-001 · World Query</h2></div>
+          <div class="contract-row"><span>World identity</span><b id="cave-world-identity">—</b></div>
+          <div class="contract-row"><span>Field backend</span><b id="cave-field-backend">—</b></div>
+          <div class="contract-row"><span>Field semantics</span><b id="cave-field-semantics">—</b></div>
+          <div class="evidence-metric"><span>Exterior</span><b id="cave-probe-exterior">—</b></div>
+          <div class="evidence-metric"><span>Entrance passage</span><b id="cave-probe-entrance">—</b></div>
+          <div class="evidence-metric"><span>Chamber</span><b id="cave-probe-chamber">—</b></div>
+          <div class="evidence-metric"><span>Floor-side air</span><b id="cave-probe-floor-air">—</b></div>
+          <div class="evidence-metric"><span>Below floor</span><b id="cave-probe-below-floor">—</b></div>
+          <div class="contract-row"><span>Projection topology</span><b id="cave-projection-topology">—</b></div>
+          <div class="contract-row"><span>Max vertex residual</span><b id="cave-projection-residual">—</b></div>
+          <p class="hint">Probe values come from the stored trilinear sample query. The mesh is a separate six-tetrahedron projection. Neither is the persistent matter authority yet. Gravity is not supplied by this geometry fixture.</p>
         </section>
         <section class="warning-card">
           <div class="eyebrow">INTERPRETATION GUARDRAIL</div>
