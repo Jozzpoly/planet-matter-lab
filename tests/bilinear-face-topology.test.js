@@ -100,11 +100,13 @@ test('rounded floating-point determinant zero is not mistaken for an exact saddl
   const normalized = values.map((value) => value / Math.max(...values.map(Math.abs)));
   const [a, b, c, d] = normalized;
   assert.equal(a * c - b * d, 0, 'ordinary Float64 products cancel to zero');
-  const result = classifyBilinearFace(values);
-  assert.equal(result.kind, 'unresolved');
-  assert.equal(result.reason, 'bilinear-saddle-classification-is-ill-conditioned');
-  assert.notEqual(result.exactDeterminantSign, 0,
-    'the exact binary-rational products have a nonzero difference');
+  for (const scale of [1e-200, 1e-8, 1, 1e8, 1e200]) {
+    const result = classifyBilinearFace(values.map((value) => value * scale));
+    assert.equal(result.kind, 'unresolved', 'scale=' + scale);
+    assert.equal(result.reason, 'bilinear-saddle-classification-is-ill-conditioned');
+    assert.notEqual(result.exactDeterminantSign, 0,
+      'the exact binary-rational products have a nonzero difference');
+  }
 });
 
 test('deterministic random regular faces preserve pairings under rescaling and sign complement', () => {
