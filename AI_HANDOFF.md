@@ -707,20 +707,18 @@ The implemented view is **Inspect only**. There is still no player movement in C
 
 ## 18. Recovery snapshot after interrupted session — current remote truth
 
-**Snapshot verified:** 2026-12-07 (Europe/Warsaw).  
+**Latest code-bearing source checkpoint verified:** `028ce4d31081361d619dcb044a747183ee13058d`.  
 **Working ref:** `revival/boot-to-planet-v0`.  
-**Exact live HEAD:** `028ce4d31081361d619dcb044a747183ee13058d`.
+The branch may have later documentation-only commits; resolve its live ref at the start of every session rather than treating this source checkpoint as a permanent branch HEAD.
 
 ### Remote state and write accounting
 
 - GitHub currently exposes **21 branch refs**.
 - Exact comparison of live HEAD against `main` (`351f7005555b65e63d1f1fee501c6246c7ef9531`): **791 commits ahead / 21 behind**; merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`.
 - `main` remains read-only. No branch creation/deletion, merge, force-push, or manual Actions dispatch was performed in this recovery.
-- The previous recovery checkpoint was `e613733fa24c96e02459718367032ec769e805e0`. Three commits follow it:
-  - `189e38c065426aea0078171fec8e2cf1bd22e00c` — recovery record;
-  - `6de3a832ca7b3557cbafb9e53054b58eb66014f5` — active-direction alignment;
-  - `028ce4d31081361d619dcb044a747183ee13058d` — correction of recovery time and sample-grid dimensions.
-- GitHub's exact commit comparison shows that these three commits modify only `AI_HANDOFF.md` and `docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md`. **No product source, tests, viewer integration, or build files changed after `e613733`.**
+- The previous recovery checkpoint was `e613733fa24c96e02459718367032ec769e805e0`. Three commits followed it: `189e38c` (recovery record), `6de3a832` (active-direction alignment), and `028ce4d` (recovery time and sample-grid correction).
+- Two later commits, `7d7df657afb4137842f035c7e48cb5495ed63db8` and `df04bbe7c52381d7267004c2cb5c69016a4ddfd4`, corrected the handoff and active-direction records. They also modify documentation only.
+- GitHub's exact commit comparison from `e613733` to `028ce4d` showed only `AI_HANDOFF.md` and `docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md` changed. **No product source, tests, viewer integration, or build files changed after `e613733`.** Subsequent recovery corrections remain documentation-only.
 - The earlier campaign recorded that all source/doc writes were committed directly through GitHub Contents API and that its clone attempt failed before checkout due DNS resolution. No separate unpushed worktree changes were recorded. This does not establish the state of files on the Owner's PC, which is not observable from GitHub.
 
 ### What exists in the live tree
@@ -747,7 +745,7 @@ The implemented view is **Inspect only**. There is still no player movement in C
 
 The CAVE implementation was committed remotely before interruption. The unresolved work is **verification and product observation**, not recovery of missing source code.
 
-1. Obtain one exact checkout/archive of live commit `028ce4d31081361d619dcb044a747183ee13058d` (not the old `84a7f023` ZIP).
+1. Obtain one exact checkout/archive of source checkpoint `028ce4d31081361d619dcb044a747183ee13058d` (not the old `84a7f023` ZIP). This is the latest code-bearing checkpoint; later recovery commits only update documentation.
 2. On that exact tree, run in order: `npm test`, `npm run check`, `npm run build`. Preserve the complete outputs and identify the tested commit.
 3. If any command fails, diagnose and repair on `revival/boot-to-planet-v0`; do not ask the Owner to launch the build yet. Do not dispatch manual GitHub Actions.
 4. Only after the exact package gate passes, prepare a commit-labelled ZIP and exact PowerShell launch command. Then request a narrow browser observation of CAVE Inspect: render, field/mesh switch, exterior/entrance/chamber/floor probes, and return to PLANET-001.
