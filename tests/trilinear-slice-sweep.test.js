@@ -127,7 +127,7 @@ test('all 48 cube symmetries preserve the full physical projection-saddle candid
 });
 
 test('vertical-edge events identify exact cube edges and coincident cell strata stay explicit',()=>{
- const values=R2[1][1][1];
+ const values=R2[1][1];
  for(const axis of AXES){
   const result=analyzeTrilinearSliceSweep(values,axis);
   assert.notEqual(result.kind,'unresolved',axis);
