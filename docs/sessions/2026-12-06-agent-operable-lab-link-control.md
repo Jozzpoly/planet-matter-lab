@@ -146,6 +146,17 @@ This is committed implementation plus static source inspection—not a runtime P
 **Date:** 2026-12-06 (Europe/Warsaw)  
 **Scope:** inspect public Shared Work Medium and public Jaskinia, plus the private Commons as a reading source; implement only the PML-specific environment improvement. No files or branches in Medium, Jaskinia, or Commons were changed.
 
+### Current-source check against Medium's old snapshot
+
+The Medium root research ledger itself warns that substantial portions are historical and must not be used as the current PR/state list. I therefore rechecked GitHub's live PR/issue state instead of adopting its old status prose:
+
+- PR #22 (Cloudflare observation boundary) remained open; last updated 2026-10-18. Its own description says the isolated Worker/source-read qualifiers do not establish comparative agent performance, Owner UX value, spontaneous adoption, lower Owner orchestration, or a required long-term infrastructure choice.
+- PR #26 (portable authored-world workpiece) remained open; last updated 2026-10-18. It explicitly limits its claim to a recoverable artifact/workpiece, not accepted gameplay, Jaskinia integration, independent spontaneous adoption, or a universal protocol.
+- PR #27 (playable authored descendant) remained open; last updated 2026-10-19. Its text calls it an isolated experiment, not accepted gameplay or Medium architecture.
+- Issue #7 (capability expedition) remained open; last updated 2026-10-26. Its method explicitly uses native repository/source access as a baseline and asks a later reader to make a grounded decision, including useful non-action.
+
+Those old open states are not evidence of current product acceptance or continuing operational activity. The transferable lesson is methodological: source/project state, artifact exposure, later receiver use, Owner value and architecture approval require different evidence. Do not copy their infrastructure choices into PML by analogy.
+
 ### What transferred
 
 1. **Environment-generated capability, not a workflow imposed on the agent.** The Medium North Star describes a legible/actionable environment that lets an agent discover useful paths from a broad goal. PML already has meaningful HTML instruments, registered experiments, stable query contracts, and a dependency-free local server. The missing layer was a small index joining them.
