@@ -146,3 +146,57 @@ This is an analytic specimen/reference query backend. It does not yet query a sa
 ### Immediate next integration
 
 Create one data-backed CAVE-001 world fixture from the same analytic truth, derive a stored field and disposable mesh projection, then add a second World Query backend for the stored trilinear interpolant. Both backends must retain their distinct value semantics and revision/quality claims. Only after that should the Presence v1 motor consume the shared query contract. Do not silently substitute the mesh for matter authority.
+
+## 12. Data-backed CAVE-001 specimen and surface projection
+
+**Implemented on this branch:**
+- `src/core/fields/trilinearScalarSampler.js` — blob `0eb2682d4b5ff89389e2ce362c213a08843bdf18`.
+- `src/core/world/CavePlanetSpecimen.js` — blob `afd744eb43e7cc950281ab5c84274d5979bf897b`.
+- `src/core/world/createTrilinearWorldQuery.js` — blob `26845129f110322ce8a09c3a76171d998c6d8288`.
+- `src/core/world/CavePlanetProjection.js` — blob `b9a93c7c3dc4da8e39464fe4e481e0f8dbcf5e55`.
+- `src/core/surface/marchingTetrahedra.js` — blob `ca47a403494f6b4f2cb9abb5eaa7d92a1b689348`.
+- `src/core/surface/meshTopology.js` — blob `014b2534ba087f5fc5f38627747606b69bf4113b`.
+- `src/core/reports/stableHash.js` — blob `598285e1df6cdaddeedf02b8d1e8ebb344f4fe0e`.
+- `tests/cave-planet-specimen.test.js` — blob `4348842c3a1095cfc1d76e3e54c33bcdcb4d72b7`.
+- `tests/cave-planet-projection.test.js` — blob `65fc3cd2abd2dc190f39ef6f8190f7fe4c46732f`.
+
+### Specimen configuration under test
+
+- Planet radius: 10 world units.
+- Off-centre chamber: radius 1.4, centre at 7.8 units along the chosen radial direction.
+- Entrance: finite capsule passage, radius 0.5, ending beyond the exterior at radius 10.7.
+- Stored field: uniform Cartesian Float64 vertex grid, 56 cells per axis, half-extent 11, cell size approximately 0.392857 world units.
+- Three radial orientations × three grid phases were checked. The passage remains air with a positive implicit-value margin; adjacent crust remains solid; chamber and floor-side material signs remain correct.
+- A 40-cell / 0.34-radius aligned rotated control reproduces a lost-opening failure. Therefore 40 is not accepted for this narrow fixture; 56 is only a bounded working choice, not a global resolution/LOD policy.
+
+The trilinear sampler has been extracted from Presence v0 into a shared field module. Presence v0 imports the shared sampler and validator through the old public module path. Its existing tests were rerun with the new CAVE suites to catch extraction regressions.
+
+### Surface projection evidence
+
+`CavePlanetProjection` derives a disposable mesh from the stored sample grid using the existing six-tetrahedron piecewise-linear extractor. This is intentionally a different interpolant from the trilinear World Query and is labelled accordingly. The analytic function is used only for a sampled vertex-residual diagnostic.
+
+Observed on the default CAVE-001 fixture:
+- 74,168 triangles; approximately 2.67 MB of Float32 positions.
+- Topology diagnostic: one connected component, Euler characteristic 2, genus 0, zero boundary edges, zero non-manifold edges and zero degenerate faces.
+- Maximum sampled analytic implicit residual at mesh vertices: approximately 0.17055; RMS approximately 0.00314, in the analytic implicit function's declared world-unit value scale.
+
+These figures are bounded diagnostics for this one specimen and this topology quantization tolerance. Vertex residual is not a continuous Hausdorff bound, does not establish collision accuracy, and does not make the mesh authoritative. A closed mesh is not by itself proof that the cave is playable.
+
+### Focused verification
+
+Using the exact GitHub source/test blob contents in a local Node project-layout fixture:
+- CAVE analytic truth: 5 tests.
+- Analytic World Query: 6 tests.
+- Data-backed specimen and trilinear World Query: 5 tests.
+- Surface projection and topology: 3 tests.
+- Existing Presence v0 regression suite: 11 tests.
+- **Combined result: 30/30 PASS**, zero failures, zero skipped/cancelled.
+- `node --check` passes for the new field sampler, specimen, query backend, projection, mesher, topology analyser, Presence v0 and the new specimen/projection tests.
+
+This is a focused exact-source local suite, not a full repository `npm test`/`npm run check`/`npm run build` on the current branch HEAD. Gate 0 remains Owner-confirmed only on the earlier delivered source snapshot `84a7f023...`; the new CAVE commits need a fresh full-package gate before a new downloadable build.
+
+### Scope limit and next move
+
+CAVE-001 is still not wired into the visible application. There is no rendered in-game scene, no integrated Play/Inspect UI, no player motor v1, no physical gravity solution for the removed cave mass, no excavation, no material ownership tied to spatial matter and no edited-world save/load.
+
+The next delivery should be **one CAVE-001 world view in the existing application**, not another separate research page. It must use this exact specimen/query/projection lineage. Inspect should reveal analytic truth, stored trilinear field and disposable mesh as distinct representations of one world. Play should eventually consume the same specimen and query state. Before a character motor is connected, verify that the displayed mesh, stored field and analytic cave agree on the entrance and floor within the declared bounded error. Do not polish Presence v0 or treat this specimen's resolution as a universal scale choice.
