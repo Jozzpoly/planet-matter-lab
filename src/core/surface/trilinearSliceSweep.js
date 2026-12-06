@@ -55,6 +55,58 @@ const exactProductDifferenceSign = (a,b,c,d) => {
   return difference>0n?1:difference<0n?-1:0;
 };
 
+const addDyadic = (left,right) => {
+  if(left.significand===0n)return right;
+  if(right.significand===0n)return left;
+  const exponent=Math.min(left.exponent,right.exponent);
+  return {
+    significand:
+      (left.significand<<BigInt(left.exponent-exponent))
+      +(right.significand<<BigInt(right.exponent-exponent)),
+    exponent,
+  };
+};
+const negateDyadic = value => ({significand:-value.significand,exponent:value.exponent});
+const subtractDyadic = (left,right) => addDyadic(left,negateDyadic(right));
+const multiplyDyadic = (left,right) => ({
+  significand:left.significand*right.significand,
+  exponent:left.exponent+right.exponent,
+});
+const dyadicSign = value => value.significand>0n?1:value.significand<0n?-1:0;
+
+const exactSlicePolynomial = (values,projection) => {
+  const lower=SLICE_CORNERS.map(([u,v])=>{
+    const point=pointForSlice(projection,u,v,0);
+    return exactBinaryParts(values[CORNER_INDEX.get(point.join(''))]);
+  });
+  const upper=SLICE_CORNERS.map(([u,v])=>{
+    const point=pointForSlice(projection,u,v,1);
+    return exactBinaryParts(values[CORNER_INDEX.get(point.join(''))]);
+  });
+  const delta=upper.map((value,index)=>subtractDyadic(value,lower[index]));
+  const [a,b,c,d]=lower;
+  const [da,db,dc,dd]=delta;
+  const q0=subtractDyadic(multiplyDyadic(a,c),multiplyDyadic(b,d));
+  const q1=addDyadic(
+    subtractDyadic(
+      addDyadic(multiplyDyadic(a,dc),multiplyDyadic(c,da)),
+      addDyadic(multiplyDyadic(b,dd),multiplyDyadic(d,db)),
+    ),
+    {significand:0n,exponent:0},
+  );
+  const q2=subtractDyadic(multiplyDyadic(da,dc),multiplyDyadic(db,dd));
+  const discriminant=subtractDyadic(
+    multiplyDyadic(q1,q1),
+    {significand:4n*q2.significand*q0.significand,exponent:q2.exponent+q0.exponent},
+  );
+  return {
+    q0Sign:dyadicSign(q0),
+    q1Sign:dyadicSign(q1),
+    q2Sign:dyadicSign(q2),
+    discriminantSign:dyadicSign(discriminant),
+  };
+};
+
 const unresolved = (axis,reason,extra={}) => ({
   kind:'unresolved',axis,reason,projectionCandidates:[],interiorSaddles:[],
   outsideSaddles:[],edgeEvents:[],intervals:[],...extra,
@@ -94,7 +146,7 @@ const topologySignature = (face) => ({
 
 const classifySlice = (values,projection,w) => classifyBilinearFace(readSlice(values,projection,w).values);
 
-const solveQuadratic = (q0,q1,q2,axis) => {
+const solveQuadratic = (q0,q1,q2,axis,exactPolynomial) => {
   const scale=Math.max(Math.abs(q0),Math.abs(q1),Math.abs(q2));
   if(!(scale>0)||!Number.isFinite(scale)){
     return {kind:'unresolved',reason:'slice-saddle-polynomial-is-identically-zero'};
@@ -103,25 +155,30 @@ const solveQuadratic = (q0,q1,q2,axis) => {
   const b=q1/scale;
   const a=q2/scale;
 
-  if(q2===0){
-    if(q1===0){
-      return q0===0
+  if(exactPolynomial.q2Sign===0){
+    if(exactPolynomial.q1Sign===0){
+      return exactPolynomial.q0Sign===0
         ? {kind:'unresolved',reason:'slice-saddle-polynomial-is-identically-zero'}
         : {kind:'no-real-roots',roots:[]};
     }
+    if(q1===0)return {kind:'unresolved',reason:'linear-slice-saddle-coefficient-underflow'};
     const root=-c/b;
     if(!Number.isFinite(root))return {kind:'unresolved',reason:'linear-slice-saddle-root-is-not-finite'};
     return {kind:'linear',roots:[{value:root,error:ROOT_ERROR_FACTOR*EPSILON*(1+Math.abs(root))}]};
   }
+  if(q2===0)return {kind:'unresolved',reason:'quadratic-slice-saddle-coefficient-underflow'};
+  if(exactPolynomial.q1Sign===0)b=0;
+  if(exactPolynomial.q0Sign===0)c=0;
 
   const left=b*b;
   const right=4*a*c;
   const discriminant=left-right;
-  const exactSign=exactProductDifferenceSign(b,b,4*a,c);
+  const exactSign=exactPolynomial.discriminantSign;
   const error=ROOT_ERROR_FACTOR*EPSILON*(Math.abs(left)+Math.abs(right));
 
   if(exactSign===0){
-    return {kind:'repeated',roots:[{value:-b/(2*a),error:ROOT_ERROR_FACTOR*EPSILON*(1+Math.abs(b/(2*a)))}]};
+    const value=-b/(2*a);
+    return {kind:'repeated',roots:[{value,error:ROOT_ERROR_FACTOR*EPSILON*(1+Math.abs(value))}]};
   }
   if(exactSign<0)return {kind:'no-real-roots',roots:[]};
   if(!(discriminant>error)){
@@ -160,13 +217,41 @@ const evaluateSaddleCandidate = (values,projection,slice,w,rootError,axis,rootKi
   const eta=s0-s1-s3+s2;
   const etaScale=Math.abs(s0)+Math.abs(s1)+Math.abs(s2)+Math.abs(s3);
   if(Math.abs(eta)<=ROOT_ERROR_FACTOR*EPSILON*etaScale){
-    // q(w)=0 also occurs for an affine slice independent of one in-plane
-    // coordinate. That is not a finite bilinear saddle and is not a topology
-    // event unless another boundary stratum is hit.
+    const faceClassification=classifyBilinearFace(slice.values);
+    if(faceClassification.kind==='degenerate-boundary'||faceClassification.kind==='coincident-face'){
+      return {
+        kind:'degenerate-slice',
+        axis,w,rootError,
+        faceClassification,
+        reason:'determinant-root-coincides-with-an-exact-zero-slice-stratum',
+      };
+    }
+    if(faceClassification.kind==='unresolved'){
+      return {
+        kind:'unresolved',
+        axis,w,rootError,
+        reason:'near-zero-mixed-coefficient-slice-is-not-classifiable',
+        faceClassification,
+      };
+    }
+    // A finite in-cell saddle cannot be certified when both the mixed
+    // coefficient and its coordinate numerators are at roundoff scale.
+    const numeratorU=s0-s3;
+    const numeratorV=s0-s1;
+    const numeratorScale=Math.max(etaScale,Number.MIN_VALUE);
+    if(Math.abs(numeratorU)<=ROOT_ERROR_FACTOR*EPSILON*numeratorScale
+      &&Math.abs(numeratorV)<=ROOT_ERROR_FACTOR*EPSILON*numeratorScale){
+      return {
+        kind:'unresolved',axis,w,rootError,
+        reason:'bilinear-saddle-location-is-indeterminate-near-zero-mixed-coefficient',
+        faceClassification,
+      };
+    }
     return {
       kind:'noncritical-determinant-root',
       axis,w,rootError,
-      reason:'zero-mixed-coefficient-no-finite-bilinear-saddle',
+      reason:'zero-mixed-coefficient-has-no-finite-interior-saddle',
+      faceClassification,
     };
   }
 
@@ -303,16 +388,28 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
   const [da,db,dc,dd]=delta;
 
   // q(w)=F00(w)F11(w)-F10(w)F01(w), the bilinear saddle determinant.
-  const q0=a*c-b*d;
-  const q1=a*dc+c*da-b*dd-d*db;
-  const q2=da*dc-db*dd;
-  const roots=solveQuadratic(q0,q1,q2,axis);
+  const exactPolynomial=exactSlicePolynomial(values,projection);
+  let q0=a*c-b*d;
+  let q1=a*dc+c*da-b*dd-d*db;
+  let q2=da*dc-db*dd;
+  if(exactPolynomial.q0Sign===0)q0=0;
+  if(exactPolynomial.q1Sign===0)q1=0;
+  if(exactPolynomial.q2Sign===0)q2=0;
+  if((exactPolynomial.q0Sign!==0&&q0===0)
+    ||(exactPolynomial.q1Sign!==0&&q1===0)
+    ||(exactPolynomial.q2Sign!==0&&q2===0)){
+    return unresolved(axis,'slice-saddle-polynomial-coefficient-underflow',{
+      scale,exactPolynomial,quadratic:{q0,q1,q2},
+    });
+  }
+  const roots=solveQuadratic(q0,q1,q2,axis,exactPolynomial);
   if(roots.kind==='unresolved'){
     return unresolved(axis,roots.reason,{scale,quadratic:{q0,q1,q2},rootDiagnostics:roots});
   }
 
   const projectionCandidates=[];
   const noncriticalDeterminantRoots=[];
+  const degenerateSlices=[];
   const unresolvedCandidates=[];
   for(const root of roots.roots){
     if(root.unresolved){
@@ -323,12 +420,14 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
     const candidate=evaluateSaddleCandidate(normalized,projection,candidateSlice,root.value,root.error,axis,roots.kind);
     if(candidate.kind==='unresolved')unresolvedCandidates.push(candidate);
     else if(candidate.kind==='noncritical-determinant-root')noncriticalDeterminantRoots.push(candidate);
+    else if(candidate.kind==='degenerate-slice')degenerateSlices.push(candidate);
     else projectionCandidates.push(candidate);
   }
 
   const edgeResult=collectEdgeEvents(slice,projection,axis);
   const eventLevels=[
     ...edgeResult.events.map(event=>event.w),
+    ...degenerateSlices.map(event=>event.w),
     ...projectionCandidates
       .filter(candidate=>candidate.w>0&&candidate.w<1)
       .map(candidate=>candidate.w),
@@ -372,7 +471,7 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
   const degenerateVolumeCriticalPoints=projectionCandidates.filter(candidate=>candidate.kind==='degenerate-volume-critical-point');
   const hasUnstableInterval=intervals.some(interval=>!interval.stable||interval.samples.some(sample=>sample.kind==='unresolved'));
   const kind=unresolvedCandidates.length>0||hasUnstableInterval?'unresolved'
-    :edgeResult.boundaryStrata.length>0||boundarySaddles.length>0||degenerateVolumeCriticalPoints.length>0
+    :edgeResult.boundaryStrata.length>0||degenerateSlices.length>0||boundarySaddles.length>0||degenerateVolumeCriticalPoints.length>0
       ?'stratified-sweep':'sweep-descriptor';
 
   return {
@@ -380,6 +479,7 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
     quadratic:{q0,q1,q2,rootKind:roots.kind},
     projectionCandidates,
     noncriticalDeterminantRoots,
+    degenerateSlices,
     interiorSaddles,
     outsideSaddles,
     boundarySaddles,
