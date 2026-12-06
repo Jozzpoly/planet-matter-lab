@@ -259,3 +259,12 @@ The current Chrome tab exposes PRESENCE-V0 and reports WEBGL2 READY; the current
 The strategic rule is now explicit: prototypes can be replaced; their evidence and the long-horizon requirements cannot be lost. The Vision Contract, Ontology and Geometry Model continue to hold the full destination. Near-term code must remain small enough to test and discard without locking the project into a pawn, gravity, collision, field or storage choice.
 
 **After this patch:** rerun the complete native test suite, check and build on the exact branch ZIP. Then create the neutral World Query adapter and Presence v1; persistent excavation follows once those read/query contracts are usable. The old Presence v0 remains a comparison baseline, not a production dependency.
+
+
+## 11. Tunnel traversal versus grounded tunnel movement
+
+The current `pawn can travel through the analytic tunnel` regression must be interpreted narrowly. The analytic specimen uses `max(|p|-R, r_bore-sqrt(y²+z²))`. On the bore boundary, the active bore term has gradient directed toward the tunnel axis. The current uniform-sphere gravity points toward the planet centre and does not subtract the bore's missing mass. Near the central bore, these directions do not establish a supporting floor contact under the current controller's own `dot(gravity, contactNormal) < 0` grounded test; at the exact centre the uniform-sphere field is zero.
+
+Therefore this regression proves that the spherical proxy can traverse the empty bore with the measured clearance under the test's simplified field. It does **not** prove that a character can walk on the bore wall, that gravity inside a carved planet is physically correct, or that tunnel support behaves correctly. The actual gravity field of a body with a large void requires the mass distribution to be accounted for. A gameplay gravity or adhesion rule is also possible, but it must be an explicit world/game policy rather than an accidental consequence of the contact normal.
+
+This interpretation is included as a hard evidence boundary in [World Kernel requirements and query contracts v0](WORLD_KERNEL_REQUIREMENTS_AND_QUERY_CONTRACTS_V0.md).
