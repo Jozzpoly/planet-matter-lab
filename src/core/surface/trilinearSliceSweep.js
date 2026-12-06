@@ -234,19 +234,6 @@ const evaluateSaddleCandidate = (values,projection,slice,w,rootError,axis,rootKi
         faceClassification,
       };
     }
-    // A finite in-cell saddle cannot be certified when both the mixed
-    // coefficient and its coordinate numerators are at roundoff scale.
-    const numeratorU=s0-s3;
-    const numeratorV=s0-s1;
-    const numeratorScale=Math.max(etaScale,Number.MIN_VALUE);
-    if(Math.abs(numeratorU)<=ROOT_ERROR_FACTOR*EPSILON*numeratorScale
-      &&Math.abs(numeratorV)<=ROOT_ERROR_FACTOR*EPSILON*numeratorScale){
-      return {
-        kind:'unresolved',axis,w,rootError,
-        reason:'bilinear-saddle-location-is-indeterminate-near-zero-mixed-coefficient',
-        faceClassification,
-      };
-    }
     return {
       kind:'noncritical-determinant-root',
       axis,w,rootError,
