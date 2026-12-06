@@ -71,16 +71,19 @@ Across 300 measured sections, the two test cases preserve the expected two close
 
 Do not dispatch manual-only GitHub Actions without explicit Owner approval. Keep the N=24 regression permanently visible.
 
-## Next scientific gate — C0-S0b
+## Next scientific gate — C0-S0b candidate selection
 
-Resume the read-only Track C research donor at `research/track-c-c0`; do not merge or write to it. S0b is a project-owned, web-native resolver for the topology of the continuous cube-trilinear interpolant, decomposed into:
-1. exact edge crossings and six-face bilinear boundary loops;
-2. interior grouping of boundary loops into continuous trilinear surface components;
-3. downstream triangulation/decomposition that preserves the required connectivity.
+The next step is a **cell-topology candidate audit**, then a topology-only resolver. Do not start a whole-cell triangulator yet.
 
-Start with cell-level fixtures. Retain every R1 connectivity fixture, all eight R2 Lewiner kill cases, sign complements, randomized cells against the refinement pressure oracle (excluding refinement-unstable cases from hard claims), and a deliberately broken interior policy that the tests must reject. Do not treat scikit-image/Lewiner as a golden oracle, do not call R0/R1/R2 a complete extractor, and do not build a whole-scene mesher until the cell resolver passes.
+Read `docs/sessions/2026-12-06-c0-s0b-topology-candidate-review.md` before implementation. It records the inspected MCPro (2025) paper/source, exact scale-invariance counterexample for its current absolute epsilon, exact-zero-strata gaps, code limitations, DUNE TPMC's distinct dual-domain role and the private adjacent-face donor result.
 
-Campaign 0's complete repository baseline and the minimum source/build/information/measurement provenance envelope must be advanced alongside this work. Do not start adaptive LOD or field-derived feature publication ahead of the uniform scalar reference.
+Candidate A is the MCPro-style anchor-line / inner-hexagon skeleton. It is an important procedural topology donor, not a production dependency and not accepted as correct. Candidate B is the read-only Track C R1/R2/MC33 comparison set; it is evidence, not a completed extractor. Candidate C is the independent trilinear refinement/analytic pressure reference.
+
+The first deliverable is a value-only, topology-only cell descriptor for the continuous cube-trilinear interpolant. It must be scale invariant, handle all 48 cube symmetries and sign complements, preserve shared-face agreement, retain all R1 fixtures and eight R2 Lewiner kill cases, and explicitly classify coincident/singular/non-manifold strata instead of forcing a manifold mesh. Use the MCPro MC13/tunnel and exact-isovalue cases as additional fixtures. Triangulation and geometric residual are separate downstream gates.
+
+Do not port MCPro source unchanged: its current `1e-6` absolute face threshold fails positive scalar-rescaling invariance; exact zero tests, iso-face/edge handling, denominator cases and inner-point clamping require independent treatment. Preserve the MIT notice if any code is reused, and do not copy paper figures/text.
+
+The read-only Track C donor remains read-only. Campaign 0's full native baseline and the EVD provenance envelope continue alongside this work. Do not start adaptive LOD or field-derived feature publication ahead of the uniform scalar reference.
 
 ## Agent-operable laboratory
 
