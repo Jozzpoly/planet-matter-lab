@@ -90,7 +90,7 @@ This covers default-state handling, full viewer state, camera round-trip, camera
 
 ### Exact-source integration inspection
 
-Current committed HTML, viewer, viewport, link-state helper, CSS and build-contract test blobs were retrieved from the branch. Sixteen source-wiring assertions passed, covering build identity, direct-link UI elements, URL parse/serialize, history update, camera get/set, camera events, probe profile, duplicate validation and link styling.
+Current committed HTML, viewer, viewport, link-state helper, CSS and build-contract test blobs were retrieved from the branch. Eighteen source-wiring assertions passed, covering build identity, direct-link UI elements, URL parse/serialize, history update, camera get/set, camera events, the custom-camera profile, probe profile, duplicate validation and link styling.
 
 This is source-contract inspection in the current V8 tool context. It is not a native repository test suite.
 
