@@ -707,40 +707,50 @@ The implemented view is **Inspect only**. There is still no player movement in C
 
 ## 18. Recovery snapshot after interrupted session — current remote truth
 
-**Snapshot time:** 2026-12-06 21:51 UTC / 22:51 Europe/Warsaw.  
+**Snapshot verified:** 2026-12-07 (Europe/Warsaw).  
 **Working ref:** `revival/boot-to-planet-v0`.  
-**Exact HEAD at this snapshot:** `e613733fa24c96e02459718367032ec769e805e0`.
+**Exact live HEAD:** `028ce4d31081361d619dcb044a747183ee13058d`.
 
 ### Remote state and write accounting
 
-- Current PML branch count: **21 refs**. No branch was created, deleted, merged, force-pushed, or rewritten during this campaign.
-- `revival/boot-to-planet-v0` compares to `main` as **788 commits ahead / 21 behind**, merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`. `main` remains read-only.
-- The final two commits before this recovery snapshot were `6e648be67eb75360de9d6b2dac61f6c2e27e9c1d` (First Playable World Slice update) and `e613733fa24c96e02459718367032ec769e805e0` (this handoff update). The previous capability-map updates and route contract are also in the branch history.
-- **No unpushed source changes are known.** All source/doc edits in this session were made through GitHub's Contents API; each successful write created a commit directly on `revival/boot-to-planet-v0`. The last branch tree confirms every CAVE-001 source, test, viewer and documentation path is present. No local Git worktree was used; a later read-only `git clone` attempt failed before checkout because this execution environment could not resolve `github.com`.
-- Therefore there is no separate local change-set to recover or upload. The interrupted work is recovered from the current remote HEAD, not from an uncommitted workspace.
+- GitHub currently exposes **21 branch refs**.
+- Exact comparison of live HEAD against `main` (`351f7005555b65e63d1f1fee501c6246c7ef9531`): **791 commits ahead / 21 behind**; merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`.
+- `main` remains read-only. No branch creation/deletion, merge, force-push, or manual Actions dispatch was performed in this recovery.
+- The previous recovery checkpoint was `e613733fa24c96e02459718367032ec769e805e0`. Three commits follow it:
+  - `189e38c065426aea0078171fec8e2cf1bd22e00c` — recovery record;
+  - `6de3a832ca7b3557cbafb9e53054b58eb66014f5` — active-direction alignment;
+  - `028ce4d31081361d619dcb044a747183ee13058d` — correction of recovery time and sample-grid dimensions.
+- GitHub's exact commit comparison shows that these three commits modify only `AI_HANDOFF.md` and `docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md`. **No product source, tests, viewer integration, or build files changed after `e613733`.**
+- The earlier campaign recorded that all source/doc writes were committed directly through GitHub Contents API and that its clone attempt failed before checkout due DNS resolution. No separate unpushed worktree changes were recorded. This does not establish the state of files on the Owner's PC, which is not observable from GitHub.
 
-### What exists at this HEAD
+### What exists in the live tree
 
-1. Analytic CAVE-001 truth: off-centre chamber and finite radial capsule entrance in a spherical host; positive-air / negative-solid signed implicit field; analytic smooth-boundary gradients and explicit unresolved CSG joins.
-2. A minimal analytic `PlanetWorldQuery` with world identity/revision, declared field semantics, air/solid/boundary/outside/unresolved results, explicit unavailable material/feature identity, and independent optional gravity metadata.
-3. A data-backed CAVE-001 specimen sampled into a Float64 `ScalarVertexGrid` with **56 cells per axis and 57³ = 185,193 stored vertex samples**. The shaft radius used by this data-backed fixture is 0.5 world units. The earlier 0.34-radius case remains a coarse-resolution failure control, not the current fixture radius.
-4. A stored trilinear sampler/query backend that preserves interpolant semantics and marks cell-boundary gradients unresolved.
-5. A separate six-tetrahedron PL surface projection with topology/residual diagnostics. It remains disposable and is not matter authority.
-6. The existing Planet Viewer now has `planet-viewer.html?world=CAVE-001`, reuses the same `PlanetVolumeViewport`, switches between stored trilinear field and mesh, shows CAVE query evidence and has an explicit return to PLANET-001. The legacy PLANET-001 build ID remains stable; CAVE has runtime ID `PML-CAVE-001-INSPECT-V0`.
-7. `agent-capabilities.json` advertises the CAVE route but correctly leaves permission, path completion, browser effect and Owner acceptance unverified.
+1. Analytic CAVE-001 truth: off-centre chamber and finite radial capsule entrance in a spherical host; positive-air / negative-solid signed implicit field; smooth-boundary gradients and explicit unresolved CSG joins.
+2. Minimal analytic `PlanetWorldQuery` with world identity/revision, declared field semantics, air/solid/boundary/outside/unresolved results, explicit unavailable material/feature identity, and independent optional gravity metadata.
+3. Data-backed CAVE-001 specimen: **56 cells per axis / 57³ = 185,193 stored Float64 vertex samples**. The data-backed passage radius is **0.5 world units**. The earlier 40-cell / 0.34-radius case remains a sampling-loss negative control, not the current fixture.
+4. Stored trilinear sampler/query backend over that exact grid.
+5. Separate six-tetrahedron PL surface projection with topology/residual diagnostics. It remains disposable and is not matter authority.
+6. Existing Planet Viewer route `planet-viewer.html?world=CAVE-001`, reusing `PlanetVolumeViewport`, switching between stored trilinear field and mesh, exposing query evidence and returning to PLANET-001. CAVE runtime ID: `PML-CAVE-001-INSPECT-V0`; legacy PLANET-001 build identity remains unchanged.
+7. Capability metadata advertises the route while browser execution/effect and Owner acceptance remain unverified.
 
 ### Evidence — do not widen it
 
-- Focused local exact-blob tests for CAVE truth, analytic World Query, data-backed specimen/trilinear query, projection, viewer adapter and Presence v0 regression: **32/32 PASS**.
-- A new route-level static test (`tests/cave-planet-inspect-contract.test.js`) was committed after that 32-test run. The updated capability-map self-validation also has not been run on this HEAD. Do not claim either has passed.
-- Full `npm test`, `npm run check` and `npm run build` have **not** been run on this current CAVE-001 HEAD. The Owner's 352/352 + 218-module check + build PASS receipt applies only to delivered snapshot `84a7f023ab752701f0177c81c77bd92fd59a718f`.
-- The new CAVE route has **not** been opened in a real browser; WebGL upload/render, camera, panel and return navigation remain unverified. It has not been Owner-reviewed.
-- CAVE is Inspect-only. No character motor, physical gravity solution for removed cave mass, excavation, spatial material ownership, save/load, or construction exists.
+- Focused exact-blob CAVE/WorldQuery/specimen/projection/viewer-adapter/Presence regression tests: **32/32 PASS** in the recorded isolated project-layout run.
+- `tests/cave-planet-inspect-contract.test.js` and the latest capability-map self-validation were added after that focused run. Their execution is not evidenced.
+- Owner's **352/352 tests, 218-module syntax check and build PASS** apply only to ZIP/source snapshot `84a7f023ab752701f0177c81c77bd92fd59a718f`.
+- Full `npm test`, `npm run check` and `npm run build` have **not** been run on the CAVE Inspect source tree at `e613733` or the current documentation-only HEAD `028ce4d`.
+- Commit status currently exposes no CI statuses for `028ce4d`; no Actions run was dispatched.
+- No real browser has opened `?world=CAVE-001`. WebGL render/upload, camera, evidence panel and return navigation remain unverified. No Owner review has occurred.
+- CAVE is **Inspect-only**. There is no CAVE character motor, physical gravity solution for removed cave mass, excavation, spatial material ownership, edited-world save/load, or construction.
 
-### The actual interruption point and next action
+### Actual interruption point and next operation
 
-The implementation campaign was not interrupted before its source was pushed. It was interrupted after integration and durable handoff updates, but **before the current-HEAD package gate**. The next step is not more feature work and not asking the Owner to launch an unverified ZIP.
+The CAVE implementation was committed remotely before interruption. The unresolved work is **verification and product observation**, not recovery of missing source code.
 
-Run the full package gate on one exact checkout of `e613733fa24c96e02459718367032ec769e805e0`: `npm test`, then `npm run check`, then `npm run build`. Diagnose all failures on that exact source and repair them on the same working branch. Do not dispatch manual GitHub Actions. Only after the exact HEAD passes should a commit-labelled ZIP, exact PowerShell launch command and narrow CAVE Inspect browser-observation request be prepared.
+1. Obtain one exact checkout/archive of live commit `028ce4d31081361d619dcb044a747183ee13058d` (not the old `84a7f023` ZIP).
+2. On that exact tree, run in order: `npm test`, `npm run check`, `npm run build`. Preserve the complete outputs and identify the tested commit.
+3. If any command fails, diagnose and repair on `revival/boot-to-planet-v0`; do not ask the Owner to launch the build yet. Do not dispatch manual GitHub Actions.
+4. Only after the exact package gate passes, prepare a commit-labelled ZIP and exact PowerShell launch command. Then request a narrow browser observation of CAVE Inspect: render, field/mesh switch, exterior/entrance/chamber/floor probes, and return to PLANET-001.
+5. Fix any observed rendering/query discrepancy before designing CAVE Presence v1. Keep gravity direction, character-up policy, contact normal and support classification separate. Persistent excavation follows only after the Owner can inhabit the cave.
 
-After browser observation, do not immediately build Presence v1. First fix any render/query discrepancies Owner observes. Then design the smallest supported movement/contact experiment for CAVE-001, retaining separate gravity-up, contact normal and support classification. Persistent excavation follows only after the Owner can inhabit the cave.
+The next milestone is a verified and observed CAVE Inspect experience, **not another feature, not a universal kernel, and not a claim that the cave is playable**.
