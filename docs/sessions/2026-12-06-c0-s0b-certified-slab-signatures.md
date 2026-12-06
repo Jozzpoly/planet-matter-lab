@@ -18,7 +18,7 @@ If an open slab contains no root of any of these functions, then none of their s
 
 - `src/core/surface/trilinearSweepEventOrder.js` — updated source blob `0f655a184af5d0c910d291a1e58719bd2d2e6af1`.
 - `tests/trilinear-sweep-event-order.test.js` — updated test blob `4bfcbdde078eb5ac0aa1d366caf38ac44cc44dc0`.
-- `tests/trilinear-sweep-slab-signatures.test.js` — test blob `c108f94e30ee5c10a5085a97cbc77781b0435dfc`.
+- `tests/trilinear-sweep-slab-signatures.test.js` — current test blob `542b63ef818ab9d33b40fe3d7e6aa0fc5fb27332`.
 
 The module exports `analyzeTrilinearSweepSlabSignatures(values, axis)` in addition to the event-order API.
 
@@ -54,9 +54,10 @@ All checks below used exact source/test blobs fetched from GitHub and an isolate
 | Check | Result | Evidence class |
 |---|---:|---|
 | Event-order suite | 10/10 | Isolated V8 source-blob harness |
-| Slab-signature suite | 9/9 | Isolated V8 source-blob harness |
+| Slab-signature suite | 10/10 | Isolated V8 source-blob harness |
 | Previous legacy-sweep regression suite | 11/11 | Isolated V8 source-blob harness |
 | R2 slab witness/classifier comparison | X/Y/Z all certified | Focused source-blob harness |
+| R1/R2 × three source axes × 48 cube symmetries | 1,728 descriptor comparisons, zero mismatches | Focused source-blob harness |
 | 500 random cells × X/Y/Z | 5,694 slabs | Deterministic isolated cross-check |
 | Regular vs empty signatures | 4,860 regular; 834 empty | Independent face-classifier cross-check |
 | Pairing/component-count mismatches | 0 | Independent face-classifier cross-check |
@@ -65,7 +66,7 @@ All checks below used exact source/test blobs fetched from GitHub and an isolate
 
 The 500-cell comparison used a deterministic PRNG and moderate random Float64 values. Each rational witness was converted to a numeric coordinate for the independent face classifier; the exact analyzer's own witness/sign predicate remains rational/BigInt. All 5,694 comparisons agreed on every regular pairing and contour component count; 834 empty signatures agreed as empty.
 
-The separate exponent stress generated 10 cells with binary scalar exponents in [-700,700] and tested all three axes, producing 30/30 certified results and 125 slabs. A larger run exceeded the isolated harness time limit and is not counted as evidence.
+The full R1/R2 covariance test compares each fixture on every source sweep axis with all six axis permutations and eight coordinate reflections; the transformed sweep axis is mapped explicitly and descriptors are compared using slab category/component/crossing counts, event/stratum counts and unresolved status. All 1,728 comparisons match. The separate exponent stress generated 10 cells with binary scalar exponents in [-700,700] and tested all three axes, producing 30/30 certified results and 125 slabs. A larger run exceeded the isolated harness time limit and is not counted as evidence.
 
 ### Sub-ulp slab witness
 

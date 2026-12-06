@@ -4,9 +4,25 @@ import assert from 'node:assert/strict';
 import { analyzeTrilinearSweepSlabSignatures } from '../src/core/surface/trilinearSweepEventOrder.js';
 import { classifyBilinearFace } from '../src/core/surface/bilinearFaceTopology.js';
 
+const R1=[
+ ['figure7a',[-7,-6,2,3,2,3,-7,-6]],
+ ['figure7b',[-12,-10,2,3,4,6,-6,-5]],
+ ['figure8',[-6,-3,-3,6,4,-2,-2,-4]],
+ ['figure9',[-4,-9,5,8,8,5,-9,-4]],
+];
 const R2=[
   0.25759640929399075,-1.1402650538355545,4.233713500589148,0.010830247886802357,
   0.18094521403421363,0.02582562116104001,-0.07535467471055265,-7.520104606340561,
+];
+const R2_FIXTURES = [
+  ['kill-001',[0.25759640929399075,-1.1402650538355545,4.233713500589148,0.010830247886802357,0.18094521403421363,0.02582562116104001,-0.07535467471055265,-7.520104606340561]],
+  ['kill-002',[8.97689245486418,-0.05353148181937123,-0.11234641841396566,-0.8935656734982951,-2.009428250520339,-1.6374659811242374,1.2446723405495914,0.10741627250515463]],
+  ['kill-003',[0.10532624017072345,-0.35328648624576464,2.493043664700845,-1.7273343513114858,1.0915579221951568,0.03643055046840457,-1.4921431092403983,-0.8643772961557072]],
+  ['kill-004',[7.79350895380436,1.326067292089418,-0.2100667711902945,0.03510375894002307,-0.10911995906452802,0.09150543694211848,0.04105340395700648,0.3424824434997927]],
+  ['kill-005',[1.5846317804971586,-0.5928736922479676,0.1946117491634926,-1.4116521120408887,-0.5488079059009867,-0.010553940272902133,6.439638546075046,-0.3875681453760166]],
+  ['kill-006',[-0.03700422100111161,0.3651768291002343,-0.08197368823754372,-0.19005451638421192,-0.6823634692719368,-0.06110864678790441,0.012968966748002974,0.9591243014322416]],
+  ['kill-007',[1.0831417329602304,0.07924869527654431,-0.49857733018181927,0.35934197345312496,-0.25385900365865516,0.33357320788437794,0.013205414992884771,0.11363773087633926]],
+  ['kill-008',[0.7703760854060822,-0.0403570641856781,2.8541577052248464,0.07391417796040221,7.182876510836126,0.044796853533465464,2.830938634258531,-0.015927984071422336]],
 ];
 const AXES=['x','y','z'];
 const PROJECTIONS={
@@ -160,5 +176,44 @@ test('a sub-ulp slab between distinct edge events receives an exact rational wit
  assert.ok(slab.cornerSigns.every(sign=>sign===-1||sign===1));
  assert.ok(slab.determinantSign===-1||slab.determinantSign===1);
  assert.equal(slab.status,'certified');
+});
+
+test('R1 and R2 slab descriptors are covariant across all 48 cube symmetries and X/Y/Z axes',()=>{
+ const summary=result=>{
+  const slabCounts={};
+  for(const slab of result.slabs??[]){
+   const key=[slab.signature.kind,slab.signature.contourComponentCount,
+    slab.crossingEdges.length,slab.status].join('/');
+   slabCounts[key]=(slabCounts[key]??0)+1;
+  }
+  const strata={};
+  for(const item of result.eventOrder?.boundaryStrata??[]){
+   strata[item.kind]=(strata[item.kind]??0)+1;
+  }
+  return {
+   kind:result.kind,
+   reason:result.reason??null,
+   slabCount:result.slabCount??null,
+   unresolvedCount:result.unresolvedSlabCount??null,
+   slabCounts:Object.entries(slabCounts).sort(),
+   strata:Object.entries(strata).sort(),
+   determinantRoots:result.eventOrder?.determinantRoots?.length??null,
+   outsideRoots:result.eventOrder?.outsideRoots?.length??null,
+   edgeEvents:result.eventOrder?.edgeEvents?.length??null,
+  };
+ };
+ for(const [id,values] of [...R1,...R2_FIXTURES]){
+  for(let oldAxis=0;oldAxis<3;oldAxis++){
+   const baseline=summary(analyzeTrilinearSweepSlabSignatures(values,AXES[oldAxis]));
+   for(const permutation of PERMUTATIONS)for(let mask=0;mask<8;mask++){
+    const flips=[mask&1,(mask>>1)&1,(mask>>2)&1];
+    const transformed=transformValues(values,permutation,flips);
+    const newAxis=permutation.indexOf(oldAxis);
+    const actual=summary(analyzeTrilinearSweepSlabSignatures(transformed,AXES[newAxis]));
+    assert.deepEqual(actual,baseline,
+     id+'/axis='+AXES[oldAxis]+'/symmetry='+permutation.join('')+'/'+flips.join(''));
+   }
+  }
+ }
 });
 
