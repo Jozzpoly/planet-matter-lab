@@ -348,27 +348,33 @@ The new modules pass focused isolated tests only. Before a new package or Owner 
 
 ## 16. CAVE-001 Inspect integrated — recovery and next full-package gate
 
-**Current recovered remote snapshot:** `revival/boot-to-planet-v0` at `e613733fa24c96e02459718367032ec769e805e0` (before this section's documentation commit). PML has 21 refs; this working branch is 788 commits ahead / 21 behind `main`, merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`. `main` remains read-only.
+**Live remote snapshot verified 2026-12-07:** `revival/boot-to-planet-v0` at `028ce4d31081361d619dcb044a747183ee13058d`. The repository has 21 branch refs. Exact comparison to `main` is **791 commits ahead / 21 behind**, merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`. `main` remains read-only.
 
-### Implemented after Section 15
+### Implemented and committed
 
 - CAVE-001 analytic truth, minimum analytic World Query, data-backed Float64 sample specimen, trilinear World Query and separate six-tetrahedron PL projection.
-- The tested data-backed specimen uses 56 cells per axis (57³ stored Float64 vertices), a 0.5-wu radial passage and an off-centre chamber. The 40-cell / 0.34-wu control remains an observed sampling-loss case. This does not establish a universal LOD/resolution policy.
+- Data-backed specimen: 56 cells per axis / 57³ stored Float64 vertices, 0.5-wu radial passage. The 40-cell / 0.34-wu control remains an observed sampling-loss case, not a global resolution decision.
 - CAVE-001 Inspect is integrated into the existing Planet Viewer at `planet-viewer.html?world=CAVE-001`. It reuses `PlanetVolumeViewport`, the same stored specimen/query and a separate non-authoritative mesh projection. CAVE exposes field/mesh modes and query evidence; it hides bore-specific cut/presence controls. No second viewer or renderer was created.
 - Stable PLANET-001 build identity remains unchanged; CAVE uses runtime build ID `PML-CAVE-001-INSPECT-V0`. The capability map advertises the route while leaving browser execution/effect and Owner acceptance unverified.
 
+### Recovery and write status
+
+The previous recovery checkpoint was `e613733fa24c96e02459718367032ec769e805e0`. Three commits follow it. GitHub's exact compare confirms that they modify only `AI_HANDOFF.md` and this active-direction document; the product source and tests are unchanged. The current HEAD is therefore the exact source tree from the previous checkpoint plus documentation corrections.
+
+The campaign record says all implementation writes were committed directly through GitHub Contents API and the clone attempt failed before checkout due DNS resolution. No separate unpushed worktree changes were recorded. The Owner's local filesystem is not observable from GitHub.
+
 ### Verification boundary
 
-Focused exact-blob CAVE/WorldQuery/specimen/projection/viewer-adapter/Presence regression tests passed 32/32 before the new route-contract test was added. The new `tests/cave-planet-inspect-contract.test.js` and latest capability-map test edits have not been run. The full `npm test`, `npm run check` and `npm run build` have not been run on the current CAVE Inspect HEAD.
-
-Owner Gate 0 remains valid only for the earlier exact ZIP/source `84a7f023ab752701f0177c81c77bd92fd59a718f`: 352/352 tests, 218 modules syntax-checked, build PASS. Do not transfer that receipt to current HEAD.
-
-No real browser has opened the CAVE route; no WebGL render or Owner review exists. CAVE Inspect is not Play and not a playable cave. Presence v0 remains a replaceable, Owner-unaccepted mechanics experiment. CAVE still has no motor, physically modelled gravity deficit, excavation, material ownership, save/load or construction.
-
-### Recovery / write status
-
-All successful source and documentation updates were direct commits through GitHub's Contents API. The branch tree confirms that the implementation files, tests, viewer integration, capability map and handoff are present. No local unpushed change-set exists to upload; a read-only clone attempt failed before checkout due DNS resolution failure in the execution environment. Branch inventory stayed at 21; no branch deletion, merge, force-push or manual Actions dispatch occurred.
+- Focused exact-blob CAVE/WorldQuery/specimen/projection/viewer-adapter/Presence regression tests: **32/32 PASS** in the recorded isolated project-layout run.
+- The route-contract test `tests/cave-planet-inspect-contract.test.js` and latest capability-map self-validation were added after that 32-test run; their execution is not evidenced.
+- Owner Gate 0 remains valid only for ZIP/source `84a7f023ab752701f0177c81c77bd92fd59a718f`: 352/352 tests, 218 modules syntax-checked, build PASS.
+- Full `npm test`, `npm run check` and `npm run build` have not been run on the CAVE Inspect source tree at `e613733` / current HEAD `028ce4d`.
+- No CI statuses are reported for `028ce4d`; no manual Actions run was dispatched.
+- No real browser has opened the CAVE route; no WebGL render or Owner review exists. CAVE Inspect is not Play and not a playable cave.
+- CAVE still has no character motor, physically modelled gravity deficit, excavation, material ownership, edited-world save/load or construction.
 
 ### Next operation
 
-Do not extend the feature set yet. Run `npm test`, `npm run check`, and `npm run build` on exactly `e613733fa24c96e02459718367032ec769e805e0`. Fix failures before preparing a ZIP or asking the Owner to launch anything. After a successful exact-HEAD gate, prepare a labelled ZIP, one PowerShell launch command and a narrow browser-only Inspect observation request. Only then proceed to CAVE presence/movement design.
+Do not extend the feature set yet. Obtain one exact checkout/archive of `028ce4d31081361d619dcb044a747183ee13058d` and run `npm test`, `npm run check`, and `npm run build` on that exact tree. Diagnose failures before preparing a ZIP or asking the Owner to launch anything. Do not dispatch manual GitHub Actions.
+
+After a successful exact-commit package gate, prepare a labelled ZIP, one PowerShell launch command and a narrow browser-only Inspect observation request. Only after that observation should we decide whether to design CAVE Presence v1 or first correct discrepancies. Keep gravity-up, contact normal and support classification distinct. Persistent excavation follows only after the Owner can inhabit the cave.
