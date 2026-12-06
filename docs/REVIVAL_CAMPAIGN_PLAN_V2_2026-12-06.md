@@ -195,20 +195,26 @@ The sequence below is a dependency order, not a claim that every track must stop
 
 **Reject:** no PASS inherited from the pre-section 178/178 baseline; no synthetic fixture described as full repository validation; no Actions run without explicit approval.
 
-### Campaign 1 — finish the curved-patch P1 geometry gate
+### Campaign 1 — curved-patch P1 geometry gate
 
-**Entry:** P0 source and seven-test file are the committed versions recorded in AI_HANDOFF.
+<badge>FOCUSED NATIVE GATE PASSED — OWNER RECEIPT</badge>
 
-**Work:**
-1. Run the committed seven tests with native Node.
-2. Promote the independent numerical matrix to exact-source JavaScript regressions: `[16,16,16,16]`, known non-monotonic `[24,16,16,16]`, `[49,16,16,16]`, symmetric `[32,16,16,32]`.
-3. Retain all three physical wall thicknesses (1, 1/3, 1/15 wu), both signed exits, X/Y and the two oblique axes, section topology, bidirectional geometric error and face counts.
-4. Validate that the exact-source result agrees with the existing independent Python reproduction within declared tolerances.
-5. Report error and cost as a curve/table, not a single chosen winner. The 24-segment regression is a required falsification case.
+**Owner execution, 2026-12-06:** Windows PowerShell 5.1 ran `node --test tests/curved-feature-patch-allocation.test.js`; 2 tests passed, 0 failed, in 3322.878 ms. The Node version was not included in the transcript. The output is native Node test-runner evidence, not the earlier isolated V8 shim result.
 
-**Exit:** exact-source Node evidence reproduces the known non-monotonic behavior, unaffected patch identity, both-end geometry and topology. The tested allocation range and physical geometry remain explicit.
+Coverage retained in the two test cases:
+- one-sided allocations `[N,16,16,16]`, every integer N=16..49;
+- symmetric allocations `[N,16,16,N]`, N=16/18/24/32;
+- three physical wall thicknesses (1, 1/3, 1/15 wu), both signed exits, X/Y/two oblique axes;
+- topology, bidirectional section error, perimeter error, positive-exit invariance and face counts;
+- 300 measured sections total.
 
-**Decision after P1:** P2/P3 are not automatic architecture milestones. Continue them only as the smallest feature-patch-specific publication experiment required by a concrete local-update use case. Do not expand a perfect analytic patch publisher before the uniform field/projection contracts are grounded. P2/P3 remain prerequisites before this patch path is used for field-derived local edits (P4).
+The mandatory non-monotonic falsifier remains: at N=24, the one-third-wu negative-exit error is 0.0065899667 wu versus 0.0059606914 wu at N=16 (about +10.56%). All checked sections retained two closed loops, zero open components and zero branch points.
+
+**Bounded conclusion:** the current local patch-allocation mechanism is measured against physical sections for one analytic sphere/centred-cylinder specimen. This is not a universal allocation policy, general curved-feature method, field-derived patch, matter-authority transaction, publication proof or adaptive LOD result.
+
+**Exit:** the focused P1 geometry gate is closed on the Owner-provided native test receipt. Do not repeat this test request. Campaign 0's full repository baseline remains separate and open.
+
+**Decision after P1:** P2/P3 are not automatic architecture milestones. Continue them only as the smallest feature-patch-specific publication experiment required by a concrete local-update use case. Do not expand an analytic patch publisher before uniform field/projection contracts are grounded. P2/P3 remain prerequisites before this patch path is used for field-derived local edits (P4).
 
 ### Campaign 2 — establish the C0-S uniform scalar reference
 
@@ -385,13 +391,13 @@ Never promote results across source blobs. Keep the following separate:
 
 ## 7. Immediate execution queue
 
-1. **Campaign 0:** the Owner has downloaded the GitHub working-branch package and started its local server; Opera confirmed the new link-control build and both link paths. This is a live package observation, not native repository validation or an exact source-SHA attestation. Still run the focused P0/P1 tests plus full `npm test`, `npm run check` and `npm run build` on a complete exact checkout, and bind the resulting delivery to that source revision. Do not trigger manual-only Actions without explicit Owner approval.
-2. **Campaign 1 / P1:** `tests/curved-feature-patch-allocation.test.js` now promotes the numerical allocation study to exact-source JavaScript regressions: one-sided `N=16..49`, symmetric `N=16,18,24,32`, three walls, both exits, X/Y/two oblique axes, topology, bidirectional section error and face counts. Both test bodies passed against the committed source modules in an isolated V8 compatibility harness (2/2); this is not native Node test evidence. The next gate is native `node --test tests/curved-feature-patch-allocation.test.js` in the exact checkout, followed by full Campaign 0 tests/check/build. Keep `N=24` as a mandatory failure regression. Do not expand the analytic API before this result is natively reproduced.
-3. **EVD:** design and add the minimal additive source/build/information/measurement provenance envelope before cross-line C0 comparisons. Preserve old report IDs.
-4. **Campaign 2:** start C0-S0b from R0/R1/R2 and the eight kill fixtures; do not start adaptive code.
-5. **Lane L / agent-operable lab:** the capability map endpoint and both new contracts have now been observed on the Owner-started local package. Opera restored `pml=1` and `pmlw=1`; malformed Workbench manifests were rejected atomically. The second connected browser context reported WebGL2 unavailable, so cross-browser rendering remains open. Native map/link tests and full native `npm test`/`npm run check`/`npm run build` remain open. See [LAB_LINK_CONTROL_CONTRACT_V1.md](LAB_LINK_CONTROL_CONTRACT_V1.md) and [agent capability map](../agent-capabilities.json).
-6. **Lane L release:** after Campaign 0 passes, prepare a complete version-labelled Windows release of that exact commit. Only then invite a narrow Owner review of the current Workbench/Planet Specimen interactions.
-7. **Post-P1 decision:** choose whether P2/P3 are immediately needed for a real local patch use case or should wait until C0-E is requalified. P2/P3 must precede field-derived patch reuse, but they must not displace C0-S/C0-H without a concrete reason.
+1. **Campaign 0 — native repository baseline:** P1's focused native test has passed, but the complete exact-checkout gate remains open. On one identified complete checkout, capture `node --version`, run the focused P0 test, full `npm test`, `npm run check` and `npm run build`; bind all results to the same commit and source tree. No old 178/178 result is inherited. No GitHub Actions without explicit Owner approval.
+2. **Campaign 1 / P1 — closed focused gate:** the Owner's Windows PowerShell 5.1 receipt records `node --test tests/curved-feature-patch-allocation.test.js`: 2/2 pass, 0 fail, 3322.878 ms. This closes the focused P1 native test gate only; it does not imply full Campaign 0, runtime-version confirmation or Owner product acceptance. Preserve the N=24 non-monotonic regression.
+3. **EVD — evidence identity:** design and add the minimum additive source/build/information/measurement provenance envelope before cross-line C0 comparisons. Preserve old report IDs and never invent missing historical provenance.
+4. **Campaign 2 — C0-S0b:** begin with the read-only R0/R1/R2 fixtures and eight Lewiner kill cases. Build the cell-level trilinear topology resolver before a whole-scene mesh. No adaptive or feature-aided information inside C0-S.
+5. **Lane L / agent-operable lab:** the capability-map endpoint and both link contracts have live Opera evidence. Cross-browser rendering remains open (second connected context reported WebGL2 unavailable). Native map/link and full repository tests/check/build remain open; the URL still lacks exact source/build and measurement-code identity.
+6. **Lane L release:** after Campaign 0 passes, prepare a complete version-labelled Windows package/launcher bound to that exact commit. Only then invite a narrow Owner review of current Workbench/Planet Specimen interactions. The Owner controls when the local server starts.
+7. **Post-P1 decision:** keep P2/P3 deferred unless a concrete local-update case requires them. They must precede field-derived patch reuse, but must not displace C0-S/C0-H without a concrete reason.
 
 ---
 
