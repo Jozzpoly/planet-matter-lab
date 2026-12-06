@@ -546,3 +546,41 @@ Next order:
 5. Then integrate chunks/publication, refinement/LOD, persistent features and dynamic matter where the first edit demands them.
 
 The old section-10 local gate above is historical. The Owner has now executed the current branch and reported the result. Do not ask the Owner to repeat that same check. A new local observation is warranted only after a new exact commit is ready.
+
+
+## 14. Owner correction — repository-wide access, PML branch consolidation, and game-first priority
+
+**Owner clarification, 2026-12-06 20:53 UTC:** the target of **a maximum of 1–3 branches applies to the entire Planet Matter Lab repository**, not FrameMatter. The prior assistant misread an Owner typo and recorded the wrong repository. All Owner repositories are shared resources available to all agents within their granted tools/permissions; no repository is exclusively assigned to one agent. PML is the primary repository in this assistant's scope.
+
+### Current PML branch map (live GitHub snapshot)
+
+- 21 branch refs are visible.
+- 18 refs are checkpoints/ancestors of the first application line, including the archive/feature duplicate pointer, Foundation Grounding and the lab stages.
+- 3 refs belong to Research Reset v2: main, research/tournament-0-foundation and research/track-c-c0. The Tournament 0 ref is an ancestor of main.
+- archive/first-research-run-2026-08-03 and feature/plane-crease-certificate-v0 point to the same commit: 3fae5b4a46189e5d36e42f5bcda6e07de20208d3.
+- revival/boot-to-planet-v0 is 598 commits after that archive tip.
+- research/track-c-c0 is 4 commits ahead and 2 behind main; it retains R0/R1/R2/S0a reference fixtures and outcome evidence.
+- main and revival are diverged: 736 commits unique to revival, 21 unique to main, merge base 3150013aa9def4dd6be966bdca4c1f5752e07b6a.
+- Their current trees share only six blob paths: AI_PROJECT_MEMORY.md, README.md, index.html, package.json, scripts/check.mjs and scripts/serve.mjs. T0/Track C code largely occupies separate paths, so selected evidence can be ported deliberately without merging 736 commits wholesale.
+
+### Branch-reduction target
+
+The eventual target is at most 1–3 branches. The likely economical end state is one canonical main plus one active work branch; a third branch is justified only by a time-bounded, clearly scoped research effort. This is an operating hypothesis, not a decision yet about which lineage becomes the canonical main.
+
+Do not delete or force-update refs now. First classify each ref by ancestry and unique content, preserve source/test/report provenance, reconcile the 21 main-only commits and the four Track C-only commits, and identify any live agent work. The previous branch policy still applies until explicitly revised: main is read-only, revival is the working branch, manual-only Actions must not be dispatched, and no force-push or branch cleanup is allowed.
+
+### Product correction
+
+The exact current revival tree is still a research application, not a game. The root route loads the research Workbench; planet-viewer.html is a separate PLANET-001 instrument with analytic truth, stored field, mesh, inspection controls and an experimental spherical pawn. Presence v0 is not accepted as playable mechanics. There is no persistent matter edit, natural walkable cave, material recovery/building loop or save/load of an edited planet.
+
+The product priority is now **game-first, research-supporting**: make one actual planetary world the normal experience, while preserving Inspect/Dev tools as another view of the same world. Do not keep expanding independent lab pages as the main delivery. Do not polish Presence v0 in isolation or make its current sphere proxy/gravity/contact algorithm permanent.
+
+First proposed vertical slice remains exploratory, not a locked design: curved exterior → natural off-centre cave with meaningful support → bounded excavation → recovered material batch with quantity/composition/provenance → one simple physical construction → save/reload. The central through-tunnel remains a geometry/traversal benchmark, not the first grounded cave.
+
+### Evidence and next-action correction
+
+The Owner's reported 349/352 PASS, 3 FAIL, 218-module syntax check and successful build belong to the pre-Gate-0-fix snapshot. Commit e68c08b1a7c97ad5c04c1fd690bf43573047a971 corrected the evidence contracts; no fresh full native test/check/build on c2c0f6c6541db8b027237d164b79c3836cf499b7 is recorded. Do not transfer either the 349/352 or 352/352 number to the current source.
+
+Gate 0 remains a necessary evidence check before product-source implementation. However, do not ask the Owner to run a package or server until the current branch/commit and exact package/launch instructions have been re-established after this direction review. The previous assistant's instruction to run the c2c0f6c ZIP immediately is superseded by this re-evaluation.
+
+Update this handoff whenever the canonical branch map, Owner direction, or verified source evidence changes. Do not claim to have inspected private agent chats or unprovided local worktrees; shared repository access does not make those states observable.
