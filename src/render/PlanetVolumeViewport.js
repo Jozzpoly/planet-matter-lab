@@ -2,6 +2,7 @@
 import { extractTrilinearPlaneSegments } from '../core/surface/trilinearPlaneSection.js';
 import { analyzeSectionTopology, extractTrianglePlaneSegments } from '../core/surface/topologySection.js';
 import { measureCircleContourAgreement } from '../core/surface/sectionCircleMetrics.js';
+import { createCaveCameraPreset } from '../core/world/CaveCameraPresets.js';
 
 const RAY_VERTEX = `#version 300 es
 precision highp float;
@@ -565,16 +566,35 @@ export class PlanetVolumeViewport {
     this.draw();
   }
 
-  outsideView(){this.target=[0,0,0];this.distance=this.specimen.metadata.radius*2.5;this.yaw=0.78;this.pitch=0.26;this.draw();}
-  tunnelView(){if(this.meshOnly){this.caveView();return;}this.target=[5.0,0.40,0.20];this.distance=5.0;this.yaw=-Math.PI/2;this.pitch=0;this.clipEnabled=false;this.draw();}
-  caveView(){
-    if(!this.meshOnly||!Array.isArray(this.specimen.metadata.radialDirection)||!Array.isArray(this.specimen.metadata.chamberCenter))return;
-    const radial=this.specimen.metadata.radialDirection;
-    this.target=[...this.specimen.metadata.chamberCenter];
-    this.distance=this.specimen.metadata.initialDistance??3.2;
-    this.yaw=Math.atan2(radial[0],radial[2]);
-    this.pitch=Math.asin(Math.max(-1,Math.min(1,radial[1])));
-    this.clipEnabled=false;this.draw();
+  setCameraPose(position,target){
+    const offset=sub(position,target);
+    const distance=Math.hypot(...offset);
+    const radius=this.specimen.metadata.radius;
+    if(!Number.isFinite(distance)||distance<0.35||distance>radius*10
+      ||!position.every(Number.isFinite)||!target.every(Number.isFinite)){
+      throw new Error('Camera pose is outside the supported range.');
+    }
+    this.target=[...target];
+    this.distance=distance;
+    this.yaw=Math.atan2(offset[0],offset[2]);
+    this.pitch=Math.asin(Math.max(-1,Math.min(1,offset[1]/distance)));
+    this.draw();
+  }
+
+  outsideView(){
+    if(this.meshOnly){this.caveView('exterior');return;}
+    this.target=[0,0,0];this.distance=this.specimen.metadata.radius*2.5;this.yaw=0.78;this.pitch=0.26;this.draw();
+  }
+  tunnelView(){
+    if(this.meshOnly){this.caveView('chamber');return;}
+    this.target=[5.0,0.40,0.20];this.distance=5.0;this.yaw=-Math.PI/2;this.pitch=0;this.clipEnabled=false;this.draw();
+  }
+  caveView(preset='chamber'){
+    if(!this.meshOnly||!Array.isArray(this.specimen.metadata.radialDirection)||!Array.isArray(this.specimen.metadata.chamberCenter))return null;
+    const pose=createCaveCameraPreset(this.specimen.metadata,preset);
+    this.clipEnabled=false;
+    this.setCameraPose(pose.position,pose.target);
+    return pose;
   }
 
   updateSection(x){
