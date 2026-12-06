@@ -151,12 +151,19 @@ const solveQuadratic = (q0,q1,q2,axis) => {
   };
 };
 
-const evaluateSaddleCandidate = (values,projection,slice,w,rootError,axis) => {
+const evaluateSaddleCandidate = (values,projection,slice,w,rootError,axis,rootKind) => {
   const [s0,s1,s2,s3]=slice.values;
   const eta=s0-s1-s3+s2;
   const etaScale=Math.abs(s0)+Math.abs(s1)+Math.abs(s2)+Math.abs(s3);
   if(Math.abs(eta)<=ROOT_ERROR_FACTOR*EPSILON*etaScale){
-    return {kind:'unresolved',axis,reason:'slice-saddle-mixed-coefficient-is-ill-conditioned',w,rootError};
+    // q(w)=0 also occurs for an affine slice independent of one in-plane
+    // coordinate. That is not a finite bilinear saddle and is not a topology
+    // event unless another boundary stratum is hit.
+    return {
+      kind:'noncritical-determinant-root',
+      axis,w,rootError,
+      reason:'zero-mixed-coefficient-no-finite-bilinear-saddle',
+    };
   }
 
   const u=(s0-s3)/eta;
@@ -192,7 +199,9 @@ const evaluateSaddleCandidate = (values,projection,slice,w,rootError,axis) => {
   const etaPerDerivative=derivativeW!==0?-eta/derivativeW:null;
   const morse=Number.isFinite(etaPerDerivative)&&Math.abs(derivativeW)>fwTolerance;
   const candidateKind=!inside?'outside-cell-saddle':strictInside
-    ?morse?'interior-morse-saddle':'degenerate-volume-critical-point'
+    ?morse
+      ?rootKind==='repeated'?'degenerate-height-critical-point':'interior-morse-saddle'
+      :'degenerate-volume-critical-point'
     :'boundary-saddle';
 
   return {
@@ -201,11 +210,12 @@ const evaluateSaddleCandidate = (values,projection,slice,w,rootError,axis) => {
     w,u,v,
     localCoordinates,
     rootError,
+    rootMultiplicity:rootKind==='repeated'?2:1,
     sliceSaddleValue:0,
     mixedCoefficient:eta,
     normalDerivative:derivativeW,
     heightHessianOffDiagonal:etaPerDerivative,
-    morseIndex:morse?1:null,
+    morseIndex:morse&&rootKind!=='repeated'?1:null,
     residuals,
   };
 };
@@ -298,6 +308,7 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
   }
 
   const projectionCandidates=[];
+  const noncriticalDeterminantRoots=[];
   const unresolvedCandidates=[];
   for(const root of roots.roots){
     if(root.unresolved){
@@ -305,8 +316,9 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
       continue;
     }
     const candidateSlice=readSlice(normalized,projection,root.value);
-    const candidate=evaluateSaddleCandidate(normalized,projection,candidateSlice,root.value,root.error,axis);
+    const candidate=evaluateSaddleCandidate(normalized,projection,candidateSlice,root.value,root.error,axis,roots.kind);
     if(candidate.kind==='unresolved')unresolvedCandidates.push(candidate);
+    else if(candidate.kind==='noncritical-determinant-root')noncriticalDeterminantRoots.push(candidate);
     else projectionCandidates.push(candidate);
   }
 
@@ -363,6 +375,7 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
     kind,axis,scale,
     quadratic:{q0,q1,q2,rootKind:roots.kind},
     projectionCandidates,
+    noncriticalDeterminantRoots,
     interiorSaddles,
     outsideSaddles,
     boundarySaddles,
