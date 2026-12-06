@@ -224,6 +224,8 @@ The mandatory non-monotonic falsifier remains: at N=24, the one-third-wu negativ
 
 **Interim projection-critical-point result:** `trilinearSurfaceCriticalPoints.js` and its eight tests now add a graph-chart diagnostic for X/Y/Z. The isolated local overlay (Node v22.16.0) passes **26/26** tests overall: 10 face, 8 six-face-boundary and 8 projection-critical-point tests. The R2 sweep reports six in-cell projection points for kill-001/002/003/005/006, no real projection critical roots for kill-004/007, and six outside-cell candidates for kill-008. These are graph-chart landmarks, not `grad(F)=0`, not component counts and not a topology PASS. The inner-loop grouping gate remains open. Full provenance and test caveats are in the [C0-S0b candidate review](sessions/2026-12-06-c0-s0b-topology-candidate-review.md).
 
+**Next exact subgate:** build a projection/anchor arrangement descriptor that reconciles X/Y/Z graph charts, distinguishes physical points from chart-specific copies, certifies possible anchor lines with robust predicates or interval bounds, and maps monotonic patches to the six-face boundary loops. No cell-interior component grouping or C0-S0b PASS is claimed until this succeeds.
+
 **Work:**
 1. Preserve R0 sampling and independent MC33 reference decisions, all R1 connectivity fixtures and all eight R2 Lewiner kill cases.
 2. Run the bounded candidate-selection gate in [the 2026-12-06 C0-S0b review](sessions/2026-12-06-c0-s0b-topology-candidate-review.md). Compare MCPro's anchor-line/inner-hexagon approach with Track C references and independent trilinear pressure evidence. Do not merge the donor branch or import MCPro as an external runtime dependency.
