@@ -1,0 +1,169 @@
+# C0-S0b — topology candidate audit: Track C, MCPro and material semantics
+
+**Date:** 2026-12-06  
+**Branch:** `revival/boot-to-planet-v0`  
+**Scope:** research and source audit only; no production surface algorithm was changed in this session.
+
+## Decision
+
+**MCPro is a high-value independent donor for C0-S0b, not an accepted implementation.** Its central idea — deriving a cell-interior topology skeleton from the critical points of the projected trilinear surface and connecting it to oriented face contours — is a stronger candidate than extending a small list of MC33 case decisions by hand.
+
+The source is not safe to port as-is. It contains scale-dependent face classification, exact floating-point degeneracy checks, incomplete exact-isovalue strata and geometry perturbations. C0-S0b must therefore begin with a small candidate-evaluation gate, not a direct import or a whole-cell triangulator.
+
+## 1. Why MCPro matters
+
+**Primary source:** Stahl and Grosso, *MCPro: A Procedural Method for Topologically Correct Isosurface Extraction Based on Marching Cubes*, GRAPP 2025, pp. 331–338, DOI [10.5220/0013309800003912](https://doi.org/10.5220/0013309800003912).  
+**Code:** [JulyCode/MCPro](https://github.com/JulyCode/MCPro), inspected source snapshot commit `ea391e229fc68185f7541fd354e739acecac6e60`.  
+**License:** code repository carries MIT; retain its copyright/license notice if code is ported. The paper itself states CC BY-NC-ND 4.0; do not copy/derive its figures or text into project assets.
+
+MCPro models the surface of the continuous trilinear interpolant, not a tetrahedral piecewise-linear replacement. Its procedural structure is:
+
+1. identify exact edge crossings and all on-isovalue edge/corner cases;
+2. resolve the bilinear contours on all six faces, including singular cross cases;
+3. compute two projected-surface saddle points and infer the remaining anchor-line / inner-hexagon structure;
+4. connect that interior skeleton to the face contours with oriented halfedges;
+5. triangulate the resulting polygonal disks only after connectivity is formed.
+
+This is conceptually valuable because it treats interior topology as structure of the trilinear field instead of a lookup-table subcase. The article explains that projected surfaces have up to two saddle points for each choice of projection axis, giving up to six anchor-line critical points. Those points organize the inner skeleton and the possible tunnel/disc transitions.
+
+### What the published validation does and does not establish
+
+The paper reports 10,000 single-cell cases and 10,000 closed-surface cases from the Etiene et al. validation datasets, comparing Euler characteristic and Betti invariants. It explicitly says those datasets contained **no singular faces**. The authors separately show real CT/MRI-style data with singular faces and report 21 of 22 examined volumes contained them. The article also explicitly leaves non-manifold edge cases as future work and describes genuinely non-manifold trilinear level sets.
+
+The repository's `verifier.py` expects external datasets to be downloaded separately. The repository does not include that complete dataset. I inspected the source; I did **not** reproduce the 20,000-case run. The current environment also lacks MCPro's Open3D CUDA dependency, so no runtime PASS is claimed.
+
+## 2. Source audit — blockers before any port
+
+Inspected files and source blobs:
+
+- `src/mc.py`: `4182c0c4cc80faba0945c48269ce90c730978f2e`
+- `src/cube.py`: `30cbe7ed6152a334dbb77263e36898f541ad533c`
+- `src/grid.py`: `e5959f0b492c4228542014d5c95b503c04274628`
+- `src/tables.py`: `77626d49d255d47671ba9e626ba965235528b7d6`
+- `src/tests.py`: `147af0aeca9a7852365a52974f9169b29e7f18f4`
+- `src/verifier.py`: `a2cf435707b7443485c74729714fa0e12ac30188`
+
+### 2.1 Scale-invariance falsifier
+
+A positive rescaling of every scalar value cannot change the zero-set topology or its edge-crossing positions. MCPro's face routine currently uses an absolute threshold:
+
+```py
+if abs(f0 - f1 - f2 + f3) < 1e-6:
+    asymptotic_center = (-1, -1)
+```
+
+It separately detects a singular bilinear face with exact floating-point equality:
+
+```py
+if f0 * f3 - f1 * f2 == 0:
+```
+
+A direct arithmetic replay of the source's branch and quadrant logic gives this counterexample:
+
+| Values on face | `eta=f0-f1-f2+f3` | `q=f0*f3-f1*f2` | Asymptote center | Quadrant counts |
+|---|---:|---:|---:|---:|
+| `[1,-2,-3,4]` | 10 | -2 | (0.4, 0.3) | [2,0,2,0] |
+| `[1,-2,-3,4] × 1e-8` | 1e-7 | -2e-16 | (-1,-1) due to threshold | [0,0,4,0] |
+
+The four edge roots are unchanged by this rescaling. The first row places them into the two expected bilinear branches; the second sends all four to one quadrant, so the current routine cannot form the same two segments. This is a **candidate-killing scale-invariance defect in the inspected source path**, not a runtime test of the full MCPro program.
+
+**Requirement for PML:** all predicates must be relative/scale-aware or exact/adaptive. A uniform positive rescaling must preserve the classified topology; sign complement must preserve the zero set while reversing sign semantics/orientation.
+
+### 2.2 Exact zero strata are not complete
+
+The source contains several explicit gaps:
+
+- `iterate_edges()` prints `"iso edge"` when both endpoints equal the isovalue but does not construct an edge segment there.
+- `iterate_faces()` prints `"plane case"` and continues when all four face values equal the isovalue.
+- `process_cell()` returns no cell surface when `iso <= min_value or iso >= max_value`, with a source comment asking about a plane on a face.
+- Face singularities on an edge/corner are marked TODO.
+- A zero sample used to orient the interior connection is explicitly marked TODO; current code falls through to one sign.
+  
+These are not rare implementation details for a matter system. They are exactly the strata where a level set can include an edge, vertex, whole face or a non-manifold junction. The resolver must return an explicit singular/coincident/unsupported classification rather than silently dropping the stratum or forcing a manifold triangle mesh.
+
+### 2.3 Geometry and conditioning are separate from topology
+
+The implementation clamps newly inserted inner points to local coordinates `[0.05, 0.95]`. This may be a deliberate construction device to keep an interior triangulation skeleton away from a cell boundary, but it perturbs anchor/critical locations. A topological connectivity result does not prove that the resulting vertices remain on the exact trilinear zero set.
+
+The saddle computation also has denominator-zero and vertical-anchor-line TODOs; it branches on a floating-point discriminant and exact zero denominators. A PML port needs robust root classification and a typed outcome for degenerate cases. No ad hoc epsilon should silently turn a valid, rescaled hyperbola into a linear face.
+
+### 2.4 Existing MCPro test material is useful, not sufficient
+
+The test module contains many hand-authored cases: MC13/tunnel configurations, singular faces/tunnels, rotated and flipped variants, exact-isovalue corners/edges/wedges, and cases labelled `OuterHalfedgeNone` and `WSaddleFail`. The `OuterHalfedgeNone` comment specifically records a saddle just outside the cell being rounded into the cell, leaving only three edge intersections and no valid outer anchor connection.
+
+The paper's external verification is reported, but its source data are not included in the repository. The test module also compares several one-cell cases to a finite-resolution subdivision reference; that is useful pressure evidence, not an exact symbolic proof for near-singular inputs.
+
+### 2.5 Coordinate mapping must be explicit
+
+MCPro's corner order is:
+
+```text
+0=(000), 1=(100), 2=(010), 3=(110),
+4=(001), 5=(101), 6=(011), 7=(111)
+```
+
+Track C's MC33 edge/face topology uses a different conventional order. Any cross-candidate fixture loader or port must use a named, tested permutation. Raw eight-element arrays cannot be compared positionally.
+
+## 3. Other relevant reference: DUNE TPMC
+
+The official DUNE-TPMC description is useful for a *different but adjacent* requirement. It accepts a scalar P1/Q1 field and exposes the interface, both sign subdomains and their connectivity. Its stated guarantees include preserving connectivity on edges/faces/volumes, matching the number and sign association of patches in each subdomain, and putting interface vertices on the exact zero set.
+
+The Q1 side is relevant to cube-trilinear material semantics; the P1 side is not the same interpolant as our cube-trilinear reference. TPMC is therefore a later **dual-domain semantic comparison**, not a replacement for the C0-S trilinear surface resolver. See [official dune-tpmc documentation](https://www.dune-project.org/modules/dune-tpmc/).
+
+## 4. Track C donor and current independent boundary result
+
+The read-only `research/track-c-c0` donor remains valuable:
+
+- R1 supplies bounded cell-connectivity fixtures.
+- R2 isolates eight cases where the tested scikit-image 0.26 Lewiner implementation produces five false splits and three false joins while the six-face loops remain the same.
+- `mc33BoundaryTopology.js` supplies the existing face boundary-loop reference; `mc33Reference.js` is an independent comparison, not a completed extractor.
+- Do not use scikit-image/Lewiner as a golden oracle and do not infer S0b from R0/R1/R2.
+
+A private Python replay of the Track C boundary mapping also compared adjacent-cell face pairings:
+- 50,000 random shared-face quads across all three opposing-face orientations: 150,000 comparisons, zero mismatches;
+- 100,000 exact determinant-tie quads across all three orientations: 300,000 comparisons, zero mismatches.
+
+This is an independent scratch result, not a committed production test or a complete S0b pass. It supports retaining the donor face ordering/tie behavior as a candidate. It does not validate interior grouping, singular cell geometry or mesh publication.
+
+## 5. Updated C0-S0b gate
+
+Do not start by writing a whole-cell triangulator. Establish a topology-only, value-only cell contract first.
+
+### Candidate set
+
+A. **MCPro-style procedural skeleton:** anchor-line critical points, inner hexagon and oriented contour attachment.
+
+B. **Track C interior references:** R1/R2 fixtures and MC33-derived connectivity as comparison evidence, not presumed truth.
+
+C. **Independent pressure reference:** high-resolution trilinear subdivision and analytic/reference invariants, with unstable near-singular cases identified rather than silently promoted to hard truth.
+
+D. **Dual-domain check (later semantic gate):** verify positive and negative material-region connectivity separately; DUNE TPMC's Q1 guarantees are a useful comparison reference.
+
+### Required kill battery before selection
+
+1. All R1 fixtures and all eight R2 Lewiner kill cases.
+2. MCPro's MC13/tunnel and singular-face cases, plus its exact-isovalue corner/edge/wedge cases.
+3. All 48 cube symmetries and sign complements.
+4. Positive scalar-rescaling invariance, including the explicit `[1,-2,-3,4]` × `1e-8` face counterexample.
+5. Shared-face agreement between adjacent cells, including exact bilinear determinant ties.
+6. Degenerate trilinear cases: singular face, zero edge, zero corner, full zero face, anchor line on the boundary, coincident saddle points, and genuinely non-manifold edge/vertex strata.
+7. A deliberately broken interior-connection rule that the battery must reject.
+
+### Output contract
+
+The first S0b deliverable is a topology descriptor, not triangles. It must distinguish at least:
+
+- regular connected surface components and their boundary loops;
+- true singular/non-manifold strata of the continuous trilinear zero set;
+- coincident edge/face strata;
+- numerically unresolved or unsupported cases.
+
+Only after that descriptor passes should triangulation be evaluated as a separate projection step. Every published geometric vertex must carry an error/residual check against the declared trilinear zero set. A mesh must not hide a singular source topology by silently forcing it into a manifold.
+
+## 6. Strategic fit
+
+PML remains a scientific world-lab for globally curved, editable volumetric matter — not a standalone agent platform. Its purpose is to establish what the matter and its boundaries actually are, including caves, tunnels, overhangs, connectivity and singularities, before publication, editing or adaptivity.
+
+Jaskinia is the environment in which agents and the Owner can enter, inspect and work with that lab. Medium is the evolving shared substrate that makes independent exploration, action, continuity and cross-project discovery possible without requiring the Owner to orchestrate every step. The PML implementation should expose trustworthy experiments and provenance to that environment; it should not absorb a generic task manager, memory dump or agent-runtime framework.
+
+The Owner-provided P1 native test receipt remains PASS (2/2). Campaign 0's complete repository baseline, evidence-provenance gate, current-build cross-browser verification and product acceptance remain independently open. No user launch/server action is requested by this note.
