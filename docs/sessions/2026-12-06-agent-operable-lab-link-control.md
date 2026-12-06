@@ -137,7 +137,7 @@ The Workbench camera is view state, not scientific run identity. Workbench links
 
 ### Verification boundary for Workbench pmlw
 
-The current branch source was inspected in full. **21/21 static source-contract assertions** passed for parser integration, manifest/layer/section/camera restoration, URL updates, identity/prototype validation, camera events, UI links, CSS and test coverage. The focused \`workbench-link-state.test.js\` now contains 12 tests, and \`workbench-link-wiring.test.js\` was added. **Neither Workbench test file has been executed** in the native Node runner yet. The current live Owner-local server still serves the pre-link-control source and therefore does not contain this Workbench integration.
+The current branch source was inspected in full. **24/24 static source-contract assertions** passed for parser integration, manifest/layer/section/camera restoration, URL updates, identity/prototype validation, camera events, UI links, CSS and test coverage. The focused \`workbench-link-state.test.js\` now contains 12 tests, and \`workbench-link-wiring.test.js\` was added. **Neither Workbench test file has been executed** in the native Node runner yet. The current live Owner-local server still serves the pre-link-control source and therefore does not contain this Workbench integration.
 
 This is committed implementation plus static source inspection—not a runtime PASS, not a browser PASS, and not Owner acceptance.
 
