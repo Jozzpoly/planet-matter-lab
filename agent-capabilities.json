@@ -18,7 +18,9 @@
     "defaultAddress": "http://127.0.0.1:8123/",
     "alternatePortCommand": "npm run serve -- --port 8000",
     "dependencies": "No package installation required for the local static server.",
-    "serverContract": "Loopback-only CLI listener; GET and HEAD; JSON served as application/json; no write API."
+    "serverContract": "Loopback-only CLI listener; GET and HEAD; JSON served as application/json; no write API.",
+    "addressScope": "127.0.0.1 is reachable only from the machine hosting the server and browser contexts attached to that machine; remote/cloud agents do not inherit this address automatically.",
+    "remoteAccess": "not provided by the local static server; a remote agent needs an explicitly shared browser session or separately authorized reachable endpoint."
   },
   "entrypoints": [
     {
