@@ -39,22 +39,6 @@ const exactBinaryParts = (value) => {
   };
 };
 
-const exactProduct = (a,b) => {
-  const left=exactBinaryParts(a);
-  const right=exactBinaryParts(b);
-  return {significand:left.significand*right.significand,exponent:left.exponent+right.exponent};
-};
-
-const exactProductDifferenceSign = (a,b,c,d) => {
-  const left=exactProduct(a,b);
-  const right=exactProduct(c,d);
-  const commonExponent=Math.min(left.exponent,right.exponent);
-  const difference=
-    (left.significand<<BigInt(left.exponent-commonExponent))
-    -(right.significand<<BigInt(right.exponent-commonExponent));
-  return difference>0n?1:difference<0n?-1:0;
-};
-
 const addDyadic = (left,right) => {
   if(left.significand===0n)return right;
   if(right.significand===0n)return left;
@@ -87,12 +71,9 @@ const exactSlicePolynomial = (values,projection) => {
   const [a,b,c,d]=lower;
   const [da,db,dc,dd]=delta;
   const q0=subtractDyadic(multiplyDyadic(a,c),multiplyDyadic(b,d));
-  const q1=addDyadic(
-    subtractDyadic(
-      addDyadic(multiplyDyadic(a,dc),multiplyDyadic(c,da)),
-      addDyadic(multiplyDyadic(b,dd),multiplyDyadic(d,db)),
-    ),
-    {significand:0n,exponent:0},
+  const q1=subtractDyadic(
+    addDyadic(multiplyDyadic(a,dc),multiplyDyadic(c,da)),
+    addDyadic(multiplyDyadic(b,dd),multiplyDyadic(d,db)),
   );
   const q2=subtractDyadic(multiplyDyadic(da,dc),multiplyDyadic(db,dd));
   const discriminant=subtractDyadic(
@@ -456,10 +437,10 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
   const outsideSaddles=projectionCandidates.filter(candidate=>candidate.kind==='outside-cell-saddle');
   const boundarySaddles=projectionCandidates.filter(candidate=>candidate.kind==='boundary-saddle');
   const degenerateVolumeCriticalPoints=projectionCandidates.filter(candidate=>candidate.kind==='degenerate-volume-critical-point');
-  const hasUnstableInterval=intervals.some(interval=>!interval.stable||interval.samples.some(sample=>sample.kind==='unresolved'));
+  const hasUnstableInterval=intervals.some(interval=>!interval.sampledTopologyConsistent||interval.samples.some(sample=>sample.kind==='unresolved'));
   const kind=unresolvedCandidates.length>0||hasUnstableInterval?'unresolved'
     :edgeResult.boundaryStrata.length>0||degenerateSlices.length>0||boundarySaddles.length>0||degenerateVolumeCriticalPoints.length>0
-      ?'stratified-sweep':'sweep-descriptor';
+      ?'stratified-sweep':'slice-sweep-diagnostic';
 
   return {
     kind,axis,scale,
@@ -476,16 +457,18 @@ export const analyzeTrilinearSliceSweep = (values,axis) => {
     boundaryStrata:edgeResult.boundaryStrata,
     eventLevels:mergedLevels,
     intervals,
+    samplingLimitations:'Three interior probes per interval are consistency checks, not a formal proof of topology constancy over the full open interval.',
     // The sweep records how slice topology evolves; it does not yet join the
     // resulting strips to the global face loops of the cube boundary.
     boundaryLoopGrouping:'not-classified',
   };
 };
 
-export const analyzeTrilinearSliceSweeps = (values) => ({
-  axes:PROJECTIONS.map(projection=>analyzeTrilinearSliceSweep(values,projection.axis)),
-  interiorSaddleCount:PROJECTIONS.reduce((sum,projection)=>{
-    const result=analyzeTrilinearSliceSweep(values,projection.axis);
-    return sum+result.interiorSaddles.length;
-  },0),
-});
+export const analyzeTrilinearSliceSweeps = (values) => {
+  const axes=PROJECTIONS.map(projection=>analyzeTrilinearSliceSweep(values,projection.axis));
+  return {
+    axes,
+    interiorSaddleCount:axes.reduce((sum,result)=>sum+result.interiorSaddles.length,0),
+    unresolvedAxisCount:axes.filter(result=>result.kind==='unresolved').length,
+  };
+};
