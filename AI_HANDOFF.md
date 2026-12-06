@@ -1,3 +1,15 @@
+## CURRENT OVERRIDE — 2026-12-07
+
+**Read this before relying on older snapshots below.** The detailed current record is [Current Recovery, Evidence and Branch Consolidation](docs/CURRENT_STATE_AND_BRANCH_CONSOLIDATION_2026-12-07.md).
+
+- Owner's exact package gate on ZIP commit `224a1c8d761266ae5fc346a4a86d8a4673290981`: `npm test` **374/374 PASS**, `npm run check` **231 modules**, `npm run build` **PASS**. This supersedes older pending-gate language below.
+- This is not browser/WebGL verification or Owner acceptance of CAVE Inspect. Next step: run `npm run serve` from that exact extracted archive and inspect `planet-viewer.html?world=CAVE-001`; see the current-state document for the precise observation scope.
+- Current repository branch inventory: 21 refs. Seventeen old refs are ancestors of revival; `research/tournament-0-foundation` is an ancestor of main; `research/track-c-c0` is a distinct donor line (4 ahead / 2 behind main).
+- Owner's repository-wide target: maximum 1–3 branches. Temporary target topology: `main`, `revival/boot-to-planet-v0`, `research/track-c-c0`. Revival is the only writable branch. No branch deletion has yet occurred.
+- Do not repeat the full package gate without a code change or new reason. Do not start Presence v1 or persistent editing before the CAVE Inspect browser observation is understood.
+
+---
+
 # Owner and AI Handoff — Planet Matter Lab
 
 **Last updated:** 2026-12-06, Europe/Warsaw  
