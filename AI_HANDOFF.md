@@ -12,7 +12,7 @@ This section supersedes earlier session snapshots below whenever they conflict. 
 
 **Owner observation:** Planetary Presence v0 responds and is a first minimal step. The Owner explicitly reports that its movement, gravity and physics are rough and faulty. It is not accepted as playable mechanics and must not be hardened into the future architecture.
 
-**Owner-provided local checks on the delivered Presence source snapshot:** 352 tests, 349 pass and 3 fail; `npm run check` passed 218 JavaScript modules; `npm run build` succeeded. The three failure causes are recorded in the Owner review. The evidence-repair commit now updates both stale build-ID contracts and corrects the genuinely versionless Workbench negative fixture. Fresh native verification on the repaired commit is still required.
+**Owner-provided local checks on the delivered Presence source snapshot:** 352 tests, 349 pass and 3 fail; `npm run check` passed 218 JavaScript modules; `npm run build` succeeded. The three failure causes are recorded in the Owner review. The evidence-repair commit `e68c08b1a7c97ad5c04c1fd690bf43573047a971` updates both stale build-ID contracts and corrects the genuinely versionless Workbench negative fixture; it also adds a positive assertion for the valid versioned URL. The current native result still requires a fresh run on the repaired commit.
 
 **Latest local browser inspection:** Chrome shows build `PML-PLANET-001-PRESENCE-V0` and `WEBGL2 READY`; Opera's current accessibility tree exposes the same build and Presence controls. The browser connector did not execute the Presence input matrix. Do not claim browser interaction QA beyond what was observed. The Owner's own report establishes that the mode responds.
 
@@ -25,14 +25,14 @@ This section supersedes earlier session snapshots below whenever they conflict. 
 
 **Long-horizon requirements are not deferred or weakened:** true global 3D curvature; volumetric matter; no semantic seams; smooth and exact sharp/thin forms; independent exact structures; sparse planetary-scale storage; persistent edits; quantity/composition/ownership/provenance; topology and feature survival across LOD and representation changes; and future transitions among dormant, resolved, stressed, fragment, granular, fluid, settled and engineered matter. The current Vision Contract, Ontology and Geometry Model remain authoritative; current prototypes may be replaced.
 
-Detailed source review: [Owner review and World Kernel direction](docs/OWNER_REVIEW_AND_WORLD_KERNEL_DIRECTION_2026-12-06.md). Active sequencing: [Active Direction](docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md).
+Detailed source review: [Owner review and World Kernel direction](docs/OWNER_REVIEW_AND_WORLD_KERNEL_DIRECTION_2026-12-06.md). Representation-neutral requirements and query boundaries: [World Kernel requirements and query contracts v0](docs/WORLD_KERNEL_REQUIREMENTS_AND_QUERY_CONTRACTS_V0.md). Active sequencing: [Active Direction](docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md).
 
 
 ## Current mission
 
-Continue the scientific research campaign, while keeping the lab directly operable and evidence-aware. The immediate environment-preparation gate has advanced: the Owner started the GitHub branch package locally, and both new link contracts have now been exercised in Opera. The browser does not expose the package's source commit SHA, so the build ID confirms the application revision family but does not attest the ZIP-to-commit mapping. Do not let the agent-operability work grow into a separate platform or displace the active scientific campaign.
+Build toward the first coherent world vertical slice: a globally curved, genuinely volumetric planet that can be explored, edited persistently and later host multiple physical matter regimes. Research, topology, meshing, chunks, rendering and physics are supporting work and must unlock concrete world capabilities. Keep experiments replaceable, while preserving their evidence and the non-negotiable long-term requirements. Do not turn the current Presence v0 or any early field/storage candidate into permanent architecture.
 
-## Live verification — Owner-local server
+## Historical live verification — LINK-CONTROL-V1 on Owner-local server (earlier 2026-12-06)
 
 The local server at `http://127.0.0.1:8123/` served the new build and capability map on 2026-12-06.
 
@@ -64,7 +64,7 @@ The local server at `http://127.0.0.1:8123/` served the new build and capability
 - No GitHub Actions workflow was triggered. CI is manual-only; do not dispatch it without explicit Owner approval.
 - The sandbox's earlier Git clone attempt failed because it could not resolve `github.com`; do not claim native checks were run here.
 
-## P1 result — native Owner execution recorded 2026-12-06
+## Historical P1 result — native Owner execution recorded 2026-12-06
 
 The Owner ran the committed regression from the Windows project checkout using Windows PowerShell 5.1:
 
