@@ -145,7 +145,7 @@
           <div class="section-heading"><span>07</span><h2>Stored sample probe</h2></div>
           <label class="toggle-row">
             <input id="sample-probe-enabled" type="checkbox" disabled />
-            <span>Click the cut plane to inspect</span>
+            <span>Click the cut plane or open a direct probe link</span>
           </label>
           <p id="sample-probe-status" class="probe-status" data-state="idle">Enable the clipping plane to activate the sample probe.</p>
           <dl class="probe-metrics">
@@ -160,6 +160,19 @@
           </dl>
           <div id="probe-corners" class="probe-corners">Eight corner samples will appear here.</div>
           <p class="hint">The probe is read-only. F64 values are stored samples; F32 values are the corresponding GPU upload copy, not a second source of matter.</p>
+        </section>
+        <section class="evidence-card" id="link-control-card">
+          <div class="section-heading"><span>08</span><h2>Direct link control</h2></div>
+          <p id="link-profile-status" class="link-profile-status" data-state="default">Default specimen view. Control changes can be reproduced from the address.</p>
+          <a id="link-state-url" class="link-state-url" href="./planet-viewer.html">Open the current view as a direct link</a>
+          <div class="link-profile-list" aria-label="Ready-made specimen links">
+            <a href="./planet-viewer.html?pml=1&amp;mode=field&amp;view=outside&amp;wall=1.5&amp;side=negative&amp;samples=off">1.5-cell wall · field</a>
+            <a href="./planet-viewer.html?pml=1&amp;mode=field&amp;view=outside&amp;clip=on&amp;wall=0.5&amp;side=negative&amp;samples=on">0.5-cell wall · clipped + samples</a>
+            <a href="./planet-viewer.html?pml=1&amp;mode=mesh&amp;view=outside&amp;clip=on&amp;wall=0.1&amp;side=negative&amp;samples=on">0.1-cell wall · mesh stress</a>
+            <a href="./planet-viewer.html?pml=1&amp;mode=field&amp;view=outside&amp;wall=0.5&amp;side=negative&amp;samples=on&amp;probe=1.5%2C0">Read-only probe · Y=1.5, Z=0</a>
+            <a href="./planet-viewer.html?pml=1&amp;mode=mesh&amp;view=outside&amp;clip=on&amp;wall=0.1&amp;end=negative&amp;side=positive&amp;samples=on">Negative tunnel exit · 0.1-cell wall</a>
+          </div>
+          <p class="hint">PML link contract v1 restores presentation and read-only sample inspection. It does not edit matter or change experiment evidence.</p>
         </section>
         <section class="warning-card">
           <div class="eyebrow">INTERPRETATION GUARDRAIL</div>
