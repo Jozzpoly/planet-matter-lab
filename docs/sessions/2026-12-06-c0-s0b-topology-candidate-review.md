@@ -355,3 +355,70 @@ The next gate is to construct a **projection/anchor arrangement descriptor** for
 Do not triangulate yet. Do not copy MCPro's `[0.05,0.95]` point clamp. Any eventual geometric vertex must be checked against the exact declared trilinear interpolant separately from the topological descriptor.
 
 **C0-S0b remains open.** The current progress is a verified six-face boundary graph plus a tested projection-critical-point diagnostic; the decisive interior loop-grouping resolver does not yet exist.
+
+## 10. Trilinear cross-sectional event sweep — independent event formulation
+
+New active-branch artifacts:
+
+- `src/core/surface/trilinearSliceSweep.js` — blob `77c379c8d7eedd5e893bff7bc662562748c13815`.
+- `tests/trilinear-slice-sweep.test.js` — blob `6c6e4edc4bea5cd6b77e8de07d77ec5afea1e717`.
+
+### Mathematical reduction
+
+For a selected sweep axis `w`, the cube-trilinear interpolant restricted to a plane `w = constant` is bilinear in the remaining coordinates `(u,v)`. Its four corner values are affine functions of `w`:
+
+```text
+F_i(w) = a_i + d_i w
+```
+
+The bilinear saddle determinant is therefore a quadratic:
+
+```text
+q(w) = F_00(w) F_11(w) - F_10(w) F_01(w)
+     = q_0 + q_1 w + q_2 w²
+```
+
+A regular interior saddle event is a root of `q(w)` for which the bilinear mixed coefficient is nonzero and the saddle location belongs to the cell slice. A second event family occurs when one of the four sweep-parallel cube edges crosses the isovalue. Between these event levels, the slice contour arrangement should retain its topology, provided no unresolved or singular stratum is crossed.
+
+This gives an independent formulation of the X/Y/Z projection critical points already computed by `trilinearSurfaceCriticalPoints.js`: each finite projection saddle is recovered as a zero of a one-dimensional quadratic. On the R2 kill battery, the new sweep reproduces the previous projection coordinates for all eight fixtures and all three axes, including the six outside-cell candidates in kill-008.
+
+### Robustness corrections found during implementation
+
+1. **Exact polynomial degree and discriminant.** The first implementation formed `q_0,q_1,q_2` after Float64 normalization. This manufactured a small positive discriminant for the exact repeated root in R1 Figure 7a and residual nonzero `q_1/q_2` coefficients where the exact polynomial is constant. The current version derives coefficient and discriminant signs by exact dyadic arithmetic over the original binary64 corner values, while using normalized Float64 coefficients only to locate numerical roots. A constant nonzero determinant is now correctly `no-real-roots`; an identically zero polynomial remains explicitly unresolved.
+2. **Noncritical determinant roots.** `q(w)=0` alone is not sufficient to claim a finite slice saddle. When the bilinear mixed coefficient vanishes, the slice may be affine and have no finite saddle. The resolver consults the face classifier: ordinary empty/single-arc slices are recorded as noncritical determinant roots; exact-zero edge/corner or coincident strata are recorded separately; numerically unresolved faces remain unresolved.
+3. **Boundary versus outside classification.** The root error is propagated through the bilinear saddle coordinate formulas. A point within its coordinate error envelope of a cube face is classified as a boundary saddle rather than being mislabelled outside due to a sub-ulp coordinate excursion. Coordinates are not clamped to the cell.
+4. **Canonical signed zero.** Slice coordinates normalize `-0` to `+0` so equivalent cube symmetries produce canonical coordinate records.
+5. **Evidence naming.** Each open interval has three interior probes at 1/4, 1/2 and 3/4. The result field is `sampledTopologyConsistent`, not a formal `stable` or certified flag. The output explicitly states that sampled agreement is not a proof of topology constancy over the entire interval.
+
+### Bounded validation
+
+The current GitHub blobs were loaded directly and executed in an isolated V8 test harness with a small compatibility adapter for `node:test` and `node:assert/strict`: **10/10 tests passed**. This did not invoke the native Node test runner and does not replace a later `node --test` run in the Owner's complete checkout.
+
+The ten cases cover:
+
+1. independent recovery of all R2 projection critical points from the slice determinant roots;
+2. expected event counts across all eight R2 fixtures, including outside-cell kill-008;
+3. sampled contour-signature consistency in open intervals across four R1 and eight R2 fixtures on all three axes;
+4. positive scalar-rescaling and sign-complement invariance;
+5. all 48 cube symmetries for the six-point R2 witness;
+6. vertical edge crossings and explicit coincident-cell handling;
+7. exact repeated determinant roots and a degenerate zero-slice stratum (R1 Figure 7a and Figure 8);
+8. explicit disclosure that interval topology is probe-checked, not formally certified;
+9. physical candidate-set covariance under all 48 cube symmetries for all 12 R1/R2 fixtures (1,728 axis-sweep combinations);
+10. constant nonzero determinant polynomials with no projection event.
+
+### Literature lineage
+
+The slice viewpoint has prior art. Lopes and Brodlie (2003) describe interior trilinear isosurface reconstruction using key points and motivate the cube as a stack of parallel 2D contours; their work explicitly targets correct per-cell topology, tunnels and interior points on the isosurface. This supports investigating a sweep formulation, but it does not validate the present implementation. The current project-specific contribution is the explicit quadratic event polynomial, exact dyadic sign handling, cross-check against the independent projection equations, and R1/R2/symmetry falsification battery.
+
+Reference: Adriano Lopes and Ken Brodlie, “Improving the robustness and accuracy of the marching cubes algorithm for isosurfacing,” IEEE TVCG 9(1), 16–29 (2003), DOI [10.1109/TVCG.2003.1175094](https://doi.org/10.1109/TVCG.2003.1175094).
+
+### What this does not establish
+
+- It does not construct a Reeb graph or sweep adjacency graph connecting contours across event levels.
+- It does not yet show which six-face boundary loops belong to the same connected component of the trilinear zero set.
+- It does not prove interval constancy; the three probes are finite checks.
+- It does not handle every exact-zero cell edge/face/volume stratum or every non-manifold case.
+- It does not triangulate, publish a mesh, validate mesh geometry or change the renderer.
+
+**Decision:** the cross-sectional sweep is an independent, promising event description to retain alongside the projection-critical-point method. The next subgate is to turn its interval contours and singular event strata into an explicit event-adjacency graph, then test whether the graph's connected components reproduce the known R1/R2 interior connectivity without relying on Lewiner as truth. C0-S0b remains open.
