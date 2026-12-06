@@ -1,0 +1,121 @@
+# Session — curved-feature local patch reallocation: quantitative gate
+
+**Date:** 2026-12-06 (Europe/Warsaw)  
+**Branch:** `revival/boot-to-planet-v0`  
+**Starting HEAD:** `f4d27e227bb812a168a6f2171fc92519f8648e83`  
+**Product-code baseline:** `b4b82ed1915a893e2fb32e9e487b5d7aee0e6ad6`  
+**Scope:** investigate the first unequal axial patch allocation, reproduce its failed case, measure a wider allocation sweep, and check whether untouched patch geometry is independently reusable.
+
+## 1. Starting evidence and boundary
+
+The latest code commit adds `patchAxialSegments` to `CurvedFeaturePatchProjection`. The current source blob is `90a6f4b3c9761e3538de86d6a09e87f93fc6cfae`. It allows a four-patch allocation such as `[24,16,16,16]` instead of `[16,16,16,16]`.
+
+The earlier equal-budget rim-refined control is 64×64, 16,384 faces, with three physical host-wall thicknesses (1, 1/3 and 1/15 wu). The established section metric uses the same triangle-plane intersection and bidirectional sampled contour-distance measurement for all candidates.
+
+This session deliberately does **not** call the unequal allocation production-ready. It tests whether the geometry improves locally and whether non-target geometry remains reusable.
+
+## 2. Reproduction method
+
+An independent Python 3.13.5 / NumPy 2.3.5 numerical reproduction was written from the current source formulas. It:
+- builds the sphere-host and cylinder-bore triangle surfaces using the same global cosine-end-refined axial parameterization;
+- stores mesh vertices as Float32;
+- uses the same triangle/plane intersection rules, endpoint quantization, duplicate-segment handling and sampled bidirectional circle-contour distance metric;
+- measures both signed exits for all three wall thicknesses.
+
+**Control validation:** the `[16,16,16,16]` patch mesh reproduces the committed 64×64 rim-refined test's three reference errors to floating-point noise:
+
+| Physical wall | Existing expected error | Reproduction |
+|---|---:|---:|
+| 1 wu | 0.0121982239095195 | 0.0121982239095191 |
+| 1/3 wu | 0.0059606913789889 | 0.0059606913789891 |
+| 1/15 wu | 0.0083886024587805 | 0.0083886024587805 |
+
+Each control section contains 256 segments. Both signed exits are symmetric in the X-axis specimen.
+
+This baseline match is strong evidence that the reproduction is exercising the intended geometric and metric contract. It is **not** a Node test of the repository module, and it does not replace the required exact-source Node regression.
+
+## 3. The failed 24-segment attempt was real — and informative
+
+For one-sided refinement, the allocation is `[N,16,16,16]`; only the negative-exit patch gains axial segments. The positive exit is intentionally outside the changed patch.
+
+At `N=24`, the negative exit's 1/3 wu wall error becomes **0.006589967**, worse than the baseline **0.005960691** by about **10.6%**. The other two walls improve. Therefore the earlier test failure was not an overly strict threshold: local sample placement is phase-sensitive and error is not monotonic in segment count.
+
+The axial interpolation error oscillates as the section plane moves relative to the newly placed ring samples. A higher segment count is not, by itself, a proof of better accuracy. The allocation must be evaluated against the actual physical section cuts.
+
+## 4. One-sided allocation sweep
+
+All integer values `N=16..49` were tested in `[N,16,16,16]`, with 64 angular segments. That is 34 allocations, 102 wall/exit observations per allocation, plus topology checks.
+
+| First-patch segments | Total axial segments | Faces | Negative exit: 1 wu | 1/3 wu | 1/15 wu |
+|---:|---:|---:|---:|---:|---:|
+| 16 (control) | 64 | 16,384 | 0.01219822 | 0.00596069 | 0.00838860 |
+| 18 | 66 | 16,896 | 0.00574793 | 0.00273111 | 0.00753095 |
+| 24 (failed phase) | 72 | 18,432 | 0.00486443 | 0.00658997 | 0.00576608 |
+| 32 | 80 | 20,480 | 0.00391860 | 0.00367951 | 0.00436449 |
+| 49 | 97 | 24,832 | 0.00320265 | 0.00277859 | 0.00285999 |
+
+For all 34 one-sided allocations:
+- all three wall cuts at both signed exits retained two closed loops;
+- there were zero open components and zero branch points;
+- the positive-exit metric was exactly unchanged from the control;
+- the negative-exit errors improved for all three walls at `N=18`, but some intermediate allocations regressed for individual walls.
+
+Within the tested `N=16..49` one-sided range, `N=49` has the lowest worst negative-exit error: 0.00320265. Relative to the control, its wall-specific negative-exit errors fall by approximately 73.7%, 53.4% and 65.9%. This is a geometry-quality result for this analytic specimen, not evidence that such a large allocation is generally optimal.
+
+The `N=49` mesh has 24,832 faces. That is close to the earlier 25,072-face 40³ Marching Tetrahedra specimen, but the representations and their workloads differ; this is only a scale reference, not a fair performance comparison.
+
+## 5. Symmetric two-exit allocation and orientation control
+
+For both exits, the tested allocation is `[N,16,16,N]`. At `N=32` it has 96 total axial segments and 24,576 faces.
+
+The worst measured error across the six sections (three walls × two exits) falls from 0.01219822 in the X control to 0.00436449, a reduction of about 64.2%. The per-wall X-axis errors are:
+- 1 wu: 0.00391860;
+- 1/3 wu: 0.00367951;
+- 1/15 wu: 0.00436449.
+
+The same allocations `N=16,18,24,32` were also evaluated after rotating the bore to Y, oblique `[2,3,4]`, and oblique `[-3,5,-2]` axes. The worst error at `N=32` remained within 0.0043671 across the four tested orientations. Every measured section retained two closed loops, zero open components and zero branch points.
+
+This extends the numerical evidence beyond an X-only coincidence. It still covers one sphere, one centred infinite cylinder, the tested three wall thicknesses and perpendicular analytic section cuts only.
+
+## 6. Locality: geometry buffers versus patch records
+
+The independent geometry reproduction confirms that changing `[16,16,16,16]` to `[49,16,16,16]` changes patch 0's geometry buffers while the Float32 geometry payloads for patches 1, 2 and 3 remain byte-identical. The shared boundary at the 0.25 axial fraction also remains geometrically identical. The positive-exit section remains unchanged.
+
+However, source inspection reveals that the **complete patch result records are not byte-identical** for the untouched neighbours. The current module places assembly-global values inside each patch result:
+- cumulative `axialStartIndex` / `axialEndIndex`;
+- cumulative `axialIndex` inside its boundary records;
+- `metadata.axialSegments` for the whole assembly;
+- the complete global `metadata.patchAxialSegments` array.
+
+When an earlier patch gains segments, those fields change on later patches even when their triangle buffers and boundary coordinates do not. This is an API/data-contract issue, not a geometric seam.
+
+The next implementation must separate:
+1. **local patch geometry payload** — the data that determines whether a patch can be reused unchanged;
+2. **assembly placement/index metadata** — global offsets and allocation-plan details that may legitimately change;
+3. **stable boundary identity** — keyed by feature and geometric partition boundary, not by a mutable cumulative sample offset;
+4. **content/revision identity** — enough to reject an obsolete patch result without invalidating unrelated patches.
+
+Do not describe the current output objects as byte-identical across unaffected patches until this distinction is implemented and tested.
+
+## 7. Decision and next campaign gates
+
+**Decision:** keep unequal axial budgets as a viable experimental mechanism, but do not widen the API yet. The evidence says local refinement can improve one end without changing the other end's geometry; the `N=24` failure proves that the choice must be metric-driven rather than monotonic or heuristic.
+
+Next sequence:
+
+1. **Repair the patch data contract.** Make local patch geometry and its stable key independent of the total allocation array and cumulative assembly offsets. Keep global allocation metadata at the assembly level.
+2. **Add an exact-source Node regression.** Fetch the current committed modules into a controlled Node runtime and run the actual repository functions. Test buffer byte identity for untouched patches, exact shared boundary IDs/positions/normals, positive-exit invariance for one-sided edits, and the known `N=24` non-monotonic failure case.
+3. **Promote the numerical sweep to a committed test.** Cover `N=16..49` for one-sided refinement and `N=16..32` for symmetric end refinement; retain all three physical wall thicknesses, both exits, X/Y/oblique axes, topology and face counts.
+4. **Add revision/publication tests.** Simulate two builds of the same patch completing out of order. An old result must not replace a newer revision; rejecting a stale result must leave the currently published mesh and its neighbours intact.
+5. **Only then cross to field-derived patches.** The current analytic certificate is still a narrow geometry donor. It does not prove sampled-field local edits, adaptive LOD, ownership, persistent matter or crash recovery.
+
+## 8. Verification limits
+
+- Confirmed current branch HEAD before this report: `f4d27e227bb812a168a6f2171fc92519f8648e83`.
+- Current patch projection source blob: `90a6f4b3c9761e3538de86d6a09e87f93fc6cfae`.
+- Baseline projection blob: `6a2b0c226f026094f445153f454d19a69df01d82`.
+- Certificate blob: `1de8a178edcdce0daccf207f6c748baaf69447eb`.
+- Section intersection blob: `e823ba947f3e83abed72c8a3bad2e60472de1379`.
+- Section metric blob: `b81b4491dbceffc47669d4d3c055a2d6c1f3051b`.
+
+The environment did not contain the previous temporary checkout and could not resolve GitHub from the local shell. No exact-source Node test was run against the new `90a6f4b` patch module in this session. The previous 3/3 patch-continuity result belongs to the earlier patch-module blob and must not be copied forward to the newer blob. No full repository `npm test`, `npm run check`, `npm run build`, browser/WebGL test, Actions workflow or Owner acceptance is claimed. `main` remains read-only and was observed at `351f7005555b65e63d1f1fee501c6246c7ef9531`.
