@@ -128,6 +128,8 @@ const updateClip=()=>{
 const currentLinkState=()=>({
   mode:modeSelect.value,
   view:currentView,
+  camera:currentView==='custom'?viewport.getCameraState():null,
+  radius:meta.radius,
   clipEnabled:clipToggle.checked,
   clipX:Number(clipInput.value),
   side:clipSide.value,
@@ -208,6 +210,12 @@ byId('view-tunnel').addEventListener('click',()=>{
   currentView='tunnel';viewport.tunnelView();clipToggle.checked=false;updateClip();byId('camera-label').textContent='TUNNEL INTERIOR · WORLD SPACE';
   linkProfileOrigin='LIVE STATE · URL UPDATED';syncLinkState();
 });
+canvas.addEventListener('pml:viewchange',()=>{
+  currentView='custom';
+  byId('camera-label').textContent='CUSTOM CAMERA · WORLD SPACE';
+  linkProfileOrigin='LIVE CAMERA · URL UPDATED';
+  syncLinkState();
+});
 
 status.textContent=stats.softwareRenderer?'WEBGL2 · SOFTWARE BACKEND':'WEBGL2 READY';status.previousElementSibling?.classList.add('ready');
 state.textContent=`${meta.vertexResolution}³ FLOAT64 SAMPLES · ${stats.meshTriangles.toLocaleString()} TRIANGLES · ${(stats.gpuFieldBytes/1024).toFixed(0)} KiB GPU COPY · ${stats.softwareRenderer?'LOW-RES MODE':'FULL VIEW'}`;
@@ -225,7 +233,9 @@ const restoreLinkProfile=()=>{
     const profile=initialLink.state;
     modeSelect.value=profile.mode;viewport.setMode(profile.mode);updateModeLabel();
     currentView=profile.view;
-    if(currentView==='tunnel'){
+    if(currentView==='custom'&&profile.camera){
+      viewport.setCameraState(profile.camera);byId('camera-label').textContent='CUSTOM CAMERA · WORLD SPACE';
+    }else if(currentView==='tunnel'){
       viewport.tunnelView();byId('camera-label').textContent='TUNNEL INTERIOR · WORLD SPACE';
     }else{
       viewport.outsideView();byId('camera-label').textContent='EXTERIOR ORBIT · WORLD SPACE';
