@@ -218,21 +218,19 @@ The mandatory non-monotonic falsifier remains: at N=24, the one-third-wu negativ
 
 ### Campaign 2 — establish the C0-S uniform scalar reference
 
-**Entry:** EVD minimum is in place; R0/R1/R2 and S0a donors remain read-only.
+**Entry:** EVD minimum is in place; R0/R1/R2 and S0a donors remain read-only. A new independent procedural donor, MCPro (2025), has been source-audited; its current code is not accepted as-is.
 
 **Work:**
-1. Preserve R0 sampling and independent MC33 reference decisions, all R1 connectivity fixtures, and all eight R2 Lewiner kill cases.
-2. Implement S0b as a web-native trilinear topology resolver with three separately testable layers:
-   - exact edge crossings and face boundary loops;
-   - interior component grouping for the continuous trilinear cell;
-   - triangulation/decomposition as a downstream choice.
-3. Add sign-complement tests, deterministic adversarial/randomized cells and an intentionally broken interior policy that the fixtures must kill. Exclude refinement-unstable cells from hard oracle claims; record them as pressure evidence.
-4. Only after single-cell topology passes, implement a whole-grid scalar-only candidate and compare it with the same stored samples and analytic truth. Retain S0a MT as a secondary PL control.
-5. Distinguish sampling loss, trilinear interpolation, cell topology, triangulation and whole-mesh defects in every report.
+1. Preserve R0 sampling and independent MC33 reference decisions, all R1 connectivity fixtures and all eight R2 Lewiner kill cases.
+2. Run the bounded candidate-selection gate in [the 2026-12-06 C0-S0b review](sessions/2026-12-06-c0-s0b-topology-candidate-review.md). Compare MCPro's anchor-line/inner-hexagon approach with Track C references and independent trilinear pressure evidence. Do not merge the donor branch or import MCPro as an external runtime dependency.
+3. Treat scale invariance, 48 cube symmetries, sign complements, adjacent-cell face agreement, exact isovalue strata and true non-manifold cases as mandatory kill tests. The explicit MCPro face case `[1,-2,-3,4]` must survive positive rescaling by `1e-8`; its current source does not.
+4. The first S0b artifact is a **topology-only cell descriptor** for the continuous cube-trilinear interpolant: boundary loops, interior component grouping, and explicit regular/singular/coincident/unresolved classification. Keep triangulation as a separate downstream choice.
+5. Only after single-cell topology passes, implement a whole-grid scalar-only candidate and compare it with the same stored samples and analytic truth. Retain S0a MT as a secondary PL control.
+6. Distinguish sampling loss, trilinear interpolation, cell topology, triangulation, geometric residual and whole-mesh defects in every report. A vertex position does not inherit correctness merely because its topology was classified correctly.
 
-**Exit:** a project-owned uniform scalar candidate has explicit trilinear semantics and passes the reference/kill battery. No adaptive or feature-aided information is allowed inside C0-S.
+**Exit:** a project-owned uniform scalar candidate has explicit trilinear semantics and passes the reference/kill battery, including degeneracies and shared-cell consistency. No adaptive or feature-aided information is allowed inside C0-S.
 
-**Reject:** calling R0/R1/R2 a full MC33 extractor; using scikit-image as golden truth; hiding microloops; confusing MT's six-tet PL field with the cube-trilinear field.
+**Reject:** calling R0/R1/R2 a full extractor; treating MCPro's author-reported 20,000 tests as reproduction in this project; using scikit-image/Lewiner as golden truth; silently forcing a truly singular trilinear level set into a manifold; hiding microloops; confusing MT's six-tet PL field with the cube-trilinear field; treating a topology pass as a geometry pass.
 
 ### Campaign 3 — ground C0-H numeric Hermite separately
 
