@@ -18,6 +18,9 @@ const isCaveMode=new URLSearchParams(location.search).get('world')==='CAVE-001';
 const BUILD_ID=isCaveMode?'PML-CAVE-001-INSPECT-V0':'PML-PLANET-001-PRESENCE-V0';
 const format=(value,digits=3)=>Number(value).toFixed(digits);
 document.documentElement.dataset.pmlBuildId=BUILD_ID;
+const buildMeta=document.querySelector('meta[name="pml-build-id"]');
+if(buildMeta)buildMeta.setAttribute('content',BUILD_ID);
+if(isCaveMode)document.title='Planet Matter Lab — CAVE-001 Inspect';
 
 const canvas=/** @type {HTMLCanvasElement} */(byId('planet-canvas'));
 const status=byId('renderer-status');
@@ -119,15 +122,14 @@ const bootCaveViewer=()=>{
   };
   byId('cave-probe-exterior').textContent=formatProbe(radialPoint(10.1));
   byId('cave-probe-entrance').textContent=formatProbe(radialPoint(9.7));
-  byId('cave-probe-chamber').textContent=formatProbe(radialPoint(meta.chamberDistance));
-  byId('cave-probe-floor-air').textContent=formatProbe(radialPoint(meta.chamberDistance-meta.chamberRadius+0.22));
-  byId('cave-probe-below-floor').textContent=formatProbe(radialPoint(meta.chamberDistance-meta.chamberRadius-0.22));
+  byId('cave-probe-chamber').textContent=formatProbe(radialPoint(Math.hypot(...meta.chamberCenter)));
+  byId('cave-probe-floor-air').textContent=formatProbe(radialPoint(Math.hypot(...meta.chamberCenter)-meta.chamberRadius+0.22));
+  byId('cave-probe-below-floor').textContent=formatProbe(radialPoint(Math.hypot(...meta.chamberCenter)-meta.chamberRadius-0.22));
   byId('cave-projection-topology').textContent=`${caveProjection.topology.connectedComponentCount} comp · χ ${caveProjection.topology.eulerCharacteristic} · 0 boundary`;
   byId('cave-projection-residual').textContent=`max ${format(caveProjection.diagnostics.maximumVertexResidual,4)} wu · RMS ${format(caveProjection.diagnostics.rmsVertexResidual,5)} wu`;
   byId('warning-card')?.querySelector('p')?.replaceChildren('CAVE-001 is a bounded specimen, not yet a playable or persistent world. Gravity is not supplied by this geometry fixture; material identity and edit ownership remain unavailable.');
   byId('link-state-url').href='./planet-viewer.html?world=CAVE-001';
   byId('link-state-url').textContent='Open the CAVE-001 Inspect view as a direct link';
-  byId('app-build-stamp')?.remove();
   viewport.caveView();
 };
 
