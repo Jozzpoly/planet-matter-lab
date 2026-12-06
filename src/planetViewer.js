@@ -48,6 +48,7 @@ const bootCaveViewer=()=>{
   const eyebrow=document.querySelector('.brand-lockup .eyebrow');
   if(eyebrow)eyebrow.textContent='PLANET MATTER LAB · WORLD INSPECT';
   byId('build-stamp').textContent=BUILD_ID;
+  const backLink=byId('viewer-back-link');backLink.href='./planet-viewer.html';backLink.textContent='Planet Specimen 001 ↗';
   byId('footer-build-stamp').textContent='CAVE-001@1 · STORED F64 FIELD + SIX-TET PL PROJECTION · '+BUILD_ID;
   status.textContent=stats.softwareRenderer?'WEBGL2 · SOFTWARE BACKEND':'WEBGL2 READY';
   status.previousElementSibling?.classList.add('ready');
