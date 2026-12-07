@@ -374,18 +374,18 @@ An independent CPU replay reconstructed **74,168 triangles**, matching the runti
 
 A small, opt-in browser readout was committed without changing world geometry or meshing:
 - Activate with `renderDebug=1` on a CAVE-001 URL.
-- Default UI is unchanged; diagnostic panel remains hidden otherwise.
+- Default UI is unchanged; the diagnostic panel remains hidden otherwise. GL state queries and error drains are also disabled in the default rendering path; only the explicit flag enables them.
 - The panel records actual camera basis and orbit parameters, CPU view-projection matrix, shader-uniform matrix readback and equality comparison.
 - It records uploaded mesh buffer length/expected length, triangle and vertex counts, attribute locations and bindings, current program and VAO state.
 - It records depth, culling, front-face, scissor, blend, color mask, viewport, framebuffer and clip-uniform state.
-- It drains and reports GL errors at separate frame/setup/draw/cleanup boundaries; errors are not silently discarded.
+- It drains and reports GL errors at separate frame/setup/draw/cleanup boundaries, including after the remaining frame work; errors are not silently discarded.
 
 The primary readout appears directly in the CAVE evidence card so the connected Opera accessibility tree can read it. The same snapshot is also returned through `window.__planetViewer.getCameraDiagnostics().renderDiagnostics`.
 
 ### Provenance
 
-- Final source checkpoint: `9d0c2abd387b7bdff9dad03c3a4bc4dc1706e108`.
-- Final test checkpoint: `5cf714ac9ec1f185601200bad3cc9db2f1280583`.
+- Final source checkpoint: `a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf`.
+- Final test checkpoint: `569659bd79f0ffbd8a877f2d63ebfa854a2d3080`.
 - `pml-build.json` and `agent-capabilities.json` are synchronized to these IDs.
 - The latest Owner native execution remains the prior d590cc package: **384/384, 233 modules, build PASS**. The diagnostic source/test change has **not** yet received its own native gate.
 - No browser observation exists for the new diagnostic panel yet.
