@@ -25,6 +25,11 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewer.includes("createCavePlanetViewerSpecimen(caveSource,caveProjection)"));
   assert.ok(viewer.includes("createTrilinearWorldQuery({specimen:caveSource})"));
   assert.ok(viewer.includes("sampleWorldPoint:(point)=>caveQuery.samplePoint(point)"));
+  assert.ok(viewer.includes("const requestedCamera=parseCaveCameraState(caveUrlParams.get('camera'),meta);"));
+  assert.ok(viewer.includes("serializeCaveCameraState(viewport.getCameraState(),meta)"));
+  assert.ok(viewer.includes("viewport.setCameraState(requestedCamera)"));
+  assert.ok(viewer.includes("canvas.addEventListener('pml:viewchange',()=>markCustomCaveCamera())"));
+  assert.ok(viewer.includes("cameraState:viewport.getCameraState()"));
   assert.ok(viewer.includes("const requestedView=allowedViews.has(caveUrlParams.get('view'))?caveUrlParams.get('view'):'entrance';"));
   assert.ok(viewer.includes("const requestedMode=allowedModes.has(caveUrlParams.get('mode'))?caveUrlParams.get('mode'):'mesh';"));
   assert.ok(viewer.includes("setCameraPreset:(preset)=>setCaveView(preset)"));
@@ -51,6 +56,8 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(cameraPresets.includes("preset === 'exterior'"));
   assert.ok(cameraPresets.includes("preset === 'entrance'"));
   assert.ok(cameraPresets.includes("preset === 'chamber'"));
+  assert.ok(cameraPresets.includes("export const parseCaveCameraState"));
+  assert.ok(cameraPresets.includes("export const serializeCaveCameraState"));
   assert.ok(viewport.includes("this.meshOnly=specimen.metadata.viewerProfile==='cave-inspect-v0'"));
   assert.ok(viewport.includes("this.sectionBuffers=this.meshOnly?null:this.updateSection(this.clipX)"));
   assert.ok(viewport.includes("CAVE-001 Inspect supports stored field or its disposable mesh projection."));
@@ -64,6 +71,7 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.match(html, /id="cave-test-revision"/);
   assert.match(html, /id="cave-field-backend"/);
   assert.match(html, /id="cave-opening-size"/);
+  assert.match(html, /id="cave-share-view-url"/);
   assert.match(html, /id="planet-view-buttons"/);
   assert.match(html, /id="cave-view-buttons"[^>]*hidden/);
   assert.match(html, /id="cave-view-exterior"/);
