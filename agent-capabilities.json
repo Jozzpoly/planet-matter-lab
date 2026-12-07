@@ -386,9 +386,9 @@
     "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0."
   },
   "releaseGates": {
-    "nativeTests": "Owner ran npm test on exact archive 2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae: 380/381 passed; the sole failure was a stale expected residualUnit string in tests/cave-planet-projection.test.js (test expected world-unit-of-analytic-implicit-function, source returned implicit-field-unit-not-geometric-distance). The same test also compared scalar-field residual to cellSize; that dimensional mismatch has been removed. Fixes and further CAVE link/camera contracts are committed after 2e58e9. A new full native test run is outstanding.",
-    "nativeSyntaxCheck": "Owner ran npm run check on exact archive 2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae: 233 JavaScript modules syntax-checked, PASS. Later source/test changes after this archive still require a fresh check.",
-    "staticBuild": "Owner ran npm run build on exact archive 2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae: PASS. Later source/HTML changes after this archive still require a fresh build.",
+    "nativeTests": "Owner ran npm test on exact archive 1ebceb5ea4c26efd395ddc28fc6db7012e4d78eb: 383/384 passed; the sole failure was a case-sensitive evidence-phrase assertion in tests/agent-capabilities.test.js (/initial view observed/ did not match the evidence sentence beginning with uppercase Initial). The assertion was made case-insensitive in commit 794b7ab5db274a9621f8fe21c8c336a4e55e5b40, and the gate assertion was aligned to this Owner result in commit 5897729431415707b05807888b3f5110bdd96713. A post-fix full native test run is outstanding.",
+    "nativeSyntaxCheck": "Owner ran npm run check on exact archive 1ebceb5ea4c26efd395ddc28fc6db7012e4d78eb: 233 JavaScript modules syntax-checked, PASS. The follow-up changes only modify test assertions and provenance/evidence metadata; the post-fix exact package still requires its own check.",
+    "staticBuild": "Owner ran npm run build on exact archive 1ebceb5ea4c26efd395ddc28fc6db7012e4d78eb: PASS. The follow-up changes only modify test assertions and provenance/evidence metadata; the post-fix exact package still requires its own build.",
     "fullBrowserVerification": "partial: one initial CAVE route screenshot and query panel were observed in Opera. Named presets, direct Field/Mesh startup labels and versioned custom camera URL restore have not yet been captured in a fresh connected-browser session.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
     "githubActions": "not-triggered; manual-only"
@@ -398,11 +398,8 @@
     "Presence v0 is a replaceable spherical-proxy experiment; its movement, collision and gravity are not accepted as playable mechanics.",
     "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction.",
     "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel.",
-    "The exact archive 2e58e9 Owner test run exposed one stale residualUnit assertion (380/381); the assertion and its dimensional threshold were repaired, and custom camera sharing/versioning plus direct-mode label startup were added. New full native gate is still outstanding.",
-    "The six camera/representation states have not yet been captured in a browser after the named preset and custom-camera URL changes.",
-    "The exact archive 2e58e9 Owner test run exposed one stale residualUnit assertion (380/381); the assertion and its dimensional threshold were repaired, and radial exterior framing, versioned custom camera URLs, shareable CAVE state, and direct-mode boot labels were added. New full native gate is still outstanding.",
-    "The six camera/representation states have not yet been captured in a browser after the named preset and custom-camera URL changes.",
-    "The off-axis chamber camera, radial-aware exterior preset, custom camera URL, capability map and residual-unit fixes are committed, but have not yet passed a new full native test/check/build gate or a six-state browser matrix."
+    "The Owner's exact archive 1ebceb5 test run reached 383/384; the sole failure was a case-sensitive phrase assertion in tests/agent-capabilities.test.js, now corrected. The post-fix full native package gate is outstanding.",
+    "The six camera/representation states have not yet been captured in a fresh connected-browser session after the named preset and custom-camera URL changes."
   ],
   "safety": {
     "linkContractsAreReadOnly": true,
@@ -493,7 +490,7 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "93b076f4445246717ff7c7e3aa6db830a6067ab9",
-    "sourceTestCheckpoint": "256959740344c247e7c787b17c25747236e9ed90",
+    "sourceTestCheckpoint": "5897729431415707b05807888b3f5110bdd96713",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "manifest present; native execution status remains separate"
