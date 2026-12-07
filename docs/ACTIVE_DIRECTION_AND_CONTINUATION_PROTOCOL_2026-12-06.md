@@ -492,3 +492,8 @@ The Owner's archive `2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae` produced 380/381 
 CAVE now exposes custom orbit state as a validated, versioned direct link (`cameraVersion=1`) and restores it on load. Exterior framing follows the cave radial direction; direct Field/Mesh routes label the active renderer correctly on first load. The current share link is visible in the CAVE evidence card.
 
 This implements the intended link-driven Medium capability: the agent should use self-describing routes to navigate and inspect states through the connected local browser, rather than treating missing manual click/evaluate access as a hard blocker. Browser-runner work remains a separate enhancement for batch capture and interaction/console testing.
+
+
+### Link-driven camera discovery is part of the Medium contract
+
+The agent capability map now lists `cameraVersion` and `camera` as first-class CAVE route parameters. This allows an agent to discover custom camera state alongside named views and Field/Mesh representation. The capability snapshot is committed; runtime verification remains separate.
