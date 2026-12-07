@@ -50,10 +50,23 @@ These changes are committed but **do not yet have a new full Owner package gate 
 - Custom camera restore was broken on e381b; the code and regression test are now changed, but both require native and browser retest.
 - No character controller, physical gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load or construction is provided.
 
-### Next operations
-1. Resolve the current HEAD of `revival/boot-to-planet-v0` and deliver one exact ZIP.
-2. On that exact archive run `npm test`, `npm run check`, and `npm run build`. Do not reuse the e381b PASS after later source/test edits.
-3. Only after all three pass, start the **new** archive's local server. Then re-run the six direct camera/representation routes and custom-camera URL restore in connected local Opera.
+### Current exact package and next operations
+Resolved working HEAD: `e9cb3fd79287619d405b86c1a01382f835531659`.
+
+Exact ZIP:
+`https://github.com/Jozzpoly/planet-matter-lab/archive/e9cb3fd79287619d405b86c1a01382f835531659.zip`
+
+Before testing the new archive, stop the currently running e381b server with **Ctrl+C** in its PowerShell window; it owns port 8123. Extract the new ZIP into its own directory, open PowerShell in that extracted project root, and run:
+
+```powershell
+npm test
+npm run check
+npm run build
+```
+
+1. Require a clean result from all three commands on this exact archive. Do not reuse the e381b PASS after later source/test edits.
+2. Only after the native gate passes, start the new package server with `npm run serve`.
+3. Re-run the six direct camera/representation routes and custom-camera URL restore in connected local Opera.
 4. Keep Entrance Mesh framing and Chamber Mesh/Field readability as separate visual acceptance checks. Capture actual screenshots; do not infer them from unit tests or `WEBGL2 READY`.
 5. Do not change cave truth geometry, begin Presence v1, or add persistence until Inspect is genuinely legible and accepted.
 
