@@ -273,6 +273,27 @@ const scale = (a,s) => [a[0]*s,a[1]*s,a[2]*s];
 const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const normalize = (a) => {const n=Math.hypot(...a)||1;return [a[0]/n,a[1]/n,a[2]/n];};
+const drainGlErrors = (gl) => {
+  const names = new Map([
+    [gl.INVALID_ENUM, 'INVALID_ENUM'],
+    [gl.INVALID_VALUE, 'INVALID_VALUE'],
+    [gl.INVALID_OPERATION, 'INVALID_OPERATION'],
+    [gl.OUT_OF_MEMORY, 'OUT_OF_MEMORY'],
+    [gl.CONTEXT_LOST_WEBGL, 'CONTEXT_LOST_WEBGL'],
+  ]);
+  const errors = [];
+  for (let index = 0; index < 16; index += 1) {
+    const code = gl.getError();
+    if (code === gl.NO_ERROR) break;
+    errors.push({
+      code,
+      hex: '0x' + code.toString(16),
+      name: names.get(code) ?? 'UNKNOWN_WEBGL_ERROR',
+    });
+  }
+  return errors;
+};
+
 
 const lookAtView = (eye, target, preferredUp=[0,1,0]) => {
   const forward = normalize(sub(target,eye));
@@ -392,7 +413,7 @@ export class PlanetVolumeViewport {
     this.target=Array.isArray(specimen.metadata.initialTarget)?[...specimen.metadata.initialTarget]:[0,0,0];
     this.distance=specimen.metadata.initialDistance??specimen.metadata.radius*2.5;
     this.yaw=specimen.metadata.initialYaw??0.78;this.pitch=specimen.metadata.initialPitch??0.26;this.drag=null;
-    this.near=0.03;this.far=specimen.metadata.radius*12;
+    this.near=0.03;this.far=specimen.metadata.radius*12;this.lastRenderDiagnostics=null;
     this.createPrograms();this.createBuffers();this.createFieldTexture();this.createGeometry();
     this.sectionBuffers=this.meshOnly?null:this.updateSection(this.clipX);
     this.resizeObserver=new ResizeObserver(()=>this.draw());this.resizeObserver.observe(canvas);
@@ -648,13 +669,115 @@ export class PlanetVolumeViewport {
     gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null);
   }
 
-  drawMesh(matrix){
+  drawMesh(matrix,frame){
     const gl=this.gl;const p=this.useProgram(this.geometryProgram);this.setMatrix(p,matrix);this.setClipUniforms(p);gl.uniform3f(this.uniform(p,'uColor'),0.65,0.48,0.30);
     gl.bindBuffer(gl.ARRAY_BUFFER,this.meshBuffer);const stride=6*4;
     const pos=gl.getAttribLocation(p,'aPosition'),normal=gl.getAttribLocation(p,'aNormal');
     gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,stride,0);
     gl.enableVertexAttribArray(normal);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,stride,3*4);
-    gl.drawArrays(gl.TRIANGLES,0,this.meshVertexCount);gl.disableVertexAttribArray(pos);gl.disableVertexAttribArray(normal);
+
+    const inspectAttribute=(location)=>({
+      location,
+      enabled:Boolean(gl.getVertexAttrib(location,gl.VERTEX_ATTRIB_ARRAY_ENABLED)),
+      size:gl.getVertexAttrib(location,gl.VERTEX_ATTRIB_ARRAY_SIZE),
+      type:gl.getVertexAttrib(location,gl.VERTEX_ATTRIB_ARRAY_TYPE),
+      normalized:Boolean(gl.getVertexAttrib(location,gl.VERTEX_ATTRIB_ARRAY_NORMALIZED)),
+      stride:gl.getVertexAttrib(location,gl.VERTEX_ATTRIB_ARRAY_STRIDE),
+      bufferMatchesMesh:gl.getVertexAttrib(location,gl.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING)===this.meshBuffer,
+      offset:gl.getVertexAttribOffset(location,gl.VERTEX_ATTRIB_ARRAY_POINTER),
+    });
+    const readUniform=(name)=>{
+      const location=this.uniform(p,name);
+      if(location===null)return null;
+      const value=gl.getUniform(p,location);
+      return value&&typeof value.length==='number'?Array.from(value):value;
+    };
+    const positionAttribute=inspectAttribute(pos);
+    const normalAttribute=inspectAttribute(normal);
+    const actualMatrix=readUniform('uViewProjection');
+    const actualClipEnabled=readUniform('uClipEnabled');
+    const actualClipX=readUniform('uClipX');
+    const actualClipSign=readUniform('uClipSign');
+    const actualColor=readUniform('uColor');
+    const boundArrayBuffer=gl.getParameter(gl.ARRAY_BUFFER_BINDING);
+    const boundVertexArray=gl.getParameter(gl.VERTEX_ARRAY_BINDING);
+    const currentProgram=gl.getParameter(gl.CURRENT_PROGRAM);
+    const bufferBytes=gl.getBufferParameter(gl.ARRAY_BUFFER,gl.BUFFER_SIZE);
+    const setupErrors=drainGlErrors(gl);
+    gl.drawArrays(gl.TRIANGLES,0,this.meshVertexCount);
+    const drawErrors=drainGlErrors(gl);
+    gl.disableVertexAttribArray(pos);gl.disableVertexAttribArray(normal);
+    const cleanupErrors=drainGlErrors(gl);
+    const matrixMatches=Array.isArray(actualMatrix)&&actualMatrix.length===matrix.length
+      &&actualMatrix.every((value,index)=>Math.abs(value-matrix[index])<=1e-6);
+    this.lastRenderDiagnostics={
+      mode:this.mode,
+      renderer:this.rendererName,
+      softwareRenderer:this.softwareRenderer,
+      contextLost:gl.isContextLost(),
+      camera:{
+        position:[...frame.camera.position],
+        target:[...frame.camera.target],
+        forward:[...frame.camera.forward],
+        right:[...frame.camera.right],
+        up:[...frame.camera.up],
+        yaw:this.yaw,
+        pitch:this.pitch,
+        distance:this.distance,
+      },
+      projection:{
+        aspect:frame.aspect,
+        near:this.near,
+        far:this.far,
+        canvasPixels:[frame.width,frame.height],
+        devicePixelRatio:frame.devicePixelRatio,
+        viewProjection:Array.from(matrix),
+        shaderUniformViewProjection:actualMatrix,
+        shaderMatrixMatchesCpu:matrixMatches,
+      },
+      mesh:{
+        triangles:this.specimen.mesh.triangleCount,
+        vertexCount:this.meshVertexCount,
+        expectedVertexCount:this.specimen.mesh.triangleCount*3,
+        bufferBytes,
+        expectedBufferBytes:this.meshData.byteLength,
+        arrayBufferMatchesMesh:boundArrayBuffer===this.meshBuffer,
+      },
+      attributes:{
+        position:positionAttribute,
+        normal:normalAttribute,
+      },
+      glState:{
+        currentProgramMatches:currentProgram===this.geometryProgram,
+        defaultVertexArrayBound:boundVertexArray===null,
+        depthTest:gl.isEnabled(gl.DEPTH_TEST),
+        depthFunction:gl.getParameter(gl.DEPTH_FUNC),
+        depthWrite:gl.getParameter(gl.DEPTH_WRITEMASK),
+        cullFace:gl.isEnabled(gl.CULL_FACE),
+        frontFace:gl.getParameter(gl.FRONT_FACE),
+        scissorTest:gl.isEnabled(gl.SCISSOR_TEST),
+        blend:gl.isEnabled(gl.BLEND),
+        colorWrite:Array.from(gl.getParameter(gl.COLOR_WRITEMASK)),
+        viewport:Array.from(gl.getParameter(gl.VIEWPORT)),
+        framebufferBound:gl.getParameter(gl.FRAMEBUFFER_BINDING)!==null,
+      },
+      clipping:{
+        enabled:this.clipEnabled,
+        x:this.clipX,
+        sign:this.clipSign,
+        shaderEnabled:actualClipEnabled,
+        shaderX:actualClipX,
+        shaderSign:actualClipSign,
+      },
+      uniforms:{color:actualColor},
+      errors:{
+        beforeFrame:frame.errorsBeforeFrame,
+        beforeDraw:frame.errorsBeforeDraw,
+        afterDraw:drawErrors,
+        afterAttributeCleanup:cleanupErrors,
+      },
+      drawCall:{primitive:'TRIANGLES',first:0,count:this.meshVertexCount},
+    };
   }
 
   drawCap(matrix){
@@ -718,17 +841,47 @@ export class PlanetVolumeViewport {
   }
 
   draw(){
-    const gl=this.gl;const rect=this.canvas.getBoundingClientRect();const dpr=this.softwareRenderer?Math.min(0.55,window.devicePixelRatio||1):Math.min(1.35,window.devicePixelRatio||1);
+    const gl=this.gl;
+    const errorsBeforeFrame=drainGlErrors(gl);
+    const rect=this.canvas.getBoundingClientRect();const devicePixelRatio=window.devicePixelRatio||1;
+    const dpr=this.softwareRenderer?Math.min(0.55,devicePixelRatio):Math.min(1.35,devicePixelRatio);
     const width=Math.max(1,Math.round(rect.width*dpr)),height=Math.max(1,Math.round(rect.height*dpr));
     if(this.canvas.width!==width||this.canvas.height!==height){this.canvas.width=width;this.canvas.height=height;}
     gl.viewport(0,0,width,height);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.disable(gl.BLEND);gl.clearColor(0.012,0.020,0.029,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const view=this.viewProjection();
-    if(this.mode==='mesh')this.drawMesh(view.matrix);else this.drawRaySurface(view.camera,view.aspect);
+    const errorsBeforeDraw=drainGlErrors(gl);
+    const frame={camera:view.camera,aspect:view.aspect,width,height,devicePixelRatio,errorsBeforeFrame,errorsBeforeDraw};
+    if(this.mode==='mesh'){
+      this.drawMesh(view.matrix,frame);
+    }else{
+      this.drawRaySurface(view.camera,view.aspect);
+      this.lastRenderDiagnostics={
+        mode:this.mode,
+        renderer:this.rendererName,
+        softwareRenderer:this.softwareRenderer,
+        contextLost:gl.isContextLost(),
+        camera:{
+          position:[...view.camera.position],
+          target:[...view.camera.target],
+          forward:[...view.camera.forward],
+          right:[...view.camera.right],
+          up:[...view.camera.up],
+          yaw:this.yaw,
+          pitch:this.pitch,
+          distance:this.distance,
+        },
+        projection:{aspect:view.aspect,near:this.near,far:this.far,canvasPixels:[width,height],devicePixelRatio},
+        fieldDraw:{path:'raymarch-field',errorsAfterDraw:drainGlErrors(gl)},
+      };
+    }
     if(this.clipEnabled){this.drawCap(view.matrix);gl.depthFunc(gl.LEQUAL);gl.depthMask(false);this.drawLines(view.matrix,'truth',[0.44,0.84,0.70,1],2);this.drawLines(view.matrix,'field',[0.40,0.70,0.95,1],1.7);this.drawLines(view.matrix,'mesh',[0.94,0.65,0.36,1],1.5);gl.depthMask(true);}
     this.drawPawn(view.matrix);
     this.drawProbe(view.matrix);
     this.drawSamples(view.matrix);
+    this.canvas.dispatchEvent(new CustomEvent('pml:renderdiagnostics',{detail:this.lastRenderDiagnostics}));
   }
 
-  getStats(){return {samplePoints:this.samplePointCount,meshTriangles:this.specimen.mesh.triangleCount,gpuFieldBytes:this.gpuFieldBytes,renderer:this.rendererName,softwareRenderer:this.softwareRenderer,section:this.sectionBuffers};}
+  getRenderDiagnostics(){return this.lastRenderDiagnostics;}
+
+  getStats(){return {samplePoints:this.samplePointCount,meshTriangles:this.specimen.mesh.triangleCount,meshVertexCount:this.meshVertexCount,meshBufferBytes:this.meshData.byteLength,gpuFieldBytes:this.gpuFieldBytes,renderer:this.rendererName,softwareRenderer:this.softwareRenderer,section:this.sectionBuffers};}
 }
