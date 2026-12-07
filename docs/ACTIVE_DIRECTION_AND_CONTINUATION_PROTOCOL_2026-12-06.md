@@ -477,3 +477,9 @@ Immediate order: finish source/capability/handoff updates; run one exact native 
 The shared `planet-viewer.html` must not leak CAVE-specific controls into PLANET-001. PLANET-001 keeps its original Outside/Inside tunnel controls; CAVE-001 reveals a distinct, hidden-by-default Exterior/Entrance/Chamber group only after the CAVE route is selected. This separation is a required regression contract.
 
 The `pml-build.json` manifest now identifies executable source and test-source checkpoints independently and is copied into `dist`. CAVE Inspect displays the shortened identifiers and exposes the full manifest. The manifest is provenance, not proof of execution or product acceptance.
+
+### Track C crosswalk outcome — 2026-12-07
+
+The first fixture-level R0/R1/R2/S0a → S0b comparison is complete: [Track C C0 → revival S0b Fixture Crosswalk](TRACK_C_S0B_FIXTURE_CROSSWALK_2026-12-07.md). Revival already contains most R1/R2 values and boundary-loop coverage; the missing contract is independent 3D interior component grouping, especially the distinct 13.5.2 orientations.
+
+A donor provenance discrepancy must be repaired before import: R2 kill-008 source fixture/tests show one direct component versus two refined components, while the canonical JSON shows two in both. Preserve the donor; do not rely on that JSON row until regenerated. Next scientific work is an independent numeric grouping oracle and then an event-adjacency graph candidate, not another renderer or whole-cell table.
