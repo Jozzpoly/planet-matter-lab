@@ -647,7 +647,7 @@
   },
   "currentEvidenceOverride": {
     "authoritative": true,
-    "note": "The latest complete Owner native gate is 8f3352023b87a87e8fe59f52119de4516a6c98fa (384/384, 233-module syntax check and build PASS). The subsequent e418 package fixed the GPU mesh packing defect; its new packing regression passed, and Opera confirmed visible Chamber Mesh plus the six-state CAVE matrix. The e418 npm test had 384/385 because the capability-map validation literal drifted from a deliberately tested invariant; npm run check and build passed. Commit 3dd6f018de12b0225bf73baa6a824df70c83b90d restores the exact validation literal. The exact current HEAD still requires a fresh npm test/check/build gate.",
+    "note": "The latest complete Owner native gate is 8f3352023b87a87e8fe59f52119de4516a6c98fa (384/384, 233-module syntax check and build PASS). The subsequent e418 package fixed the GPU mesh packing defect; its new packing regression passed, and Opera confirmed visible Chamber Mesh plus the six-state CAVE matrix. The e418 npm test had 384/385 because the capability-map validation literal drifted from a deliberately tested invariant; npm run check and build passed. Commit 3dd6f018de12b0225bf73baa6a824df70c83b90d restores the exact validation literal. The current branch HEAD 14910a9b1103e50225efe1b0af5455fdfaa59836 contains only subsequent handoff/evidence synchronization on top of that repair and still requires its own npm test/check/build gate.",
     "sourceTestIdentity": "pml-build.json source/test IDs identify executable and test content. They do not prove execution. The e418 Owner attempt is partial evidence, not a full native PASS."
   },
   "latestDiagnosticInstrumentation": {
@@ -739,7 +739,8 @@
     "test": "unpacks the interleaved buffer and compares every position with source order; checks triangle count, finite values and face-normal consistency",
     "result": "passed in Owner's 384/385 test run",
     "browserEffect": "Chamber Mesh rendered; all nine centre pixels were [85,63,40,255], with no GL errors",
-    "remainingGate": "Run npm test, npm run check and npm run build on exact current branch HEAD 3dd6f018de12b0225bf73baa6a824df70c83b90d. The e418 package's one failed assertion was caused by the capability-map validation literal; commit 3dd6f018de12b0225bf73baa6a824df70c83b90d restores the exact invariant without weakening the test.",
-    "metadataCorrectionCommit": "3dd6f018de12b0225bf73baa6a824df70c83b90d"
+    "remainingGate": "Run npm test, npm run check and npm run build on exact current branch HEAD 14910a9b1103e50225efe1b0af5455fdfaa59836. The e418 package's one failed assertion was caused by the capability-map validation literal; commit 3dd6f018de12b0225bf73baa6a824df70c83b90d restores the exact invariant without weakening the test.",
+    "metadataCorrectionCommit": "3dd6f018de12b0225bf73baa6a824df70c83b90d",
+    "currentBranchHead": "14910a9b1103e50225efe1b0af5455fdfaa59836"
   }
 }
