@@ -4,14 +4,14 @@
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
   "sourceCodeCheckpoint": "04873017dc66fefcdaff441faa86163c1795efc8",
-  "sourceTestCheckpoint": "3867a03ecf72775d838b60cf6e4ca785b904bd2e",
+  "sourceTestCheckpoint": "73ee571328d90ec68373f82736cb700b767443c8",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0"
   },
   "semantics": {
     "sourceCodeCheckpoint": "latest committed executable-source revision represented by this package; includes radial-aware Exterior framing, validated custom camera restoration, and an off-axis Chamber view that runs parallel to the radial direction while remaining 0.65 wu from the passage centreline, so its central ray reaches a chamber wall instead of looking down the open passage.",
-    "sourceTestCheckpoint": "latest committed test-source snapshot represented by this package; includes six-orientation camera checks, Chamber sight-line clearance greater than passage radius plus 0.10 wu, ray/sphere intersection beyond the camera target, custom camera URL validation and boot-flow regression, and capability-to-build provenance checks. Identifies test content, not test execution.",
+    "sourceTestCheckpoint": "latest committed test-source snapshot represented by this package; includes six-orientation Chamber sight-line geometry (passage-radius clearance plus 0.10 wu and forward chamber-wall intersection), custom camera URL validation and boot-flow regression, capability-map assertions aligned to the Owner's 384/384 e381b native result and the exact six-state Opera findings, and provenance consistency checks. Identifies test content, not test execution.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
   "note": "These fields identify exact repository checkpoints for source and tests. They do not claim that the current code passed execution. Native validation must be recorded separately. The exact distributable archive is identified by its ZIP URL/ref in the handoff; packageArchiveCommit is intentionally not self-asserted here."
