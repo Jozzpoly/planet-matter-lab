@@ -51,6 +51,17 @@ test('chamber preset stays inside and off-axis for rotated cave placements', () 
       passageAxisClearance > metadata.passageRadius + 0.05,
       'the chamber camera must look past the passage axis toward an interior wall',
     );
+    const sightDirection = sightLine.map((value) => value / Math.sqrt(sightLineLengthSquared));
+    const cameraProjection = dot(cameraDelta, sightDirection);
+    const wallDiscriminant = cameraProjection ** 2
+      + metadata.chamberRadius ** 2
+      - dot(cameraDelta, cameraDelta);
+    assert.ok(wallDiscriminant > 0, 'the chamber sight ray must intersect the chamber boundary');
+    const wallHitDistance = -cameraProjection + Math.sqrt(wallDiscriminant);
+    assert.ok(
+      wallHitDistance > Math.sqrt(sightLineLengthSquared),
+      'the chamber wall must lie beyond the interior camera target',
+    );
     assert.ok(dot(sightLine, radial) > 0);
   }
 });
