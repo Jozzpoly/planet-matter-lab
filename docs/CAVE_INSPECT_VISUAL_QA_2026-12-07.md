@@ -220,3 +220,71 @@ The capability map also advertises named and custom camera URL parameters (world
 ## 15. Build provenance consistency test
 
 The capability self-test now compares the source/test SHA values in agent-capabilities.json against pml-build.json, and checks that repository and branch identities agree. This converts the previously manual manifest-sync task into a regression assertion. Latest test-source checkpoint: 256959740344c247e7c787b17c25747236e9ed90.
+
+## 16. Owner package pass and six-state Opera audit — 2026-12-07
+
+### Exact native package evidence
+
+The Owner ran ZIP `e381b808e870ca3c965cb86356537762fcf8c88b` in Windows PowerShell 5.1:
+
+- `npm test`: **384/384 PASS**, zero failures.
+- `npm run check`: **233 JavaScript modules**, PASS.
+- `npm run build`: PASS.
+- `npm run serve`: started at `http://127.0.0.1:8123/`.
+
+These results apply only to that exact archive. The source and test corrections below were committed afterward and still require their own full native gate.
+
+### Six direct routes observed in connected local Opera
+
+Runtime build: `PML-CAVE-001-INSPECT-V0`; source checkpoint shown in UI: `93b076f4445246717ff7c7e3aa6db830a6067ab9`; test checkpoint: `5897729431415707b05807888b3f5110bdd96713`. WebGL2 reported ready on the inspected routes.
+
+| View | Representation | Browser observation |
+|---|---|---|
+| Exterior | Field | Planet rendered; small opening visible |
+| Entrance | Field | Passage mouth visible; tight but recognizable |
+| Chamber | Field | Cave void/wall rendered, but the spatial composition was difficult to interpret |
+| Exterior | Mesh | Planet rendered; entrance was only a small notch near the silhouette and poorly legible |
+| Entrance | Mesh | Oversized surface close-up; entrance was near the canvas edge |
+| Chamber | Mesh | Fully black canvas on repeated screenshots, despite `WEBGL2 READY` and the correct Chamber label |
+
+The normal return route `/planet-viewer.html` was also opened. PLANET-001 restored its original `Outside` and `Inside tunnel` controls plus Presence; no CAVE camera controls leaked into it.
+
+The Opera connector supplied screenshots and the accessibility tree. It did not supply console/network logs, so no claim is made that the browser console or asset requests were clean. These observations are not Owner product acceptance.
+
+### Confirmed custom-camera boot defect
+
+A valid `cameraVersion=1&camera=...` direct link was loaded in Opera. The page rewrote the URL to a named `view=` preset, and the custom-camera label was absent.
+
+Source inspection found the cause in `src/planetViewer.js`: the CAVE boot path restored the requested custom camera, then a later unconditional `setCaveView(requestedView)` call applied a named preset and serialized it back into the URL.
+
+The duplicate late initialization was removed in commit `e30720b4b0a4e588f13700e71b09ba902e92727a`. The Inspect contract test now asserts that the custom restore flow is not followed by another default-preset call. This fix is committed but not yet natively or visually reverified.
+
+### Chamber camera revision — presentation only
+
+The earlier Chamber target lay exactly on the radial passage axis. This made the centre sight line look down the open passage rather than toward a chamber wall, a poor composition for an interior Mesh view.
+
+The preset was revised in `src/core/world/CaveCameraPresets.js`, commit `e2309f63e4ae36b775835bd6d1ecc51a04e63a81`:
+
+- Camera remains 0.35 wu behind the chamber centre along the radial axis and 0.65 wu laterally offset.
+- Target is now 0.65 wu toward the entrance and 0.45 wu laterally offset to the same side.
+- Camera and target both remain inside the 1.4-wu chamber.
+- The centre sight line clears the passage axis by more than the passage radius plus 0.05 wu, and the extended ray intersects the chamber sphere wall beyond the target.
+
+The eight camera tests still cover six radial orientations, including the vertical poles. Their contract now includes both passage-axis clearance and an actual forward intersection with the chamber boundary. Latest test-source checkpoint: `b5d18a87efe741e985a0f14584366de9a52231b3`.
+
+This is a camera/presentation change only. It does not alter analytic truth, stored field samples, mesh generation, entrance diameter or topology. **The black Chamber Mesh screenshot remains a historical observed failure until the revised preset is loaded and captured in a fresh browser session.**
+
+### Current next gate
+
+The current manifest and capability map are aligned:
+- source: `e2309f63e4ae36b775835bd6d1ecc51a04e63a81`;
+- tests: `b5d18a87efe741e985a0f14584366de9a52231b3`.
+
+The exact resulting archive must pass `npm test`, `npm run check` and `npm run build`. Only then should its server replace the e381b server and the browser matrix be repeated, including:
+
+1. all six named view/representation routes;
+2. custom camera URL load, visible `CUSTOM CAVE CAMERA` label, and preservation of the same encoded pose;
+3. return to PLANET-001 with the legacy controls intact;
+4. comparison of Mesh and Field at the entrance and chamber.
+
+Do not change CAVE truth geometry to compensate for these view defects. Entrance Mesh framing remains a separate unresolved issue.
