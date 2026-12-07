@@ -492,7 +492,7 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "04873017dc66fefcdaff441faa86163c1795efc8",
-    "sourceTestCheckpoint": "3867a03ecf72775d838b60cf6e4ca785b904bd2e",
+    "sourceTestCheckpoint": "73ee571328d90ec68373f82736cb700b767443c8",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "manifest present; native execution status remains separate"
