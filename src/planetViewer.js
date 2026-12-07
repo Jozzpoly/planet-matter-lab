@@ -236,9 +236,9 @@ const bootCaveViewer=()=>{
   const openingRatio=100*openingDiameter/(meta.planetRadius*2);
   byId('cave-opening-size').textContent=`${format(openingDiameter,2)} wu · ${format(openingRatio,1)}% of diameter`;
   byId('warning-card')?.querySelector('p')?.replaceChildren('One blind chamber connects to the exterior through one small radial entrance. This is a bounded geometry specimen, not a playable or persistent world. Gravity is not supplied; material identity and edit ownership remain unavailable.');
-  byId('link-state-url').href='./planet-viewer.html?world=CAVE-001&view='+requestedView+'&mode='+requestedMode;
-  byId('link-state-url').textContent='Open this exact CAVE-001 view as a direct link';
-  setCaveView(requestedView);
+  // The selected preset or custom camera was already restored above. Do not
+  // apply requestedView again here: doing so would overwrite cameraVersion=1.
+
   canvas.addEventListener('pml:viewchange',()=>markCustomCaveCamera());
   document.documentElement.dataset.pmlLinkContract='cave-inspect-v0';
   window.__planetViewer={
