@@ -284,14 +284,14 @@ The ordinary PLANET-001 route was reopened and restored its two legacy camera co
 
 1. **Custom camera restoration.** Opera showed that `cameraVersion=1&camera=...` was overwritten during boot. `src/planetViewer.js` restored the custom pose, but a later duplicate `setCaveView(requestedView)` call replaced it and rewrote the URL. The duplicate initialization was removed in `e30720b4b0a4e588f13700e71b09ba902e92727a`. The Inspect contract now asserts that no later named-preset call overwrites the custom restoration.
 2. **Chamber framing.** The previous Chamber target lay on the radial passage axis. The new target is offset laterally while remaining inside the chamber, so the centre sight line clears the passage and intersects the chamber wall. Final source commit: `04873017dc66fefcdaff441faa86163c1795efc8`. The camera and target share a 0.65-wu lateral offset, with the target 0.65 wu toward the entrance; both remain inside the chamber. The sight line runs parallel to the passage axis with 0.65 wu clearance, i.e. 0.15 wu outside the passage radius.
-3. **Camera tests.** Across six radial orientations, the Chamber test now requires camera and target inside the chamber, clearance from the radial passage greater than its radius plus 0.10 wu, and a forward ray/sphere intersection with the chamber wall beyond the target. Latest test checkpoint: `3867a03ecf72775d838b60cf6e4ca785b904bd2e`.
+3. **Camera tests.** Across six radial orientations, the Chamber test now requires camera and target inside the chamber, clearance from the radial passage greater than its radius plus 0.10 wu, and a forward ray/sphere intersection with the chamber wall beyond the target. Latest test checkpoint: `73ee571328d90ec68373f82736cb700b767443c8`.
 
 These are presentation/integration changes. They do not change analytic truth, stored samples, passage radius, planet geometry or the disposable mesh authority boundary.
 
 ### Current provenance and gate status
 
 - `pml-build.json` source checkpoint: `04873017dc66fefcdaff441faa86163c1795efc8`.
-- `pml-build.json` test checkpoint: `3867a03ecf72775d838b60cf6e4ca785b904bd2e`.
+- `pml-build.json` test checkpoint: `73ee571328d90ec68373f82736cb700b767443c8`.
 - `agent-capabilities.json` has the same two identities and records the e381b browser observations.
 - These SHAs identify source/test content, not successful execution.
 
