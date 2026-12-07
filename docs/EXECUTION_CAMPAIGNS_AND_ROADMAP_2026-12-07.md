@@ -369,3 +369,25 @@ No camera/geometry redesign is justified until the new exact package passes the 
 The e418 package's sole native test failure was caused by changing the stable `agent-capabilities.json` `buildProvenance.validation` literal. Commit `3dd6f018de12b0225bf73baa6a824df70c83b90d` restores the exact expected text; the test remains unchanged. This is a metadata correction, not a renderer change.
 
 The e418 GPU packing correction is already visible in Opera and its new direct buffer-order regression passed. The current exact HEAD still needs a fresh full native gate. Keep the e418 partial result, the previous 8f335 full PASS, and the next current-HEAD result as distinct evidence.
+
+
+## 14. Current campaign checkpoint — dd72 accepted, oblique Entrance patch pending
+
+### Confirmed Owner evidence
+Exact archive `dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e` passed 385/385 tests, the 233-module syntax check and build. The Owner started its local server. Opera opened and visually inspected all six CAVE-001 named view/representation states. Chamber Mesh produced visible framebuffer output and clean GL diagnostics. Detailed evidence is in [CAVE Inspect Visual QA](CAVE_INSPECT_VISUAL_QA_2026-12-07.md), section 23.
+
+### Narrow source change after that gate
+A custom oblique Entrance camera URL showed more useful shell context around the mouth than the straight-on preset. The named preset now applies a 1.25 wu tangent offset (source commit `bb94f9a4fe49cdc9e49b7347abf65c720d93e6c7`); the test commit `d07b6790980835707cf7441f5e80741f2c5627f5` checks six radial orientations and proves that the camera-to-target segment still crosses the shell inside the small entrance aperture.
+
+This is a camera-only presentation change. It does not change CAVE truth, sampling, passage radius or surface extraction. It is not yet validated by the Owner's native package gate or a browser run on the new exact package.
+
+### Immediate sequence
+1. Resolve the exact live branch HEAD and package it.
+2. Obtain Owner `npm test`, `npm run check`, and `npm run build` on that exact package.
+3. Keep the dd72 server until all three pass; only then replace it.
+4. Verify the oblique Entrance preset in Field and Mesh through direct Opera URLs; then re-run the six-state matrix.
+5. Investigate Chamber spatial legibility separately. A custom pose experiment did not improve it; do not promote it or change the analytic specimen to fix a camera issue.
+6. Do not begin Presence v1 or persistent excavation until Inspect can communicate the specimen and its limitations reliably.
+
+### Agent autonomy workstream
+The dd72 run demonstrated a complete link-driven inspection loop without Owner clicks or screenshot uploads: direct URL state, accessibility-tree diagnostics, screenshot, and provenance comparison. Preserve this as a core product capability. Next reusable improvement is a repository-owned browser smoke runner that can reproduce the named-state matrix and emit URL/build/source-bound screenshots and JSON evidence. It is a later automation layer, not a prerequisite for the current connected-Opera workflow.

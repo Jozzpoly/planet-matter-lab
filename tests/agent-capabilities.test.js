@@ -28,7 +28,7 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(map.schemaVersion, 1);
   assert.equal(map.selfValidation.testFile, 'tests/agent-capabilities.test.js');
   assert.equal(map.selfValidation.authoredCases, (capabilityTest.match(/test\(/g) ?? []).length);
-  assert.equal(map.selfValidation.nativeExecution, 'not-run');
+  assert.equal(map.selfValidation.nativeExecution, 'previous exact archive dd72 passed; latest camera-preset source/test patch awaits its own package gate');
   assert.equal(map.source.repository, 'Jozzpoly/planet-matter-lab');
   assert.equal(map.source.workingRef, 'revival/boot-to-planet-v0');
   assert.equal(map.source.defaultBranchPolicy, 'read-only');
@@ -114,22 +114,22 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(cave.verification.reachability.EXPOSED, 'pass');
   assert.equal(cave.verification.reachability.PATH_COMPLETE, 'pass');
   assert.equal(cave.verification.reachability.EXECUTION_PASS, 'partial');
-  assert.match(cave.verification.reachability.EFFECT_PASS, /initial view observed/i);
+  assert.match(cave.verification.reachability.EFFECT_PASS, /six named.*states.*visually inspected/i);
   const cameraTests = await read('tests/cave-camera-presets.test.js');
   assert.equal(cave.verification.cameraPresetTests.authoredCases, (cameraTests.match(/test\(/g) ?? []).length);
-  assert.equal(cave.verification.cameraPresetTests.status, '8 focused camera/link tests committed; revised Chamber preset requires more than 0.10 wu clearance beyond passage radius and a forward chamber-wall intersection. The e381b808 Owner suite passed the previous 8 cases; the revised cases and current source still await a fresh full package gate.');
+  assert.equal(cave.verification.cameraPresetTests.status, '9 focused camera/link tests are committed. The previous 8 cases were included in the dd72 385/385 Owner gate; the new six-orientation oblique entrance/aperture test is in the later test commit and awaits the next exact-package gate.');
   assert.equal(cave.verification.browserObservation.webgl2, 'ready');
   assert.equal(cave.verification.browserObservation.screenshotCaptured, true);
-  assert.match(cave.verification.browserObservation.scope, /does not verify the new named presets/i);
+  assert.match(cave.verification.browserObservation.screenshotReview, /six named states/i);
   assert.equal(cave.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
   assert.match(cave.boundaries.join(' '), /Inspect only/);
-  assert.match(map.releaseGates.nativeTests, /384\/384 passed/i);
-  assert.match(map.releaseGates.nativeTests, /exact archive e381b808e870ca3c965cb86356537762fcf8c88b/i);
+  assert.match(map.releaseGates.nativeTests, /385\/385 passed/i);
+  assert.match(map.releaseGates.nativeTests, /exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e/i);
   assert.match(map.releaseGates.nativeTests, /new exact-package native gate is required/i);
   assert.match(map.releaseGates.nativeSyntaxCheck, /233 JavaScript modules.*PASS/);
   assert.match(map.releaseGates.staticBuild, /build.*PASS/);
-  assert.match(map.releaseGates.fullBrowserVerification, /Chamber\+Mesh produced a fully black canvas/i);
-  assert.match(map.releaseGates.fullBrowserVerification, /Entrance\+Mesh framed an oversized close-up/i);
+  assert.match(map.releaseGates.fullBrowserVerification, /Chamber\+Mesh produced visible surface pixels/i);
+  assert.match(map.releaseGates.fullBrowserVerification, /Entrance\+Mesh remains strongly faceted/i);
   assert.match(map.releaseGates.fullBrowserVerification, /custom camera restore/i);
   assert.match(planet.verification.browserObservation.scope, /Historical.*LINK-CONTROL-V1/i);
 

@@ -208,3 +208,12 @@ This is stronger than merely having a page URL or a static capability map. It de
 5. visually inspectable by screenshot.
 
 Do not conflate this constrained link-driven browser path with arbitrary click automation or unrestricted JavaScript evaluation. The point is to make the application itself inspectable enough that those missing browser powers become less necessary.
+
+
+## 11. Owner dd72 closed-loop result and next automation boundary — 2026-12-07
+
+The Owner passed the exact dd72 archive with 385/385 tests, 233-module check and build. With its local server running, connected Opera opened and visually inspected all six CAVE-001 named states without Owner-operated clicks or screenshot uploads. The Chamber Mesh diagnostic readout included live camera/matrix, buffer/attribute, GL error and framebuffer evidence. See [CAVE Inspect Visual QA](CAVE_INSPECT_VISUAL_QA_2026-12-07.md), section 23.
+
+This confirms the current direct-link + accessible diagnostics + screenshot path as a working agent capability on an Owner-hosted local runtime. It does not provide unrestricted click/evaluate, console/network access or remote reachability. Keep those boundaries explicit.
+
+A newer oblique Entrance preset and six-orientation regression are committed after dd72 and require their own native/browser gate. The next reusable infrastructure improvement remains a repository-owned browser smoke runner that records exact URL, source/test provenance, renderer identity, screenshot checksum and machine-readable result. Do not make that automation a blocker for useful link-driven inspection.

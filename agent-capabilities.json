@@ -329,13 +329,13 @@
           "PERMITTED": "not-assessed",
           "PATH_COMPLETE": "pass",
           "EXECUTION_PASS": "partial",
-          "EFFECT_PASS": "Initial view observed historically in Opera with the CAVE query panel populated; latest named presets, off-axis Chamber framing, custom camera restore and Field/Mesh startup labels are not browser-verified.",
+          "EFFECT_PASS": "The six named Exterior/Entrance/Chamber × Field/Mesh states were opened and visually inspected through direct Opera URLs on exact archive dd72; the oblique Entrance preset change is newer and awaits its own package/browser gate.",
           "OWNER_PRODUCT_PASS": "not-assessed"
         },
         "focusedUnitTests": {
           "file": "tests/cave-planet-inspect-contract.test.js",
           "authoredCases": 1,
-          "status": "committed; awaiting native package gate"
+          "status": "The route/source contract was included in the 385/385 Owner native suite on dd72; the later oblique camera source/test commits require a fresh exact-package gate."
         },
         "focusedSourceTests": {
           "cases": "32/32 PASS across CAVE truth, World Query, specimen sampling, projection, viewer adapter and Presence v0 regression",
@@ -343,18 +343,75 @@
         },
         "browserObservation": {
           "date": "2026-12-07",
-          "browser": "Owner-connected Opera",
-          "route": "/planet-viewer.html?world=CAVE-001",
+          "packageCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
+          "browser": "Owner-connected Opera; direct URL navigation, accessibility-tree extraction and screenshots",
+          "server": "http://127.0.0.1:8123/",
           "runtimeBuildId": "PML-CAVE-001-INSPECT-V0",
+          "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+          "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
           "webgl2": "ready",
-          "screenshotCaptured": true,
-          "initialObservation": "A single initial camera pose was captured. The Owner independently reports seeing a small entrance and explicitly says it is not a hole through the planet.",
-          "scope": "The historical screenshot covers one camera pose only. It does not verify the new named presets, off-axis Chamber frame, versioned custom camera restore, or direct Field/Mesh startup labels."
+          "renderer": "ANGLE / NVIDIA GeForce GTX 1080 / Direct3D11",
+          "sixStateMatrixComplete": true,
+          "screenshotReview": "All six named states were opened and screenshots visually inspected.",
+          "states": [
+            {
+              "view": "exterior",
+              "mode": "field",
+              "status": "rendered",
+              "observation": "Full planet is visible; the single opening is discoverable but small at overview scale."
+            },
+            {
+              "view": "exterior",
+              "mode": "mesh",
+              "status": "rendered",
+              "observation": "Planet mesh is visible; entrance remains a small faceted patch."
+            },
+            {
+              "view": "entrance",
+              "mode": "field",
+              "status": "rendered",
+              "observation": "Radial mouth and passage interior are visible; straight-on framing gives limited shell context."
+            },
+            {
+              "view": "entrance",
+              "mode": "mesh",
+              "status": "rendered-partial",
+              "observation": "Mouth is visible but the straight-on mesh view is strongly faceted and reads as separated local patches."
+            },
+            {
+              "view": "chamber",
+              "mode": "field",
+              "status": "rendered-partial",
+              "observation": "Interior wall and dark passage opening render, but the cavity still does not read clearly as a room."
+            },
+            {
+              "view": "chamber",
+              "mode": "mesh",
+              "status": "rendered-partial",
+              "observation": "Mesh around the opening is visible; close composition does not communicate the chamber volume."
+            }
+          ],
+          "diagnostic": {
+            "route": "/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1",
+            "meshTriangles": 74168,
+            "vertexCount": 222504,
+            "bufferBytes": 5340096,
+            "framebufferCentreRGBA": [
+              85,
+              63,
+              40,
+              255
+            ],
+            "shaderMatrixMatchesCpu": true,
+            "glErrors": [],
+            "hardwareRenderer": true
+          },
+          "ownerProductAcceptance": "not-assessed"
         },
         "cameraPresetTests": {
           "file": "tests/cave-camera-presets.test.js",
-          "authoredCases": 8,
-          "status": "8 focused camera/link tests committed; revised Chamber preset requires more than 0.10 wu clearance beyond passage radius and a forward chamber-wall intersection. The e381b808 Owner suite passed the previous 8 cases; the revised cases and current source still await a fresh full package gate."
+          "authoredCases": 9,
+          "status": "9 focused camera/link tests are committed. The previous 8 cases were included in the dd72 385/385 Owner gate; the new six-orientation oblique entrance/aperture test is in the later test commit and awaits the next exact-package gate."
         }
       },
       "boundaries": [
@@ -386,10 +443,10 @@
     "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0."
   },
   "releaseGates": {
-    "nativeTests": "Owner ran npm test on exact archive e381b808e870ca3c965cb86356537762fcf8c88b: 384/384 passed, 0 failed. npm run check also passed with 233 JavaScript modules; npm run build passed. After that archive, src/planetViewer.js was changed to remove a duplicate late setCaveView(requestedView) call that overwrote cameraVersion=1 custom camera restoration, and tests/cave-planet-inspect-contract.test.js gained a boot-flow regression assertion. A new exact-package native gate is required before treating the fix as PASS.",
-    "nativeSyntaxCheck": "Owner ran npm run check on exact archive e381b808e870ca3c965cb86356537762fcf8c88b: 233 JavaScript modules syntax-checked, PASS. A later source/test-only change has been committed; fresh post-fix check remains outstanding.",
-    "staticBuild": "Owner ran npm run build on exact archive e381b808e870ca3c965cb86356537762fcf8c88b: PASS. A later source/test-only change has been committed; fresh post-fix build remains outstanding.",
-    "fullBrowserVerification": "partial: on the exact e381b808 package in Owner-connected Opera, Exterior+Field and Entrance+Field rendered with visible specimen/opening; Chamber+Field rendered a cavity view but its spatial readability is limited. Exterior+Mesh rendered but the entrance remained poorly legible at the silhouette. Entrance+Mesh framed an oversized close-up with the opening near the canvas edge. Chamber+Mesh produced a fully black canvas on repeated screenshots despite WEBGL2 READY. The ordinary Planet Specimen 001 route restored its original Outside/Inside tunnel and Presence controls. Two source corrections are now committed after the observed package: remove the duplicate late named-preset call that overwrote cameraVersion=1 custom camera restore, and retarget Chamber's center sight line away from the passage axis toward an interior wall. Both corrections require a new native gate and a fresh rendered matrix.",
+    "nativeTests": "Owner ran npm test on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: 385/385 passed, 0 failed. This is the latest complete native gate for the renderer-packing correction. Later source/test commits bb94f9a4fe49cdc9e49b7347abf65c720d93e6c7 and d07b6790980835707cf7441f5e80741f2c5627f5 introduce an oblique Entrance camera preset and its six-orientation aperture regression; they require a fresh exact-package gate.",
+    "nativeSyntaxCheck": "Owner ran npm run check on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: 233 JavaScript modules syntax-checked, PASS. The later camera patch requires a fresh exact-package check.",
+    "staticBuild": "Owner ran npm run build on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: PASS. The later camera patch requires a fresh exact-package build.",
+    "fullBrowserVerification": "partial: on exact dd72 in Owner-connected Opera, all six Exterior/Entrance/Chamber × Field/Mesh routes rendered and screenshots were inspected. Chamber+Mesh produced visible surface pixels and a clean diagnostic readback, resolving the former black canvas. Entrance+Mesh remains strongly faceted in the straight-on preset; Chamber+Field and Chamber+Mesh still do not communicate the chamber as a room. A custom oblique Entrance camera URL showed more shell context and a centred mouth; this has now been promoted into a source preset and awaits the next exact-package browser gate. Owner product acceptance remains not-assessed.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
     "githubActions": "not-triggered; manual-only"
   },
@@ -415,7 +472,7 @@
   "selfValidation": {
     "testFile": "tests/agent-capabilities.test.js",
     "authoredCases": 2,
-    "nativeExecution": "not-run",
+    "nativeExecution": "previous exact archive dd72 passed; latest camera-preset source/test patch awaits its own package gate",
     "purpose": "Checks that this map, entrypoints, link contracts, evidence labels, and its own advertised test count still match the source tree; also verifies the local server route."
   },
   "latestOwnerObservation": {
@@ -493,143 +550,95 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
-    "sourceTestCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+    "sourceCodeCheckpoint": "bb94f9a4fe49cdc9e49b7347abf65c720d93e6c7",
+    "sourceTestCheckpoint": "d07b6790980835707cf7441f5e80741f2c5627f5",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "manifest present; native execution status remains separate"
   },
   "latestBrowserObservation": {
     "date": "2026-12-07",
-    "browser": "Owner-connected Opera, direct URL navigation and accessibility-tree/screenshot inspection",
+    "browser": "Owner-connected Opera",
     "server": "http://127.0.0.1:8123/",
-    "packageCommit": "e418f586a98121789b7f8ef5a902a9b581c410d4",
+    "packageCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
     "runtimeBuildId": "PML-CAVE-001-INSPECT-V0",
     "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
     "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
     "webgl2": "ready",
-    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1080, Direct3D11)",
+    "renderer": "ANGLE (NVIDIA GeForce GTX 1080, Direct3D11)",
     "sixStateMatrixComplete": true,
     "inspectedRoutes": [
       {
         "view": "exterior",
-        "mode": "mesh",
-        "status": "partial",
-        "observation": "Planet mesh rendered. The small cave entrance appears as a local faceted patch and remains difficult to read at overview scale."
-      },
-      {
-        "view": "entrance",
-        "mode": "mesh",
-        "status": "partial",
-        "observation": "Mesh and opening rendered, but the camera remains very close and the entrance surface is strongly faceted; framing is not accepted."
-      },
-      {
-        "view": "chamber",
-        "mode": "mesh",
+        "mode": "field",
         "status": "rendered",
-        "observation": "The previously black canvas now shows the CAVE mesh and chamber opening. Screenshot confirms the surface; the interior composition remains close and is not yet a spatially accepted room."
+        "observation": "Full planet is visible; the single opening is discoverable but small at overview scale."
       },
       {
         "view": "exterior",
-        "mode": "field",
+        "mode": "mesh",
         "status": "rendered",
-        "observation": "Stored-field planet rendered and the single small entrance is visible as a local opening."
+        "observation": "Planet mesh is visible; entrance remains a small faceted patch."
       },
       {
         "view": "entrance",
         "mode": "field",
         "status": "rendered",
-        "observation": "The radial passage mouth is visible near the centre, with the surrounding stored field rendered."
+        "observation": "Radial mouth and passage interior are visible; straight-on framing gives limited shell context."
+      },
+      {
+        "view": "entrance",
+        "mode": "mesh",
+        "status": "rendered-partial",
+        "observation": "Mouth is visible but the straight-on mesh view is strongly faceted and reads as separated local patches."
       },
       {
         "view": "chamber",
         "mode": "field",
-        "status": "partial",
-        "observation": "Stored-field surface and dark chamber region render in the named view, but the chamber does not yet read clearly as a room."
+        "status": "rendered-partial",
+        "observation": "Interior wall and dark passage opening render, but the cavity still does not read clearly as a room."
+      },
+      {
+        "view": "chamber",
+        "mode": "mesh",
+        "status": "rendered-partial",
+        "observation": "Mesh around the opening is visible; close composition does not communicate the chamber volume."
       }
     ],
     "renderDiagnostics": {
-      "status": "post-fix-live-runtime-captured",
-      "cameraPosition": [
-        2.6114794687071976,
-        2.128571428571428,
-        6.6764031227892575
-      ],
-      "cameraTarget": [
-        3.0400508972786255,
-        2.4142857142857137,
-        7.533545979932114
-      ],
-      "cameraForward": [
-        0.42857142857142816,
-        0.28571428571428575,
-        0.8571428571428572
-      ],
-      "shaderMatrixMatchesCpu": true,
+      "status": "captured-on-Chamber-Mesh",
       "meshTriangles": 74168,
       "meshVertexCount": 222504,
       "expectedVertexCount": 222504,
       "bufferBytes": 5340096,
       "expectedBufferBytes": 5340096,
-      "arrayBufferMatchesMesh": true,
-      "positionAttribute": {
-        "location": 0,
-        "enabled": true,
-        "size": 3,
-        "type": "FLOAT",
-        "stride": 24,
-        "offset": 0,
-        "bufferMatchesMesh": true
-      },
-      "normalAttribute": {
-        "location": 1,
-        "enabled": true,
-        "size": 3,
-        "type": "FLOAT",
-        "stride": 24,
-        "offset": 12,
-        "bufferMatchesMesh": true
-      },
-      "depthTest": true,
-      "depthWrite": true,
-      "cullFace": false,
-      "scissorTest": false,
-      "blend": false,
-      "colorWrite": [
-        true,
-        true,
-        true,
-        true
-      ],
-      "clippingEnabled": false,
-      "framebufferBound": false,
-      "centrePixelRGBA": [
+      "shaderMatrixMatchesCpu": true,
+      "framebufferCentreRGBA": [
         85,
         63,
         40,
         255
       ],
-      "allNineCentrePixelsWereSurfaceColour": true,
       "glErrors": []
     },
     "ownerProductAcceptance": "not-assessed",
-    "overallStatus": "mesh-packing correction produced visible Chamber Mesh in Opera; six-state route matrix inspected; native suite still has one unrelated capability-map validation literal failure; visual presentation issues remain in Entrance Mesh and Chamber Field."
+    "overallStatus": "All six named views render. Renderer packing correction is visible and diagnostics are clean. Entrance framing and chamber spatial legibility remain presentation work."
   },
   "latestNativeGate": {
     "date": "2026-12-07",
-    "packageCommit": "8f3352023b87a87e8fe59f52119de4516a6c98fa",
-    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/8f3352023b87a87e8fe59f52119de4516a6c98fa.zip",
-    "sourceCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
-    "testCheckpoint": "f2345738ff2c461e442cde3168d96ee689d49852",
+    "packageCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e.zip",
+    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
     "npmTest": {
       "status": "passed",
-      "total": 384,
-      "passed": 384,
+      "total": 385,
+      "passed": 385,
       "failed": 0,
       "skipped": 0,
       "cancelled": 0,
       "todo": 0,
-      "durationMs": 85190
+      "durationMs": 86200
     },
     "npmRunCheck": {
       "status": "passed",
@@ -643,12 +652,14 @@
       "status": "started",
       "url": "http://127.0.0.1:8123/"
     },
-    "evidence": "Owner supplied the complete Windows PowerShell 5.1 output for the exact archive above. The running package was then opened in the Owner-connected Opera browser. This PASS applies only to the 8f335 source/test checkpoint identities above; the newer mesh-packing repair is not covered."
+    "evidence": "Owner supplied complete Windows PowerShell 5.1 output for exact archive dd72. The local server was then inspected through Owner-connected Opera. This gate predates the subsequent oblique Entrance camera source/test commits."
   },
   "currentEvidenceOverride": {
-    "authoritative": true,
-    "note": "The latest complete Owner native gate is 8f3352023b87a87e8fe59f52119de4516a6c98fa (384/384, 233-module syntax check and build PASS). The subsequent e418 package fixed the GPU mesh packing defect; its new packing regression passed, and Opera confirmed visible Chamber Mesh plus the six-state CAVE matrix. The e418 npm test had 384/385 because the capability-map validation literal drifted from a deliberately tested invariant; npm run check and build passed. Commit 3dd6f018de12b0225bf73baa6a824df70c83b90d restores the exact validation literal. The current branch tip contains this correction and subsequent handoff/evidence synchronization; it still requires its own npm test/check/build gate. Resolve the exact branch HEAD immediately before packaging.",
-    "sourceTestIdentity": "pml-build.json source/test IDs identify executable and test content. They do not prove execution. The e418 Owner attempt is partial evidence, not a full native PASS."
+    "date": "2026-12-07",
+    "ownerNativeGate": "Exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: npm test 385/385 PASS; npm run check 233 modules PASS; npm run build PASS; npm run serve started at 127.0.0.1:8123.",
+    "browser": "Opera confirmed WEBGL2 READY on NVIDIA GTX 1080, 74,168 triangles, 222,504 vertices, 5,340,096 buffer bytes, matching CPU/shader matrix, non-clear framebuffer pixels [85,63,40,255], and no GL errors in the Chamber Mesh diagnostic run. All six named view/representation routes were opened and screenshots visually inspected.",
+    "currentSourceChange": "After the dd72 gate, source commit bb94f9a4fe49cdc9e49b7347abf65c720d93e6c7 changes only the Entrance camera presentation: it adds a 1.25 wu tangent offset while keeping the sightline through the small radial aperture. Test commit d07b6790980835707cf7441f5e80741f2c5627f5 adds six-orientation coverage. These changes have not yet been included in an Owner native package gate.",
+    "nextGate": "Resolve the live branch HEAD, package it, and obtain npm test, npm run check and npm run build before replacing the running dd72 server."
   },
   "latestDiagnosticInstrumentation": {
     "date": "2026-12-07",
@@ -680,7 +691,7 @@
       "framebufferCentreReadback": "de1626b6880064451cd46f6c1763708d74e0c5b3",
       "framebufferReadbackRegressionTest": "2c04c6c19225b8db0416f585605a9910e91f13e8"
     },
-    "verification": "The exact e418f586a98121789b7f8ef5a902a9b581c410d4 package's native attempt returned 384/385: the new mesh packing regression passed, and the sole failure was tests/agent-capabilities.test.js:113 after buildProvenance.validation drifted from its stable literal. npm run check (233 modules) and npm run build passed. Opera confirmed visible Chamber Mesh: all nine centre pixels were [85,63,40,255], with no GL errors. The full six-state matrix was inspected. Commit 3dd6f018de12b0225bf73baa6a824df70c83b90d restores the exact capability-map validation invariant; this new exact HEAD still requires its own full native gate.",
+    "verification": "The Owner's exact dd72 archive passed 385/385 tests, check (233 modules) and build. Opera confirmed WEBGL2 on NVIDIA GTX 1080; Chamber Mesh diagnostics recorded 74,168 triangles, 222,504 vertices, 5,340,096 bytes, matching CPU/shader matrix, framebuffer centre [85,63,40,255] and no GL errors. Six named view/representation URLs were opened and screenshots inspected. A later oblique Entrance preset patch is not part of this gate.",
     "staticConsistencyAudit": {
       "date": "2026-12-07",
       "focusedTestLiteralIncludes": {
@@ -731,7 +742,7 @@
     "acceptance": "The mesh-packing regression itself passed in the 385-test run, and the same exact package rendered Chamber Mesh in Opera. The overall native gate remains blocked by one capability-map literal assertion. Restore the invariant and rerun all three native commands on the resulting exact archive."
   },
   "currentRenderPackingCorrection": {
-    "status": "browser-effect-confirmed; metadata-contract-repaired; native-gate-pending",
+    "status": "native-gate-passed; browser-effect-confirmed; visual-presentation-open",
     "sourceFile": "src/render/PlanetVolumeViewport.js",
     "sourceBlob": "de1626b6880064451cd46f6c1763708d74e0c5b3",
     "testFile": "tests/cave-planet-inspect-contract.test.js",
@@ -739,8 +750,38 @@
     "test": "unpacks the interleaved buffer and compares every position with source order; checks triangle count, finite values and face-normal consistency",
     "result": "passed in Owner's 384/385 test run",
     "browserEffect": "Chamber Mesh rendered; all nine centre pixels were [85,63,40,255], with no GL errors",
-    "remainingGate": "Run npm test, npm run check and npm run build on the exact current HEAD of revival/boot-to-planet-v0. Resolve the branch tip immediately before packaging; do not reuse an older archive. The e418 package's one failed assertion was caused by the capability-map validation literal; commit 3dd6f018de12b0225bf73baa6a824df70c83b90d restores the exact invariant without weakening the test.",
+    "remainingGate": "The renderer packing correction passed the Owner's exact dd72 native gate and was confirmed in Opera. A separate oblique Entrance camera source/test patch is now committed (source bb94f9a, tests d07b679) and needs its own exact-package npm test/check/build gate and browser review.",
     "metadataCorrectionCommit": "3dd6f018de12b0225bf73baa6a824df70c83b90d",
-    "currentBranchHeadPolicy": "Resolve revival/boot-to-planet-v0 HEAD at packaging time; do not pin the handoff to a documentation-only commit SHA."
+    "currentBranchHeadPolicy": "Resolve revival/boot-to-planet-v0 HEAD immediately before packaging; package that exact HEAD and keep source/test checkpoint identities from pml-build.json."
+  },
+  "latestOwnerNativeGate": {
+    "date": "2026-12-07",
+    "packageCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e.zip",
+    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+    "npmTest": {
+      "status": "passed",
+      "total": 385,
+      "passed": 385,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "durationMs": 86200
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 233
+    },
+    "npmRunBuild": {
+      "status": "passed",
+      "description": "Built the research laboratory, existing instruments, and standalone Planet Specimen 001."
+    },
+    "npmRunServe": {
+      "status": "started",
+      "url": "http://127.0.0.1:8123/"
+    },
+    "evidence": "Owner supplied complete Windows PowerShell 5.1 output for exact archive dd72. The local server was then inspected through Owner-connected Opera. This gate predates the subsequent oblique Entrance camera source/test commits."
   }
 }

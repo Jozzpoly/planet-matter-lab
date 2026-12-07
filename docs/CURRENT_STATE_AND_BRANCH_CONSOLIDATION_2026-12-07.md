@@ -502,3 +502,18 @@ Commit `3dd6f018de12b0225bf73baa6a824df70c83b90d` restores `agent-capabilities.j
 The previous e418 run remains recorded as **384/385**, with the new GPU mesh-packing regression passing and one metadata assertion failing. Check (233 modules) and build passed. Do not rewrite the e418 result as a PASS and do not weaken the test.
 
 The source/test identities remain `de1626b6880064451cd46f6c1763708d74e0c5b3` and `2c04c6c19225b8db0416f585605a9910e91f13e8`. Metadata correction was committed as `3dd6f018de12b0225bf73baa6a824df70c83b90d`. The current branch tip adds final handoff/evidence synchronization on top of that correction; it has not yet received its own Owner native test/check/build run. Resolve the exact HEAD immediately before packaging. The currently running local server remains the e418 package until the current HEAD passes and is deliberately started.
+
+
+## 22. Owner dd72 gate, Opera six-state review and next camera patch — 2026-12-07
+
+Owner-confirmed exact archive `dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e`:
+- `npm test`: **385/385 PASS**;
+- `npm run check`: **233 JavaScript modules**, PASS;
+- `npm run build`: PASS;
+- local server: `http://127.0.0.1:8123/`.
+
+Opera then opened and visually inspected all six CAVE-001 named states. WebGL2 was READY on NVIDIA GTX 1080. Chamber Mesh diagnostics confirmed 74,168 triangles, 222,504 vertices, 5,340,096 bytes, CPU/shader matrix agreement, centre framebuffer pixel `[85,63,40,255]`, and no GL errors. The full view-by-view observations are in [CAVE Inspect Visual QA](CAVE_INSPECT_VISUAL_QA_2026-12-07.md), section 23.
+
+The six-state review exposed separate presentation gaps: Entrance Mesh is strongly faceted and the Chamber views do not yet read as a room. A custom oblique Entrance URL improved the shell/mouth context. Source commit `bb94f9a4fe49cdc9e49b7347abf65c720d93e6c7` promotes that 1.25 wu tangent offset into the named preset; test commit `d07b6790980835707cf7441f5e80741f2c5627f5` adds a six-orientation shell-crossing/aperture-clearance regression. This source/test patch is newer than dd72 and **has not yet received an Owner native package gate**.
+
+Keep the current dd72 server running until the next exact package passes `npm test`, `npm run check`, and `npm run build`. Then verify the new Entrance preset through Opera before considering the patch accepted. The separate Chamber presentation issue remains open; a custom pose experiment did not produce a better view and was not promoted. Do not change CAVE truth, sample resolution, passage radius or meshing to compensate for camera composition.

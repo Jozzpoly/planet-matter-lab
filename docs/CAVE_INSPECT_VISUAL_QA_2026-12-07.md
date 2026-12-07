@@ -519,3 +519,44 @@ Do not change CAVE geometry, sample resolution or meshing algorithm to compensat
 The e418 native attempt's sole failure was `tests/agent-capabilities.test.js:113`: `buildProvenance.validation` had been changed from its stable contract literal. Commit `3dd6f018de12b0225bf73baa6a824df70c83b90d` restores `manifest present; native execution status remains separate` without modifying or weakening the test.
 
 The e418 renderer fix remains browser-effect-confirmed; its new buffer-order regression passed. The full native gate for current HEAD `3dd6f018de12b0225bf73baa6a824df70c83b90d` is still pending. The next Owner package must be built from this exact commit, then pass `npm test`, `npm run check`, and `npm run build` before it replaces the currently running e418 server.
+
+
+## 23. Owner gate dd72 and six-state visual review — 2026-12-07
+
+### Exact Owner package gate
+
+The Owner ran archive `dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e` in Windows PowerShell 5.1:
+- `npm test`: **385/385 PASS**;
+- `npm run check`: **233 JavaScript modules**, PASS;
+- `npm run build`: PASS;
+- `npm run serve`: started at `127.0.0.1:8123`.
+
+This gate supersedes the earlier statement that the renderer correction still needed its own full native run. It does not cover later camera commits.
+
+### Six-state Opera review
+
+All six direct URL states were opened on exact dd72 and their screenshots inspected:
+- Exterior + Field: whole stored-field planet is visible; the single opening is small but discoverable.
+- Exterior + Mesh: whole mesh planet is visible; the entrance remains a small faceted patch.
+- Entrance + Field: the radial mouth and passage interior are visible, but the straight-on camera gives limited shell context.
+- Entrance + Mesh: the mouth is visible, but the straight-on view reads as strongly faceted local patches.
+- Chamber + Field: the interior wall and dark passage opening render; the room volume is not yet legible.
+- Chamber + Mesh: the mesh around the opening renders; the composition is still too close to communicate the chamber as a room.
+
+Runtime identity matched `PML-CAVE-001-INSPECT-V0`, source `de1626b6880064451cd46f6c1763708d74e0c5b3`, tests `2c04c6c19225b8db0416f585605a9910e91f13e8`. WebGL2 was READY on NVIDIA GeForce GTX 1080 / ANGLE / Direct3D11.
+
+The Chamber + Mesh diagnostic readout recorded 74,168 triangles, 222,504 vertices, 5,340,096 buffer bytes, matching CPU/shader matrix, centre framebuffer pixel `[85,63,40,255]`, and no GL errors. The former black-canvas defect is resolved. This is not Owner product acceptance.
+
+### Oblique Entrance camera experiment and source patch
+
+A custom `cameraVersion=1` URL with camera state
+`0.8677719093670234,0.26755362593981413,3.296209944769904,4.178571428571428,2.7857142857142856,8.357142857142856`
+was opened in Opera. Its screenshot showed more surrounding shell context and a more readable mouth than the straight-on Entrance Mesh preset. It was promoted into the named Entrance preset as a 1.25 wu tangent camera offset in source commit `bb94f9a4fe49cdc9e49b7347abf65c720d93e6c7`.
+
+Test commit `d07b6790980835707cf7441f5e80741f2c5627f5` adds a six-orientation regression: the approach must remain outside the planet, target inside it, and its segment must cross the shell within one quarter of the passage radius from the radial axis. This new source/test pair is **not** included in Owner archive dd72 and needs a fresh exact-package native gate and browser verification.
+
+A separate custom Chamber pose was tested and did not improve the spatial reading; it was not promoted. Do not force a new Chamber preset without a better presentation hypothesis.
+
+### Next gate
+
+Resolve the live branch HEAD immediately before packaging. Run `npm test`, `npm run check`, `npm run build` on that exact archive. Keep the currently running dd72 server until all three pass. Then replace it and verify Entrance + Field/Mesh first, followed by the six-state matrix. Preserve CAVE truth, grid resolution, passage radius and meshing method.
