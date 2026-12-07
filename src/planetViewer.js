@@ -167,7 +167,12 @@ const bootCaveViewer=()=>{
   byId('link-state-url').href='./planet-viewer.html?world=CAVE-001&view='+requestedView+'&mode='+requestedMode;
   byId('link-state-url').textContent='Open this exact CAVE-001 view as a direct link';
   setCaveView(requestedView);
-  canvas.addEventListener('pml:viewchange',()=>{byId('camera-label').textContent='CUSTOM CAVE CAMERA · WORLD SPACE';});
+  canvas.addEventListener('pml:viewchange',()=>{
+    activeCaveView='custom';
+    document.documentElement.dataset.pmlCameraPreset='custom';
+    for(const id of ['view-outside','view-entrance','view-tunnel'])byId(id).setAttribute('aria-pressed','false');
+    byId('camera-label').textContent='CUSTOM CAVE CAMERA · WORLD SPACE';
+  });
   document.documentElement.dataset.pmlLinkContract='cave-inspect-v0';
   window.__planetViewer={
     buildId:ACTIVE_BUILD_ID,
