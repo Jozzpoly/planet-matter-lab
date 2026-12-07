@@ -103,13 +103,17 @@ export const createCaveCameraPreset = (metadata, preset = 'entrance') => {
     target = scale(direction, metadata.planetRadius - 0.25);
     position = scale(direction, metadata.planetRadius + 2.8);
   } else if (preset === 'chamber') {
-    // View the chamber diagonally from within its volume, keeping the entrance
-    // in the forward field of view rather than looking straight down the shaft.
+    // Look across the room at its inner wall, not down the radial passage.
+    // The target stays inside the chamber but off the passage axis so the
+    // central view ray intersects a useful interior surface.
     position = add(
       subtract(chamberCenter, scale(direction, 0.35)),
       scale(right, -0.65),
     );
-    target = add(chamberCenter, scale(direction, 0.90));
+    target = add(
+      add(chamberCenter, scale(direction, 0.65)),
+      scale(right, -0.45),
+    );
   } else {
     throw new Error(`Unsupported CAVE-001 camera preset: ${preset}`);
   }
