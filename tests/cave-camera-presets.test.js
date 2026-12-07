@@ -11,16 +11,50 @@ const specimen = createCavePlanetSpecimen();
 const metadata = specimen.metadata;
 const distance = (a, b) => Math.hypot(...a.map((value, index) => value - b[index]));
 const dot = (a, b) => a.reduce((sum, value, index) => sum + value * b[index], 0);
-
-test('entrance preset observes the one cave mouth from outside the planet', () => {
-  const view = createCaveCameraPreset(metadata, 'entrance');
-  const radial = metadata.radialDirection;
+const assertObliqueEntrance = (view, world, radial) => {
   const cameraRadius = distance(view.position, [0, 0, 0]);
   const targetRadius = distance(view.target, [0, 0, 0]);
-  assert.ok(cameraRadius > metadata.planetRadius);
-  assert.ok(targetRadius < metadata.planetRadius);
-  assert.ok(Math.abs(dot(view.position, radial) - cameraRadius) < 1e-10);
+  const cameraAxial = dot(view.position, radial);
+  const cameraLateral = distance(view.position, radial.map((value) => value * cameraAxial));
+  assert.ok(cameraRadius > world.planetRadius);
+  assert.ok(targetRadius < world.planetRadius);
+  assert.ok(cameraLateral > world.passageRadius + 0.5, 'the entrance camera must approach off-axis');
   assert.ok(Math.abs(dot(view.target, radial) - targetRadius) < 1e-10);
+
+  const ray = view.target.map((value, index) => value - view.position[index]);
+  const a = dot(ray, ray);
+  const b = 2 * dot(view.position, ray);
+  const c = dot(view.position, view.position) - world.planetRadius ** 2;
+  const discriminant = b ** 2 - 4 * a * c;
+  assert.ok(discriminant >= 0, 'the approach ray must intersect the planetary shell');
+  const roots = [
+    (-b - Math.sqrt(discriminant)) / (2 * a),
+    (-b + Math.sqrt(discriminant)) / (2 * a),
+  ];
+  const shellT = roots.find((value) => value >= 0 && value <= 1);
+  assert.notEqual(shellT, undefined, 'the shell crossing must lie between camera and target');
+  const crossing = view.position.map((value, index) => value + ray[index] * shellT);
+  const crossingAxial = dot(crossing, radial);
+  const crossingLateral = distance(crossing, radial.map((value) => value * crossingAxial));
+  assert.ok(
+    crossingLateral < world.passageRadius * 0.25,
+    'the oblique sightline must still pass through the small entrance aperture',
+  );
+};
+
+test('entrance preset frames the mouth from an oblique approach without missing the aperture', () => {
+  const view = createCaveCameraPreset(metadata, 'entrance');
+  assertObliqueEntrance(view, metadata, metadata.radialDirection);
+});
+
+test('oblique entrance approach remains valid across rotated cave placements', () => {
+  for (const radialDirection of [[3, 2, 6], [-6, 2, 1], [1, 8, -3], [-2, -4, -7], [0, 1, 0], [0, -1, 0]]) {
+    const radialLength = Math.hypot(...radialDirection);
+    const radial = radialDirection.map((value) => value / radialLength);
+    const rotatedMetadata = { ...metadata, radialDirection };
+    const view = createCaveCameraPreset(rotatedMetadata, 'entrance');
+    assertObliqueEntrance(view, rotatedMetadata, radial);
+  }
 });
 
 test('chamber preset stays inside and off-axis for rotated cave placements', () => {
