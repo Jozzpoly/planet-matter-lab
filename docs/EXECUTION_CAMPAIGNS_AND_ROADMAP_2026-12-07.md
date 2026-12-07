@@ -349,3 +349,16 @@ The root cause was not the sampled world or surface extractor: `buildMeshData()`
 This adds a verification boundary to the release ladder: source mesh topology → CPU render-buffer packing → GPU upload/attribute binding → draw output/readback. A correct upstream mesh and an expected byte count do not prove the downstream render buffer contains that mesh.
 
 The new patch still requires its own exact-package native gate and a browser readback. Keep the last proven 8f335 gate separate from the patched source. Do not modify the cave specimen or promote Presence/edits until the renderer path passes.
+
+
+### A12. Renderer correction browser-confirmed; separate metadata gate from visual gate
+
+The e418 package's new buffer-order regression passed and Opera confirmed that Chamber Mesh now renders. The 3×3 framebuffer readback changed from uniform clear colour to the mesh surface colour, with no GL errors. All six CAVE camera/representation routes were captured through direct URL navigation.
+
+The package's overall native gate nevertheless remains failed 1/385: `tests/agent-capabilities.test.js:113` caught a changed stable `buildProvenance.validation` literal. Restore the exact invariant rather than changing the test. Keep these axes separate:
+- renderer defect: fixed and browser-effect-confirmed on e418;
+- native package gate: one metadata contract failure remains;
+- visual composition: Entrance Mesh and Chamber Field remain partial;
+- Owner product acceptance: not assessed.
+
+No camera/geometry redesign is justified until the new exact package passes the native gate and the presentation shortcomings are deliberately treated as separate work.

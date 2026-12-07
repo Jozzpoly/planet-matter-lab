@@ -442,3 +442,52 @@ This is consistent with the live readback and black Chamber Mesh. The helper imp
 The current working branch corrects the loop to advance `j` only through the actual vertex writes. A regression test directly unpacks the interleaved buffer and asserts that every input vertex is preserved in order, the packed triangle count is exact, and each triangle retains one finite unit face normal. The source/test identities are recorded in `pml-build.json`.
 
 **Verification boundary:** the 384/384 PASS belongs to exact archive `8f3352023b87a87e8fe59f52119de4516a6c98fa`, before this correction. The repair is committed but still requires a new exact-HEAD native test/check/build gate and a repeated Chamber Mesh browser observation. Do not promote the repair to PASS until both are observed.
+
+
+## 20. e418 native attempt, corrected renderer effect and six-state Opera matrix — 2026-12-07
+
+### Owner native result on the exact e418 archive
+
+The Owner ran exact archive `e418f586a98121789b7f8ef5a902a9b581c410d4`:
+- `npm test`: **384 passed, 1 failed, 385 total**;
+- the new GPU mesh buffer packing regression passed;
+- the only failure was `tests/agent-capabilities.test.js:113`, because `agent-capabilities.json` changed the stable `buildProvenance.validation` literal expected by the test;
+- `npm run check`: **233 JavaScript modules**, PASS;
+- `npm run build`: PASS;
+- `npm run serve`: started at `127.0.0.1:8123`.
+
+This is a partial native result, not a full PASS. Restore the exact stable metadata literal; do not weaken the test. The e418 source correction is independently supported by its passing buffer regression and the browser observations below.
+
+### Post-fix WebGL evidence
+
+The running e418 package was opened in the Owner-connected Opera. Runtime provenance matched source `de1626b6880064451cd46f6c1763708d74e0c5b3` and tests `2c04c6c19225b8db0416f585605a9910e91f13e8`; WebGL2 was READY on NVIDIA GeForce GTX 1080 via ANGLE/Direct3D11.
+
+The Chamber + Mesh `renderDebug=1` panel showed:
+- CPU view-projection matrix equals the active shader-uniform matrix;
+- 74,168 triangles and 222,504 vertices;
+- actual/expected buffer size: 5,340,096 bytes;
+- active correctly bound position and normal attributes;
+- expected depth, colour, viewport and framebuffer state;
+- clipping, culling, scissor and blending disabled;
+- no GL errors;
+- all nine centre readback pixels are now `[85,63,40,255]`, i.e. actual surface colour rather than the previous clear colour `[3,5,7,255]`.
+
+The same image path previously produced a completely black Chamber Mesh canvas. The renderer packing correction therefore has an observed browser effect on the exact e418 package.
+
+### Six-state browser matrix
+
+The agent navigated directly by URL and captured screenshots for all six states:
+- Exterior + Mesh: rendered; entrance remains a small faceted patch at overview scale.
+- Entrance + Mesh: rendered; close framing and strong facets remain a visual limitation.
+- Chamber + Mesh: rendered; chamber surface/opening visible, but composition is not yet accepted as a readable room.
+- Exterior + Field: rendered; the single small entrance is visible.
+- Entrance + Field: rendered; radial passage mouth visible.
+- Chamber + Field: rendered; dark chamber region visible but still not spatially legible enough.
+
+No Owner clicking or screenshot upload was required. This is connected-browser observation, not Owner product acceptance.
+
+### Metadata contract correction
+
+The sole e418 test failure came from changing `agent-capabilities.json` `buildProvenance.validation` away from the deliberately stable value `manifest present; native execution status remains separate`. The test's exact assertion is correct: detailed current status belongs in dedicated evidence fields, not by mutating that stable discovery contract. The next documentation correction restores the invariant and keeps the new browser/native evidence separate.
+
+The next exact package must pass all three native commands. The old 8f335 full PASS and the e418 partial result remain separate evidence records.

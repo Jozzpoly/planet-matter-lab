@@ -25,22 +25,51 @@ Exact source/test checkpoints in that archive:
 - source: `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0`;
 - tests: `f2345738ff2c461e442cde3168d96ee689d49852`.
 
-This native PASS applies only to archive `8f3352023b87a87e8fe59f52119de4516a6c98fa`. A newer, narrower renderer correction is now committed in the working branch and still needs its own native gate.
+This native PASS applies only to archive `8f3352023b87a87e8fe59f52119de4516a6c98fa`. The newer renderer correction was attempted on archive `e418f586a98121789b7f8ef5a902a9b581c410d4`; its first native run had one capability-map metadata assertion failure, while the new mesh-packing regression passed. The exact details and live browser evidence follow.
 
-### Live Opera evidence on the same package
-The connected Opera opened:
-`/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1`
+### Live Opera evidence on patched package e418
 
-Runtime identity matched the native package's source/test IDs and reported WebGL2 READY on NVIDIA GeForce GTX 1080. The live diagnostic panel established:
-- CPU view-projection matrix equals the active shader uniform.
-- 74,168 triangles / 222,504 vertices are declared.
-- GPU buffer length is exactly the expected 5,340,096 bytes.
-- Position and normal attributes are active and point at the correct buffer.
-- Depth, color writes, viewport and default framebuffer are configured; clipping, culling, scissor and blending are disabled.
-- Every GL error stage is empty.
-- All nine centre framebuffer pixels are still the clear colour `[3,5,7,255]`.
+The Owner started the local server from the extracted `e418f586a98121789b7f8ef5a902a9b581c410d4` package after its first test failed. The agent navigated through Opera directly, using URL state rather than UI clicks.
 
-With the same Chamber camera, Field renders while Mesh remains black. This is a real runtime observation, not an Owner acceptance claim.
+Runtime identity matched:
+- source: `de1626b6880064451cd46f6c1763708d74e0c5b3`;
+- tests: `2c04c6c19225b8db0416f585605a9910e91f13e8`;
+- WebGL2: READY;
+- renderer: NVIDIA GeForce GTX 1080 through ANGLE / Direct3D11.
+
+The post-fix Chamber + Mesh diagnostic readout recorded:
+- 74,168 triangles / 222,504 vertices;
+- buffer length 5,340,096 bytes, equal to expected;
+- active position and normal attributes bound to the mesh;
+- CPU view-projection matrix equals the active shader uniform;
+- GL state valid and every recorded GL error stage empty;
+- all nine centre framebuffer pixels are now surface colour `[85,63,40,255]`, not clear colour `[3,5,7,255]`.
+
+A screenshot confirms that Chamber Mesh now draws the surface around the chamber opening. This resolves the black-canvas rendering defect. It does **not** make the current chamber presentation accepted as a readable room.
+
+The complete six-state matrix was opened directly:
+- Exterior + Mesh: rendered; entrance remains a small, weakly legible faceted patch.
+- Entrance + Mesh: rendered; very close framing and strong faceting remain.
+- Chamber + Mesh: rendered; geometry is visible, but composition remains close.
+- Exterior + Field: rendered; single small opening visible.
+- Entrance + Field: rendered; passage mouth visible.
+- Chamber + Field: rendered; dark chamber region visible, but the space is not yet clearly legible as a room.
+
+The six routes were reached by direct URL navigation; screenshots and runtime text were extracted from Opera's accessibility tree. No Owner click or screenshot upload was needed. Owner product acceptance remains not assessed.
+
+### Most recent Owner native attempt — one metadata contract failure
+
+The Owner ran exact archive `e418f586a98121789b7f8ef5a902a9b581c410d4`:
+- `npm test`: **384 passed, 1 failed, 385 total**;
+- the new `GPU mesh buffer packing preserves every source triangle and vertex in order` test **passed**;
+- the only failure was `tests/agent-capabilities.test.js:113`, which expects the stable value `manifest present; native execution status remains separate`;
+- `npm run check`: **233 JavaScript modules**, PASS;
+- `npm run build`: PASS;
+- `npm run serve`: started at `http://127.0.0.1:8123/`.
+
+The failure was caused by my previous documentation/metadata update changing `map.buildProvenance.validation` to a more detailed sentence. The test correctly rejected that contract drift. The repair is to restore the exact stable literal while keeping the detailed current status in dedicated evidence fields. Do not weaken the test.
+
+The e418 source correction is already browser-effect-confirmed. The new exact package created after restoring the metadata invariant still needs the full native gate. The last fully green native gate remains 8f335.
 
 ### Renderer root cause identified
 Source inspection found a deterministic defect in `src/render/PlanetVolumeViewport.js`, `buildMeshData()`:
@@ -57,10 +86,10 @@ The current branch now:
 The patched source/test checkpoints are recorded in `pml-build.json` and `agent-capabilities.json`. **They are committed content, not a test result.** The patch still requires a fresh exact-archive `npm test`, `npm run check`, `npm run build`, followed by the same Chamber Mesh URL in Opera.
 
 ### Immediate sequence and stop conditions
-1. Run the native gate on the exact current `revival/boot-to-planet-v0` HEAD. Do not reuse the 8f335 PASS for the patch.
-2. Only after all three commands pass, replace the local server package and reopen the same Chamber Mesh diagnostic URL.
-3. Confirm that the mesh now produces pixels and that the readback differs from the clear colour. Then inspect Chamber Field/Mesh and the remaining four view/representation states.
-4. Treat Entrance Mesh framing and Chamber Field legibility as separate presentation issues. Do not change CAVE truth, sample resolution, Marching Tetrahedra, material semantics or Presence until the corrected renderer has been observed.
+1. Restore `agent-capabilities.json` `buildProvenance.validation` to the exact tested literal `manifest present; native execution status remains separate`; keep current detailed evidence in the dedicated evidence fields.
+2. Package the new exact branch HEAD and run `npm test`, `npm run check`, `npm run build` in the extracted folder. Do not reuse the e418 partial result or 8f335 PASS for this new archive.
+3. Keep the currently running e418 server until the three commands pass. Then stop it with Ctrl+C and start the new package server; only then verify the new runtime provenance.
+4. Chamber Mesh is already rendering on e418. Reconfirm it on the new exact package, then keep Entrance Mesh framing and Chamber Field legibility as separate presentation work. Do not change CAVE truth, sample resolution, Marching Tetrahedra, material semantics or Presence to address those visual issues.
 5. Keep Play/Inspect on the same world data. Only after the cave is visually and geometrically understood should finite-body contact, gravity policy, Presence v1 and later persistent excavation be advanced.
 
 ### Link-driven agent verification — capability to preserve

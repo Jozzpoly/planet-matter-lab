@@ -497,34 +497,59 @@
     "sourceTestCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "The previous exact package 8f3352023b87a87e8fe59f52119de4516a6c98fa passed its Owner native gate and was inspected in Opera. A subsequent source/test patch fixes the identified mesh-buffer packing defect; that patch is committed but still requires its own native gate and post-fix browser observation."
+    "validation": "manifest present; native execution status remains separate"
   },
   "latestBrowserObservation": {
     "date": "2026-12-07",
-    "browser": "Owner-connected Opera",
+    "browser": "Owner-connected Opera, direct URL navigation and accessibility-tree/screenshot inspection",
     "server": "http://127.0.0.1:8123/",
-    "packageCommit": "8f3352023b87a87e8fe59f52119de4516a6c98fa",
+    "packageCommit": "e418f586a98121789b7f8ef5a902a9b581c410d4",
     "runtimeBuildId": "PML-CAVE-001-INSPECT-V0",
-    "sourceCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
-    "testCheckpoint": "f2345738ff2c461e442cde3168d96ee689d49852",
+    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
     "webgl2": "ready",
     "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1080, Direct3D11)",
+    "sixStateMatrixComplete": true,
     "inspectedRoutes": [
+      {
+        "view": "exterior",
+        "mode": "mesh",
+        "status": "partial",
+        "observation": "Planet mesh rendered. The small cave entrance appears as a local faceted patch and remains difficult to read at overview scale."
+      },
+      {
+        "view": "entrance",
+        "mode": "mesh",
+        "status": "partial",
+        "observation": "Mesh and opening rendered, but the camera remains very close and the entrance surface is strongly faceted; framing is not accepted."
+      },
       {
         "view": "chamber",
         "mode": "mesh",
-        "status": "render-fail",
-        "observation": "Canvas remained black on the exact Owner-tested package. The 3x3 centre framebuffer readback returned the clear colour [3,5,7,255] for all nine pixels."
+        "status": "rendered",
+        "observation": "The previously black canvas now shows the CAVE mesh and chamber opening. Screenshot confirms the surface; the interior composition remains close and is not yet a spatially accepted room."
+      },
+      {
+        "view": "exterior",
+        "mode": "field",
+        "status": "rendered",
+        "observation": "Stored-field planet rendered and the single small entrance is visible as a local opening."
+      },
+      {
+        "view": "entrance",
+        "mode": "field",
+        "status": "rendered",
+        "observation": "The radial passage mouth is visible near the centre, with the surrounding stored field rendered."
       },
       {
         "view": "chamber",
         "mode": "field",
-        "status": "rendered",
-        "observation": "Stored trilinear field rendered in the same Chamber camera pose, showing the field surface and dark chamber cavity. The spatial composition remains only partially legible."
+        "status": "partial",
+        "observation": "Stored-field surface and dark chamber region render in the named view, but the chamber does not yet read clearly as a room."
       }
     ],
     "renderDiagnostics": {
-      "status": "captured-from-live-runtime",
+      "status": "post-fix-live-runtime-captured",
       "cameraPosition": [
         2.6114794687071976,
         2.128571428571428,
@@ -546,6 +571,7 @@
       "expectedVertexCount": 222504,
       "bufferBytes": 5340096,
       "expectedBufferBytes": 5340096,
+      "arrayBufferMatchesMesh": true,
       "positionAttribute": {
         "location": 0,
         "enabled": true,
@@ -578,22 +604,16 @@
       "clippingEnabled": false,
       "framebufferBound": false,
       "centrePixelRGBA": [
-        3,
-        5,
-        7,
+        85,
+        63,
+        40,
         255
       ],
-      "allNineCentrePixelsWereClearColour": true,
+      "allNineCentrePixelsWereSurfaceColour": true,
       "glErrors": []
     },
-    "packingDiagnosis": {
-      "sourcePath": "src/render/PlanetVolumeViewport.js",
-      "function": "buildMeshData",
-      "evidence": "The outer loop increments j by 18 while the inner three-vertex loop already increments j by 18. Each source triangle therefore advances the output cursor by 36 floats instead of 18, leaving one triangle-sized zero-filled gap and eventually writing beyond the allocated typed array. The GPU still receives the expected buffer byte length and draw count, but only the first half of source triangles are stored; intervening draw triangles are degenerate.",
-      "status": "source-confirmed; patch committed in current branch but native/browser re-verification pending"
-    },
     "ownerProductAcceptance": "not-assessed",
-    "overallStatus": "native-gate-passed-on-8f335; live-WebGL-diagnostics-captured; Chamber Mesh failure traced to source buffer-packing defect; repair awaits its own native gate"
+    "overallStatus": "mesh-packing correction produced visible Chamber Mesh in Opera; six-state route matrix inspected; native suite still has one unrelated capability-map validation literal failure; visual presentation issues remain in Entrance Mesh and Chamber Field."
   },
   "latestNativeGate": {
     "date": "2026-12-07",
@@ -627,8 +647,8 @@
   },
   "currentEvidenceOverride": {
     "authoritative": true,
-    "note": "The latest completed Owner native gate is 8f3352023b87a87e8fe59f52119de4516a6c98fa (384/384, 233-module syntax check and build PASS). Live Opera diagnostics on that package confirmed Chamber Mesh remained black while Chamber Field rendered. The WebGL camera/matrix/state and draw-call setup were valid; the GPU buffer byte length matched but its contents were corrupted by a double output-cursor increment in buildMeshData. The current branch contains a narrow packing fix and a regression test; its native rerun and browser recheck are still pending.",
-    "sourceTestIdentity": "pml-build.json now points to the patched source/test blob checkpoints. They identify committed content, not successful execution. Keep the 8f335 PASS and the patched source pending gate separate."
+    "note": "The last full native PASS remains 8f3352023b87a87e8fe59f52119de4516a6c98fa (384/384, 233-module syntax check and build PASS). The following package e418 contains the mesh-packing fix and its new regression test; its first native attempt was 384/385 because the capability-map validation literal drifted from a deliberately tested invariant. The packing regression passed, check/build passed, and the package's live local server was inspected in Opera. Chamber Mesh is now visible; the six-state matrix was inspected. Restore the stable validation literal, rerun the full native gate on that new exact commit, then repeat browser verification if executable source changes.",
+    "sourceTestIdentity": "pml-build.json source/test IDs identify executable and test content. They do not prove execution. The e418 Owner attempt is partial evidence, not a full native PASS."
   },
   "latestDiagnosticInstrumentation": {
     "date": "2026-12-07",
@@ -660,7 +680,7 @@
       "framebufferCentreReadback": "de1626b6880064451cd46f6c1763708d74e0c5b3",
       "framebufferReadbackRegressionTest": "2c04c6c19225b8db0416f585605a9910e91f13e8"
     },
-    "verification": "The exact 8f3352023b87a87e8fe59f52119de4516a6c98fa package passed the Owner native gate (384/384, 233 modules, build PASS). Opera then read the live renderDebug=1 panel: camera and shader matrix matched, mesh counts and buffer bytes matched expected size, attributes and GL state were valid, and the 3x3 centre framebuffer readback showed only clear colour with no GL errors. Source review identified the double output-cursor increment in buildMeshData. The current source/test blobs record the correction and a direct buffer-order regression. This newer source/test candidate still requires its own native gate and a post-fix browser observation.",
+    "verification": "On exact package e418f586a98121789b7f8ef5a902a9b581c410d4, the Owner's npm test reported 384/385 passing; the one failure was the capability-map validation literal at tests/agent-capabilities.test.js:113. The new GPU mesh buffer-packing regression itself passed. npm run check (233 modules) and npm run build passed. The Owner started the local server. Opera loaded the exact source/test identities and repeated all six CAVE view/representation routes. Chamber Mesh now rendered; its 3x3 centre framebuffer readback returned [85,63,40,255] for all nine pixels, with no GL errors. The visual matrix is complete but Entrance Mesh framing and Chamber Field spatial legibility remain partial. The stable capability-map validation literal is being restored; the exact resulting package still needs a full native gate.",
     "staticConsistencyAudit": {
       "date": "2026-12-07",
       "focusedTestLiteralIncludes": {
@@ -679,19 +699,23 @@
   },
   "latestOwnerNativeAttempt": {
     "date": "2026-12-07",
-    "packageCommit": "8f3352023b87a87e8fe59f52119de4516a6c98fa",
-    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/8f3352023b87a87e8fe59f52119de4516a6c98fa.zip",
-    "sourceCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
-    "testCheckpoint": "f2345738ff2c461e442cde3168d96ee689d49852",
+    "packageCommit": "e418f586a98121789b7f8ef5a902a9b581c410d4",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/e418f586a98121789b7f8ef5a902a9b581c410d4.zip",
+    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
     "npmTest": {
-      "status": "passed",
-      "total": 384,
+      "status": "failed",
+      "total": 385,
       "passed": 384,
-      "failed": 0,
+      "failed": 1,
       "skipped": 0,
       "cancelled": 0,
       "todo": 0,
-      "durationMs": 85190
+      "failingTest": "agent capability map is consistent with the source tree and evidence ledger",
+      "failingAssertion": "map.buildProvenance.validation must equal 'manifest present; native execution status remains separate'",
+      "actualValue": "The previous exact package 8f3352023b87a87e8fe59f52119de4516a6c98fa passed its Owner native gate and was inspected in Opera. A subsequent source/test patch fixes the identified mesh-buffer packing defect; that patch is committed but still requires its own native gate and post-fix browser observation.",
+      "cause": "The commit changed a deliberately stable capability-map validation literal. The test correctly caught this metadata contract drift; this is not a failure of the renderer correction.",
+      "packingRegression": "GPU mesh buffer packing preserves every source triangle and vertex in order — PASS"
     },
     "npmRunCheck": {
       "status": "passed",
@@ -704,16 +728,17 @@
       "status": "started",
       "url": "http://127.0.0.1:8123/"
     },
-    "acceptance": "Native gate passed. Does not establish visual acceptance; Opera diagnostics reproduced Chamber Mesh failure and identified the source-level buffer-packing defect."
+    "acceptance": "The mesh-packing regression itself passed in the 385-test run, and the same exact package rendered Chamber Mesh in Opera. The overall native gate remains blocked by one capability-map literal assertion. Restore the invariant and rerun all three native commands on the resulting exact archive."
   },
   "currentRenderPackingCorrection": {
-    "status": "committed-content-candidate; native-gate-pending",
+    "status": "browser-effect-confirmed; full-native-gate-blocked-by-capability-map-literal",
     "sourceFile": "src/render/PlanetVolumeViewport.js",
     "sourceBlob": "de1626b6880064451cd46f6c1763708d74e0c5b3",
     "testFile": "tests/cave-planet-inspect-contract.test.js",
     "testBlob": "2c04c6c19225b8db0416f585605a9910e91f13e8",
     "test": "unpacks the interleaved buffer and compares every position with source order; checks triangle count, finite values and face-normal consistency",
-    "expectedRepositoryTestDelta": 1,
-    "note": "These SHAs identify source and test contents. They do not prove that the patch has passed npm test, npm run check, npm run build or browser verification."
+    "result": "passed in Owner's 384/385 test run",
+    "browserEffect": "Chamber Mesh rendered; all nine centre pixels were [85,63,40,255], with no GL errors",
+    "remainingGate": "Restore buildProvenance.validation to the exact invariant required by tests/agent-capabilities.test.js:113 and rerun npm test, npm run check, npm run build on the resulting exact archive."
   }
 }

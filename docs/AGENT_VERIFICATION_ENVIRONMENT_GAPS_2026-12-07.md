@@ -187,3 +187,24 @@ The working pattern is:
 The CAVE `renderDebug=1` surface demonstrates the value of this approach: Opera exposed actual camera values, active shader matrix, buffer size, attribute state, GL errors and framebuffer readback in readable page text. This allowed the agent to isolate a CPU buffer-packing defect without an Owner screenshot upload or manual UI interaction.
 
 This is not unrestricted browser control and does not replace tests requiring arbitrary input, console/network inspection or page evaluation. It is a concrete path to higher agent autonomy: direct-linkable states and readable evidence surfaces should be designed as first-class capabilities in PML and the wider Jaskinia/Medium environment.
+
+
+## 10. Post-fix closed-loop browser inspection — demonstrated on e418
+
+The link-driven method now completed a full six-state matrix on a user-started local server:
+- direct URL navigation selected all combinations of Exterior/Entrance/Chamber and Field/Mesh;
+- the accessibility tree exposed exact runtime source/test identities and the opt-in WebGL diagnostic readout;
+- the readout returned actual GL state, active matrix, buffer/attribute metadata, error stages and framebuffer pixels;
+- screenshots independently confirmed the visible surface;
+- the Owner did not need to click controls, collect screenshots or paste browser diagnostics.
+
+The same path identified a concrete regression effect: Chamber Mesh changed from an all-clear framebuffer to visible mesh colour after the buffer-packing fix.
+
+This is stronger than merely having a page URL or a static capability map. It demonstrates a repeatable agent-side inspection loop from a running build to machine-readable evidence and a visual artifact. Continue designing PML and Jaskinia surfaces so important state is:
+1. addressable and restorable;
+2. labelled with exact source/build provenance;
+3. readable through semantic/accessibility output;
+4. paired with opt-in diagnostics that expose the actual runtime boundary;
+5. visually inspectable by screenshot.
+
+Do not conflate this constrained link-driven browser path with arbitrary click automation or unrestricted JavaScript evaluation. The point is to make the application itself inspectable enough that those missing browser powers become less necessary.

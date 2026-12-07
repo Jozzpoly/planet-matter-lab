@@ -473,3 +473,42 @@ This defect predates the diagnostic instrumentation and is present in the previo
 The working branch now advances the output cursor only through the three vertex writes. A focused regression test checks every unpacked source position in order, exact packed triangle count, finite data and consistent unit face normals.
 
 Do not change CAVE analytic truth, passage radius, grid resolution, Marching Tetrahedra, camera offsets or material semantics to compensate. Re-run the exact current branch archive through `npm test`, `npm run check`, `npm run build`. After a clean gate, reopen the same Chamber + Mesh diagnostic URL. The required runtime effect is visible mesh pixels and a centre readback that is no longer uniformly the clear colour. Only then repeat the six-state matrix.
+
+
+## 21. e418 mesh-packing fix: live render restored; six-state presentation still under review — 2026-12-07
+
+### Native attempt
+
+Exact archive `e418f586a98121789b7f8ef5a902a9b581c410d4` produced:
+- `npm test`: 384/385; one failure in `tests/agent-capabilities.test.js:113`;
+- the new buffer-order regression itself passed;
+- `npm run check`: 233 modules, PASS;
+- `npm run build`: PASS;
+- local server started.
+
+The sole failure was a stable capability-map metadata assertion. The previous update changed `buildProvenance.validation`; restore its exact value `manifest present; native execution status remains separate`. Do not loosen the test.
+
+### Chamber Mesh post-fix readback
+
+Opera runtime identity: source `de1626b6880064451cd46f6c1763708d74e0c5b3`, tests `2c04c6c19225b8db0416f585605a9910e91f13e8`. WebGL2 READY on NVIDIA GeForce GTX 1080. The debug panel shows a matching CPU/shader camera matrix, 74,168 triangles, 222,504 vertices, 5,340,096 buffer bytes, valid attributes and GL state, and no GL errors. All nine centre framebuffer samples are `[85,63,40,255]` rather than the clear colour. The screenshot shows the mesh around the chamber opening.
+
+**The black-canvas defect is resolved on e418.** Do not confuse this with acceptance of the chamber's visual composition.
+
+### Full six-state visual matrix
+
+| View | Mesh | Field |
+|---|---|---|
+| Exterior | Rendered; entrance still a small, faceted patch | Rendered; opening visible |
+| Entrance | Rendered; close framing and strong faceting remain | Rendered; passage mouth visible |
+| Chamber | Rendered; opening/surface visible, room composition still close | Rendered; dark cavity region visible, room not yet clearly legible |
+
+All six routes were loaded directly by URL through Opera; screenshots and the visible runtime tree were read without Owner clicks or image uploads. Owner product acceptance remains not assessed.
+
+### Next decision
+
+First restore the stable capability-map validation literal and obtain a clean native test/check/build gate on the new exact package. After that, continue presentation work as separate bounded problems:
+1. Chamber should communicate a room and its relation to the entrance, without altering analytic truth.
+2. Entrance should frame the passage mouth and enough surrounding context to understand scale.
+3. Exterior should make the one small opening discoverable without exaggerating its size.
+
+Do not change CAVE geometry, sample resolution or meshing algorithm to compensate for camera composition.
