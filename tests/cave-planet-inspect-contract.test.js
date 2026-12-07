@@ -89,7 +89,8 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewport.includes("afterSetup:setupErrors"));
   assert.ok(viewport.includes("afterDraw:drawErrors"));
   assert.ok(viewport.includes("afterAttributeCleanup:cleanupErrors"));
-  assert.ok(viewport.includes("gl.readPixels(readPixelX,readPixelY,1,1,gl.RGBA,gl.UNSIGNED_BYTE,centrePixel)"));
+  assert.ok(viewport.includes("gl.readPixels(readPixelX,readPixelY,readPixelWidth,readPixelHeight,gl.RGBA,gl.UNSIGNED_BYTE,centrePixels)"));
+  assert.ok(viewport.includes("pixelSamples.push(Array.from(centrePixels.subarray(offset,offset+4)))"));
   assert.ok(viewport.includes("framebufferReadback:{"));
   assert.ok(viewport.includes("afterPixelRead:pixelReadErrors"));
   assert.ok(viewport.includes("expectedBufferBytes:this.meshData.byteLength"));
