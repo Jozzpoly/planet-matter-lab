@@ -201,3 +201,12 @@ The CAVE link contract now advertises all supported URL parameters: `world`, `vi
 The custom camera link schema is versioned (`cameraVersion=1`) and stores six bounded orbit values without decimal rounding. The map and its regression test were updated together. The latest source/test manifest values are source `1e9c158bb80f12c8230899cb86c39e54d04ff311` and test `743945c47119b3c96daaeb6ef4dff1fe2f485904`.
 
 The exact camera helper was also replayed in an isolated Node check: six radial orientations, exact URL round-trip, seven malformed/out-of-range payloads rejected, and invalid metadata rejected. This is limited helper evidence, **not** a substitute for the full repository test suite. No current full native gate or browser matrix has passed.
+
+
+## 11. Off-axis chamber camera and latest test checkpoint — 2026-12-07
+
+The `chamber` preset is now deliberately off-axis: camera position is offset 0.35 wu against the entrance axis and 0.65 wu laterally; the target is 0.90 wu toward the entrance. Both lie inside the 1.4-wu chamber. The new focused test requires a lateral camera component above 0.5 wu. Six radial placements also verify exterior framing remains oriented toward the entrance.
+
+The capability-discovery map and its regression test now include `cameraVersion` and `camera` as supported route parameters. The map's own evidence assertions have been aligned to the Owner's real 380/381 result on archive `2e58e9a`, the prior 233-module syntax PASS and build PASS, and the still-pending full gate on later source.
+
+Current exact content checkpoints: source `93b076f4445246717ff7c7e3aa6db830a6067ab9`; tests `7c1cba66c38fe6e472755146b45fe96577e9c92c`. These identify content only; no new native run or browser matrix has passed.
