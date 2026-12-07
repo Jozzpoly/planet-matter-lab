@@ -852,3 +852,7 @@ The next milestone is a verified and observed CAVE Inspect experience, **not ano
 - The CAVE query card contains a visible share link. Switching Field/Mesh preserves the current camera; switching back to a named preset clears the custom camera payload.
 - `tests/cave-camera-presets.test.js` now has **8** cases; `tests/agent-capabilities.test.js` asserts that the custom camera parameters are discoverable from the capability map.
 - The manifest's latest test-source checkpoint is `743945c47119b3c96daaeb6ef4dff1fe2f485904`. It identifies test content, not successful execution.
+
+
+### Chamber framing correction
+The `chamber` preset now deliberately looks across the chamber rather than down the passage axis. Its camera is displaced laterally by 0.65 wu and axially by 0.35 wu from the chamber centre; its target remains 0.90 wu toward the entrance. Both remain inside the 1.4-wu chamber radius. The focused camera test requires a lateral offset greater than 0.5 wu. This remains a camera-only change; analytic truth and stored samples are unchanged.
