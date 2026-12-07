@@ -162,3 +162,6 @@ The connected Opera connector can navigate to each URL, inspect the accessibilit
 ## 8. Capability discovery now includes custom camera state
 
 The agent capability map lists the CAVE route's five supported URL parameters: `world`, `view`, `mode`, `cameraVersion`, and `camera`. The custom payload is versioned and validated. A browser agent can use the visible share link or the named six-state matrix without needing manual Owner clicks. This metadata is committed but does not imply a browser run.
+
+### Off-axis chamber framing as a linkable state
+The Chamber preset is deliberately off-axis inside the chamber. Its route remains a stable `view=chamber` link, and manual adjustments remain serializable through the versioned custom-camera link contract. The camera must clarify the room/entrance relationship without changing geometry.
