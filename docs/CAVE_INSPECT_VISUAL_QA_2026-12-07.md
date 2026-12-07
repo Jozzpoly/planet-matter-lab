@@ -214,4 +214,9 @@ The chamber preset previously looked exactly along the entrance axis. Although i
 
 The Chamber preset is checked against six representative radial directions, including north/south world-up alignment. The camera and target must remain inside the chamber, the camera must be laterally displaced from the shaft axis by more than 0.5 wu, and its forward direction must still point toward the entrance. The test guards against a camera that appears correct only in the default orientation.
 
-The capability map also advertises named and custom camera URL parameters (world, view, mode, cameraVersion, camera). The latest source/test manifest values are 93b076f4445246717ff7c7e3aa6db830a6067ab9 and 8b3b19af5668edf40ab8d0babc449d427d39d964. These are identities, not execution evidence.
+The capability map also advertises named and custom camera URL parameters (world, view, mode, cameraVersion, camera). The latest source/test manifest values are 93b076f4445246717ff7c7e3aa6db830a6067ab9 and 256959740344c247e7c787b17c25747236e9ed90. These are identities, not execution evidence.
+
+
+## 15. Build provenance consistency test
+
+The capability self-test now compares the source/test SHA values in agent-capabilities.json against pml-build.json, and checks that repository and branch identities agree. This converts the previously manual manifest-sync task into a regression assertion. Latest test-source checkpoint: 256959740344c247e7c787b17c25747236e9ed90.
