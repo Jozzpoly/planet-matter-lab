@@ -305,3 +305,54 @@ npm run serve
 ```
 
 No source changes have been made on `main`; no merge, branch deletion, force-push or GitHub Actions dispatch was performed.
+
+## 16. Owner gate d590cc passed; visual gate remains open — 2026-12-07
+
+### Exact native result
+
+The Owner ran the exact ZIP `d590cc02f6d20922dfd6366f363b862299c90281`:
+
+| Command | Result |
+|---|---|
+| `npm test` | **384/384 PASS**, no failures or skipped tests |
+| `npm run check` | **233 JavaScript modules**, PASS |
+| `npm run build` | PASS |
+| `npm run serve` | Server started at `127.0.0.1:8123` |
+
+The running page confirms source checkpoint `04873017dc66fefcdaff441faa86163c1795efc8` and test checkpoint `73ee571328d90ec68373f82736cb700b767443c8`.
+
+### Latest browser results
+
+On that package, Opera observed:
+- Exterior + Field: rendered, entrance visible.
+- Entrance + Field: rendered, opening visible.
+- Chamber + Field: rendered a cavity-like region but did not yet communicate a clear interior space.
+- Exterior + Mesh: planet rendered; entrance remains a poorly legible notch near the silhouette.
+- Entrance + Mesh: surface close-up dominates; the opening is near the canvas edge.
+- Chamber + Mesh: black canvas, repeated. A custom URL reproducing the current Chamber camera pose did not fix it.
+
+The custom `cameraVersion=1` path is now browser-verified: the custom-camera label appears, the share link identifies the custom pose and all six camera parameters remain in the URL. The ordinary Planet Viewer route also still restores PLANET-001 controls and Presence with no CAVE control leakage.
+
+### Independent geometry check
+
+A separate Python reconstruction of the default Float64 grid and the fixed six-tetrahedron projection produced exactly **74,168 triangles**, matching the runtime count. Two-sided ray/triangle tests found the Chamber preset's central ray intersecting the reconstructed mesh at about **1.693 wu**; a CPU replay of the current view/projection matrix maps that point to the centre of the clip volume (`NDC≈(0,0,0.965)`).
+
+This is not a GPU draw test. It does show that a global absence of triangles and the nominal camera geometry alone do not explain the all-black Opera image. The browser's actual matrix/uniforms, GL state and draw result remain uninspected because the available connected-browser interface did not expose console or WebGL error logs.
+
+### Decision
+
+The previous camera-offset hypothesis was insufficient: Chamber was moved off the passage axis, tests pass, and the actual browser still renders black Mesh. Stop changing camera offsets and do not alter analytic cave geometry. The next technical campaign must inspect the runtime camera position/forward/up and view-projection matrix, uploaded mesh vertex count, clip state, VAO/attribute bindings, depth/culling state and `gl.getError()` around `drawMesh`. Compare the actual runtime centre ray against the CPU ray/mesh intersection.
+
+The CAVE Inspect acceptance state is therefore:
+
+- Native suite/check/build: **PASS on d590cc**.
+- Custom camera URL restoration: **browser-verified**.
+- PLANET-001 return and control isolation: **browser-verified**.
+- Exterior/Entrance Field: **rendered**.
+- Chamber Field: **partial**.
+- Exterior Mesh: **partial**.
+- Entrance Mesh: **visual fail**.
+- Chamber Mesh: **render fail**.
+- Owner product acceptance: **not assessed**.
+
+No Play, Presence v1, excavation, persistence or construction work should be promoted from this checkpoint. The current task is to isolate the renderer discrepancy and make the Inspect specimen legible without distorting its analytic truth.
