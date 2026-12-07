@@ -21,6 +21,17 @@ Owner's exact archive `224a1c8d761266ae5fc346a4a86d8a4673290981` passed:
 
 After that tested archive, new source/test changes added named camera presets, direct view/mode URLs, camera diagnostics, the small-opening data display, corrected residual semantics and updated contracts. **Those later changes have not yet received a new full native package gate.** Never carry 374/374 forward to the newer source. The next Owner ZIP must target one resolved exact current commit and receive a fresh test/check/build run before any server/browser request.
 
+### Latest Owner native gate — archive 2e58e9a
+
+The Owner ran the exact ZIP `2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae`:
+- `npm test`: **380/381 PASS**, one failure in `tests/cave-planet-projection.test.js`;
+- `npm run check`: **233 JavaScript modules**, PASS;
+- `npm run build`: PASS.
+
+The failure is fully attributed: the source correctly returns `implicit-field-unit-not-geometric-distance`, while the test still expected the obsolete `world-unit-of-analytic-implicit-function`. The test also compared that scalar residual to `cellSize * 0.5`, an invalid dimensional comparison. Both were corrected. The terminal's displayed hybrid string is not present in the exact repository blobs; the exact source/test values above establish the mismatch.
+
+Later source/test commits also add radial-aware Exterior framing, validated/versioned custom camera URLs (`cameraVersion=1`), visible share links and correct direct `mode=field` startup labeling. **No full native gate has been run on those later changes.** Do not treat 380/381 as a pass or as evidence for the current HEAD.
+
 ### Browser evidence
 The connected Opera tab previously opened `/planet-viewer.html?world=CAVE-001`. It reported `WEBGL2 READY` and populated the five query classifications. A screenshot was captured by the assistant; the Owner did not upload one. The new named camera presets have not yet been captured.
 
@@ -34,9 +45,16 @@ The connected browser can navigate, read accessibility state and screenshot; it 
 
 ### Additional regression and provenance guardrails
 - PLANET-001 and CAVE-001 camera controls are now separate. PLANET-001 keeps its original `Outside` / `Inside tunnel` controls; CAVE reveals its own hidden-by-default Exterior / Entrance / Chamber controls only in `world=CAVE-001`.
-- `pml-build.json` records two distinct source identities: executable source checkpoint `9451d6a743ad15a7a0ce3071af94c1bebfedf643` and test-source checkpoint `9da97ae6909c5793c3505209bb6863fc34f9a4bd`. The build copies it to `dist/pml-build.json`; the CAVE page validates and displays both IDs.
+- `pml-build.json` records two distinct source identities: executable source checkpoint `1e9c158bb80f12c8230899cb86c39e54d04ff311` and test-source checkpoint `b9edc4d7d92ec2d5292ead64ec04e51fa74321d0`. The build copies it to `dist/pml-build.json`; the CAVE page validates and displays both IDs.
 - The provenance manifest is not a test receipt. Neither checkpoint claims execution. No new native package gate has been run since the 224a1c8 Owner archive.
 - Current UI regression contract is in `tests/cave-planet-inspect-contract.test.js`; it checks that Planet and Cave controls stay isolated and that the manifest is exposed.
+
+### Current camera/link behaviour after the latest source changes
+- Exterior framing follows the cave radial direction, including rotated placements, instead of using a fixed world-space camera vector.
+- Named views remain `view=exterior|entrance|chamber`; representation is `mode=field|mesh`.
+- A manually orbit/pan/zoomed camera is encoded as `cameraVersion=1&camera=<yaw,pitch,distance,target-x,target-y,target-z>` and restored on load. The visible CAVE query card contains a shareable link.
+- The representation label is initialized from the URL on first load, not only after a manual selector change.
+- The test suite now checks residual semantics and the direct camera/mode contracts. All are committed; none has yet been executed as a full package after the latest changes.
 
 ### Current implementation status — unverified source changes
 - `src/core/world/CaveCameraPresets.js`: deterministic Exterior/Entrance/Chamber poses.
