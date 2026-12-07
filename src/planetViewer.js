@@ -170,18 +170,18 @@ const bootCaveViewer=()=>{
     updateCaveCameraControls();
     if(updateUrl)syncCaveUrl();
   };
-  byId('surface-mode').value=requestedMode;
   byId('surface-mode').querySelector('option[value="truth"]').disabled=true;
-  const updateCaveMode=()=>{
-    const mode=byId('surface-mode').value;
+  const applyCaveMode=(mode,{updateUrl=true}={})=>{
+    if(!allowedModes.has(mode))throw new Error('Unsupported CAVE-001 representation: '+mode);
+    byId('surface-mode').value=mode;
     viewport.setMode(mode);
     byId('view-label').textContent=mode==='field'
       ? 'STORED TRILINEAR ZERO-SET'
       : 'SIX-TETRAHEDRON PIECEWISE-LINEAR MESH';
-    syncCaveUrl();
+    if(updateUrl)syncCaveUrl();
   };
-  byId('surface-mode').addEventListener('change',updateCaveMode);
-  viewport.setMode(requestedMode);
+  byId('surface-mode').addEventListener('change',()=>applyCaveMode(byId('surface-mode').value));
+  applyCaveMode(requestedMode,{updateUrl:false});
   byId('cave-view-exterior').addEventListener('click',()=>setCaveView('exterior'));
   byId('cave-view-entrance').addEventListener('click',()=>setCaveView('entrance'));
   byId('cave-view-chamber').addEventListener('click',()=>setCaveView('chamber'));
