@@ -86,6 +86,11 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewport.includes("shaderMatrixMatchesCpu:matrixMatches"));
   assert.ok(viewport.includes("gl.isEnabled(gl.CULL_FACE)"));
   assert.ok(viewport.includes("gl.drawArrays(gl.TRIANGLES,0,this.meshVertexCount)"));
+  assert.ok(viewport.includes("afterSetup:setupErrors"));
+  assert.ok(viewport.includes("afterDraw:drawErrors"));
+  assert.ok(viewport.includes("afterAttributeCleanup:cleanupErrors"));
+  assert.ok(viewport.includes("expectedBufferBytes:this.meshData.byteLength"));
+  assert.ok(viewport.includes("shaderMatrixMatchesCpu:matrixMatches"));
   assert.ok(viewport.includes("getRenderDiagnostics(){return this.lastRenderDiagnostics;}"));
   assert.ok(viewport.includes("pml:renderdiagnostics"));
 
