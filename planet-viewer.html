@@ -46,10 +46,14 @@
 
         <section class="control-group" id="explore-control">
           <div class="section-heading"><span>02</span><h2>Explore the body</h2></div>
-          <div class="button-row cave-view-buttons" aria-label="CAVE-001 camera presets">
-            <button id="view-outside" class="secondary" type="button" aria-pressed="false">Planet overview</button>
-            <button id="view-entrance" class="secondary" type="button" aria-pressed="true">Entrance</button>
-            <button id="view-tunnel" class="secondary" type="button" aria-pressed="false">Chamber interior</button>
+          <div class="button-row" id="planet-view-buttons" aria-label="Planet Specimen camera presets">
+            <button id="view-outside" class="secondary" type="button">Outside</button>
+            <button id="view-tunnel" class="secondary" type="button">Inside tunnel</button>
+          </div>
+          <div class="button-row cave-view-buttons" id="cave-view-buttons" aria-label="CAVE-001 camera presets" hidden>
+            <button id="cave-view-exterior" class="secondary" type="button" aria-pressed="false">Planet overview</button>
+            <button id="cave-view-entrance" class="secondary" type="button" aria-pressed="true">Entrance</button>
+            <button id="cave-view-chamber" class="secondary" type="button" aria-pressed="false">Chamber interior</button>
           </div>
           <div class="control-note"><b>Mouse</b> drag to orbit · right drag to pan · wheel to zoom</div>
           <div class="control-note"><b>Orbit</b> Mouse drag rotates · right drag pans · wheel zooms</div>
