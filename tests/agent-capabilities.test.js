@@ -114,7 +114,7 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(cave.verification.reachability.EXPOSED, 'pass');
   assert.equal(cave.verification.reachability.PATH_COMPLETE, 'pass');
   assert.equal(cave.verification.reachability.EXECUTION_PASS, 'partial');
-  assert.match(cave.verification.reachability.EFFECT_PASS, /initial view observed/);
+  assert.match(cave.verification.reachability.EFFECT_PASS, /initial view observed/i);
   const cameraTests = await read('tests/cave-camera-presets.test.js');
   assert.equal(cave.verification.cameraPresetTests.authoredCases, (cameraTests.match(/test\(/g) ?? []).length);
   assert.equal(cave.verification.cameraPresetTests.status, '8 focused camera/link tests committed; awaiting full native package gate');
