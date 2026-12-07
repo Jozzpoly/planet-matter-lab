@@ -49,6 +49,12 @@ The connected browser can navigate, read accessibility state and screenshot; it 
 
 No current native result has been run on this source set. Do not claim the new code passes until Owner's exact new archive confirms it.
 
+### Track C crosswalk and GitHub write guardrail
+- The detailed R1/R2 fixture-level crosswalk is embedded in section 9 of `docs/TRACK_C_DONOR_RECONCILIATION_2026-12-07.md`. There is no separate `TRACK_C_S0B_FIXTURE_CROSSWALK` file in either branch.
+- The crosswalk found a donor artifact inconsistency: K008's source fixture/test says direct one component vs refined two (false join), while the donor canonical JSON records two vs two. Do not rely on that JSON row until the read-only donor regenerates it and updates the hash.
+- **Repository write incident:** a create-file operation intended for revival unexpectedly created the crosswalk as a commit on `main` (parent `351f700...`). It was immediately removed by a deletion commit `0d19a54f80af3a8e7212fc4246cd767fa5ec4820`. The current `main` tree is identical to its pre-incident tree (comparison has 0 file diffs), but its history contains both commits. No source, tests, build files or workflows were changed on main. Until create-file branch targeting is independently verified, add durable documents by updating an existing file on explicitly named `revival/boot-to-planet-v0`; after each write, verify parent and tree.
+- Do not claim that main's commit history was untouched. Its content tree is restored; its history records the temporary add/revert.
+
 ### Track C donor and branch policy
 - There are 21 branch refs.
 - 17 historical refs are ancestors of revival; `research/tournament-0-foundation` is an ancestor of `main`.
