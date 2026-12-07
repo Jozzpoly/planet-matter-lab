@@ -24,7 +24,7 @@ const finiteVector = (value, label) => {
 };
 
 const validCameraState = (state, metadata) => {
-  if (!state || !metadata || !(metadata.planetRadius > 0)) return false;
+  if (!state || !metadata || !(metadata.planetRadius > 0) || !Number.isFinite(metadata.planetRadius)) return false;
   const target = state.target;
   const values = [state.yaw, state.pitch, state.distance, ...(Array.isArray(target) ? target : [])];
   if (values.length !== 6 || !values.every(Number.isFinite)) return false;
@@ -73,7 +73,8 @@ export const serializeCaveCameraState = (state, metadata) => {
  * geometry, sampling, query semantics, or camera controls after boot.
  */
 export const createCaveCameraPreset = (metadata, preset = 'entrance') => {
-  if (!metadata || !(metadata.planetRadius > 0) || !(metadata.chamberRadius > 0)) {
+  if (!metadata || !(metadata.planetRadius > 0) || !Number.isFinite(metadata.planetRadius)
+    || !(metadata.chamberRadius > 0) || !Number.isFinite(metadata.chamberRadius)) {
     throw new Error('Valid CAVE-001 camera metadata is required.');
   }
   const radial = finiteVector(metadata.radialDirection, 'Radial direction');
