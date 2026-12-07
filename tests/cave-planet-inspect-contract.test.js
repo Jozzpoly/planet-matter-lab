@@ -30,6 +30,12 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewer.includes("parseCaveCameraState(caveUrlParams.get('camera'),meta)"));
   assert.ok(viewer.includes("serializeCaveCameraState(viewport.getCameraState(),meta)"));
   assert.ok(viewer.includes("viewport.setCameraState(requestedCamera)"));
+  const cameraRestoreStart = viewer.indexOf("  if(requestedCamera){");
+  const cameraRestoreEnd = viewer.indexOf("  byId('show-samples')", cameraRestoreStart);
+  assert.ok(cameraRestoreStart >= 0 && cameraRestoreEnd > cameraRestoreStart);
+  const cameraRestoreFlow = viewer.slice(cameraRestoreStart, cameraRestoreEnd);
+  assert.match(cameraRestoreFlow, /if\(requestedCamera\)\{\s+viewport\.setCameraState\(requestedCamera\);\s+markCustomCaveCamera\(\{updateUrl:false\}\);\s+\}else\{\s+setCaveView\(requestedView,\{updateUrl:false\}\);\s+\}\s+syncCaveUrl\(\);/);
+  assert.ok(!cameraRestoreFlow.includes("\\n  setCaveView(requestedView);\\n"), 'a later named-preset call must not overwrite the restored custom camera');
   assert.ok(viewer.includes("canvas.addEventListener('pml:viewchange',()=>markCustomCaveCamera())"));
   assert.ok(viewer.includes("cameraState:viewport.getCameraState()"));
   assert.ok(viewer.includes("const requestedView=allowedViews.has(caveUrlParams.get('view'))?caveUrlParams.get('view'):'entrance';"));
