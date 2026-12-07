@@ -500,3 +500,6 @@ The agent capability map now lists `cameraVersion` and `camera` as first-class C
 
 ### Off-axis chamber framing
 The Chamber preset now uses an off-axis viewpoint inside the chamber, keeping the opening visible without looking straight down the passage. The exact camera pose and direct custom-camera URLs remain shareable; this is a visual framing correction only.
+
+### Camera framing regression scope
+The off-axis Chamber camera is checked across six representative radial placements, including the world-up poles. Custom camera state remains versioned and linkable. This is still source-level and focused helper evidence until the latest full package and browser matrices run.
