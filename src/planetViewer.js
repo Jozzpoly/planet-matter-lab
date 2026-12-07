@@ -215,6 +215,20 @@ const bootCaveViewer=()=>{
   });
   const queryCard=byId('cave-query-card');
   queryCard.hidden=false;
+  const renderDiagnosticsPanel=byId('cave-render-diagnostics');
+  const renderDiagnosticsText=byId('cave-render-diagnostics-text');
+  const renderDiagnosticsEnabled=caveUrlParams.get('renderDebug')==='1';
+  renderDiagnosticsPanel.hidden=!renderDiagnosticsEnabled;
+  const updateRenderDiagnostics=()=>{
+    const diagnostics=viewport.getRenderDiagnostics();
+    renderDiagnosticsText.textContent=diagnostics
+      ? JSON.stringify(diagnostics,null,2)
+      : 'No renderer diagnostic snapshot is available yet.';
+  };
+  if(renderDiagnosticsEnabled){
+    canvas.addEventListener('pml:renderdiagnostics',updateRenderDiagnostics);
+    updateRenderDiagnostics();
+  }
   byId('cave-world-identity').textContent=`${caveQuery.world.id} · rev ${caveQuery.world.revision}`;
   byId('cave-field-backend').textContent=caveQuery.fieldContract.backendId;
   byId('cave-field-semantics').textContent=caveQuery.fieldContract.valueSemantics;
@@ -262,6 +276,7 @@ const bootCaveViewer=()=>{
       mode:viewport.mode,
       renderer:stats.renderer,
       softwareRenderer:stats.softwareRenderer,
+      renderDiagnostics:viewport.getRenderDiagnostics(),
     }),
   };
   attachBuildProvenance();
