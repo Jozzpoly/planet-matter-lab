@@ -257,3 +257,6 @@ npm run browser:grounding
 ```
 
 CI runs complete numerical evidence and rendered interaction as independent gates. The reference laboratory has no external runtime dependencies. Read `AI_PROJECT_MEMORY.md` and `docs/` before significant changes.
+
+
+The CAVE capability map now advertises custom camera restoration explicitly: `cameraVersion=1` plus six bounded orbit values. The named view/representation route remains the default entrypoint; the custom link is available from the visible CAVE evidence card. This is committed capability metadata, not a browser or Owner acceptance result.
