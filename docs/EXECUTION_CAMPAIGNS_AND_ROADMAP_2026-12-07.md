@@ -294,3 +294,13 @@ CAVE-specific camera controls must be isolated from the existing Planet Specimen
 ### B5. Build provenance is not validation
 
 `pml-build.json` now records executable source and test-source checkpoints, is copied into `dist`, and is displayed in CAVE Inspect. This improves the agent's ability to identify what it is looking at. It does not claim native tests or browser verification; those remain separate release gates.
+
+## 13. First Track C → S0b fixture crosswalk result
+
+The first fixture-level map is complete: [Track C C0 → revival S0b Fixture Crosswalk](TRACK_C_S0B_FIXTURE_CROSSWALK_2026-12-07.md).
+
+Most R1/R2 input values and six-face boundary contracts are already present in revival. The unsolved piece is the independent 3D interior component grouping. The two 13.5.2 orientations are the key pair: same boundary-loop set, different interior topology signatures. The eight Lewiner cases additionally exercise both false-split and false-join directions while holding boundary loops fixed.
+
+A donor integrity defect was found before import: the R2 canonical JSON for kill-008 conflicts with its source fixture and test (JSON says direct/refined both split into two; source/test says direct is one joined component and refined is two). Regenerate on the donor branch before using the canonical report. Do not mutate the read-only donor from revival.
+
+**Next scientific deliverable:** a deliberately independent numeric 3D interior-grouping oracle for R1/R2 hard fixtures, then an event-adjacency candidate that connects revival's exact sweep intervals and singular event strata. No whole-cell extractor or renderer is justified before this contract closes.
