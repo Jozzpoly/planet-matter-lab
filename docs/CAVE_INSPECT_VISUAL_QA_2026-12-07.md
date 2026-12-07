@@ -154,3 +154,24 @@ Once the new exact package gate passes and the Owner starts the local server, us
 Capture screenshots and accessibility/runtime state from the connected Opera tab. Record exactly which URL, runtime build ID, WebGL status and view preset produced each image. Also verify the return route directly by navigating to `planet-viewer.html`. This verifies the route and page state, but it does not replace Owner acceptance of the experience.
 
 **Decision gate:** only after comparing these views should we decide whether to change the passage orientation, field resolution, mesh projection or cave geometry. Do not enlarge the entrance just to make a screenshot dramatic, and do not convert the blind chamber into a diametric through-hole.
+
+## 10. Separate PLANET and CAVE controls; build provenance
+
+A source review identified that the original first implementation placed the three CAVE camera buttons into the shared HTML control group used by PLANET-001. That risked exposing a CAVE-only “Entrance” button in the normal planet view without a corresponding handler. This was corrected before the next package gate:
+
+- PLANET-001 retains its original `Outside` and `Inside tunnel` buttons in `#planet-view-buttons`.
+- CAVE-001 has a separate `#cave-view-buttons` group, hidden by default and shown only when the CAVE route boots.
+- CAVE handlers and active-state labels refer only to `cave-view-exterior`, `cave-view-entrance` and `cave-view-chamber`.
+- The focused Inspect contract now asserts that both control groups exist and remain isolated.
+
+The build provenance contract is also now explicit:
+- `pml-build.json` identifies the last executable-source checkpoint and last test-source checkpoint separately.
+- `scripts/build.mjs` copies that manifest into `dist/pml-build.json`.
+- The CAVE query card displays shortened source/test SHA values; the full values are on the document root datasets and `window.__planetViewer.buildProvenance`.
+- The runtime validates that both SHA values are 40-hex and that the manifest build IDs match the active PLANET/CAVE identities. Missing or invalid provenance is visibly marked unavailable rather than guessed.
+
+Current manifest checkpoints:
+- source: `9451d6a743ad15a7a0ce3071af94c1bebfedf643`;
+- tests: `9da97ae6909c5793c3505209bb6863fc34f9a4bd`.
+
+These are source identities, **not execution receipts**. The full current package has not yet passed native tests/check/build, and the six new CAVE camera/representation views have not been captured in the connected browser. The older 374/374 gate still applies only to ZIP `224a1c8`.
