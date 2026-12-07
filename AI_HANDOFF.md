@@ -63,18 +63,18 @@ Therefore the earlier camera-only hypothesis was insufficient. The black image i
 A temporary, opt-in WebGL draw diagnostic is now committed.
 
 Current source checkpoint:
-- `src/render/PlanetVolumeViewport.js` final diagnostic checkpoint: `f789b1b10a1f0e4c363a337ea0f71c52b2cadfd3`;
+- `src/render/PlanetVolumeViewport.js` final diagnostic checkpoint: `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0`;
 - `src/planetViewer.js` final viewer checkpoint: `a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf`;
-- latest test checkpoint: `tests/cave-planet-inspect-contract.test.js` = `569659bd79f0ffbd8a877f2d63ebfa854a2d3080`.
+- latest test checkpoint: `tests/cave-planet-inspect-contract.test.js` = `8e7520371faa4706830e26de0e7a7e7ecfe39b65`.
 
-The exact manifest and capability map are aligned to source checkpoint `a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf` and test checkpoint `569659bd79f0ffbd8a877f2d63ebfa854a2d3080`.
+The exact manifest and capability map are aligned to source checkpoint `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0` and test checkpoint `8e7520371faa4706830e26de0e7a7e7ecfe39b65`.
 
 Activate the visible diagnostic panel with:
 ```text
 /planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1
 ```
 
-The panel is hidden by default. Importantly, GL state queries and error drains are also disabled in the default rendering path; only explicit `renderDebug=1` enables them. It does not change CAVE truth, stored samples, mesh generation, material semantics or camera presets.
+The panel is hidden by default. GL state queries, error drains and framebuffer readback are also disabled in the default rendering path; only explicit `renderDebug=1` enables them. The 3×3 `readPixels` call is synchronous and may stall the GPU, so do not enable it outside diagnosis. It does not change CAVE truth, stored samples, mesh generation, material semantics or camera presets.
 
 When enabled, the actual draw snapshot reports:
 - camera position/target/basis and orbit parameters;
@@ -84,7 +84,8 @@ When enabled, the actual draw snapshot reports:
 - position/normal attribute locations, enabled state, type, stride, normalization, bound-buffer identity and pointer offsets;
 - current program, VAO, depth test/function/write, culling/front-face, scissor/blend, color mask, viewport and framebuffer state;
 - application clip settings and shader clip-uniform values;
-- GL error drains before frame, before draw, after setup/queries, after `drawArrays`, after attribute cleanup and after remaining frame work.
+- GL error drains before frame, before draw, after setup/queries, after `drawArrays`, after `readPixels`, after attribute cleanup and after remaining frame work;
+- a 3×3 centre framebuffer RGBA patch readback, including the centre sample and all nine pixels.
 
 The visible panel is the primary inspection route because the connected Opera tool cannot execute arbitrary page JavaScript. The same snapshot is also available through `window.__planetViewer.getCameraDiagnostics().renderDiagnostics`.
 
