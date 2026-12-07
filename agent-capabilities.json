@@ -354,7 +354,7 @@
         "cameraPresetTests": {
           "file": "tests/cave-camera-presets.test.js",
           "authoredCases": 8,
-          "status": "8 focused camera/link tests committed; awaiting full native package gate"
+          "status": "8 focused camera/link tests committed; e381b808 Owner suite passed them, but the later custom-camera boot-flow regression change still awaits a fresh package run."
         }
       },
       "boundaries": [
@@ -386,10 +386,10 @@
     "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0."
   },
   "releaseGates": {
-    "nativeTests": "Owner ran npm test on exact archive 1ebceb5ea4c26efd395ddc28fc6db7012e4d78eb: 383/384 passed; the sole failure was a case-sensitive evidence-phrase assertion in tests/agent-capabilities.test.js (/initial view observed/ did not match the evidence sentence beginning with uppercase Initial). The assertion was made case-insensitive in commit 794b7ab5db274a9621f8fe21c8c336a4e55e5b40, and the gate assertion was aligned to this Owner result in commit 5897729431415707b05807888b3f5110bdd96713. A post-fix full native test run is outstanding.",
-    "nativeSyntaxCheck": "Owner ran npm run check on exact archive 1ebceb5ea4c26efd395ddc28fc6db7012e4d78eb: 233 JavaScript modules syntax-checked, PASS. The follow-up changes only modify test assertions and provenance/evidence metadata; the post-fix exact package still requires its own check.",
-    "staticBuild": "Owner ran npm run build on exact archive 1ebceb5ea4c26efd395ddc28fc6db7012e4d78eb: PASS. The follow-up changes only modify test assertions and provenance/evidence metadata; the post-fix exact package still requires its own build.",
-    "fullBrowserVerification": "partial: one initial CAVE route screenshot and query panel were observed in Opera. Named presets, direct Field/Mesh startup labels and versioned custom camera URL restore have not yet been captured in a fresh connected-browser session.",
+    "nativeTests": "Owner ran npm test on exact archive e381b808e870ca3c965cb86356537762fcf8c88b: 384/384 passed, 0 failed. npm run check also passed with 233 JavaScript modules; npm run build passed. After that archive, src/planetViewer.js was changed to remove a duplicate late setCaveView(requestedView) call that overwrote cameraVersion=1 custom camera restoration, and tests/cave-planet-inspect-contract.test.js gained a boot-flow regression assertion. A new exact-package native gate is required before treating the fix as PASS.",
+    "nativeSyntaxCheck": "Owner ran npm run check on exact archive e381b808e870ca3c965cb86356537762fcf8c88b: 233 JavaScript modules syntax-checked, PASS. A later source/test-only change has been committed; fresh post-fix check remains outstanding.",
+    "staticBuild": "Owner ran npm run build on exact archive e381b808e870ca3c965cb86356537762fcf8c88b: PASS. A later source/test-only change has been committed; fresh post-fix build remains outstanding.",
+    "fullBrowserVerification": "partial: on the exact e381b808 package in Owner-connected Opera, Exterior+Field and Entrance+Field rendered with visible specimen/opening; Chamber+Field rendered a cavity view but its spatial readability is limited. Exterior+Mesh rendered but the entrance remained poorly legible at the silhouette. Entrance+Mesh framed an oversized close-up with the opening near the canvas edge. Chamber+Mesh produced a fully black canvas on repeated screenshots despite WEBGL2 READY. The ordinary Planet Specimen 001 route restored its original Outside/Inside tunnel and Presence controls. A versioned custom-camera link was overwritten by a duplicate late named-preset call; source fix and regression test are committed after the observed package, so that link path must be retested after the next native gate.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
     "githubActions": "not-triggered; manual-only"
   },
@@ -398,8 +398,10 @@
     "Presence v0 is a replaceable spherical-proxy experiment; its movement, collision and gravity are not accepted as playable mechanics.",
     "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction.",
     "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel.",
-    "The Owner's exact archive 1ebceb5 test run reached 383/384; the sole failure was a case-sensitive phrase assertion in tests/agent-capabilities.test.js, now corrected. The post-fix full native package gate is outstanding.",
-    "The six camera/representation states have not yet been captured in a fresh connected-browser session after the named preset and custom-camera URL changes."
+    "The e381b808 Owner native gate passed 384/384 tests, 233-module syntax check and build. A subsequent source/test correction preserves versioned custom camera URLs; its exact package gate is outstanding.",
+    "Chamber+Mesh was fully black in repeated Opera screenshots despite WEBGL2 READY. This is a rendered-product failure not covered by the current topology and camera-coordinate tests.",
+    "Entrance+Mesh frames the surface too tightly and leaves the small opening near the edge; Chamber+Field renders but does not yet present the chamber clearly.",
+    "The six-state visual matrix has therefore not passed. Browser console/network diagnostics and Owner product acceptance remain outstanding."
   ],
   "safety": {
     "linkContractsAreReadOnly": true,
@@ -489,10 +491,74 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "93b076f4445246717ff7c7e3aa6db830a6067ab9",
-    "sourceTestCheckpoint": "5897729431415707b05807888b3f5110bdd96713",
+    "sourceCodeCheckpoint": "e30720b4b0a4e588f13700e71b09ba902e92727a",
+    "sourceTestCheckpoint": "76b28b529af5e7e257538692ec7e2cf5f7c0a3b5",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "manifest present; native execution status remains separate"
+  },
+  "latestBrowserObservation": {
+    "date": "2026-12-07",
+    "browser": "Owner-connected Opera",
+    "server": "http://127.0.0.1:8123/",
+    "packageCommit": "e381b808e870ca3c965cb86356537762fcf8c88b",
+    "runtimeBuildId": "PML-CAVE-001-INSPECT-V0",
+    "sourceCheckpoint": "93b076f4445246717ff7c7e3aa6db830a6067ab9",
+    "testCheckpoint": "5897729431415707b05807888b3f5110bdd96713",
+    "webgl2": "ready",
+    "inspectedRoutes": [
+      {
+        "view": "exterior",
+        "mode": "mesh",
+        "status": "partial",
+        "observation": "Planet rendered; small entrance was only a notch at the left silhouette and was not clearly legible."
+      },
+      {
+        "view": "entrance",
+        "mode": "mesh",
+        "status": "visual-fail",
+        "observation": "Close-up surface dominated the viewport; entrance was pushed to the far canvas edge and poorly framed."
+      },
+      {
+        "view": "chamber",
+        "mode": "mesh",
+        "status": "render-fail",
+        "observation": "Canvas remained fully black on repeated screenshots while WEBGL2 READY and the correct Chamber label were present."
+      },
+      {
+        "view": "exterior",
+        "mode": "field",
+        "status": "rendered",
+        "observation": "Stored-field planet rendered with a visible small entrance."
+      },
+      {
+        "view": "entrance",
+        "mode": "field",
+        "status": "rendered",
+        "observation": "Stored-field passage mouth rendered and was visible in the viewport."
+      },
+      {
+        "view": "chamber",
+        "mode": "field",
+        "status": "partial",
+        "observation": "Stored-field cave void/wall rendered, but the interior spatial framing remained difficult to interpret."
+      }
+    ],
+    "customCameraRestore": {
+      "status": "failed-on-observed-package",
+      "observation": "A valid cameraVersion=1 link was rewritten to a named view and did not retain the CUSTOM CAVE CAMERA label.",
+      "diagnosedCause": "bootCaveViewer restored requestedCamera, then a later unconditional setCaveView(requestedView) overwrote the custom pose and share URL.",
+      "sourceFixCommit": "e30720b4b0a4e588f13700e71b09ba902e92727a",
+      "regressionTestCommit": "76b28b529af5e7e257538692ec7e2cf5f7c0a3b5",
+      "retest": "pending post-fix native gate and browser recheck"
+    },
+    "planetViewerReturn": {
+      "status": "rendered",
+      "observation": "Navigating back to /planet-viewer.html restored Planet Specimen 001 with its legacy Outside and Inside tunnel controls plus Presence; no CAVE-only camera controls were visible."
+    },
+    "limitations": [
+      "Only screenshots and accessibility-tree state were available through the connected browser surface; browser console/network logs were not collected.",
+      "This observation is not Owner product acceptance."
+    ]
   }
 }
