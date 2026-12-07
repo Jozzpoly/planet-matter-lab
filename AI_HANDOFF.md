@@ -91,10 +91,9 @@ The visible panel is the primary inspection route because the connected Opera to
 
 The instrumentation source/tests are **committed but not yet natively verified or browser-observed**. The previous 384/384, 233-module syntax and build PASS belong only to d590cc.
 
-Exact diagnostic package candidate (source/test checkpoints above):
-`https://github.com/Jozzpoly/planet-matter-lab/archive/e8e3f5203c5b951198b4645d8c1bfb77ac327d5f.zip`
+The exact ZIP must be generated from the **current** `revival/boot-to-planet-v0` HEAD when packaging. Do not reuse the previous candidate URL from an older handoff snapshot: documentation commits can advance HEAD without changing source/test checkpoints. Resolve the current branch commit first, then use its exact commit ZIP URL and verify that `pml-build.json` still reports source `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0` and tests `8e7520371faa4706830e26de0e7a7e7ecfe39b65`.
 
-This archive is the next Owner native-gate target. Run `npm test`, `npm run check`, and `npm run build` on this exact extracted directory. The old d590cc server still occupies port 8123; stop it with Ctrl+C before starting the new package, and only start the new server after the three native commands pass.
+The current HEAD package is the next Owner native-gate target. Run `npm test`, `npm run check`, and `npm run build` on that exact extracted directory. The old d590cc server still occupies port 8123; stop it with Ctrl+C before starting the new package, and only start the new server after the three native commands pass.
 
 ### Current blockers and next action
 
