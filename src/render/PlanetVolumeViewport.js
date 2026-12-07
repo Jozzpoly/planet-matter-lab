@@ -350,9 +350,10 @@ const analyticContours = (x, radius, tunnelRadius) => {
   return new Float32Array(output);
 };
 
-const buildMeshData = (positions) => {
+export const buildMeshData = (positions) => {
   const output=new Float32Array(positions.length/9*18);
-  for(let i=0,j=0;i<positions.length;i+=9,j+=18){
+  // j advances only as the six interleaved floats are written for each vertex.
+  for(let i=0,j=0;i<positions.length;i+=9){
     const a=[positions[i],positions[i+1],positions[i+2]];
     const b=[positions[i+3],positions[i+4],positions[i+5]];
     const c=[positions[i+6],positions[i+7],positions[i+8]];

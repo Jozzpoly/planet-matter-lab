@@ -338,3 +338,14 @@ The off-axis Chamber camera must be invariant as a design intent across radial p
 ### A10. Make provenance drift fail native tests
 
 The existing agent-capability self-test now loads pml-build.json and asserts exact equality of source/test checkpoint values, repository identity and branch identity with the capability map. If either entrypoint is updated without the other, the next full npm test fails. Latest test checkpoint: 256959740344c247e7c787b17c25747236e9ed90.
+
+
+### A11. Renderer data packing is part of the scientific evidence chain
+
+The Owner-tested `8f3352023b87a87e8fe59f52119de4516a6c98fa` package passed 384/384 tests, 233-module syntax validation and build. Direct Opera inspection of Chamber + Mesh showed that the browser's camera matrix, GL state, attributes, draw count and buffer byte length were all consistent, yet the framebuffer remained at the clear colour. Chamber + Field rendered in the same camera pose.
+
+The root cause was not the sampled world or surface extractor: `buildMeshData()` incremented its interleaved output cursor both inside the vertex loop and again in the outer loop update. The GPU buffer had the expected length but not the expected content. The repair now has a direct sequence-preservation regression test.
+
+This adds a verification boundary to the release ladder: source mesh topology → CPU render-buffer packing → GPU upload/attribute binding → draw output/readback. A correct upstream mesh and an expected byte count do not prove the downstream render buffer contains that mesh.
+
+The new patch still requires its own exact-package native gate and a browser readback. Keep the last proven 8f335 gate separate from the patched source. Do not modify the cave specimen or promote Presence/edits until the renderer path passes.

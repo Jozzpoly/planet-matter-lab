@@ -171,3 +171,19 @@ The capability-discovery contract points to a Chamber preset tested across six r
 
 ### Manifest/map consistency regression
 The capability self-test now compares pml-build.json with agent-capabilities.json, including the exact executable-source and test-source checkpoints and repository/branch identity. This is committed test coverage; it still awaits a full native execution on the current package.
+
+
+## 9. Link-driven local-runtime inspection without browser click/evaluate
+
+The Owner-connected Opera path can support useful repeatable agent verification even when the connector does not expose arbitrary JavaScript evaluation or general click automation.
+
+The working pattern is:
+1. Make meaningful application states addressable through validated query parameters (for PML: world, named camera view, representation, custom camera and opt-in diagnostics).
+2. Navigate directly to each exact URL instead of depending on UI clicks.
+3. Read the accessibility tree to extract visible runtime identity, structured diagnostics and control state.
+4. Capture a screenshot for the actual visual output.
+5. Compare the observed state against repository source/test checkpoints and the current native gate.
+
+The CAVE `renderDebug=1` surface demonstrates the value of this approach: Opera exposed actual camera values, active shader matrix, buffer size, attribute state, GL errors and framebuffer readback in readable page text. This allowed the agent to isolate a CPU buffer-packing defect without an Owner screenshot upload or manual UI interaction.
+
+This is not unrestricted browser control and does not replace tests requiring arbitrary input, console/network inspection or page evaluation. It is a concrete path to higher agent autonomy: direct-linkable states and readable evidence surfaces should be designed as first-class capabilities in PML and the wider Jaskinia/Medium environment.

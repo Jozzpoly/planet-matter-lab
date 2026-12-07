@@ -1,134 +1,84 @@
 ## CURRENT OVERRIDE — 2026-12-07
 
-**Read this block first.** Older records below are historical snapshots and may contain superseded native results, renderer diagnosis or next actions.
+**Read this block first.** The material below the divider is historical context. Where it conflicts with this override, this override and the linked current records take precedence.
 
 ### Authoritative current records
 - [Current Recovery, Evidence and Branch Consolidation](docs/CURRENT_STATE_AND_BRANCH_CONSOLIDATION_2026-12-07.md)
 - [CAVE-001 Inspect Visual QA](docs/CAVE_INSPECT_VISUAL_QA_2026-12-07.md)
 - [Execution Campaigns and Roadmap](docs/EXECUTION_CAMPAIGNS_AND_ROADMAP_2026-12-07.md)
-- [Track C Donor Reconciliation](docs/TRACK_C_DONOR_RECONCILIATION_2026-12-07.md)
 - [Agent Verification Environment Gaps](docs/AGENT_VERIFICATION_ENVIRONMENT_GAPS_2026-12-07.md)
+- [Track C Donor Reconciliation](docs/TRACK_C_DONOR_RECONCILIATION_2026-12-07.md)
 
 ### Project direction and product boundary
-PML is a research path toward a persistent, curved, volumetric planetary world with coherent material, geometry, feature identity, topology, ownership, edits and eventual inhabitation. Do not mistake a passing lab fixture for a finished world system.
+PML is a research path toward one persistent, globally curved, genuinely volumetric planetary world. The laboratory, meshing, topology, query and rendering systems are means to that world. A passing fixture is not a finished world system. Projections, caches and current prototypes are replaceable; world meaning, matter ownership, provenance and long-horizon requirements must survive.
 
-CAVE-001 is **one blind chamber connected to the outside by one small radial entrance**. It is not a tunnel through the planet; the opposite shell remains solid. Preserve the current specimen as a deterministic diagnostic baseline. Do not enlarge or redesign analytic truth to compensate for camera or renderer defects.
+CAVE-001 is one blind chamber connected to the outside by one small radial entrance. It is an Inspect-only deterministic specimen, not a Play scene or matter authority. Do not enlarge or redesign its analytic truth to compensate for a camera or renderer defect. Presence v0 remains a disposable comparison prototype with known poor movement/gravity/physics; do not harden it into the future architecture.
 
-CAVE-001 is Inspect-only. It does not provide a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load or construction. Presence v0 remains a disposable comparison prototype, not accepted playable mechanics. Do not advance Presence v1 or persistent matter work while Inspect rendering is unresolved.
-
-### Latest Owner-tested package — native gate PASSED
-
-The Owner ran exact ZIP `d590cc02f6d20922dfd6366f363b862299c90281` in Windows PowerShell 5.1:
-
+### Latest Owner-tested package — native gate passed
+The Owner ran exact archive `8f3352023b87a87e8fe59f52119de4516a6c98fa` in Windows PowerShell 5.1:
 - `npm test`: **384/384 PASS**, no failures or skipped tests.
 - `npm run check`: **233 JavaScript modules**, PASS.
 - `npm run build`: PASS.
 - `npm run serve`: started at `http://127.0.0.1:8123/`.
 
-Exact source/test identities in that tested package:
-- source: `04873017dc66fefcdaff441faa86163c1795efc8`;
-- tests: `73ee571328d90ec68373f82736cb700b767443c8`.
+Exact source/test checkpoints in that archive:
+- source: `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0`;
+- tests: `f2345738ff2c461e442cde3168d96ee689d49852`.
 
-That package is the latest **executed** native gate. The source/test changes described below were committed afterward and still require their own full native run.
+This native PASS applies only to archive `8f3352023b87a87e8fe59f52119de4516a6c98fa`. A newer, narrower renderer correction is now committed in the working branch and still needs its own native gate.
 
-### Latest browser observations on d590cc
+### Live Opera evidence on the same package
+The connected Opera opened:
+`/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1`
 
-Runtime identified the same source/test SHAs above and reported `WEBGL2 READY`. All six direct route states were opened:
+Runtime identity matched the native package's source/test IDs and reported WebGL2 READY on NVIDIA GeForce GTX 1080. The live diagnostic panel established:
+- CPU view-projection matrix equals the active shader uniform.
+- 74,168 triangles / 222,504 vertices are declared.
+- GPU buffer length is exactly the expected 5,340,096 bytes.
+- Position and normal attributes are active and point at the correct buffer.
+- Depth, color writes, viewport and default framebuffer are configured; clipping, culling, scissor and blending are disabled.
+- Every GL error stage is empty.
+- All nine centre framebuffer pixels are still the clear colour `[3,5,7,255]`.
 
-| View | Representation | Result |
-|---|---|---|
-| Exterior | Field | Planet rendered; small opening visible |
-| Entrance | Field | Passage mouth visible |
-| Chamber | Field | Cavity-like dark region rendered, but the interior is not yet a clearly interpretable space |
-| Exterior | Mesh | Planet rendered; entrance remains a poorly legible notch near the silhouette |
-| Entrance | Mesh | Oversized surface close-up; opening near canvas edge |
-| Chamber | Mesh | **Entire canvas black**, including repeated captures |
+With the same Chamber camera, Field renders while Mesh remains black. This is a real runtime observation, not an Owner acceptance claim.
 
-A valid `cameraVersion=1&camera=...` link was rechecked: the page displayed `CUSTOM CAVE CAMERA · WORLD SPACE`; the share link identified the custom pose; the URL retained `cameraVersion=1` and all six orbit values. Custom camera restoration is browser-verified.
+### Renderer root cause identified
+Source inspection found a deterministic defect in `src/render/PlanetVolumeViewport.js`, `buildMeshData()`:
 
-The normal `/planet-viewer.html` route was also rechecked. PLANET-001 restored its original `Outside` / `Inside tunnel` controls and Presence. No CAVE-only controls leaked into it.
+The outer loop advanced `j` by 18 **and** the inner loop advanced it by 18 while writing the three interleaved vertices. The cursor therefore advanced 36 floats per source triangle instead of 18. The allocated buffer retained its expected byte length, but contained zero-filled triangle gaps and only the first half of source triangles; later writes fell beyond the typed array. That explains why buffer-size, attribute and WebGL-error diagnostics looked healthy while Chamber Mesh rendered nothing.
 
-Browser evidence came from Opera screenshots and the accessibility tree only. The connector did not expose browser console, network, WebGL error state, arbitrary page JavaScript evaluation or actual GPU uniforms. This is not Owner product acceptance.
+The defective helper is older than the diagnostic instrumentation; the same implementation was present in the previously Owner-tested d590cc source. This was not introduced by `renderDebug=1`.
 
-### Independent CPU geometry replay — useful negative evidence
+The current branch now:
+- advances the output cursor exactly once per triangle;
+- exposes the pure packer for direct regression testing;
+- adds a test that unpacks the interleaved buffer and verifies every source vertex, triangle count and face normal.
 
-A separate Python reconstruction from the committed CAVE specimen/grid/six-tet contracts produced **74,168 triangles**, matching the runtime's displayed count exactly. Two-sided ray/triangle tests found the Chamber preset centre ray intersecting the reconstructed mesh at approximately **1.693 wu**. A CPU replay of the current view/projection matrix maps that hit to approximately `NDC=(0,0,0.965)`, at image centre and inside the nominal clip volume. Other tested custom interior poses also produced centre-ray mesh hits inside the clip volume.
+The patched source/test checkpoints are recorded in `pml-build.json` and `agent-capabilities.json`. **They are committed content, not a test result.** The patch still requires a fresh exact-archive `npm test`, `npm run check`, `npm run build`, followed by the same Chamber Mesh URL in Opera.
 
-This is **not** a GPU draw-call test, nor readback from Opera. It establishes that the global projection is not empty and that the nominal CPU camera geometry predicts visible triangles. It does not prove that the browser's actual camera, matrices, uniforms, VAO state or WebGL draw state match the reconstruction.
+### Immediate sequence and stop conditions
+1. Run the native gate on the exact current `revival/boot-to-planet-v0` HEAD. Do not reuse the 8f335 PASS for the patch.
+2. Only after all three commands pass, replace the local server package and reopen the same Chamber Mesh diagnostic URL.
+3. Confirm that the mesh now produces pixels and that the readback differs from the clear colour. Then inspect Chamber Field/Mesh and the remaining four view/representation states.
+4. Treat Entrance Mesh framing and Chamber Field legibility as separate presentation issues. Do not change CAVE truth, sample resolution, Marching Tetrahedra, material semantics or Presence until the corrected renderer has been observed.
+5. Keep Play/Inspect on the same world data. Only after the cave is visually and geometrically understood should finite-body contact, gravity policy, Presence v1 and later persistent excavation be advanced.
 
-Therefore the earlier camera-only hypothesis was insufficient. The black image is an unresolved mismatch between the actual browser rendering path and the independently reconstructed geometry/camera. **Do not keep moving the camera by guesswork. Do not change analytic truth, passage radius, grid resolution, meshing algorithm or material interpretation to hide this mismatch.**
+### Link-driven agent verification — capability to preserve
+The Opera connector does not provide arbitrary page JavaScript evaluation or general click automation in this session. However, the agent can still complete useful browser loops through:
+- query-addressable application states (camera, representation, diagnostics);
+- direct navigation to each exact state;
+- accessibility-tree extraction of machine-readable runtime diagnostics;
+- screenshots for visual output;
+- comparison against source/test/build provenance.
 
-### Current diagnostic source/test candidate — native gate pending
+This is not equivalent to unrestricted browser control, but it removes Owner-operated clicking and screenshot uploads from many repeatable checks. Treat direct-link state design and readable diagnostic surfaces as a first-class agent capability for PML and the wider Jaskinia/Medium environment.
 
-A temporary, opt-in WebGL draw diagnostic is now committed.
-
-Current source checkpoint:
-- `src/render/PlanetVolumeViewport.js` final diagnostic checkpoint: `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0`;
-- `src/planetViewer.js` final viewer checkpoint: `a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf`;
-- latest test checkpoint: `tests/cave-planet-inspect-contract.test.js` = `f2345738ff2c461e442cde3168d96ee689d49852` (the assertion now uses the source's actual `renderDiagnosticsEnabled` name).
-
-The exact manifest and capability map are aligned to source checkpoint `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0` and test checkpoint `f2345738ff2c461e442cde3168d96ee689d49852`.
-
-Activate the visible diagnostic panel with:
-```text
-/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1
-```
-
-The panel is hidden by default. GL state queries, error drains and framebuffer readback are also disabled in the default rendering path; only explicit `renderDebug=1` enables them. The 3×3 `readPixels` call is synchronous and may stall the GPU, so do not enable it outside diagnosis. It does not change CAVE truth, stored samples, mesh generation, material semantics or camera presets.
-
-When enabled, the actual draw snapshot reports:
-- camera position/target/basis and orbit parameters;
-- CPU view-projection matrix and active shader-uniform matrix readback, with equality check;
-- canvas dimensions, aspect, near/far and device pixel ratio;
-- mesh triangle/vertex count, expected vertex count, uploaded buffer bytes and expected CPU buffer bytes;
-- position/normal attribute locations, enabled state, type, stride, normalization, bound-buffer identity and pointer offsets;
-- current program, VAO, depth test/function/write, culling/front-face, scissor/blend, color mask, viewport and framebuffer state;
-- application clip settings and shader clip-uniform values;
-- GL error drains before frame, before draw, after setup/queries, after `drawArrays`, after `readPixels`, after attribute cleanup and after remaining frame work;
-- a 3×3 centre framebuffer RGBA patch readback, including the centre sample and all nine pixels.
-
-The visible panel is the primary inspection route because the connected Opera tool cannot execute arbitrary page JavaScript. The same snapshot is also available through `window.__planetViewer.getCameraDiagnostics().renderDiagnostics`.
-
-The instrumentation source/tests are **committed but not yet natively verified or browser-observed**. The previous complete 384/384, 233-module syntax and build PASS belong only to d590cc.
-
-**Most recent Owner attempt:** exact archive `c72ec70ac4235239e6268e9ceba74ff0a2421143` produced `npm test` 383/384, with the single failure caused by my own static assertion using `renderDebugEnabled` instead of the implementation's `renderDiagnosticsEnabled`. `npm run check` passed 233 modules and `npm run build` passed. The test assertion was corrected in `f2345738ff2c461e442cde3168d96ee689d49852`. A 74/74 cross-file literal-assertion audit passed, but the corrected exact package still has **no native rerun**. Do not start the server or claim the diagnostic candidate passes until the three commands pass on its exact new ZIP.
-
-The exact ZIP must be generated from the **current** `revival/boot-to-planet-v0` HEAD when packaging. Do not reuse the previous candidate URL from an older handoff snapshot: documentation commits can advance HEAD without changing source/test checkpoints. Resolve the current branch commit first, then use its exact commit ZIP URL and verify that `pml-build.json` still reports source `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0` and tests `8e7520371faa4706830e26de0e7a7e7ecfe39b65`.
-
-The current HEAD package is the next Owner native-gate target. Run `npm test`, `npm run check`, and `npm run build` on that exact extracted directory. The old d590cc server still occupies port 8123; stop it with Ctrl+C before starting the new package, and only start the new server after the three native commands pass.
-
-### Current blockers and next action
-
-1. **Chamber + Mesh:** still a render failure on d590cc. The CPU reconstruction and nominal matrix predict an in-frustum mesh hit; actual WebGL output remains black.
-2. **Entrance + Mesh:** framing remains poor; treat separately from Chamber black output.
-3. **Chamber + Field:** renders but is not yet spatially legible.
-4. **Exterior + Mesh:** planet renders but the small entrance is hard to distinguish.
-5. Custom camera restoration and PLANET-001 return/control isolation are browser-verified on d590cc.
-6. The current diagnostic source/test package requires a fresh native gate.
-
-Next: resolve the current revival HEAD and deliver one exact ZIP. On that exact archive run `npm test`, `npm run check`, and `npm run build`. Only after all three pass, stop the old d590cc server with Ctrl+C, start the new package server, and inspect:
-
-```text
-http://127.0.0.1:8123/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1
-```
-
-Use the readout to identify the first mismatching runtime boundary. Do not patch based on intuition if it reveals a concrete buffer, matrix, GL-state or error failure. Re-run the six visual states only after the actual Chamber draw discrepancy is isolated/corrected.
-
-Do not change CAVE geometry, sampling, meshing, material semantics or camera offsets until the renderer path has been diagnosed. Entrance Mesh framing remains a separate visual issue. Do not begin Presence v1, excavation, persistence or construction from this checkpoint.
-
-### Provenance map nuance
-
-`agent-capabilities.json` has root-level `latestNativeGate`, `latestBrowserObservation`, `latestDiagnosticInstrumentation` and `currentEvidenceOverride`. These root records are authoritative. Older `releaseGates` and nested CAVE verification subrecords remain e381b-era snapshots because the existing self-validation test asserts those historical strings; do not silently interpret them as the latest package/browser state.
-
-### Repository safety and handoff discipline
-
+### Repository safety
 - Only `revival/boot-to-planet-v0` is writable.
 - Keep `main` read-only and preserve `research/track-c-c0` as a read-only donor until its unique evidence is reconciled.
-- No merges, branch deletions, force-pushes or manual GitHub Actions dispatches have been performed in this campaign. Do not initiate them without explicit Owner approval.
+- Do not merge, force-push, delete refs or dispatch manual Actions without explicit Owner approval.
 - Keep source checkpoint, test checkpoint, native execution, browser observation, hypotheses and Owner acceptance as separate evidence fields.
-- The user explicitly requires continuity under possible abrupt conversation termination. Any material new finding or implementation step must be written into this handoff and relevant QA/current-state documents before proceeding.
-
-
+- Write every material finding into durable handoff/QA records before proceeding.
 ---
 
 # Owner and AI Handoff — Planet Matter Lab

@@ -493,135 +493,114 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
-    "sourceTestCheckpoint": "f2345738ff2c461e442cde3168d96ee689d49852",
+    "sourceCodeCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "sourceTestCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "manifest present; native execution status remains separate"
+    "validation": "The previous exact package 8f3352023b87a87e8fe59f52119de4516a6c98fa passed its Owner native gate and was inspected in Opera. A subsequent source/test patch fixes the identified mesh-buffer packing defect; that patch is committed but still requires its own native gate and post-fix browser observation."
   },
   "latestBrowserObservation": {
     "date": "2026-12-07",
     "browser": "Owner-connected Opera",
     "server": "http://127.0.0.1:8123/",
-    "packageCommit": "d590cc02f6d20922dfd6366f363b862299c90281",
+    "packageCommit": "8f3352023b87a87e8fe59f52119de4516a6c98fa",
     "runtimeBuildId": "PML-CAVE-001-INSPECT-V0",
-    "sourceCheckpoint": "04873017dc66fefcdaff441faa86163c1795efc8",
-    "testCheckpoint": "73ee571328d90ec68373f82736cb700b767443c8",
+    "sourceCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
+    "testCheckpoint": "f2345738ff2c461e442cde3168d96ee689d49852",
     "webgl2": "ready",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1080, Direct3D11)",
     "inspectedRoutes": [
-      {
-        "view": "exterior",
-        "mode": "mesh",
-        "status": "partial",
-        "observation": "Planet mesh rendered. Entrance remained a small, poorly legible notch near the silhouette."
-      },
-      {
-        "view": "entrance",
-        "mode": "mesh",
-        "status": "visual-fail",
-        "observation": "Mesh displayed an oversized close-up of the planetary surface; the opening remained near the left edge and the mouth was not framed usefully."
-      },
       {
         "view": "chamber",
         "mode": "mesh",
         "status": "render-fail",
-        "observation": "Canvas remained fully black on the named preset and on a custom URL reproducing its camera pose, despite WEBGL2 READY and correct mode/camera labels."
-      },
-      {
-        "view": "exterior",
-        "mode": "field",
-        "status": "rendered",
-        "observation": "Stored-field planet rendered and its small entrance remained visible."
-      },
-      {
-        "view": "entrance",
-        "mode": "field",
-        "status": "rendered",
-        "observation": "Stored-field passage mouth rendered and was visible in the viewport."
+        "observation": "Canvas remained black on the exact Owner-tested package. The 3x3 centre framebuffer readback returned the clear colour [3,5,7,255] for all nine pixels."
       },
       {
         "view": "chamber",
         "mode": "field",
-        "status": "partial",
-        "observation": "Stored-field interior produced a central dark cavity/wall region and surrounding field shading, but the composition was not sufficiently clear to accept as a legible chamber view."
+        "status": "rendered",
+        "observation": "Stored trilinear field rendered in the same Chamber camera pose, showing the field surface and dark chamber cavity. The spatial composition remains only partially legible."
       }
     ],
-    "customCameraRestore": {
-      "status": "browser-verified",
-      "observation": "A valid cameraVersion=1 link loaded with the CUSTOM CAVE CAMERA label and the visible share link named the custom pose. The URL retained cameraVersion=1 and all six encoded values rather than being rewritten to a named preset.",
-      "cameraRestoreSourceCommit": "e30720b4a0b4e588f13700e71b09ba902e92727a",
-      "regressionTestIncludedInPackage": true,
-      "note": "This verifies custom camera state serialization/restoration at the browser UI level; it does not establish that every restored pose produces a useful mesh rendering."
-    },
-    "chamberCameraRevision": {
-      "sourceCommit": "04873017dc66fefcdaff441faa86163c1795efc8",
-      "testCommit": "3867a03ecf72775d838b60cf6e4ca785b904bd2e",
-      "nativeTestStatus": "passed as part of 384/384 Owner suite",
-      "browserStatus": "visual-fail",
-      "observation": "The off-axis Chamber preset still renders a black Mesh canvas. Alternative custom interior poses also produced black/partial mesh views; this is not fixed by the current camera offset."
-    },
-    "independentGeometryReplay": {
-      "method": "Independent Python reconstruction of the default Float64 lattice and the repository's fixed six-tetrahedron cell decomposition, followed by two-sided ray/triangle intersection and CPU camera projection.",
-      "reconstructedTriangleCount": 74168,
-      "runtimeReportedTriangleCount": 74168,
-      "rayChecks": [
-        {
-          "pose": "Chamber preset central ray",
-          "firstMeshIntersectionWu": 1.6933,
-          "secondMeshIntersectionWu": 2.4921,
-          "firstHitNdc": [
-            0,
-            0,
-            0.9651
-          ]
-        },
-        {
-          "pose": "custom Z-axis interior view",
-          "firstMeshIntersectionWu": 2.3743,
-          "firstHitNdc": [
-            0,
-            0,
-            0.9752
-          ]
-        },
-        {
-          "pose": "custom +X interior view",
-          "firstMeshIntersectionWu": 2.3869,
-          "firstHitNdc": [
-            0,
-            0,
-            0.9754
-          ]
-        },
-        {
-          "pose": "custom tangent interior view",
-          "firstMeshIntersectionWu": 2.2647,
-          "firstHitNdc": [
-            0,
-            0,
-            0.9736
-          ]
-        }
+    "renderDiagnostics": {
+      "status": "captured-from-live-runtime",
+      "cameraPosition": [
+        2.6114794687071976,
+        2.128571428571428,
+        6.6764031227892575
       ],
-      "interpretation": "The independent CPU replay reproduces the runtime triangle count and finds central-ray mesh intersections inside the nominal clip volume for several interior poses. The black Opera output is therefore not explained by an absent global mesh or by the camera-preset geometry alone. The discrepancy is unresolved; investigate the actual WebGL draw/camera pipeline before changing world geometry.",
-      "limitations": [
-        "This is an independent reconstruction from repository source and default specimen parameters, not execution of the browser's GPU draw call.",
-        "The Opera connector supplied screenshots and the accessibility tree only; browser console, WebGL error state and actual runtime matrix/uniform values were not available."
-      ]
+      "cameraTarget": [
+        3.0400508972786255,
+        2.4142857142857137,
+        7.533545979932114
+      ],
+      "cameraForward": [
+        0.42857142857142816,
+        0.28571428571428575,
+        0.8571428571428572
+      ],
+      "shaderMatrixMatchesCpu": true,
+      "meshTriangles": 74168,
+      "meshVertexCount": 222504,
+      "expectedVertexCount": 222504,
+      "bufferBytes": 5340096,
+      "expectedBufferBytes": 5340096,
+      "positionAttribute": {
+        "location": 0,
+        "enabled": true,
+        "size": 3,
+        "type": "FLOAT",
+        "stride": 24,
+        "offset": 0,
+        "bufferMatchesMesh": true
+      },
+      "normalAttribute": {
+        "location": 1,
+        "enabled": true,
+        "size": 3,
+        "type": "FLOAT",
+        "stride": 24,
+        "offset": 12,
+        "bufferMatchesMesh": true
+      },
+      "depthTest": true,
+      "depthWrite": true,
+      "cullFace": false,
+      "scissorTest": false,
+      "blend": false,
+      "colorWrite": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "clippingEnabled": false,
+      "framebufferBound": false,
+      "centrePixelRGBA": [
+        3,
+        5,
+        7,
+        255
+      ],
+      "allNineCentrePixelsWereClearColour": true,
+      "glErrors": []
     },
-    "planetViewerReturn": {
-      "status": "browser-verified",
-      "observation": "The ordinary /planet-viewer.html route restored Planet Specimen 001, Outside/Inside tunnel controls and Presence. No Chamber CAVE-only controls leaked into PLANET-001."
+    "packingDiagnosis": {
+      "sourcePath": "src/render/PlanetVolumeViewport.js",
+      "function": "buildMeshData",
+      "evidence": "The outer loop increments j by 18 while the inner three-vertex loop already increments j by 18. Each source triangle therefore advances the output cursor by 36 floats instead of 18, leaving one triangle-sized zero-filled gap and eventually writing beyond the allocated typed array. The GPU still receives the expected buffer byte length and draw count, but only the first half of source triangles are stored; intervening draw triangles are degenerate.",
+      "status": "source-confirmed; patch committed in current branch but native/browser re-verification pending"
     },
     "ownerProductAcceptance": "not-assessed",
-    "overallStatus": "native-gate-passed; custom-camera-restore-browser-verified; CAVE visual gate remains blocked by Chamber Mesh rendering and inadequate Entrance Mesh framing."
+    "overallStatus": "native-gate-passed-on-8f335; live-WebGL-diagnostics-captured; Chamber Mesh failure traced to source buffer-packing defect; repair awaits its own native gate"
   },
   "latestNativeGate": {
     "date": "2026-12-07",
-    "packageCommit": "d590cc02f6d20922dfd6366f363b862299c90281",
-    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/d590cc02f6d20922dfd6366f363b862299c90281.zip",
-    "sourceCheckpoint": "04873017dc66fefcdaff441faa86163c1795efc8",
-    "testCheckpoint": "73ee571328d90ec68373f82736cb700b767443c8",
+    "packageCommit": "8f3352023b87a87e8fe59f52119de4516a6c98fa",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/8f3352023b87a87e8fe59f52119de4516a6c98fa.zip",
+    "sourceCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
+    "testCheckpoint": "f2345738ff2c461e442cde3168d96ee689d49852",
     "npmTest": {
       "status": "passed",
       "total": 384,
@@ -630,7 +609,7 @@
       "skipped": 0,
       "cancelled": 0,
       "todo": 0,
-      "durationMs": 77162
+      "durationMs": 85190
     },
     "npmRunCheck": {
       "status": "passed",
@@ -644,17 +623,17 @@
       "status": "started",
       "url": "http://127.0.0.1:8123/"
     },
-    "evidence": "Owner supplied the complete Windows PowerShell 5.1 output for these exact commands and this exact archive. Native PASS applies to source/test checkpoint identities above. Later documentation-only commits do not change executable source or tests."
+    "evidence": "Owner supplied the complete Windows PowerShell 5.1 output for the exact archive above. The running package was then opened in the Owner-connected Opera browser. This PASS applies only to the 8f335 source/test checkpoint identities above; the newer mesh-packing repair is not covered."
   },
   "currentEvidenceOverride": {
     "authoritative": true,
-    "note": "Root latestNativeGate remains the last complete native PASS on d590cc. Root latestOwnerNativeAttempt records the more recent c72ec70 run (383/384 tests; one test assertion naming mistake; check/build passed). Root latestDiagnosticInstrumentation identifies the corrected test checkpoint f234... but that corrected package has not yet been run. Root latestBrowserObservation remains the d590cc browser matrix. Older releaseGates and nested CAVE records are historical snapshots.",
-    "sourceTestIdentity": "pml-build.json and buildProvenance identify the current committed source/test content. They do not prove execution."
+    "note": "The latest completed Owner native gate is 8f3352023b87a87e8fe59f52119de4516a6c98fa (384/384, 233-module syntax check and build PASS). Live Opera diagnostics on that package confirmed Chamber Mesh remained black while Chamber Field rendered. The WebGL camera/matrix/state and draw-call setup were valid; the GPU buffer byte length matched but its contents were corrupted by a double output-cursor increment in buildMeshData. The current branch contains a narrow packing fix and a regression test; its native rerun and browser recheck are still pending.",
+    "sourceTestIdentity": "pml-build.json now points to the patched source/test blob checkpoints. They identify committed content, not successful execution. Keep the 8f335 PASS and the patched source pending gate separate."
   },
   "latestDiagnosticInstrumentation": {
     "date": "2026-12-07",
-    "sourceCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
-    "testCheckpoint": "f2345738ff2c461e442cde3168d96ee689d49852",
+    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
     "route": "/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1",
     "activation": "The diagnostic surface is hidden by default. Only the renderDebug=1 query flag enables viewport GL queries/error drains and reveals the panel.",
     "behavior": "The normal Mesh draw branch retains the original attribute and draw calls without additional GL polling. Enabling diagnostics triggers a fresh draw before the requested mode/preset restoration; later mode and camera draws update the visible panel.",
@@ -677,11 +656,11 @@
       "htmlPanel": "f42cfda2fdb3b9994b18197d9f80dca57a3cfc76",
       "cssPanel": "bf59866167208ec76834e7e32bb5459770f0f2e1",
       "viewerOptIn": "a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf",
-      "regressionTest": "f2345738ff2c461e442cde3168d96ee689d49852",
-      "framebufferCentreReadback": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
-      "framebufferReadbackRegressionTest": "8e7520371faa4706830e26de0e7a7e7ecfe39b65"
+      "regressionTest": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+      "framebufferCentreReadback": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+      "framebufferReadbackRegressionTest": "2c04c6c19225b8db0416f585605a9910e91f13e8"
     },
-    "verification": "Attempted on exact archive c72ec70ac4235239e6268e9ceba74ff0a2421143: npm test failed 1/384 (383 passed) because a static assertion expected renderDebugEnabled while the implementation correctly used renderDiagnosticsEnabled. npm run check passed (233 JavaScript modules); npm run build passed. The assertion was corrected in test commit f2345738ff2c461e442cde3168d96ee689d49852. A subsequent static audit found 74/74 literal includes assertions and 27/27 cross-file release conditions consistent. This is not a native rerun; the corrected source/test combination still requires a fresh exact-package native gate and browser readout.",
+    "verification": "The exact 8f3352023b87a87e8fe59f52119de4516a6c98fa package passed the Owner native gate (384/384, 233 modules, build PASS). Opera then read the live renderDebug=1 panel: camera and shader matrix matched, mesh counts and buffer bytes matched expected size, attributes and GL state were valid, and the 3x3 centre framebuffer readback showed only clear colour with no GL errors. Source review identified the double output-cursor increment in buildMeshData. The current source/test blobs record the correction and a direct buffer-order regression. This newer source/test candidate still requires its own native gate and a post-fix browser observation.",
     "staticConsistencyAudit": {
       "date": "2026-12-07",
       "focusedTestLiteralIncludes": {
@@ -700,23 +679,20 @@
   },
   "latestOwnerNativeAttempt": {
     "date": "2026-12-07",
-    "packageCommit": "c72ec70ac4235239e6268e9ceba74ff0a2421143",
-    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/c72ec70ac4235239e6268e9ceba74ff0a2421143.zip",
+    "packageCommit": "8f3352023b87a87e8fe59f52119de4516a6c98fa",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/8f3352023b87a87e8fe59f52119de4516a6c98fa.zip",
     "sourceCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
-    "testCheckpoint": "8e7520371faa4706830e26de0e7a7e7ecfe39b65",
+    "testCheckpoint": "f2345738ff2c461e442cde3168d96ee689d49852",
     "npmTest": {
-      "status": "failed",
+      "status": "passed",
       "total": 384,
-      "passed": 383,
-      "failed": 1,
+      "passed": 384,
+      "failed": 0,
       "skipped": 0,
       "cancelled": 0,
-      "todo": 0
+      "todo": 0,
+      "durationMs": 85190
     },
-    "failingTest": "CAVE-001 Inspect is a view of the existing Planet Viewer and the same stored world specimen",
-    "failingAssertion": "viewer.includes(\"renderDebugEnabled=caveUrlParams.get('renderDebug')==='1'\")",
-    "cause": "The source variable is named renderDiagnosticsEnabled. The test incorrectly expected renderDebugEnabled. This was a test assertion naming mismatch, not a runtime or WebGL failure.",
-    "correctionCommit": "f2345738ff2c461e442cde3168d96ee689d49852",
     "npmRunCheck": {
       "status": "passed",
       "javascriptModules": 233
@@ -725,8 +701,19 @@
       "status": "passed"
     },
     "npmRunServe": {
-      "status": "not-run; native test gate failed"
+      "status": "started",
+      "url": "http://127.0.0.1:8123/"
     },
-    "acceptance": "failed native gate; corrected test has not yet been rerun."
+    "acceptance": "Native gate passed. Does not establish visual acceptance; Opera diagnostics reproduced Chamber Mesh failure and identified the source-level buffer-packing defect."
+  },
+  "currentRenderPackingCorrection": {
+    "status": "committed-content-candidate; native-gate-pending",
+    "sourceFile": "src/render/PlanetVolumeViewport.js",
+    "sourceBlob": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testFile": "tests/cave-planet-inspect-contract.test.js",
+    "testBlob": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+    "test": "unpacks the interleaved buffer and compares every position with source order; checks triangle count, finite values and face-normal consistency",
+    "expectedRepositoryTestDelta": 1,
+    "note": "These SHAs identify source and test contents. They do not prove that the patch has passed npm test, npm run check, npm run build or browser verification."
   }
 }

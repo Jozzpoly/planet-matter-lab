@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { buildMeshData } from '../src/render/PlanetVolumeViewport.js';
 
 test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stored world specimen', async () => {
   const [html, viewer, viewport, caveSource, caveProjection, caveAdapter, queryBackend, cameraPresets, css, manifestText, buildScript] = await Promise.all([
@@ -132,4 +133,49 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   // The legacy specimen route retains its original stable HTML build contract.
   assert.match(html, /data-pml-build-id="PML-PLANET-001-PRESENCE-V0"/);
   assert.match(html, /id="build-stamp"[^>]*>PML-PLANET-001-PRESENCE-V0/);
+});
+
+
+test('GPU mesh buffer packing preserves every source triangle and vertex in order', () => {
+  const sourcePositions = new Float32Array([
+    1, 2, 3,  2, 2, 3,  1, 3, 3,
+    4, 5, 6,  4, 5, 7,  4, 6, 6,
+    -2, 4, 8,  -1, 4, 8,  -2, 5, 8,
+  ]);
+  const packed = buildMeshData(sourcePositions);
+
+  assert.equal(packed.length, sourcePositions.length * 2);
+  assert.equal(packed.length / 18, sourcePositions.length / 9);
+  assert.ok(packed.every(Number.isFinite), 'every packed position and normal must be finite');
+
+  const unpackedPositions = new Float32Array(sourcePositions.length);
+  for (let vertex = 0; vertex < sourcePositions.length / 3; vertex += 1) {
+    const packedOffset = vertex * 6;
+    unpackedPositions.set(packed.subarray(packedOffset, packedOffset + 3), vertex * 3);
+  }
+  assert.deepEqual(unpackedPositions, sourcePositions, 'all source vertices must be copied exactly once and in source order');
+
+  let maximumNormalLengthError = 0;
+  let maximumWithinTriangleNormalDifference = 0;
+  for (let triangle = 0; triangle < sourcePositions.length / 9; triangle += 1) {
+    const triangleOffset = triangle * 18;
+    const nx = packed[triangleOffset + 3];
+    const ny = packed[triangleOffset + 4];
+    const nz = packed[triangleOffset + 5];
+    maximumNormalLengthError = Math.max(
+      maximumNormalLengthError,
+      Math.abs(Math.hypot(nx, ny, nz) - 1),
+    );
+    for (let vertex = 1; vertex < 3; vertex += 1) {
+      const normalOffset = triangleOffset + vertex * 6 + 3;
+      maximumWithinTriangleNormalDifference = Math.max(
+        maximumWithinTriangleNormalDifference,
+        Math.abs(packed[normalOffset] - nx),
+        Math.abs(packed[normalOffset + 1] - ny),
+        Math.abs(packed[normalOffset + 2] - nz),
+      );
+    }
+  }
+  assert.ok(maximumNormalLengthError < 1e-6, 'each triangle normal must remain normalized');
+  assert.equal(maximumWithinTriangleNormalDifference, 0, 'all three vertices of a triangle must share its face normal');
 });

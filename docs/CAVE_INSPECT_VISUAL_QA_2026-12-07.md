@@ -437,3 +437,39 @@ The only failure was the CAVE Inspect static contract assertion at `tests/cave-p
 The test now checks the actual implementation name in commit `f2345738ff2c461e442cde3168d96ee689d49852`. A cross-file static audit replayed all 74 literal `.includes()` assertions in the focused CAVE Inspect contract against the current branch files: **74/74 matched**. The capability self-validation still reports two authored cases, and the camera test count remains eight.
 
 This is static consistency evidence only. It is not a rerun of `npm test`. The corrected package still needs an exact native `npm test`, `npm run check`, `npm run build` gate before server startup or browser inspection. The previous fully passing package is d590cc (384/384).
+
+
+## 20. Owner gate on 8f335, live draw diagnostics and mesh-packing root cause — 2026-12-07
+
+### Exact Owner native gate
+
+The Owner ran exact archive `8f3352023b87a87e8fe59f52119de4516a6c98fa` in Windows PowerShell 5.1:
+- `npm test`: **384/384 PASS**;
+- `npm run check`: **233 JavaScript modules**, PASS;
+- `npm run build`: PASS;
+- `npm run serve`: started at `127.0.0.1:8123`.
+
+This supersedes the earlier statement that the corrected diagnostic package had not received a full native run. It does not validate any subsequent source patch.
+
+### Live Opera observations
+
+The agent navigated directly to:
+`/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1`
+
+Runtime identity matched source `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0` and tests `f2345738ff2c461e442cde3168d96ee689d49852`. WebGL2 was ready on NVIDIA GeForce GTX 1080.
+
+The diagnostic panel showed matching CPU/shader camera matrices, exact expected draw count and buffer byte length, active correctly bound position/normal attributes, valid depth/colour/viewport/framebuffer state, disabled clipping/culling/scissor/blend, and no GL errors. Nevertheless, all nine pixels in the centre readback were `[3,5,7,255]`, equal to the clear colour. The full screenshot remained black.
+
+The same Chamber camera in `mode=field` rendered the stored trilinear field and a dark cavity region. The Field composition is not yet a spatially accepted room, but it proves that the camera pose itself can display the scene through the field renderer.
+
+### Root cause in CPU-side buffer packing
+
+`buildMeshData()` allocated 18 floats per source triangle. Its inner loop wrote 18 floats while incrementing `j`; the outer loop then incremented `j` by a further 18. Each next source triangle therefore began 36 floats after the previous start. The buffer retained its expected total length, but half of its slots were left zero-filled and the latter half of source triangles were written beyond the typed-array boundary. `drawArrays` still submitted all declared vertices, producing alternating valid and degenerate triangles.
+
+This defect predates the diagnostic instrumentation and is present in the previously Owner-tested d590cc implementation. The passing suite did not inspect the actual packed vertex sequence; it verified mesh extraction/topology and buffer size, not the contents after CPU interleaving.
+
+### Narrow repair and acceptance gate
+
+The working branch now advances the output cursor only through the three vertex writes. A focused regression test checks every unpacked source position in order, exact packed triangle count, finite data and consistent unit face normals.
+
+Do not change CAVE analytic truth, passage radius, grid resolution, Marching Tetrahedra, camera offsets or material semantics to compensate. Re-run the exact current branch archive through `npm test`, `npm run check`, `npm run build`. After a clean gate, reopen the same Chamber + Mesh diagnostic URL. The required runtime effect is visible mesh pixels and a centre readback that is no longer uniformly the clear colour. Only then repeat the six-state matrix.

@@ -3,15 +3,15 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
-  "sourceCodeCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
-  "sourceTestCheckpoint": "f2345738ff2c461e442cde3168d96ee689d49852",
+  "sourceCodeCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+  "sourceTestCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "latest committed executable-source revision represented by this package; includes the prior camera/custom-link fixes and opt-in renderDebug=1 WebGL mesh-draw diagnostics. Diagnostic GL queries, error drains and a synchronous 3x3 centre framebuffer readback are disabled by default; only the explicit URL flag enables them. The normal Mesh draw branch retains the original draw/attribute calls without diagnostic polling or readback.",
-    "sourceTestCheckpoint": "latest committed test-source snapshot represented by this package; includes the camera restore regression, six-orientation Chamber sight-line geometry contract, capability provenance checks, opt-in WebGL draw diagnostics, 3x3 centre framebuffer RGBA patch readback, and the corrected assertion matching the actual renderDiagnosticsEnabled variable. Identifies test content, not test execution.",
+    "sourceCodeCheckpoint": "Latest committed executable-source revision represented by this package. Includes the CAVE-001 renderer diagnostic path and the corrected GPU mesh interleaving: the output cursor advances exactly once per packed triangle, preserving every source triangle and vertex in order.",
+    "sourceTestCheckpoint": "Latest committed test-source snapshot represented by this package. Includes CAVE-001 route/provenance/diagnostic contracts and a runtime regression that unpacks the GPU interleaved mesh buffer and checks every source vertex, triangle count, and face normal.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
   "note": "These fields identify exact repository checkpoints for source and tests. They do not claim that the current code passed execution. Native validation must be recorded separately. The exact distributable archive is identified by its ZIP URL/ref in the handoff; packageArchiveCommit is intentionally not self-asserted here."

@@ -410,3 +410,35 @@ http://127.0.0.1:8123/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&r
 Read the actual runtime panel and identify the first mismatch/error. Do not change cave truth, sampling resolution, mesh algorithm, material semantics or camera offsets until these measurements isolate the failure. Entrance Mesh framing remains a separate visual issue and should not be mixed into the Chamber Mesh root-cause investigation.
 
 The instrumentation is temporary and opt-in. Keep it hidden by default; remove it only after the actual discrepancy is explained and a stronger regression test replaces the exploratory readout.
+
+
+## 18. Owner native gate and live Opera diagnostics on 8f335 — 2026-12-07
+
+The Owner supplied the complete Windows PowerShell 5.1 log for exact archive `8f3352023b87a87e8fe59f52119de4516a6c98fa`:
+- `npm test`: **384/384 PASS**, 0 failures, 0 skipped;
+- `npm run check`: **233 JavaScript modules**, PASS;
+- `npm run build`: PASS;
+- `npm run serve`: started at `http://127.0.0.1:8123/`.
+
+The connected Opera opened the same local package and confirmed runtime build `PML-CAVE-001-INSPECT-V0`, source `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0`, tests `f2345738ff2c461e442cde3168d96ee689d49852`, and `WEBGL2 READY`.
+
+For Chamber + Mesh, the live diagnostic readout recorded:
+- CPU and shader-uniform view-projection matrices match;
+- 74,168 triangles and 222,504 expected/drawn vertices;
+- actual and expected mesh buffer size both 5,340,096 bytes;
+- active position/normal attributes bound to the mesh buffer with the expected stride/offsets;
+- default framebuffer, correct viewport, depth and colour writes enabled; clipping/culling/scissor/blending disabled;
+- no GL errors at any recorded stage;
+- all nine centre readback pixels equal `[3,5,7,255]`, the clear colour.
+
+The same Chamber camera in Field mode rendered the stored trilinear field and its dark cavity region. Mesh mode remained black. Only these two Chamber representations were rechecked in this session; this is not a six-view pass and not Owner product acceptance.
+
+## 19. Source-level GPU mesh packing defect and regression repair
+
+Inspection of `src/render/PlanetVolumeViewport.js` found that `buildMeshData()` advanced its output cursor `j` twice per source triangle: 18 floats in the inner vertex-writing loop and another 18 in the outer loop update. The result was a buffer with the correct allocated byte length but zero-filled triangle-sized gaps; only the first half of source triangles fit, while later writes exceeded the typed array. The renderer still issued the full vertex count, so alternating submitted triangles were degenerate.
+
+This is consistent with the live readback and black Chamber Mesh. The helper implementation was already present in the earlier d590cc Owner-tested package; it was not caused by the new diagnostic panel.
+
+The current working branch corrects the loop to advance `j` only through the actual vertex writes. A regression test directly unpacks the interleaved buffer and asserts that every input vertex is preserved in order, the packed triangle count is exact, and each triangle retains one finite unit face normal. The source/test identities are recorded in `pml-build.json`.
+
+**Verification boundary:** the 384/384 PASS belongs to exact archive `8f3352023b87a87e8fe59f52119de4516a6c98fa`, before this correction. The repair is committed but still requires a new exact-HEAD native test/check/build gate and a repeated Chamber Mesh browser observation. Do not promote the repair to PASS until both are observed.
