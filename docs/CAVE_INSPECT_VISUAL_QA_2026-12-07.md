@@ -291,3 +291,79 @@ The exact resulting archive must pass `npm test`, `npm run check` and `npm run b
 4. comparison of Mesh and Field at the entrance and chamber.
 
 Do not change CAVE truth geometry to compensate for these view defects. Entrance Mesh framing remains a separate unresolved issue.
+
+## 17. Final native gate on d590cc and second Opera matrix — 2026-12-07
+
+### Exact Owner package gate
+
+The Owner ran the exact archive `d590cc02f6d20922dfd6366f363b862299c90281` in Windows PowerShell 5.1:
+
+- `npm test`: **384/384 PASS**, zero failures, zero skipped.
+- `npm run check`: **233 JavaScript modules**, PASS.
+- `npm run build`: PASS.
+- `npm run serve`: started at `http://127.0.0.1:8123/`.
+
+Runtime and manifest identities shown by the page:
+- source: `04873017dc66fefcdaff441faa86163c1795efc8`;
+- tests: `73ee571328d90ec68373f82736cb700b767443c8`.
+
+This is a full native package PASS. It is not a browser-rendering or Owner product acceptance.
+
+### Latest six-state Opera matrix
+
+All six direct `view × mode` URLs were reopened from the new package. The browser reported `WEBGL2 READY` and the correct route/mode labels.
+
+| View | Representation | Result |
+|---|---|---|
+| Exterior | Field | Planet rendered; small entrance visible |
+| Entrance | Field | Passage mouth visible |
+| Chamber | Field | Cavity-like dark region and surrounding field shading rendered, but the interior is not yet a clearly interpretable space |
+| Exterior | Mesh | Planet mesh rendered; entrance remains a small, poorly legible notch near the silhouette |
+| Entrance | Mesh | A large close-up of the planetary surface dominates; the opening stays near the canvas edge |
+| Chamber | Mesh | **Entire canvas black**, including on repeated captures and on a custom URL reproducing the preset camera pose |
+
+The normal return route was checked again on this package. `/planet-viewer.html` restored PLANET-001, its original `Outside` / `Inside tunnel` controls and Presence. No Chamber CAVE controls leaked into it.
+
+### Custom camera URL restoration — now browser-verified
+
+A valid `cameraVersion=1&camera=...` link was opened on the d590cc runtime. The page displayed `CUSTOM CAVE CAMERA · WORLD SPACE`; the share link named the custom camera; and the address retained `cameraVersion=1` plus all six encoded orbit values. The previous defect that rewrote custom camera state to a named preset is fixed.
+
+This proves the URL state is loaded and retained. It does **not** prove the resulting camera pose is visually useful. Several custom interior Mesh poses still rendered black or only partial wall fragments.
+
+### Independent CPU geometry/render-frustum replay
+
+To avoid attributing the black image to missing geometry without evidence, the default stored grid and fixed six-tetrahedron projection were independently reconstructed in Python from the committed specimen, grid and mesher contracts.
+
+- The reconstruction produced **74,168 triangles**, exactly matching the runtime-reported count.
+- A two-sided ray/triangle test found the Chamber preset's central ray intersecting the reconstructed mesh at approximately **1.693 wu** (second intersection at 2.492 wu).
+- A CPU replay of the current view/projection matrix maps that first hit to approximately `NDC=(0, 0, 0.965)`: the centre of the image and inside the nominal clip volume.
+- Additional centre rays from tested custom interior poses also intersected the reconstructed mesh within the clip volume.
+
+This is strong evidence that the global projection contains triangles where the camera should see a surface, and that the nominal CPU camera geometry places a hit in the frustum. It is **not** a GPU draw-call test, not a readback from Opera, and not proof that the actual runtime uniforms/state equal the CPU replay. The actual browser output remains black. The discrepancy is unresolved.
+
+### Revised diagnosis and next investigation
+
+The earlier hypothesis — Chamber merely looked down the passage because its target was on the passage axis — was insufficient. The final preset moved the sight line off the passage axis, and its tests now require passage clearance plus a forward chamber-wall intersection. Yet the browser still shows black Mesh.
+
+Do not continue changing the camera offset or the cave geometry blindly. The current evidence points to an unresolved mismatch between:
+1. the camera state/matrix used at runtime;
+2. the mesh buffer and WebGL draw state;
+3. the CPU-reconstructed geometry and the pixels actually produced by Opera.
+
+The next diagnostic unit should expose or inspect the **actual runtime** camera position/forward/up, view-projection matrix, mesh vertex count, clip state and `gl.getError()` immediately before/after `drawMesh`. It should also verify that the central ray derived from the runtime matrix intersects the same uploaded mesh and that the draw is not rejected by stale VAO, depth or culling state. Console/network/WebGL error logs were not available through the current Opera connector surface.
+
+**Do not change analytic truth, passage radius, grid resolution, meshing algorithm or material interpretation until that render-path discrepancy is isolated.** The Mesh remains a disposable projection, not matter authority.
+
+### Current acceptance status
+
+- Native test/check/build gate: **PASS on d590cc**.
+- Custom camera URL restore: **browser-verified**.
+- PLANET-001 return/control isolation: **browser-verified**.
+- Exterior/Entrance Field: **rendered**.
+- Chamber Field: **partial; spatial interpretation insufficient**.
+- Exterior Mesh: **partial; entrance insufficiently legible**.
+- Entrance Mesh: **visual fail; poor framing**.
+- Chamber Mesh: **render fail; black canvas**.
+- Owner product acceptance: **not assessed**.
+
+The CAVE Inspect visual gate remains open. This package is a verified research snapshot, not an accepted cave experience.
