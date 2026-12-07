@@ -329,7 +329,7 @@
           "PERMITTED": "not-assessed",
           "PATH_COMPLETE": "pass",
           "EXECUTION_PASS": "partial",
-          "EFFECT_PASS": "Initial CAVE view and query panel observed historically in Opera; latest named presets, off-axis Chamber framing, custom camera restore and Field/Mesh startup labels are not yet browser-verified.",
+          "EFFECT_PASS": "Initial view observed historically in Opera with the CAVE query panel populated; latest named presets, off-axis Chamber framing, custom camera restore and Field/Mesh startup labels are not browser-verified.",
           "OWNER_PRODUCT_PASS": "not-assessed"
         },
         "focusedUnitTests": {
