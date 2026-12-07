@@ -385,10 +385,19 @@ The primary readout appears directly in the CAVE evidence card so the connected 
 ### Provenance
 
 - Final source checkpoint: `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0`.
-- Final test checkpoint: `8e7520371faa4706830e26de0e7a7e7ecfe39b65`.
+- Final test checkpoint: `f2345738ff2c461e442cde3168d96ee689d49852` (the final assertion-name correction).
 - `pml-build.json` and `agent-capabilities.json` are synchronized to these IDs.
 - The latest Owner native execution remains the prior d590cc package: **384/384, 233 modules, build PASS**. The diagnostic source/test change has **not** yet received its own native gate.
 - No browser observation exists for the new diagnostic panel yet.
+
+### Latest Owner attempt and self-inflicted failure
+
+The Owner ran exact archive `c72ec70ac4235239e6268e9ceba74ff0a2421143`:
+- `npm test`: **383/384**, one failure in `tests/cave-planet-inspect-contract.test.js`;
+- `npm run check`: **233 modules, PASS**;
+- `npm run build`: **PASS**.
+
+The failing assertion searched for `renderDebugEnabled`, while the actual source variable is `renderDiagnosticsEnabled`. This was a false-negative static contract assertion introduced by the diagnostic implementation, not evidence of a WebGL runtime failure. The assertion is corrected in test commit `f2345738ff2c461e442cde3168d96ee689d49852`. A 74-assertion cross-file static consistency audit then found no other literal `.includes()` mismatches. **The corrected package has not yet been rerun.** The previous full native PASS remains d590cc (384/384).
 
 ### Next gate and decision
 
