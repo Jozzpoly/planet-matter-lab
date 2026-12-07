@@ -1,0 +1,288 @@
+# Planet Matter Lab — execution campaigns and convergence roadmap
+
+**Date:** 2026-12-07 (Europe/Warsaw)  
+**Writable line:** `revival/boot-to-planet-v0`  
+**Scope:** product delivery, scientific convergence, agent verification environment and repository simplification  
+**Status:** working execution plan; preserves the Vision Contract, Ontology, Geometry Model, First Playable World Slice and Campaign V2 research strategy.
+
+## 1. The project we are actually trying to build
+
+Planet Matter Lab is not intended to become a permanent catalogue of meshing experiments. It is the research and construction environment for a planet that can become a coherent game world: globally curved, genuinely volumetric, persistent, explorable and changeable.
+
+The player-facing world and the research/Inspect environment must remain two views of the **same world state**. A debug mesh, collision proxy, sampled field, GPU texture or local chunk is never silently promoted into matter authority.
+
+The research apparatus is justified by the capability it unlocks or protects in the world. The product path and the scientific path therefore advance together, but they do not have to finish in lockstep.
+
+### Non-negotiable direction
+
+- One global 3D planet, not separate local scenes pretending to be one world.
+- Caves, overhangs, tunnels, thin walls and disconnected volumes are real volumetric configurations.
+- Projections and caches are replaceable; matter meaning, ownership, composition and provenance must survive.
+- Sampling loss, interpolation loss, extractor defects and missing semantic information must be measured separately.
+- A prototype may be rough and disposable. It must not become a permanent architectural constraint merely because it was first.
+- Every agent must be able to recover the current state from repository evidence, not from one chat history.
+
+## 2. Current baseline — evidence ledger
+
+### Confirmed
+
+- Owner's exact archive at `224a1c8d761266ae5fc346a4a86d8a4673290981`: `npm test` **374/374 PASS**, `npm run check` **231 JavaScript modules**, `npm run build` **PASS**.
+- A local Opera screenshot of CAVE-001 was captured without asking the Owner to upload it. The page reported `WEBGL2 READY` and populated the five query classifications.
+- The Owner observed a small cave entrance, not a tunnel through the planet. That interpretation is consistent with the analytic truth: one blind chamber joined to the outside by one small radial passage; the opposite shell remains solid.
+- The old camera preset targeted the chamber from a point at radial distance 11.0 wu, near the passage end-cap. This makes camera composition a plausible cause of the confusing screenshot; it does not prove a geometry defect.
+- The displayed projection residual was labelled as `wu` even though it measures a signed-implicit function value. The label needed correction.
+- Track C is a significant independent donor, not a trivial four-commit feature branch.
+
+### New source work — committed but not yet package-tested
+
+After the 374/374 archive, revival received new code and test commits:
+- named CAVE camera presets: Exterior, Entrance, Chamber;
+- default camera now approaches the cave mouth rather than targeting the chamber centre from the old pose;
+- direct route parameters `view=exterior|entrance|chamber` and `mode=field|mesh`;
+- camera diagnostics exposed through `window.__planetViewer`;
+- CAVE UI names the one blind chamber and small opening;
+- projection residual is labelled as an implicit-field residual, not geometric distance;
+- tests cover camera-pose geometry, a single small opening, adapter defaults and route contract.
+
+These are **not yet validated by a new native package gate or by browser screenshots**. The 374/374 receipt belongs to the older 224a1c8 source snapshot. It must not be copied forward.
+
+## 3. Campaign A — CAVE Inspect becomes reliably inspectable
+
+**Goal:** an agent or Owner can open a known view, understand the entrance/chamber relationship and reproduce the same view without manually orbiting the camera.
+
+### A1. Named, direct-link camera views
+
+Implemented in source; awaiting native and browser gates:
+- Planet overview: whole specimen and its global placement.
+- Entrance: a deliberate approach aligned with the single radial mouth.
+- Chamber: camera begins inside the chamber and looks toward its only entrance.
+- Field/Mesh: both representations are directly selectable from the URL.
+- Manual camera orbit is distinguished from the named presets.
+
+Acceptance:
+- all six combinations (3 views × 2 representations) open deterministically;
+- no blank WebGL view, camera inversion or misleading label;
+- each screenshot is bound to the exact URL, runtime build ID and browser result;
+- return navigation to PLANET-001 works.
+
+Direct route shape:
+`planet-viewer.html?world=CAVE-001&view=<preset>&mode=<field|mesh>`.
+
+### A2. Visual evidence, not decorative polish
+
+After A1:
+- add only the few reference markers that materially help connect visible geometry to the query panel;
+- show world-space camera position/target, active preset and representation in the diagnostic API;
+- distinguish the opening diameter and scale relative to the planet;
+- show the analytic implicit residual with correct semantics;
+- record whether the opening, shaft, chamber and floor are actually visible in each view.
+
+Do not enlarge the entrance just to improve the screenshot. Camera composition must not change world geometry.
+
+### A3. Geometry decision gate
+
+The current specimen is a **primitive single-entry chamber fixture**, not a natural authored cave. It is useful because its truth and dimensions are deterministic.
+
+Preserve it as a negative/control baseline. After the views are understandable, determine what the next cave needs:
+- non-radial or curved passage;
+- sloped/irregular floor and meaningful support surface;
+- transitions in passage width;
+- chamber shape that is not forced to be spherical;
+- clearance for a finite player body;
+- enough stored-field resolution to retain the opening and walls under rotation, translation and grid-phase changes.
+
+Do not replace CAVE-001 before the camera evidence is collected. A later geometry variant may receive its own revision/fixture identity; do not silently mutate the baseline.
+
+## 4. Campaign B — trustworthy local verification and agent reachability
+
+**Goal:** authorized agents can inspect and test the same running project without consuming the Owner's limited image uploads or relying on a particular model's browser access.
+
+### B1. Native release identity
+
+For every Owner-facing ZIP:
+- exact archive URL and commit;
+- exact source-code checkpoint;
+- Node requirement and test/check/build outputs;
+- explicit distinction between source, package, browser and Owner evidence.
+
+The runtime currently has a stable build ID but not an exact source commit. Add a small machine-readable build/source manifest and expose it in the page and server. Define clearly whether it identifies the code checkpoint or the archive commit; do not use a self-referential or guessed SHA.
+
+### B2. Browser observation path
+
+Use the connected Opera browser when available:
+- open direct camera/mode URLs;
+- capture screenshots without requiring the Owner to upload them;
+- read the accessibility tree and runtime labels;
+- verify the route, camera preset, WebGL state and visible output;
+- retain screenshots and observed URLs as evidence records.
+
+The current Opera connector can navigate, read accessibility state and capture screenshots, but it does not provide direct click or JavaScript execution in this chat surface. Direct links and a small read-only camera diagnostic API are therefore the immediate bridge.
+
+### B3. Repository-owned browser smoke test
+
+Add a focused `npm run browser:cave-inspect` only after deciding the supported runner contract:
+- discover Chrome/Chromium on Windows and Linux, or accept an explicit executable path;
+- do not unconditionally disable GPU when testing WebGL;
+- report software-renderer vs hardware-renderer honestly;
+- verify all three camera presets, both representations, runtime errors and the return route;
+- save screenshots and a structured JSON report with URL/build/source identity.
+
+Keep rendered-browser verification independent from the native test suite. A static source-string test is not a browser pass.
+
+### B4. Evidence ladder
+
+Use separate statuses:
+1. DOCUMENTED
+2. EXPOSED
+3. PERMITTED
+4. PATH_COMPLETE
+5. EXECUTION_PASS
+6. EFFECT_PASS
+7. OWNER_PRODUCT_PASS
+
+Never upgrade one layer because a lower-cost test passed. The Owner's actual product observation remains the final experience gate.
+
+## 5. Campaign C — converge C0 research without losing either line
+
+**Goal:** preserve Track C's high-value references while completing revival's independent trilinear topology work. No whole-branch merge.
+
+### C1. Preserve and map the donor
+
+Current branch facts:
+- `research/track-c-c0` vs `main`: 4 ahead / 2 behind;
+- `research/track-c-c0` vs revival: 23 ahead / 815 behind, 57 changed files;
+- donor head: `bd413f90079f0ff274f9d47164aa819a73025b81`;
+- common ancestor with revival: `3150013aa9def4dd6be966bdca4c1f5752e07b6a`.
+
+The exact evidence and reconciliation sequence is in [Track C Donor Reconciliation](TRACK_C_DONOR_RECONCILIATION_2026-12-07.md).
+
+### C2. Build the fixture crosswalk first
+
+Map R0/R1/R2/S0a to revival S0b:
+- same eight-corner inputs, with explicit corner-order conversion;
+- exact sign complement and cube symmetries;
+- exact ties as allowed sets, not fabricated deterministic answers;
+- six-face boundary loops separate from interior component grouping;
+- candidate triangles separate from topology signatures;
+- refinement oracle results treated as numeric pressure evidence, not symbolic proof;
+- preserve report hashes and original donor source identities.
+
+Import hard fixtures and measurement contracts before importing candidate algorithms. The candidate must be falsifiable by deliberately broken policies.
+
+### C3. Finish the uniform topology question
+
+Revival S0b already has:
+- exact/scale-aware face topology;
+- six-face boundary graph;
+- event ordering;
+- slab witnesses and certified interval signatures;
+- explicit unresolved/degenerate states.
+
+The open scientific dependency remains reliable **interior component grouping** for the continuous trilinear zero set.
+
+The next meaningful deliverable is a topology descriptor for one cell, not a renderer mesher. It must distinguish regular components, singular/non-manifold strata, coincident edge/face strata and unresolved cases.
+
+### C4. Subsequent information lanes
+
+After C0-S scalar topology is grounded:
+- C0-HN: numeric Hermite evidence from sampled fields;
+- C0-HO: stronger oracle Hermite evidence, explicitly not a fair scalar-only comparison;
+- component-aware uniform Dual Contouring candidate, multiple components per cell allowed;
+- C0-E: explicit feature primitives only when the need for persistent plane/crease identity is demonstrated.
+
+Only after uniform information contracts and topology are understood should adaptive LOD/Track D proceed. Do not use Transvoxel, octrees or transition meshes to hide unresolved uniform cell semantics.
+
+## 6. Campaign D — field, contact, support and gravity
+
+**Goal:** establish a cave in which a finite body could stand and move before implementing a player controller.
+
+Keep these as separate questions:
+- field classification and value semantics;
+- contact normal from the local field;
+- character-up policy;
+- gravity vector/model;
+- support classification;
+- finite-shape collision and swept displacement.
+
+Important constraints:
+- the current CAVE implicit field is not an exact signed-distance field;
+- trilinear gradients are cell-local and may be unresolved at cell boundaries or CSG seams;
+- a point sample is not a capsule sweep;
+- the mesh is not collision authority;
+- uniform-sphere gravity ignores removed cave mass.
+
+First compare the analytic uniform-sphere reference with a mass-deficit-aware gravity model in this bounded cave region. An authored gameplay gravity policy is allowed, but must be labelled as a game rule and not Newtonian truth.
+
+Define a small clearance/contact battery for one candidate body shape. Reject the design if the route can be traversed only by exploiting the mesh or by silently snapping across unresolved gradients.
+
+## 7. Campaign E — first inhabitable vertical slice (Presence v1)
+
+Only after Inspect and the field/contact contracts are credible:
+- one deterministic finite-shape character;
+- enter at a known exterior spawn;
+- orient and move without fighting camera/input focus;
+- traverse the single small entrance;
+- stand, turn, stop and move on the interior floor;
+- leave through the same entrance;
+- maintain the same world identity between Play and Inspect;
+- replay the same fixed-step input sequence deterministically.
+
+Presence v0 remains a rough historical comparator, not the base to polish. Keep it available for explicit A/B comparison, but do not inherit its accepted defects.
+
+The first Owner acceptance should be the complete exterior → entrance → chamber → exterior experience, not a test of one movement function.
+
+## 8. Campaign F — first persistent matter operation
+
+Only after the Owner can inhabit the cave:
+1. one bounded excavation operation changes authoritative world state;
+2. removed matter is transferred into one uniquely owned batch;
+3. quantity, composition and provenance are conserved;
+4. the edit is scoped to a spatial region and its revision;
+5. journal recovery is idempotent under interruption;
+6. save/load reproduces the same edited world;
+7. untouched regions and material totals remain unchanged.
+
+The existing `OwnershipLedger` is a useful transactional donor, not a complete spatial matter-edit authority.
+
+## 9. Campaign G — first construction and later world regimes
+
+Build one small construction using recovered material and persist it. Prove its support/interface with the surrounding planet and maintain distinct engineered-feature identity.
+
+Broader crafting, residents, vehicles, granular/fluid matter, dynamic fracture, planetary streaming and large-scale economy remain deferred until a world slice actually requires them.
+
+## 10. Repository and agent-environment governance
+
+The Owner's cap is **one to three branches maximum**.
+
+Temporary three-ref topology:
+- `main` — preserved read-only default/history;
+- `revival/boot-to-planet-v0` — only writable product/synthesis line;
+- `research/track-c-c0` — temporary read-only donor.
+
+Seventeen historical refs are ancestors of revival; `research/tournament-0-foundation` is an ancestor of main. They are cleanup candidates, not an instruction to delete before checking PRs, external links, automation references and named bookmarks.
+
+After the Track C donor's unique material is deliberately preserved and verified in revival, reduce to two refs. No routine work needs a new branch. No merge, force-push or branch deletion is authorized by this roadmap.
+
+The repository is shared infrastructure for the Owner and all authorized agents. README, AI_HANDOFF, Active Direction, capability map and campaign records must describe one consistent current state. Agent-specific discoveries belong in durable documents with exact provenance, not in private chat-only memory.
+
+## 11. Execution order and stop conditions
+
+| Order | Work | Exit evidence | Do not proceed when |
+|---:|---|---|---|
+| 1 | Finish CAVE camera/direct-link implementation | Exact source commit; focused tests | Native package gate fails |
+| 2 | Run native package gate on exact ZIP | Full test/check/build outputs | Any unresolved failure |
+| 3 | Connected-browser six-view matrix | URL-bound screenshots + runtime state | Entrance/chamber remain visually ambiguous or WebGL errors occur |
+| 4 | C0 donor crosswalk | R0/R1/R2/S0a fixtures mapped to S0b | Corner order/provenance unclear |
+| 5 | CAVE geometry evaluation | Rotated/phase/clearance evidence | Camera issue still confounds geometry judgment |
+| 6 | Field/contact/gravity qualification | Finite-body and support evidence | Only point queries or mesh collision support the claim |
+| 7 | Presence v1 | Complete deterministic outside–inside–outside route | Unresolved support or gravity policy |
+| 8 | Persistent excavation | Conservation, revision, crash and save/load evidence | Ownership or recovery is not idempotent |
+| 9 | One construction | Persistent placement and material provenance | Terrain/structure interface is not defined |
+
+The sequence is dependency-driven, not a promise that every later feature must be implemented exactly as written. Each gate may alter the route if new evidence disproves the current hypothesis.
+
+## 12. Immediate next action
+
+Finish the current camera/direct-link source changes and the matching capability-map/handoff updates. Then deliver one exact ZIP and ask for only the native PowerShell package gate. Once it passes, the Owner starts the local server once; the assistant performs the six-view screenshots and route checks through the connected browser. No screenshot upload is required.
+
+In parallel, preserve Track C and begin the fixture crosswalk. Do not change cave geometry, implement Presence v1 or begin persistent excavation until the first browser matrix has established what the current single-entry specimen actually looks like from its named views.
