@@ -98,6 +98,8 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.ok(instrumentPages[4].includes('planet-viewer.html?world=CAVE-001'));
   assert.ok(cave);
   assert.equal(cave.contractVersion, 'world=CAVE-001');
+  assert.deepEqual(cave.parameters, ['world', 'view', 'mode', 'cameraVersion', 'camera']);
+  assert.match(cave.address, /cameraVersion=1&camera=/);
   assert.equal(cave.buildId, 'PML-CAVE-001-INSPECT-V0');
   assert.ok(cave.sourcePaths.includes('pml-build.json'));
   assert.equal(map.buildProvenance.manifestPath, 'pml-build.json');
@@ -108,10 +110,10 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.match(cave.verification.reachability.EFFECT_PASS, /initial view observed/);
   const cameraTests = await read('tests/cave-camera-presets.test.js');
   assert.equal(cave.verification.cameraPresetTests.authoredCases, (cameraTests.match(/test\(/g) ?? []).length);
-  assert.equal(cave.verification.cameraPresetTests.status, 'committed; awaiting native package gate');
+  assert.equal(cave.verification.cameraPresetTests.status, '8 focused camera/link tests committed; awaiting full native package gate');
   assert.equal(cave.verification.browserObservation.webgl2, 'ready');
   assert.equal(cave.verification.browserObservation.screenshotCaptured, true);
-  assert.match(cave.verification.browserObservation.scope, /not verified in a browser/i);
+  assert.match(cave.verification.browserObservation.scope, /does not verify the new named presets/i);
   assert.equal(cave.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
   assert.match(cave.boundaries.join(' '), /Inspect only/);
   assert.match(map.releaseGates.nativeTests, /374\/374 PASS/);
