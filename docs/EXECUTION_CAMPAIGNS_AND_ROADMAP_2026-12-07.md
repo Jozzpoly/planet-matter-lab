@@ -334,3 +334,7 @@ The Chamber view must be inside the chamber and offset from the entrance axis. T
 ### A9. Chamber-frame rotation battery
 
 The off-axis Chamber camera must be invariant as a design intent across radial placement. Six representative directions, including both vertical poles, are covered. Both camera and target remain inside the chamber; the camera has a material lateral offset and faces the entrance. This protects the composition from depending on one hand-picked orientation.
+
+### A10. Make provenance drift fail native tests
+
+The existing agent-capability self-test now loads pml-build.json and asserts exact equality of source/test checkpoint values, repository identity and branch identity with the capability map. If either entrypoint is updated without the other, the next full npm test fails. Latest test checkpoint: 256959740344c247e7c787b17c25747236e9ed90.
