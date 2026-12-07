@@ -193,6 +193,13 @@ Subsequent code additions:
 - Direct `mode=field` boot now labels the view as the stored trilinear zero-set immediately, rather than initially displaying the mesh label.
 - Tests enforce custom camera round-trip, invalid URL rejection and first-load mode labeling.
 
-Current manifest: source `1e9c158bb80f12c8230899cb86c39e54d04ff311`; tests `b9edc4d7d92ec2d5292ead64ec04e51fa74321d0`.
+Current manifest: source `1e9c158bb80f12c8230899cb86c39e54d04ff311`; tests `743945c47119b3c96daaeb6ef4dff1fe2f485904`.
 
 The repairs are **committed but unverified by a full native package gate**. The next exact archive must pass all three native commands before the server starts. No new named-view screenshot matrix has yet been captured.
+
+
+## 12. Capability-discoverable CAVE camera states — 2026-12-07
+
+The CAVE agent link contract now advertises `world`, `view`, `mode`, `cameraVersion`, and `camera`. An agent can open one of three named presets or a versioned custom orbit pose from a direct link. The visible share link keeps camera and representation together. The capability map and its self-validation test were updated together.
+
+Current manifest: source `1e9c158bb80f12c8230899cb86c39e54d04ff311`; test source `743945c47119b3c96daaeb6ef4dff1fe2f485904`. These are identities, not execution receipts.
