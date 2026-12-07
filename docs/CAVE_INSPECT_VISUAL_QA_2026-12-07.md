@@ -409,7 +409,7 @@ The diagnostic code records errors at each boundary instead of discarding them s
 - `src/planetViewer.js`: `a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf` (diagnostics enabled before camera/mode restore only when requested).
 - `planet-viewer.html`: `f42cfda2fdb3b9994b18197d9f80dca57a3cfc76`.
 - `src/styles/planet-viewer.css`: `bf59866167208ec76834e7e32bb5459770f0f2e1`.
-- `tests/cave-planet-inspect-contract.test.js`: `8e7520371faa4706830e26de0e7a7e7ecfe39b65`.
+- `tests/cave-planet-inspect-contract.test.js`: `f2345738ff2c461e442cde3168d96ee689d49852` (corrected variable-name assertion).
 - `pml-build.json` source/test checkpoint fields and `agent-capabilities.json` build provenance are synchronized to the final IDs above.
 
 These identities indicate committed content only. **The diagnostic source/test package has not yet passed a new native gate and has not been run in Opera.** The previous 384/384, 233-module check and build PASS belong to exact archive d590cc and do not transfer to this new source/test snapshot.
@@ -424,3 +424,16 @@ These identities indicate committed content only. **The diagnostic source/test p
 6. Re-test the regular six-state matrix after the specific renderer correction.
 
 The diagnostic panel is temporary research tooling. Keep it hidden by default and remove it only after the actual discrepancy is understood and a regression guard replaces the exploratory readout.
+
+## 19. First Owner native attempt of diagnostic package — one test assertion failed
+
+The Owner ran exact archive `c72ec70ac4235239e6268e9ceba74ff0a2421143`:
+- `npm test`: **383 passed, 1 failed, 384 total**;
+- `npm run check`: **233 JavaScript modules, PASS**;
+- `npm run build`: **PASS**.
+
+The only failure was the CAVE Inspect static contract assertion at `tests/cave-planet-inspect-contract.test.js:48`. It expected the source text `renderDebugEnabled=caveUrlParams.get('renderDebug')==='1'`, but the actual source uses `renderDiagnosticsEnabled`. This was an incorrect test expectation introduced by the diagnostic work; it does not demonstrate a runtime renderer failure.
+
+The test now checks the actual implementation name in commit `f2345738ff2c461e442cde3168d96ee689d49852`. A cross-file static audit replayed all 74 literal `.includes()` assertions in the focused CAVE Inspect contract against the current branch files: **74/74 matched**. The capability self-validation still reports two authored cases, and the camera test count remains eight.
+
+This is static consistency evidence only. It is not a rerun of `npm test`. The corrected package still needs an exact native `npm test`, `npm run check`, `npm run build` gate before server startup or browser inspection. The previous fully passing package is d590cc (384/384).
