@@ -34,6 +34,9 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewer.includes("cameraState:viewport.getCameraState()"));
   assert.ok(viewer.includes("const requestedView=allowedViews.has(caveUrlParams.get('view'))?caveUrlParams.get('view'):'entrance';"));
   assert.ok(viewer.includes("const requestedMode=allowedModes.has(caveUrlParams.get('mode'))?caveUrlParams.get('mode'):'mesh';"));
+  assert.ok(viewer.includes("applyCaveMode(requestedMode,{updateUrl:false})"));
+  assert.ok(viewer.includes("byId('view-label').textContent=mode==='field'"));
+  assert.ok(viewer.includes("byId('surface-mode').addEventListener('change',()=>applyCaveMode(byId('surface-mode').value))"));
   assert.ok(viewer.includes("setCameraPreset:(preset)=>setCaveView(preset)"));
   assert.ok(viewer.includes("getCameraDiagnostics:()=>({"));
   assert.ok(viewer.includes("fetch('./pml-build.json',{cache:'no-store'})"));
