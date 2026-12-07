@@ -491,3 +491,14 @@ No Owner clicking or screenshot upload was required. This is connected-browser o
 The sole e418 test failure came from changing `agent-capabilities.json` `buildProvenance.validation` away from the deliberately stable value `manifest present; native execution status remains separate`. The test's exact assertion is correct: detailed current status belongs in dedicated evidence fields, not by mutating that stable discovery contract. The next documentation correction restores the invariant and keeps the new browser/native evidence separate.
 
 The next exact package must pass all three native commands. The old 8f335 full PASS and the e418 partial result remain separate evidence records.
+
+
+## 21. Capability-map contract restored after e418 attempt — 2026-12-07
+
+Commit `3dd6f018de12b0225bf73baa6a824df70c83b90d` restores `agent-capabilities.json` `buildProvenance.validation` to the exact stable value required by `tests/agent-capabilities.test.js:113`:
+
+`manifest present; native execution status remains separate`
+
+The previous e418 run remains recorded as **384/385**, with the new GPU mesh-packing regression passing and one metadata assertion failing. Check (233 modules) and build passed. Do not rewrite the e418 result as a PASS and do not weaken the test.
+
+The source/test identities remain `de1626b6880064451cd46f6c1763708d74e0c5b3` and `2c04c6c19225b8db0416f585605a9910e91f13e8`. The current branch HEAD `3dd6f018de12b0225bf73baa6a824df70c83b90d` contains a documentation/metadata correction after e418; it has not yet received its own Owner native test/check/build run. The currently running local server remains the e418 package until the current HEAD passes and is deliberately started.

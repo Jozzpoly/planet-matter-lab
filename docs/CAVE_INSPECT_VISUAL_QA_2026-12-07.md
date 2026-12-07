@@ -512,3 +512,10 @@ First restore the stable capability-map validation literal and obtain a clean na
 3. Exterior should make the one small opening discoverable without exaggerating its size.
 
 Do not change CAVE geometry, sample resolution or meshing algorithm to compensate for camera composition.
+
+
+## 22. Native-gate metadata invariant restored — 2026-12-07
+
+The e418 native attempt's sole failure was `tests/agent-capabilities.test.js:113`: `buildProvenance.validation` had been changed from its stable contract literal. Commit `3dd6f018de12b0225bf73baa6a824df70c83b90d` restores `manifest present; native execution status remains separate` without modifying or weakening the test.
+
+The e418 renderer fix remains browser-effect-confirmed; its new buffer-order regression passed. The full native gate for current HEAD `3dd6f018de12b0225bf73baa6a824df70c83b90d` is still pending. The next Owner package must be built from this exact commit, then pass `npm test`, `npm run check`, and `npm run build` before it replaces the currently running e418 server.

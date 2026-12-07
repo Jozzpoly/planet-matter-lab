@@ -362,3 +362,10 @@ The package's overall native gate nevertheless remains failed 1/385: `tests/agen
 - Owner product acceptance: not assessed.
 
 No camera/geometry redesign is justified until the new exact package passes the native gate and the presentation shortcomings are deliberately treated as separate work.
+
+
+### A13. Restore the capability-map validation invariant before the next native gate
+
+The e418 package's sole native test failure was caused by changing the stable `agent-capabilities.json` `buildProvenance.validation` literal. Commit `3dd6f018de12b0225bf73baa6a824df70c83b90d` restores the exact expected text; the test remains unchanged. This is a metadata correction, not a renderer change.
+
+The e418 GPU packing correction is already visible in Opera and its new direct buffer-order regression passed. The current exact HEAD still needs a fresh full native gate. Keep the e418 partial result, the previous 8f335 full PASS, and the next current-HEAD result as distinct evidence.

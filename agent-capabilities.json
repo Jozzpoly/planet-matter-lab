@@ -647,7 +647,7 @@
   },
   "currentEvidenceOverride": {
     "authoritative": true,
-    "note": "The last full native PASS remains 8f3352023b87a87e8fe59f52119de4516a6c98fa (384/384, 233-module syntax check and build PASS). The following package e418 contains the mesh-packing fix and its new regression test; its first native attempt was 384/385 because the capability-map validation literal drifted from a deliberately tested invariant. The packing regression passed, check/build passed, and the package's live local server was inspected in Opera. Chamber Mesh is now visible; the six-state matrix was inspected. Restore the stable validation literal, rerun the full native gate on that new exact commit, then repeat browser verification if executable source changes.",
+    "note": "The latest complete Owner native gate is 8f3352023b87a87e8fe59f52119de4516a6c98fa (384/384, 233-module syntax check and build PASS). The subsequent e418 package fixed the GPU mesh packing defect; its new packing regression passed, and Opera confirmed visible Chamber Mesh plus the six-state CAVE matrix. The e418 npm test had 384/385 because the capability-map validation literal drifted from a deliberately tested invariant; npm run check and build passed. Commit 3dd6f018de12b0225bf73baa6a824df70c83b90d restores the exact validation literal. The exact current HEAD still requires a fresh npm test/check/build gate.",
     "sourceTestIdentity": "pml-build.json source/test IDs identify executable and test content. They do not prove execution. The e418 Owner attempt is partial evidence, not a full native PASS."
   },
   "latestDiagnosticInstrumentation": {
@@ -680,7 +680,7 @@
       "framebufferCentreReadback": "de1626b6880064451cd46f6c1763708d74e0c5b3",
       "framebufferReadbackRegressionTest": "2c04c6c19225b8db0416f585605a9910e91f13e8"
     },
-    "verification": "On exact package e418f586a98121789b7f8ef5a902a9b581c410d4, the Owner's npm test reported 384/385 passing; the one failure was the capability-map validation literal at tests/agent-capabilities.test.js:113. The new GPU mesh buffer-packing regression itself passed. npm run check (233 modules) and npm run build passed. The Owner started the local server. Opera loaded the exact source/test identities and repeated all six CAVE view/representation routes. Chamber Mesh now rendered; its 3x3 centre framebuffer readback returned [85,63,40,255] for all nine pixels, with no GL errors. The visual matrix is complete but Entrance Mesh framing and Chamber Field spatial legibility remain partial. The stable capability-map validation literal is being restored; the exact resulting package still needs a full native gate.",
+    "verification": "The exact e418f586a98121789b7f8ef5a902a9b581c410d4 package's native attempt returned 384/385: the new mesh packing regression passed, and the sole failure was tests/agent-capabilities.test.js:113 after buildProvenance.validation drifted from its stable literal. npm run check (233 modules) and npm run build passed. Opera confirmed visible Chamber Mesh: all nine centre pixels were [85,63,40,255], with no GL errors. The full six-state matrix was inspected. Commit 3dd6f018de12b0225bf73baa6a824df70c83b90d restores the exact capability-map validation invariant; this new exact HEAD still requires its own full native gate.",
     "staticConsistencyAudit": {
       "date": "2026-12-07",
       "focusedTestLiteralIncludes": {
@@ -731,7 +731,7 @@
     "acceptance": "The mesh-packing regression itself passed in the 385-test run, and the same exact package rendered Chamber Mesh in Opera. The overall native gate remains blocked by one capability-map literal assertion. Restore the invariant and rerun all three native commands on the resulting exact archive."
   },
   "currentRenderPackingCorrection": {
-    "status": "browser-effect-confirmed; full-native-gate-blocked-by-capability-map-literal",
+    "status": "browser-effect-confirmed; metadata-contract-repaired; native-gate-pending",
     "sourceFile": "src/render/PlanetVolumeViewport.js",
     "sourceBlob": "de1626b6880064451cd46f6c1763708d74e0c5b3",
     "testFile": "tests/cave-planet-inspect-contract.test.js",
@@ -739,6 +739,7 @@
     "test": "unpacks the interleaved buffer and compares every position with source order; checks triangle count, finite values and face-normal consistency",
     "result": "passed in Owner's 384/385 test run",
     "browserEffect": "Chamber Mesh rendered; all nine centre pixels were [85,63,40,255], with no GL errors",
-    "remainingGate": "Restore buildProvenance.validation to the exact invariant required by tests/agent-capabilities.test.js:113 and rerun npm test, npm run check, npm run build on the resulting exact archive."
+    "remainingGate": "Run npm test, npm run check and npm run build on exact current branch HEAD 3dd6f018de12b0225bf73baa6a824df70c83b90d. The e418 package's one failed assertion was caused by the capability-map validation literal; commit 3dd6f018de12b0225bf73baa6a824df70c83b90d restores the exact invariant without weakening the test.",
+    "metadataCorrectionCommit": "3dd6f018de12b0225bf73baa6a824df70c83b90d"
   }
 }
