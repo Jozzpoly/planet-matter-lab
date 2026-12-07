@@ -78,6 +78,8 @@ catch(error){
 const stats=viewport.getStats();
 const bootCaveViewer=()=>{
   const hide=(id)=>byId(id).hidden=true;
+  hide('planet-view-buttons');
+  byId('cave-view-buttons').hidden=false;
   const title=document.querySelector('.brand-lockup h1');
   if(title)title.textContent='CAVE-001 · Planet interior';
   const eyebrow=document.querySelector('.brand-lockup .eyebrow');
@@ -130,7 +132,7 @@ const bootCaveViewer=()=>{
     if(!pose)throw new Error('CAVE-001 camera preset could not be applied.');
     activeCaveView=preset;
     byId('camera-label').textContent=caveViewLabels[preset][0];
-    for(const [id,value] of [['view-outside','exterior'],['view-entrance','entrance'],['view-tunnel','chamber']]){
+    for(const [id,value] of [['cave-view-exterior','exterior'],['cave-view-entrance','entrance'],['cave-view-chamber','chamber']]){
       byId(id).setAttribute('aria-pressed',String(value===preset));
     }
     document.documentElement.dataset.pmlCameraPreset=preset;
@@ -149,9 +151,9 @@ const bootCaveViewer=()=>{
   };
   byId('surface-mode').addEventListener('change',updateCaveMode);
   viewport.setMode(requestedMode);
-  byId('view-outside').addEventListener('click',()=>setCaveView('exterior'));
-  byId('view-entrance').addEventListener('click',()=>setCaveView('entrance'));
-  byId('view-tunnel').addEventListener('click',()=>setCaveView('chamber'));
+  byId('cave-view-exterior').addEventListener('click',()=>setCaveView('exterior'));
+  byId('cave-view-entrance').addEventListener('click',()=>setCaveView('entrance'));
+  byId('cave-view-chamber').addEventListener('click',()=>setCaveView('chamber'));
   byId('show-samples').addEventListener('change',(event)=>viewport.setSamples(event.currentTarget.checked));
   hide('cut-control');
   hide('presence-control');
@@ -202,7 +204,7 @@ const bootCaveViewer=()=>{
   canvas.addEventListener('pml:viewchange',()=>{
     activeCaveView='custom';
     document.documentElement.dataset.pmlCameraPreset='custom';
-    for(const id of ['view-outside','view-entrance','view-tunnel'])byId(id).setAttribute('aria-pressed','false');
+    for(const id of ['cave-view-exterior','cave-view-entrance','cave-view-chamber'])byId(id).setAttribute('aria-pressed','false');
     byId('camera-label').textContent='CUSTOM CAVE CAMERA · WORLD SPACE';
   });
   document.documentElement.dataset.pmlLinkContract='cave-inspect-v0';
