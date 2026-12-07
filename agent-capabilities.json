@@ -681,7 +681,22 @@
       "framebufferCentreReadback": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
       "framebufferReadbackRegressionTest": "8e7520371faa4706830e26de0e7a7e7ecfe39b65"
     },
-    "verification": "Attempted on exact archive c72ec70ac4235239e6268e9ceba74ff0a2421143: npm test failed 1/384 (383 passed) because a static assertion expected renderDebugEnabled while the implementation correctly used renderDiagnosticsEnabled. npm run check passed (233 JavaScript modules); npm run build passed. The assertion was corrected in test commit f2345738ff2c461e442cde3168d96ee689d49852. The corrected source/test combination still requires a fresh exact-package native gate and browser readout. The previous d590cc 384/384 PASS remains the last complete native pass."
+    "verification": "Attempted on exact archive c72ec70ac4235239e6268e9ceba74ff0a2421143: npm test failed 1/384 (383 passed) because a static assertion expected renderDebugEnabled while the implementation correctly used renderDiagnosticsEnabled. npm run check passed (233 JavaScript modules); npm run build passed. The assertion was corrected in test commit f2345738ff2c461e442cde3168d96ee689d49852. A subsequent static audit found 74/74 literal includes assertions and 27/27 cross-file release conditions consistent. This is not a native rerun; the corrected source/test combination still requires a fresh exact-package native gate and browser readout.",
+    "staticConsistencyAudit": {
+      "date": "2026-12-07",
+      "focusedTestLiteralIncludes": {
+        "checked": 74,
+        "matched": 74,
+        "failed": 0
+      },
+      "crossFileReleaseChecks": {
+        "checked": 27,
+        "passed": 27,
+        "failed": 0
+      },
+      "coverage": "source/test literal contract strings, camera boot-flow pattern, source/test SHA synchronization across pml-build.json and capability map, authored test counts, opt-in diagnostics ordering, hidden default panel, build manifest copy contract.",
+      "limitations": "Static source consistency only. Does not execute node:test, syntax validation, build, browser rendering, WebGL or GPU readback."
+    }
   },
   "latestOwnerNativeAttempt": {
     "date": "2026-12-07",
