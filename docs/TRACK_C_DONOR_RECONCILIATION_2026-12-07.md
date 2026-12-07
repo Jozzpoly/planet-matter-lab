@@ -158,7 +158,7 @@ Do not start adaptive LOD, a whole new mesher, or an app rewrite. Produce the R0
 
 ## 8. First fixture-level crosswalk completed — 2026-12-07
 
-The first R0/R1/R2/S0a → revival S0b fixture-level crosswalk is now recorded in [Track C C0 → revival S0b Fixture Crosswalk](TRACK_C_S0B_FIXTURE_CROSSWALK_2026-12-07.md).
+The full R1/R2 fixture-level crosswalk is embedded in section 9 of this document.
 
 The important result is that most R1/R2 scalar input arrays and their six-face boundary expectations already exist in revival. Re-importing the arrays would create duplication. The real missing contract is independent **3D interior component grouping**:
 - R1 13.5.2 orientations have identical sets of six-face boundary loops but different topology signatures;
