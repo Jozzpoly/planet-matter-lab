@@ -82,15 +82,16 @@ export const createCaveCameraPreset = (metadata, preset = 'entrance') => {
   const radialLength = length(radial);
   if (!(radialLength > 1e-10)) throw new Error('Radial direction must be non-zero.');
   const direction = scale(radial, 1 / radialLength);
+  // A stable tangent frame lets every preset follow a rotated cave placement.
+  const referenceUp = Math.abs(direction[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0];
+  const right = normalize(cross(referenceUp, direction));
+  const tangentUp = normalize(cross(direction, right));
   let position;
   let target;
 
   if (preset === 'exterior') {
     // Keep the entrance on the camera-facing hemisphere even when the cave
     // specimen is rotated in world space. World-up fixes the orbit's roll.
-    const referenceUp = Math.abs(direction[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0];
-    const right = normalize(cross(referenceUp, direction));
-    const tangentUp = normalize(cross(direction, right));
     const viewDirection = normalize(add(
       direction,
       add(scale(right, 0.30), scale(tangentUp, 0.14)),
@@ -102,8 +103,12 @@ export const createCaveCameraPreset = (metadata, preset = 'entrance') => {
     target = scale(direction, metadata.planetRadius - 0.25);
     position = scale(direction, metadata.planetRadius + 2.8);
   } else if (preset === 'chamber') {
-    // Start inside the chamber and look outward toward its only entrance.
-    position = subtract(chamberCenter, scale(direction, 0.55));
+    // View the chamber diagonally from within its volume, keeping the entrance
+    // in the forward field of view rather than looking straight down the shaft.
+    position = add(
+      subtract(chamberCenter, scale(direction, 0.35)),
+      scale(right, -0.65),
+    );
     target = add(chamberCenter, scale(direction, 0.90));
   } else {
     throw new Error(`Unsupported CAVE-001 camera preset: ${preset}`);
