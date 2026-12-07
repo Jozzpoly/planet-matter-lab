@@ -397,17 +397,18 @@ The panel reads the snapshot captured immediately around the actual `drawMesh` c
 - Position/normal attribute locations, enabled state, size, type, stride, normalization, bound-buffer identity and pointer offset.
 - Current program identity; default VAO state; depth test/function/write; culling/front-face; scissor/blend; color mask; viewport and framebuffer binding.
 - CPU clipping settings and shader clip-uniform values.
-- Separate `gl.getError()` results before frame setup, before draw, after draw setup/attribute/uniform inspection, after `drawArrays`, after attribute cleanup and after the frame's remaining render work.
+- A debug-only **3×3 centre framebuffer RGBA readback**, including the exact centre sample and all nine pixels, immediately after the draw call.
+- Separate `gl.getError()` results before frame setup, before draw, after draw setup/attribute/uniform inspection, after `drawArrays`, after `readPixels`, after attribute cleanup and after the frame's remaining render work.
 
 The diagnostic code records errors at each boundary instead of discarding them silently. The snapshot is also available from `window.__planetViewer.getCameraDiagnostics().renderDiagnostics`, but the visible panel is the primary inspection route because the connected Opera tool cannot execute arbitrary page JavaScript from this chat.
 
 ### Exact code/test checkpoints
 
-- `src/render/PlanetVolumeViewport.js` final diagnostic checkpoint: `f789b1b10a1f0e4c363a337ea0f71c52b2cadfd3` (diagnostic polling is opt-in and after-frame errors are captured).
+- `src/render/PlanetVolumeViewport.js` final diagnostic checkpoint: `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0` (diagnostic polling and framebuffer readback are opt-in).
 - `src/planetViewer.js`: `a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf` (diagnostics enabled before camera/mode restore only when requested).
 - `planet-viewer.html`: `f42cfda2fdb3b9994b18197d9f80dca57a3cfc76`.
 - `src/styles/planet-viewer.css`: `bf59866167208ec76834e7e32bb5459770f0f2e1`.
-- `tests/cave-planet-inspect-contract.test.js`: `569659bd79f0ffbd8a877f2d63ebfa854a2d3080`.
+- `tests/cave-planet-inspect-contract.test.js`: `8e7520371faa4706830e26de0e7a7e7ecfe39b65`.
 - `pml-build.json` source/test checkpoint fields and `agent-capabilities.json` build provenance are synchronized to the final IDs above.
 
 These identities indicate committed content only. **The diagnostic source/test package has not yet passed a new native gate and has not been run in Opera.** The previous 384/384, 233-module check and build PASS belong to exact archive d590cc and do not transfer to this new source/test snapshot.
