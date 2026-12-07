@@ -393,6 +393,7 @@ The panel reads the snapshot captured immediately around the actual `drawMesh` c
 - Camera position, target, forward/right/up, yaw, pitch and orbit distance.
 - CPU view-projection matrix and the matrix read back from the active shader uniform, plus a tolerance comparison.
 - Render dimensions, aspect ratio, near/far clipping planes and device pixel ratio.
+- A debug-only 3×3 centre framebuffer RGBA patch readback immediately after the draw, including all nine pixel samples and the exact centre sample.
 - Runtime triangle/vertex counts, expected vertex count, uploaded mesh-buffer byte size and expected CPU buffer size.
 - Position/normal attribute locations, enabled state, size, type, stride, normalization, bound-buffer identity and pointer offset.
 - Current program identity; default VAO state; depth test/function/write; culling/front-face; scissor/blend; color mask; viewport and framebuffer binding.
