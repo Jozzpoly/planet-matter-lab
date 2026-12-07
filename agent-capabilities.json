@@ -398,10 +398,12 @@
     "Presence v0 is a replaceable spherical-proxy experiment; its movement, collision and gravity are not accepted as playable mechanics.",
     "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction.",
     "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel.",
-    "The e381b808 Owner native gate passed 384/384 tests, 233-module syntax check and build. Subsequent custom-camera boot-flow and Chamber framing corrections are committed; the exact resulting package gate is outstanding.",
-    "Chamber+Mesh was fully black in repeated Opera screenshots on e381b808 despite WEBGL2 READY. The Chamber target has since been moved off the passage axis to a parallel 0.65-wu lateral track; tests require >0.10-wu clearance beyond the passage radius and a forward wall hit. The revised preset has not yet been rendered.",
-    "Entrance+Mesh frames the surface too tightly and leaves the small opening near the edge; no correction has been verified.",
-    "The six-state visual matrix has therefore not passed. Browser console/network diagnostics and Owner product acceptance remain outstanding."
+    "The latest Owner package d590cc passed 384/384 tests, syntax check of 233 modules and build; its server is running at http://127.0.0.1:8123/.",
+    "Chamber+Mesh remains fully black on the latest package. The camera preset geometry is mathematically valid and an independent CPU mesh replay finds an in-frustum ray/triangle intersection; the browser GPU/render path discrepancy is unresolved.",
+    "Entrance+Mesh framing remains unusable: a large surface close-up pushes the entrance toward the canvas edge. Exterior+Mesh only reveals a small notch near the silhouette.",
+    "Chamber+Field renders a cavity-like region but is not yet a clearly interpretable interior view.",
+    "Custom cameraVersion=1 URL restoration now passes a real Opera browser check; this does not prove that every restored camera pose renders well.",
+    "The six-state visual matrix is not accepted. Browser console/WebGL error diagnostics were unavailable and Owner product acceptance remains not-assessed."
   ],
   "safety": {
     "linkContractsAreReadOnly": true,
@@ -501,35 +503,35 @@
     "date": "2026-12-07",
     "browser": "Owner-connected Opera",
     "server": "http://127.0.0.1:8123/",
-    "packageCommit": "e381b808e870ca3c965cb86356537762fcf8c88b",
+    "packageCommit": "d590cc02f6d20922dfd6366f363b862299c90281",
     "runtimeBuildId": "PML-CAVE-001-INSPECT-V0",
-    "sourceCheckpoint": "93b076f4445246717ff7c7e3aa6db830a6067ab9",
-    "testCheckpoint": "5897729431415707b05807888b3f5110bdd96713",
+    "sourceCheckpoint": "04873017dc66fefcdaff441faa86163c1795efc8",
+    "testCheckpoint": "73ee571328d90ec68373f82736cb700b767443c8",
     "webgl2": "ready",
     "inspectedRoutes": [
       {
         "view": "exterior",
         "mode": "mesh",
         "status": "partial",
-        "observation": "Planet rendered; small entrance was only a notch at the left silhouette and was not clearly legible."
+        "observation": "Planet mesh rendered. Entrance remained a small, poorly legible notch near the silhouette."
       },
       {
         "view": "entrance",
         "mode": "mesh",
         "status": "visual-fail",
-        "observation": "Close-up surface dominated the viewport; entrance was pushed to the far canvas edge and poorly framed."
+        "observation": "Mesh displayed an oversized close-up of the planetary surface; the opening remained near the left edge and the mouth was not framed usefully."
       },
       {
         "view": "chamber",
         "mode": "mesh",
         "status": "render-fail",
-        "observation": "Canvas remained fully black on repeated screenshots while WEBGL2 READY and the correct Chamber label were present."
+        "observation": "Canvas remained fully black on the named preset and on a custom URL reproducing its camera pose, despite WEBGL2 READY and correct mode/camera labels."
       },
       {
         "view": "exterior",
         "mode": "field",
         "status": "rendered",
-        "observation": "Stored-field planet rendered with a visible small entrance."
+        "observation": "Stored-field planet rendered and its small entrance remained visible."
       },
       {
         "view": "entrance",
@@ -541,30 +543,112 @@
         "view": "chamber",
         "mode": "field",
         "status": "partial",
-        "observation": "Stored-field cave void/wall rendered, but the interior spatial framing remained difficult to interpret."
+        "observation": "Stored-field interior produced a central dark cavity/wall region and surrounding field shading, but the composition was not sufficiently clear to accept as a legible chamber view."
       }
     ],
     "customCameraRestore": {
-      "status": "fix-committed-retest-pending",
-      "observation": "A valid cameraVersion=1 link was rewritten to a named view and did not retain the CUSTOM CAVE CAMERA label.",
-      "diagnosedCause": "bootCaveViewer restored requestedCamera, then a later unconditional setCaveView(requestedView) overwrote the custom pose and share URL.",
-      "sourceFixCommit": "e30720b4b0a4e588f13700e71b09ba902e92727a",
-      "regressionTestCommit": "7bb04bd2f9b115bc0dc1c5b3f3cd21c07459c9e2",
-      "retest": "pending post-fix native gate and browser recheck"
+      "status": "browser-verified",
+      "observation": "A valid cameraVersion=1 link loaded with the CUSTOM CAVE CAMERA label and the visible share link named the custom pose. The URL retained cameraVersion=1 and all six encoded values rather than being rewritten to a named preset.",
+      "cameraRestoreSourceCommit": "e30720b4a0b4e588f13700e71b09ba902e92727a",
+      "regressionTestIncludedInPackage": true,
+      "note": "This verifies custom camera state serialization/restoration at the browser UI level; it does not establish that every restored pose produces a useful mesh rendering."
     },
-    "planetViewerReturn": {
-      "status": "rendered",
-      "observation": "Navigating back to /planet-viewer.html restored Planet Specimen 001 with its legacy Outside and Inside tunnel controls plus Presence; no CAVE-only camera controls were visible."
-    },
-    "limitations": [
-      "Only screenshots and accessibility-tree state were available through the connected browser surface; browser console/network logs were not collected.",
-      "This observation is not Owner product acceptance."
-    ],
     "chamberCameraRevision": {
       "sourceCommit": "04873017dc66fefcdaff441faa86163c1795efc8",
       "testCommit": "3867a03ecf72775d838b60cf6e4ca785b904bd2e",
-      "change": "Chamber camera remains at radial offset -0.35 wu and lateral offset -0.65 wu from the centre. Its target is at radial +0.65 wu and lateral -0.65 wu. Camera and target stay inside the chamber; the centre sight line runs parallel to the radial passage axis at 0.65 wu clearance, i.e. 0.15 wu outside the passage radius, and intersects the chamber wall beyond the target.",
-      "verification": "native and browser retest pending"
-    }
+      "nativeTestStatus": "passed as part of 384/384 Owner suite",
+      "browserStatus": "visual-fail",
+      "observation": "The off-axis Chamber preset still renders a black Mesh canvas. Alternative custom interior poses also produced black/partial mesh views; this is not fixed by the current camera offset."
+    },
+    "independentGeometryReplay": {
+      "method": "Independent Python reconstruction of the default Float64 lattice and the repository's fixed six-tetrahedron cell decomposition, followed by two-sided ray/triangle intersection and CPU camera projection.",
+      "reconstructedTriangleCount": 74168,
+      "runtimeReportedTriangleCount": 74168,
+      "rayChecks": [
+        {
+          "pose": "Chamber preset central ray",
+          "firstMeshIntersectionWu": 1.6933,
+          "secondMeshIntersectionWu": 2.4921,
+          "firstHitNdc": [
+            0,
+            0,
+            0.9651
+          ]
+        },
+        {
+          "pose": "custom Z-axis interior view",
+          "firstMeshIntersectionWu": 2.3743,
+          "firstHitNdc": [
+            0,
+            0,
+            0.9752
+          ]
+        },
+        {
+          "pose": "custom +X interior view",
+          "firstMeshIntersectionWu": 2.3869,
+          "firstHitNdc": [
+            0,
+            0,
+            0.9754
+          ]
+        },
+        {
+          "pose": "custom tangent interior view",
+          "firstMeshIntersectionWu": 2.2647,
+          "firstHitNdc": [
+            0,
+            0,
+            0.9736
+          ]
+        }
+      ],
+      "interpretation": "The independent CPU replay reproduces the runtime triangle count and finds central-ray mesh intersections inside the nominal clip volume for several interior poses. The black Opera output is therefore not explained by an absent global mesh or by the camera-preset geometry alone. The discrepancy is unresolved; investigate the actual WebGL draw/camera pipeline before changing world geometry.",
+      "limitations": [
+        "This is an independent reconstruction from repository source and default specimen parameters, not execution of the browser's GPU draw call.",
+        "The Opera connector supplied screenshots and the accessibility tree only; browser console, WebGL error state and actual runtime matrix/uniform values were not available."
+      ]
+    },
+    "planetViewerReturn": {
+      "status": "browser-verified",
+      "observation": "The ordinary /planet-viewer.html route restored Planet Specimen 001, Outside/Inside tunnel controls and Presence. No Chamber CAVE-only controls leaked into PLANET-001."
+    },
+    "ownerProductAcceptance": "not-assessed",
+    "overallStatus": "native-gate-passed; custom-camera-restore-browser-verified; CAVE visual gate remains blocked by Chamber Mesh rendering and inadequate Entrance Mesh framing."
+  },
+  "latestNativeGate": {
+    "date": "2026-12-07",
+    "packageCommit": "d590cc02f6d20922dfd6366f363b862299c90281",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/d590cc02f6d20922dfd6366f363b862299c90281.zip",
+    "sourceCheckpoint": "04873017dc66fefcdaff441faa86163c1795efc8",
+    "testCheckpoint": "73ee571328d90ec68373f82736cb700b767443c8",
+    "npmTest": {
+      "status": "passed",
+      "total": 384,
+      "passed": 384,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "durationMs": 77162
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 233
+    },
+    "npmRunBuild": {
+      "status": "passed",
+      "description": "Built the research laboratory, existing instruments, and standalone Planet Specimen 001."
+    },
+    "npmRunServe": {
+      "status": "started",
+      "url": "http://127.0.0.1:8123/"
+    },
+    "evidence": "Owner supplied the complete Windows PowerShell 5.1 output for these exact commands and this exact archive. Native PASS applies to source/test checkpoint identities above. Later documentation-only commits do not change executable source or tests."
+  },
+  "currentEvidenceOverride": {
+    "authoritative": true,
+    "note": "The root latestNativeGate and latestBrowserObservation describe the latest Owner package and browser campaign. Older releaseGates and nested cave.verification.browserObservation fields are retained as historical snapshots because their regression test asserts those historical records; do not treat them as the latest package/browser state.",
+    "sourceTestIdentity": "pml-build.json and buildProvenance still identify the same test/source content used by archive d590cc; documentation/capability evidence updates do not alter executable source or test files."
   }
 }
