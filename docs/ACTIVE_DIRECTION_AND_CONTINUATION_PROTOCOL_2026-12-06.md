@@ -439,3 +439,35 @@ Do not start Presence v1, excavation, construction, or a new general kernel whil
 ### Track-C branch-count correction
 
 The statement “4 ahead / 2 behind” describes `research/track-c-c0` relative to `main` only. A direct compare against `revival/boot-to-planet-v0` reports **23 commits on the Track-C side not contained in revival**. The donor delta must therefore be inventoried against both histories; do not assume there are only four commits to reconcile with revival.
+
+
+## 21. Integrated campaigns, corrected CAVE interpretation and agent verification — 2026-12-07
+
+The Owner clarified the CAVE observation: the entrance looked small and was not a tunnel through the whole planet. This is consistent with the CAVE-001 truth composition: one blind chamber, one short radial entrance and solid matter on the opposite inner shell. The previous description of the screenshot as evidence that the cave geometry itself was not legible was too strong. A single screenshot from one camera pose does not establish a geometry failure.
+
+### CAVE camera delivery
+
+The source now contains three named camera presets:
+- `exterior` — planet overview;
+- `entrance` — outside approach aligned to the one small opening;
+- `chamber` — camera begins inside the chamber and looks toward its entrance.
+
+`view=...` and `mode=field|mesh` are directly addressable. This deliberately separates camera/presentation changes from world geometry changes. The small entrance must not be enlarged merely to make screenshots more dramatic, and the blind chamber must not become a through-planet tunnel.
+
+The new source/test changes are committed but **await a fresh full package gate**. The Owner's 374/374 result belongs to exact ZIP commit `224a1c8d761266ae5fc346a4a86d8a4673290981`; it cannot be transferred to later source commits. After the new exact package gate passes, the Owner should start the local server once and the assistant should capture all six direct view/representation URLs from the connected browser. The Owner should not have to upload screenshots.
+
+### Environment is part of the product
+
+Our prior workflow had a real gap: it could prove source wiring and capture one browser screenshot, but it could not reliably compare named camera states without manual user interaction. Direct, reproducible camera/mode URLs plus a read-only camera diagnostic API are the immediate correction. A repository-owned cross-platform browser smoke and exact build/source manifest remain part of Campaign B, not optional polish.
+
+### Research convergence and branch policy
+
+Track C remains a distinct scientific donor. It compares as 4 ahead / 2 behind `main`, but 23 commits and 57 changed files on the Track-C side are not contained in revival. Its R0/R1/R2/S0a reference gates complement revival's S0b work. Do not merge the donor branch wholesale and do not delete it before a fixture/provenance crosswalk and selective import.
+
+Keep at most three refs during convergence: `main`, `revival/boot-to-planet-v0`, `research/track-c-c0`. Revival remains the only writable branch. After all unique donor evidence has been deliberately preserved and verified, reduce to two.
+
+### Execution plan
+
+The dependency-ordered product, science, environment and branch campaigns are defined in [Execution Campaigns and Roadmap](EXECUTION_CAMPAIGNS_AND_ROADMAP_2026-12-07.md). The Track C evidence and import plan are in [Track C Donor Reconciliation](TRACK_C_DONOR_RECONCILIATION_2026-12-07.md). The screenshot correction and camera verification matrix are in [CAVE Inspect Visual QA](CAVE_INSPECT_VISUAL_QA_2026-12-07.md).
+
+Immediate order: finish source/capability/handoff updates; run one exact native package gate; capture six browser views without Owner uploads; only then evaluate whether the geometry itself needs a new revision. Do not start Presence v1, persistent excavation, construction, or a new general kernel before the CAVE view and finite-body support contracts justify them.
