@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stored world specimen', async () => {
-  const [html, viewer, viewport, caveSource, caveProjection, caveAdapter, queryBackend, cameraPresets, css] = await Promise.all([
+  const [html, viewer, viewport, caveSource, caveProjection, caveAdapter, queryBackend, cameraPresets, css, manifestText, buildScript] = await Promise.all([
     readFile(new URL('../planet-viewer.html', import.meta.url), 'utf8'),
     readFile(new URL('../src/planetViewer.js', import.meta.url), 'utf8'),
     readFile(new URL('../src/render/PlanetVolumeViewport.js', import.meta.url), 'utf8'),
@@ -13,6 +13,8 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
     readFile(new URL('../src/core/world/createTrilinearWorldQuery.js', import.meta.url), 'utf8'),
     readFile(new URL('../src/core/world/CaveCameraPresets.js', import.meta.url), 'utf8'),
     readFile(new URL('../src/styles/planet-viewer.css', import.meta.url), 'utf8'),
+    readFile(new URL('../pml-build.json', import.meta.url), 'utf8'),
+    readFile(new URL('../scripts/build.mjs', import.meta.url), 'utf8'),
   ]);
 
   assert.match(viewer, /new URLSearchParams\(location\.search\)\.get\('world'\)==='CAVE-001'/);
@@ -27,6 +29,13 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewer.includes("const requestedMode=allowedModes.has(caveUrlParams.get('mode'))?caveUrlParams.get('mode'):'mesh';"));
   assert.ok(viewer.includes("setCameraPreset:(preset)=>setCaveView(preset)"));
   assert.ok(viewer.includes("getCameraDiagnostics:()=>({"));
+  assert.ok(viewer.includes("fetch('./pml-build.json',{cache:'no-store'})"));
+  assert.ok(viewer.includes("dataset.pmlSourceRevision"));
+  assert.ok(buildScript.includes("await cp('pml-build.json', 'dist/pml-build.json');"));
+  const buildManifest=JSON.parse(manifestText);
+  assert.equal(buildManifest.schema,'pml.build-provenance');
+  assert.match(buildManifest.sourceCodeCheckpoint,/^[0-9a-f]{40}$/);
+  assert.match(buildManifest.sourceTestCheckpoint,/^[0-9a-f]{40}$/);
   assert.ok(viewer.includes("if(isCaveMode)bootCaveViewer();"));
   assert.ok(viewer.includes("else bootPlanetViewer();"));
 
@@ -50,6 +59,8 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
 
   assert.match(html, /id="cave-query-card"/);
   assert.match(html, /id="cave-world-identity"/);
+  assert.match(html, /id="cave-source-revision"/);
+  assert.match(html, /id="cave-test-revision"/);
   assert.match(html, /id="cave-field-backend"/);
   assert.match(html, /id="cave-opening-size"/);
   assert.match(html, /id="view-entrance"/);
