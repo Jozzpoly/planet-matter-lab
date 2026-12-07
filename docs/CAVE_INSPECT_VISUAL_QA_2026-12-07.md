@@ -208,3 +208,10 @@ Current manifest: source `1e9c158bb80f12c8230899cb86c39e54d04ff311`; test source
 ## 13. Off-axis chamber inspection frame
 
 The chamber preset previously looked exactly along the entrance axis. Although it put the camera inside the chamber, that composition could still make the room look like an extension of the shaft. It now uses a deliberate lateral offset of 0.65 wu and an axial offset of 0.35 wu from the chamber centre, looking toward a point 0.90 wu along the entrance direction. Both camera and target remain inside the chamber. A regression test requires this off-axis separation. This is a presentation correction, not a geometry or sampling change.
+
+
+## 14. Chamber view must remain off-axis under rotation
+
+The Chamber preset is checked against six representative radial directions, including north/south world-up alignment. The camera and target must remain inside the chamber, the camera must be laterally displaced from the shaft axis by more than 0.5 wu, and its forward direction must still point toward the entrance. The test guards against a camera that appears correct only in the default orientation.
+
+The capability map also advertises named and custom camera URL parameters (world, view, mode, cameraVersion, camera). The latest source/test manifest values are 93b076f4445246717ff7c7e3aa6db830a6067ab9 and 8b3b19af5668edf40ab8d0babc449d427d39d964. These are identities, not execution evidence.
