@@ -286,3 +286,11 @@ The sequence is dependency-driven, not a promise that every later feature must b
 Finish the current camera/direct-link source changes and the matching capability-map/handoff updates. Then deliver one exact ZIP and ask for only the native PowerShell package gate. Once it passes, the Owner starts the local server once; the assistant performs the six-view screenshots and route checks through the connected browser. No screenshot upload is required.
 
 In parallel, preserve Track C and begin the fixture crosswalk. Do not change cave geometry, implement Presence v1 or begin persistent excavation until the first browser matrix has established what the current single-entry specimen actually looks like from its named views.
+
+### A4. Preserve PLANET-001 while extending Inspect
+
+CAVE-specific camera controls must be isolated from the existing Planet Specimen controls. The normal PLANET-001 route retains its original two controls. The CAVE route reveals its own three named presets only after selecting `world=CAVE-001`. Add a regression test for this separation whenever the shared HTML changes.
+
+### B5. Build provenance is not validation
+
+`pml-build.json` now records executable source and test-source checkpoints, is copied into `dist`, and is displayed in CAVE Inspect. This improves the agent's ability to identify what it is looking at. It does not claim native tests or browser verification; those remain separate release gates.
