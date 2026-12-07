@@ -389,7 +389,7 @@
     "nativeTests": "Owner ran npm test on exact archive e381b808e870ca3c965cb86356537762fcf8c88b: 384/384 passed, 0 failed. npm run check also passed with 233 JavaScript modules; npm run build passed. After that archive, src/planetViewer.js was changed to remove a duplicate late setCaveView(requestedView) call that overwrote cameraVersion=1 custom camera restoration, and tests/cave-planet-inspect-contract.test.js gained a boot-flow regression assertion. A new exact-package native gate is required before treating the fix as PASS.",
     "nativeSyntaxCheck": "Owner ran npm run check on exact archive e381b808e870ca3c965cb86356537762fcf8c88b: 233 JavaScript modules syntax-checked, PASS. A later source/test-only change has been committed; fresh post-fix check remains outstanding.",
     "staticBuild": "Owner ran npm run build on exact archive e381b808e870ca3c965cb86356537762fcf8c88b: PASS. A later source/test-only change has been committed; fresh post-fix build remains outstanding.",
-    "fullBrowserVerification": "partial: on the exact e381b808 package in Owner-connected Opera, Exterior+Field and Entrance+Field rendered with visible specimen/opening; Chamber+Field rendered a cavity view but its spatial readability is limited. Exterior+Mesh rendered but the entrance remained poorly legible at the silhouette. Entrance+Mesh framed an oversized close-up with the opening near the canvas edge. Chamber+Mesh produced a fully black canvas on repeated screenshots despite WEBGL2 READY. The ordinary Planet Specimen 001 route restored its original Outside/Inside tunnel and Presence controls. A versioned custom-camera link was overwritten by a duplicate late named-preset call; source fix and regression test are committed after the observed package, so that link path must be retested after the next native gate.",
+    "fullBrowserVerification": "partial: on the exact e381b808 package in Owner-connected Opera, Exterior+Field and Entrance+Field rendered with visible specimen/opening; Chamber+Field rendered a cavity view but its spatial readability is limited. Exterior+Mesh rendered but the entrance remained poorly legible at the silhouette. Entrance+Mesh framed an oversized close-up with the opening near the canvas edge. Chamber+Mesh produced a fully black canvas on repeated screenshots despite WEBGL2 READY. The ordinary Planet Specimen 001 route restored its original Outside/Inside tunnel and Presence controls. Two source corrections are now committed after the observed package: remove the duplicate late named-preset call that overwrote cameraVersion=1 custom camera restore, and retarget Chamber's center sight line away from the passage axis toward an interior wall. Both corrections require a new native gate and a fresh rendered matrix.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
     "githubActions": "not-triggered; manual-only"
   },
@@ -398,9 +398,9 @@
     "Presence v0 is a replaceable spherical-proxy experiment; its movement, collision and gravity are not accepted as playable mechanics.",
     "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction.",
     "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel.",
-    "The e381b808 Owner native gate passed 384/384 tests, 233-module syntax check and build. A subsequent source/test correction preserves versioned custom camera URLs; its exact package gate is outstanding.",
-    "Chamber+Mesh was fully black in repeated Opera screenshots despite WEBGL2 READY. This is a rendered-product failure not covered by the current topology and camera-coordinate tests.",
-    "Entrance+Mesh frames the surface too tightly and leaves the small opening near the edge; Chamber+Field renders but does not yet present the chamber clearly.",
+    "The e381b808 Owner native gate passed 384/384 tests, 233-module syntax check and build. Subsequent custom-camera boot-flow and Chamber framing corrections are committed; the exact resulting package gate is outstanding.",
+    "Chamber+Mesh was fully black in repeated Opera screenshots on e381b808 despite WEBGL2 READY. The Chamber target has since been moved off the passage axis to face a chamber wall, but the revised preset has not yet been rendered.",
+    "Entrance+Mesh frames the surface too tightly and leaves the small opening near the edge; no correction has been verified.",
     "The six-state visual matrix has therefore not passed. Browser console/network diagnostics and Owner product acceptance remain outstanding."
   ],
   "safety": {
@@ -491,8 +491,8 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "e30720b4b0a4e588f13700e71b09ba902e92727a",
-    "sourceTestCheckpoint": "76b28b529af5e7e257538692ec7e2cf5f7c0a3b5",
+    "sourceCodeCheckpoint": "e2309f63e4ae36b775835bd6d1ecc51a04e63a81",
+    "sourceTestCheckpoint": "7bb04bd2f9b115bc0dc1c5b3f3cd21c07459c9e2",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "manifest present; native execution status remains separate"
@@ -545,11 +545,11 @@
       }
     ],
     "customCameraRestore": {
-      "status": "failed-on-observed-package",
+      "status": "fix-committed-retest-pending",
       "observation": "A valid cameraVersion=1 link was rewritten to a named view and did not retain the CUSTOM CAVE CAMERA label.",
       "diagnosedCause": "bootCaveViewer restored requestedCamera, then a later unconditional setCaveView(requestedView) overwrote the custom pose and share URL.",
       "sourceFixCommit": "e30720b4b0a4e588f13700e71b09ba902e92727a",
-      "regressionTestCommit": "76b28b529af5e7e257538692ec7e2cf5f7c0a3b5",
+      "regressionTestCommit": "7bb04bd2f9b115bc0dc1c5b3f3cd21c07459c9e2",
       "retest": "pending post-fix native gate and browser recheck"
     },
     "planetViewerReturn": {
@@ -559,6 +559,12 @@
     "limitations": [
       "Only screenshots and accessibility-tree state were available through the connected browser surface; browser console/network logs were not collected.",
       "This observation is not Owner product acceptance."
-    ]
+    ],
+    "chamberCameraRevision": {
+      "sourceCommit": "e2309f63e4ae36b775835bd6d1ecc51a04e63a81",
+      "testCommit": "ebec1bb5446caca263055aa847fc8acff2666721",
+      "change": "Chamber target moved off the passage axis while remaining inside the chamber. The preset's centre sight line is required to clear the radial passage radius by at least 0.05 wu, directing the view toward an interior wall rather than down the exit.",
+      "verification": "native and browser retest pending"
+    }
   }
 }
