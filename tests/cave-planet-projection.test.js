@@ -27,10 +27,20 @@ test('CAVE-001 surface projection preserves one closed manifold boundary in the 
   assert.equal(projection.topology.components[0].genus, 0);
 });
 
-test('CAVE-001 mesh vertices remain within a bounded analytic-reference residual', () => {
+test('CAVE-001 analytic implicit residual stays within fixture-specific field-unit bounds', () => {
   const specimen = createCavePlanetSpecimen();
   const projection = createCavePlanetProjection(specimen);
-  assert.ok(projection.diagnostics.maximumVertexResidual < specimen.metadata.cellSize * 0.5);
+  // These are fixed acceptance limits for this scalar fixture, expressed in
+  // implicit-field units. They are intentionally independent of cellSize:
+  // F is not an exact signed-distance field, so F(v) is not a world distance.
+  assert.ok(Number.isFinite(projection.diagnostics.maximumVertexResidual));
+  assert.ok(Number.isFinite(projection.diagnostics.rmsVertexResidual));
+  assert.ok(projection.diagnostics.maximumVertexResidual >= projection.diagnostics.rmsVertexResidual);
+  assert.ok(projection.diagnostics.maximumVertexResidual < 0.18);
   assert.ok(projection.diagnostics.rmsVertexResidual < 0.02);
-  assert.equal(projection.diagnostics.residualUnit, 'world-unit-of-analytic-implicit-function');
+  assert.equal(
+    projection.diagnostics.residualMetric,
+    'absolute-analytic-implicit-function-at-projection-vertices',
+  );
+  assert.equal(projection.diagnostics.residualUnit, 'implicit-field-unit-not-geometric-distance');
 });
