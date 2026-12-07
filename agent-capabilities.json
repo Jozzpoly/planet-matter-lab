@@ -400,7 +400,7 @@
     "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel.",
     "The exact d590cc Owner package passed 384/384 tests, syntax check of 233 modules and build. The current branch contains an opt-in WebGL draw diagnostic and its static regression contract; the resulting exact package still requires its own native gate.",
     "Chamber+Mesh was fully black on the d590cc runtime. The CPU reconstruction reproduces all 74,168 runtime triangles and finds in-frustum ray/triangle hits; the actual GPU/WebGL draw mismatch remains unresolved.",
-    "The renderDebug=1 panel is designed to expose actual camera/matrix uniform, mesh buffer/attributes, GL state and GL error stages in the browser accessibility tree. It has not yet been natively built or browser-observed.",
+    "The renderDebug=1 panel is designed to expose camera/matrix uniform, mesh buffer/attributes, GL state, GL error stages and a one-pixel centre framebuffer RGBA readback. It has not yet been natively built or browser-observed. The default render path does not perform diagnostic GL polling or pixel readback.",
     "Entrance+Mesh framing remains unusable; Exterior+Mesh entrance legibility remains weak; Chamber+Field is not yet a clearly interpretable interior view.",
     "Custom cameraVersion=1 URL restoration and PLANET-001 control isolation were browser-verified on d590cc; this does not establish that the revised diagnostic package has passed or that every custom camera pose renders well.",
     "Owner product acceptance is not assessed; the six-state CAVE visual gate remains open."
@@ -493,8 +493,8 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf",
-    "sourceTestCheckpoint": "569659bd79f0ffbd8a877f2d63ebfa854a2d3080",
+    "sourceCodeCheckpoint": "ccaeed18cda936b5a40a1c919edb9bc9c4ff3b82",
+    "sourceTestCheckpoint": "7b3960a84ec65d1975d1970fbee37a651cab20a0",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "manifest present; native execution status remains separate"
@@ -648,13 +648,13 @@
   },
   "currentEvidenceOverride": {
     "authoritative": true,
-    "note": "Root latestNativeGate and latestBrowserObservation describe the latest Owner-tested d590cc package. After d590cc, executable source/tests were changed to add opt-in WebGL draw diagnostics. latestDiagnosticInstrumentation describes the current committed but unverified source/test snapshot. The older releaseGates and nested CAVE verification subrecords remain e381b-era test-locked historical snapshots; do not treat them as current.",
+    "note": "Root latestNativeGate and latestBrowserObservation describe the latest Owner-tested d590cc package. After d590cc, executable source/tests were changed to add opt-in WebGL draw diagnostics, including a one-pixel centre framebuffer readback. latestDiagnosticInstrumentation describes the current committed but unverified source/test snapshot. The older releaseGates and nested CAVE verification subrecords remain e381b-era test-locked historical snapshots; do not treat them as current.",
     "sourceTestIdentity": "pml-build.json and buildProvenance identify the current committed source/test content. They do not prove execution."
   },
   "latestDiagnosticInstrumentation": {
     "date": "2026-12-07",
-    "sourceCheckpoint": "a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf",
-    "testCheckpoint": "569659bd79f0ffbd8a877f2d63ebfa854a2d3080",
+    "sourceCheckpoint": "ccaeed18cda936b5a40a1c919edb9bc9c4ff3b82",
+    "testCheckpoint": "7b3960a84ec65d1975d1970fbee37a651cab20a0",
     "route": "/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1",
     "activation": "The diagnostic surface is hidden by default. Only the renderDebug=1 query flag enables viewport GL queries/error drains and reveals the panel.",
     "behavior": "The normal Mesh draw branch retains the original attribute and draw calls without additional GL polling. Enabling diagnostics triggers a fresh draw before the requested mode/preset restoration; later mode and camera draws update the visible panel.",
@@ -666,7 +666,8 @@
       "position and normal attribute locations, enabled state, type, stride, normalization, bound-buffer identity and pointer offsets",
       "current program, VAO, depth test/function/write, culling, front-face, scissor, blend, color mask, viewport and framebuffer binding",
       "application clipping settings and shader uniforms",
-      "GL error stages before frame, before draw, after draw setup/diagnostic queries, after drawArrays, after attribute cleanup and after frame"
+      "GL error stages before frame, before draw, after draw setup/diagnostic queries, after drawArrays, after attribute cleanup and after frame",
+      "one-pixel centre framebuffer RGBA readback immediately after the Mesh draw, with a separate GL error stage after readPixels; this distinguishes a fragment written by the GPU from the clear/background colour."
     ],
     "commits": {
       "viewportDrawDiagnostics": "fc313d056b9a8fef56e0568d625f84e130dc7728",
@@ -676,8 +677,10 @@
       "htmlPanel": "f42cfda2fdb3b9994b18197d9f80dca57a3cfc76",
       "cssPanel": "bf59866167208ec76834e7e32bb5459770f0f2e1",
       "viewerOptIn": "a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf",
-      "regressionTest": "569659bd79f0ffbd8a877f2d63ebfa854a2d3080"
+      "regressionTest": "569659bd79f0ffbd8a877f2d63ebfa854a2d3080",
+      "framebufferCentreReadback": "ccaeed18cda936b5a40a1c919edb9bc9c4ff3b82",
+      "framebufferReadbackRegressionTest": "7b3960a84ec65d1975d1970fbee37a651cab20a0"
     },
-    "verification": "committed; native npm test/check/build gate and browser readout remain pending. The previous d590cc native/browser evidence applies to its earlier source/test checkpoints only."
+    "verification": "committed; native npm test/check/build gate and browser readout remain pending. The default Mesh path does not poll GL state, drain errors or call readPixels. The explicit renderDebug=1 path performs a one-pixel centre framebuffer readback, which is intentionally synchronous and may stall the GPU. The previous d590cc native/browser evidence applies to its earlier source/test checkpoints only."
   }
 }
