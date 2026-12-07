@@ -471,3 +471,9 @@ Keep at most three refs during convergence: `main`, `revival/boot-to-planet-v0`,
 The dependency-ordered product, science, environment and branch campaigns are defined in [Execution Campaigns and Roadmap](EXECUTION_CAMPAIGNS_AND_ROADMAP_2026-12-07.md). The Track C evidence and import plan are in [Track C Donor Reconciliation](TRACK_C_DONOR_RECONCILIATION_2026-12-07.md). The screenshot correction and camera verification matrix are in [CAVE Inspect Visual QA](CAVE_INSPECT_VISUAL_QA_2026-12-07.md).
 
 Immediate order: finish source/capability/handoff updates; run one exact native package gate; capture six browser views without Owner uploads; only then evaluate whether the geometry itself needs a new revision. Do not start Presence v1, persistent excavation, construction, or a new general kernel before the CAVE view and finite-body support contracts justify them.
+
+### Additional implementation guardrail — shared Planet/CAVE viewer
+
+The shared `planet-viewer.html` must not leak CAVE-specific controls into PLANET-001. PLANET-001 keeps its original Outside/Inside tunnel controls; CAVE-001 reveals a distinct, hidden-by-default Exterior/Entrance/Chamber group only after the CAVE route is selected. This separation is a required regression contract.
+
+The `pml-build.json` manifest now identifies executable source and test-source checkpoints independently and is copied into `dist`. CAVE Inspect displays the shortened identifiers and exposes the full manifest. The manifest is provenance, not proof of execution or product acceptance.
