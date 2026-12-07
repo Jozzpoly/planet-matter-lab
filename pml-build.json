@@ -1,0 +1,18 @@
+{
+  "schema": "pml.build-provenance",
+  "schemaVersion": 1,
+  "repository": "Jozzpoly/planet-matter-lab",
+  "branch": "revival/boot-to-planet-v0",
+  "sourceCodeCheckpoint": "c3449da58da4a5edfccc265b8633cceb65d63bfd",
+  "sourceTestCheckpoint": "decff3b032bd621332494131fece587cbd37c6ed",
+  "buildIds": {
+    "planet": "PML-PLANET-001-PRESENCE-V0",
+    "cave": "PML-CAVE-001-INSPECT-V0"
+  },
+  "semantics": {
+    "sourceCodeCheckpoint": "last committed source revision represented by this package",
+    "sourceTestCheckpoint": "committed test and capability-evidence snapshot represented by this package",
+    "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
+  },
+  "note": "This manifest identifies the code and test checkpoints. Documentation-only commits may follow them without changing product source or tests. The exact distributable archive remains the commit named by its ZIP URL and handoff record."
+}
