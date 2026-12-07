@@ -1,6 +1,10 @@
 // @ts-check
 import { createPlanetSpecimen } from './core/planetSpecimen.js';
 import { createCavePlanetSpecimen } from './core/world/CavePlanetSpecimen.js';
+import {
+  parseCaveCameraState,
+  serializeCaveCameraState,
+} from './core/world/CaveCameraPresets.js';
 import { createCavePlanetProjection } from './core/world/CavePlanetProjection.js';
 import { createCavePlanetViewerSpecimen } from './core/world/CavePlanetViewerSpecimen.js';
 import { createTrilinearWorldQuery } from './core/world/createTrilinearWorldQuery.js';
@@ -109,35 +113,58 @@ const bootCaveViewer=()=>{
   const caveUrlParams=new URLSearchParams(location.search);
   const allowedViews=new Set(['exterior','entrance','chamber']);
   const allowedModes=new Set(['field','mesh']);
+  const requestedCamera=parseCaveCameraState(caveUrlParams.get('camera'),meta);
   const requestedView=allowedViews.has(caveUrlParams.get('view'))?caveUrlParams.get('view'):'entrance';
   const requestedMode=allowedModes.has(caveUrlParams.get('mode'))?caveUrlParams.get('mode'):'mesh';
-  let activeCaveView=requestedView;
+  let activeCaveView=requestedCamera?'custom':requestedView;
   const caveViewLabels={
-    exterior:['PLANET OVERVIEW · WORLD SPACE','Planet overview'],
-    entrance:['CAVE ENTRANCE · RADIAL APPROACH','Entrance'],
-    chamber:['CHAMBER INTERIOR · WORLD SPACE','Chamber interior'],
+    exterior:'PLANET OVERVIEW · WORLD SPACE',
+    entrance:'CAVE ENTRANCE · RADIAL APPROACH',
+    chamber:'CHAMBER INTERIOR · WORLD SPACE',
+  };
+  const updateCaveCameraControls=()=>{
+    for(const [id,value] of [['cave-view-exterior','exterior'],['cave-view-entrance','entrance'],['cave-view-chamber','chamber']]){
+      byId(id).setAttribute('aria-pressed',String(value===activeCaveView));
+    }
+    document.documentElement.dataset.pmlCameraPreset=activeCaveView;
+    byId('camera-label').textContent=activeCaveView==='custom'
+      ? 'CUSTOM CAVE CAMERA · WORLD SPACE'
+      : caveViewLabels[activeCaveView];
   };
   const syncCaveUrl=()=>{
     const url=new URL(location.href);
     url.searchParams.set('world','CAVE-001');
-    url.searchParams.set('view',activeCaveView);
+    if(activeCaveView==='custom'){
+      url.searchParams.delete('view');
+      url.searchParams.set('camera',serializeCaveCameraState(viewport.getCameraState(),meta));
+    }else{
+      url.searchParams.set('view',activeCaveView);
+      url.searchParams.delete('camera');
+    }
     url.searchParams.set('mode',byId('surface-mode').value);
     history.replaceState(null,'',url);
-    byId('link-state-url').href=url.pathname+url.search;
-    byId('link-state-url').textContent='Open this exact CAVE-001 view as a direct link';
+    const shareUrl=url.pathname+url.search;
+    byId('link-state-url').href=shareUrl;
+    byId('link-state-url').textContent='Open this exact CAVE-001 camera and representation';
+    const shareLink=byId('cave-share-view-url');
+    shareLink.href=shareUrl;
+    shareLink.textContent=activeCaveView==='custom'
+      ? 'Open this exact custom camera and representation'
+      : 'Open this exact CAVE-001 camera and representation';
   };
   const setCaveView=(preset,{updateUrl=true}={})=>{
     if(!allowedViews.has(preset))throw new Error('Unsupported CAVE-001 view preset: '+preset);
     const pose=viewport.caveView(preset);
     if(!pose)throw new Error('CAVE-001 camera preset could not be applied.');
     activeCaveView=preset;
-    byId('camera-label').textContent=caveViewLabels[preset][0];
-    for(const [id,value] of [['cave-view-exterior','exterior'],['cave-view-entrance','entrance'],['cave-view-chamber','chamber']]){
-      byId(id).setAttribute('aria-pressed',String(value===preset));
-    }
-    document.documentElement.dataset.pmlCameraPreset=preset;
+    updateCaveCameraControls();
     if(updateUrl)syncCaveUrl();
     return pose;
+  };
+  const markCustomCaveCamera=({updateUrl=true}={})=>{
+    activeCaveView='custom';
+    updateCaveCameraControls();
+    if(updateUrl)syncCaveUrl();
   };
   byId('surface-mode').value=requestedMode;
   byId('surface-mode').querySelector('option[value="truth"]').disabled=true;
@@ -154,6 +181,13 @@ const bootCaveViewer=()=>{
   byId('cave-view-exterior').addEventListener('click',()=>setCaveView('exterior'));
   byId('cave-view-entrance').addEventListener('click',()=>setCaveView('entrance'));
   byId('cave-view-chamber').addEventListener('click',()=>setCaveView('chamber'));
+  if(requestedCamera){
+    viewport.setCameraState(requestedCamera);
+    markCustomCaveCamera({updateUrl:false});
+  }else{
+    setCaveView(requestedView,{updateUrl:false});
+  }
+  syncCaveUrl();
   byId('show-samples').addEventListener('change',(event)=>viewport.setSamples(event.currentTarget.checked));
   hide('cut-control');
   hide('presence-control');
@@ -201,12 +235,7 @@ const bootCaveViewer=()=>{
   byId('link-state-url').href='./planet-viewer.html?world=CAVE-001&view='+requestedView+'&mode='+requestedMode;
   byId('link-state-url').textContent='Open this exact CAVE-001 view as a direct link';
   setCaveView(requestedView);
-  canvas.addEventListener('pml:viewchange',()=>{
-    activeCaveView='custom';
-    document.documentElement.dataset.pmlCameraPreset='custom';
-    for(const id of ['cave-view-exterior','cave-view-entrance','cave-view-chamber'])byId(id).setAttribute('aria-pressed','false');
-    byId('camera-label').textContent='CUSTOM CAVE CAMERA · WORLD SPACE';
-  });
+  canvas.addEventListener('pml:viewchange',()=>markCustomCaveCamera());
   document.documentElement.dataset.pmlLinkContract='cave-inspect-v0';
   window.__planetViewer={
     buildId:ACTIVE_BUILD_ID,
@@ -225,6 +254,7 @@ const bootCaveViewer=()=>{
       preset:activeCaveView,
       position:viewport.camera().position,
       target:viewport.camera().target,
+      cameraState:viewport.getCameraState(),
       mode:viewport.mode,
       renderer:stats.renderer,
       softwareRenderer:stats.softwareRenderer,
