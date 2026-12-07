@@ -397,6 +397,8 @@
     "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction.",
     "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel.",
     "The exact archive 2e58e9 Owner test run exposed one stale residualUnit assertion (380/381); the assertion and its dimensional threshold were repaired, and custom camera sharing/versioning plus direct-mode label startup were added. New full native gate is still outstanding.",
+    "The six camera/representation states have not yet been captured in a browser after the named preset and custom-camera URL changes.",
+    "The exact archive 2e58e9 Owner test run exposed one stale residualUnit assertion (380/381); the assertion and its dimensional threshold were repaired, and radial exterior framing, versioned custom camera URLs, shareable CAVE state, and direct-mode boot labels were added. New full native gate is still outstanding.",
     "The six camera/representation states have not yet been captured in a browser after the named preset and custom-camera URL changes."
   ],
   "safety": {
