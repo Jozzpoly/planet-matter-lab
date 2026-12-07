@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createCavePlanetSpecimen } from '../src/core/world/CavePlanetSpecimen.js';
-import { createCaveCameraPreset } from '../src/core/world/CaveCameraPresets.js';
+import {
+  createCaveCameraPreset,
+  parseCaveCameraState,
+  serializeCaveCameraState,
+} from '../src/core/world/CaveCameraPresets.js';
 
 const specimen = createCavePlanetSpecimen();
 const metadata = specimen.metadata;
@@ -51,4 +55,47 @@ test('default CAVE-001 specimen has one small entrance and no diametric second o
   assert.equal(diameter, 1);
   assert.equal(100 * diameter / planetDiameter, 5);
   assert.ok(specimen.analyticTruth.sample({x:-specimen.metadata.radialDirection[0]*9.7,y:-specimen.metadata.radialDirection[1]*9.7,z:-specimen.metadata.radialDirection[2]*9.7}) < 0);
+});
+
+
+test('exterior preset keeps the rotated cave entrance on the camera-facing hemisphere', () => {
+  for (const radialDirection of [[3, 2, 6], [-6, 2, 1], [1, 8, -3], [-2, -4, -7]]) {
+    const view = createCaveCameraPreset({
+      ...metadata,
+      radialDirection,
+    }, 'exterior');
+    const radialLength = Math.hypot(...radialDirection);
+    const radial = radialDirection.map((value) => value / radialLength);
+    const cameraDirection = view.position.map((value) => value / distance(view.position, [0, 0, 0]));
+    assert.ok(dot(cameraDirection, radial) > 0.94);
+    assert.deepEqual(view.target, [0, 0, 0]);
+  }
+});
+
+test('custom CAVE camera links round-trip all six orbit values without decimal loss', () => {
+  const state = {
+    yaw: -2.23456789012345,
+    pitch: 0.45678901234567,
+    distance: 5.67890123456789,
+    target: [1.23456789012345, -2.3456789012345, 0.98765432109876],
+  };
+  const encoded = serializeCaveCameraState(state, metadata);
+  assert.deepEqual(parseCaveCameraState(encoded, metadata), state);
+});
+
+test('custom CAVE camera URLs reject incomplete, non-finite and out-of-range poses atomically', () => {
+  for (const encoded of [
+    '',
+    '1,2,3',
+    '1,2,3,4,5,',
+    '1,NaN,3,4,5,6',
+    '1,1.54,3,4,5,6',
+    '1,0,101,0,0,0',
+    '1,0,3,101,0,0',
+  ]) {
+    assert.equal(parseCaveCameraState(encoded, metadata), null, encoded);
+  }
+  assert.throws(() => serializeCaveCameraState({
+    yaw: 0, pitch: 2, distance: 3, target: [0, 0, 0],
+  }, metadata), /outside the supported URL contract/);
 });
