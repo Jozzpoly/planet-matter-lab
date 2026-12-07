@@ -401,7 +401,8 @@
     "The exact archive 2e58e9 Owner test run exposed one stale residualUnit assertion (380/381); the assertion and its dimensional threshold were repaired, and custom camera sharing/versioning plus direct-mode label startup were added. New full native gate is still outstanding.",
     "The six camera/representation states have not yet been captured in a browser after the named preset and custom-camera URL changes.",
     "The exact archive 2e58e9 Owner test run exposed one stale residualUnit assertion (380/381); the assertion and its dimensional threshold were repaired, and radial exterior framing, versioned custom camera URLs, shareable CAVE state, and direct-mode boot labels were added. New full native gate is still outstanding.",
-    "The six camera/representation states have not yet been captured in a browser after the named preset and custom-camera URL changes."
+    "The six camera/representation states have not yet been captured in a browser after the named preset and custom-camera URL changes.",
+    "The off-axis chamber camera, radial-aware exterior preset, custom camera URL, capability map and residual-unit fixes are committed, but have not yet passed a new full native test/check/build gate or a six-state browser matrix."
   ],
   "safety": {
     "linkContractsAreReadOnly": true,
@@ -491,8 +492,8 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "1e9c158bb80f12c8230899cb86c39e54d04ff311",
-    "sourceTestCheckpoint": "743945c47119b3c96daaeb6ef4dff1fe2f485904",
+    "sourceCodeCheckpoint": "93b076f4445246717ff7c7e3aa6db830a6067ab9",
+    "sourceTestCheckpoint": "02c2d761828c3964a02435a342c84e21a394f534",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "manifest present; native execution status remains separate"
