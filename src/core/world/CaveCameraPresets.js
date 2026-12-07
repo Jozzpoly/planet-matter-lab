@@ -112,7 +112,7 @@ export const createCaveCameraPreset = (metadata, preset = 'entrance') => {
     );
     target = add(
       add(chamberCenter, scale(direction, 0.65)),
-      scale(right, -0.45),
+      scale(right, -0.65),
     );
   } else {
     throw new Error(`Unsupported CAVE-001 camera preset: ${preset}`);
