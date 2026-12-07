@@ -209,11 +209,18 @@ The `chamber` preset is now deliberately off-axis: camera position is offset 0.3
 
 The capability-discovery map and its regression test now include `cameraVersion` and `camera` as supported route parameters. The map's own evidence assertions have been aligned to the Owner's real 380/381 result on archive `2e58e9a`, the prior 233-module syntax PASS and build PASS, and the still-pending full gate on later source.
 
-Current exact content checkpoints: source `93b076f4445246717ff7c7e3aa6db830a6067ab9`; tests `8b3b19af5668edf40ab8d0babc449d427d39d964`. These identify content only; no new native run or browser matrix has passed.
+Current exact content checkpoints: source `93b076f4445246717ff7c7e3aa6db830a6067ab9`; tests `256959740344c247e7c787b17c25747236e9ed90`. These identify content only; no new native run or browser matrix has passed.
 
 
 ## 12. Six-orientation chamber framing and capability-evidence alignment — 2026-12-07
 
 The chamber preset is now tested across six radial orientations, including both vertical poles. It must keep camera and target inside the chamber, preserve a material lateral offset, and face toward the entrance. The capability map now exposes the five CAVE URL parameters and its evidence descriptions match the regression assertions.
 
-Current provenance manifest: source 93b076f4445246717ff7c7e3aa6db830a6067ab9; test source 8b3b19af5668edf40ab8d0babc449d427d39d964. They identify content only. The latest full package gate remains outstanding.
+Current provenance manifest: source 93b076f4445246717ff7c7e3aa6db830a6067ab9; test source 256959740344c247e7c787b17c25747236e9ed90. They identify content only. The latest full package gate remains outstanding.
+
+
+## 13. Capability-to-build provenance self-check — 2026-12-07
+
+The agent-capability regression now loads pml-build.json and asserts exact equality of source/test checkpoints, repository identity and branch identity. A mismatch between the runtime manifest and the agent's discovery map will therefore fail the next full npm test instead of silently drifting.
+
+Current provenance: source 93b076f4445246717ff7c7e3aa6db830a6067ab9; test 256959740344c247e7c787b17c25747236e9ed90. Both identify committed content, not successful execution.
