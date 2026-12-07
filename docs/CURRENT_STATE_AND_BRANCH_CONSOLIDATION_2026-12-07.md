@@ -155,3 +155,40 @@ The full R1/R2 fixture-level crosswalk is embedded as section 9A in [Track C Don
 A GitHub create-file operation intended for revival unexpectedly created that new crosswalk file on `main`, parented to the original `main` SHA `351f7005555b65e63d1f1fee501c6246c7ef9531`. The file was immediately deleted in commit `0d19a54f80af3a8e7212fc4246cd767fa5ec4820`. The exact comparison from original main to its current HEAD `0d19a54f...` reports **2 commits ahead, 0 behind, and 0 net file differences**. The current main tree therefore matches its pre-incident file tree, but its commit history includes the temporary add and revert. No product source, tests, build scripts or Actions workflows were changed on main.
 
 **Process correction:** new durable material from this campaign has been embedded by updating existing files on the explicitly named revival branch. Until create-file branch routing is independently verified, do not use create-file for new repo documents. For every GitHub write, verify the resulting commit's parent, target branch HEAD and affected tree before continuing. Do not describe main's history as untouched.
+
+
+## 10. Owner gate on archive 2e58e9a and subsequent repair — 2026-12-07
+
+The Owner executed the exact ZIP `2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae` on Windows PowerShell 5.1.
+
+- `npm test`: **380/381 passed**, one failed.
+- `npm run check`: **233 JavaScript modules**, PASS.
+- `npm run build`: PASS.
+
+The single failure was not a runtime/renderer failure. In `tests/cave-planet-projection.test.js`, the assertion still expected `world-unit-of-analytic-implicit-function`; the source already returned `implicit-field-unit-not-geometric-distance`. The terminal excerpt showed the two strings visually interleaved, but the exact source blobs establish the two separate values. The test also compared a scalar implicit-function residual to `cellSize * 0.5`, which is dimensionally invalid because this CSG function is not an exact signed-distance field.
+
+### Repair committed after 2e58e9a
+
+- Projection diagnostics now expose an explicit `residualMetric` name and continue to state the residual unit is not a geometric distance.
+- The test now compares this fixed specimen's scalar residual to fixture-specific implicit-field bounds (`max < 0.18`, `RMS < 0.02`) independent of cell size.
+- Exterior camera framing now follows the specimen's radial direction, including rotated cave placements.
+- Custom camera state is shareable/restorable through a validated, versioned `cameraVersion=1` URL payload.
+- The visible CAVE query card now exposes the current camera/representation share link.
+- The Field/Mesh selector now initializes both renderer mode and visible label from the direct URL on first load.
+- Contract tests were updated to cover these behaviours.
+
+**Current provenance manifest:**
+- source code checkpoint: `1e9c158bb80f12c8230899cb86c39e54d04ff311`;
+- test checkpoint: `b9edc4d7d92ec2d5292ead64ec04e51fa74321d0`.
+
+These repairs have **not** yet received a new full `npm test`, `npm run check` and `npm run build` on one exact archive. The next Owner package must target the final current HEAD. Do not start the server until that full gate passes.
+
+### Camera and Medium link contract
+
+A camera is no longer limited to three fixed presets. The page now exposes direct state through:
+- named preset + representation: `view=exterior|entrance|chamber`, `mode=field|mesh`;
+- exact custom orbit state: `cameraVersion=1` and six bounded camera values;
+- visible share link inside the CAVE evidence card;
+- `window.__planetViewer.getCameraDiagnostics()`, including current orbit state.
+
+This is the intended agent capability route: use linkable page states to navigate, inspect and compare without relying on manual Owner clicks or screenshot uploads. Browser runner work remains useful for batch evidence/automation, but it is not a prerequisite for opening each named state through the connected browser.
