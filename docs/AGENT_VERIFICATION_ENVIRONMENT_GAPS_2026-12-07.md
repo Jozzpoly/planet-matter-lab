@@ -1,0 +1,143 @@
+# Agent verification environment — current gaps and target contract
+
+**Date:** 2026-12-07 (Europe/Warsaw)  
+**Repository:** `Jozzpoly/planet-matter-lab`  
+**Writable branch:** `revival/boot-to-planet-v0`  
+**Scope:** local verification, rendered browser QA, provenance and agent access. This is an evidence audit, not a claim that the proposed tooling is implemented.
+
+## 1. What works today
+
+### Native project path
+- `npm run serve` uses the project's Node HTTP server and binds to loopback.
+- The server serves JSON with an explicit MIME type and `cache-control: no-store`.
+- It supports `--port <number>`, so the Owner can run the exact package on a non-default port if 8123 is already in use.
+- `npm run build` creates `dist` and now copies `pml-build.json` into it.
+- `agent-capabilities.json` exposes a committed snapshot of entrypoints, link contracts, evidence status and known gaps.
+
+### Connected Opera path
+In this session's connected browser surface, the assistant can:
+- list open tabs;
+- navigate to a direct URL;
+- read the accessibility tree;
+- capture screenshots.
+
+It cannot directly click controls or evaluate arbitrary JavaScript through this chat surface. The CAVE direct-view/mode URLs and visible `aria-pressed` state are therefore useful workarounds, but not a full automation environment.
+
+## 2. Verified gaps in the repository harness
+
+### Browser executable discovery is Linux-specific
+
+`scripts/browser-cdp-harness.mjs` currently checks:
+- `PML_CHROME_BIN`;
+- `/usr/bin/google-chrome`;
+- `/usr/bin/google-chrome-stable`;
+- `/usr/bin/chromium`;
+- `/usr/bin/chromium-browser`.
+
+It does not search the normal Windows Chrome installation paths or Windows PATH locations. The current `run-transition-browser-smoke.mjs` duplicates the same Linux-only discovery rather than delegating to the reusable harness.
+
+### Browser server is coupled to Python
+
+The reusable harness and the existing transition smoke launch `python3 -m http.server`. Windows installations may expose `python` rather than `python3`; more importantly, PML already has a Node-only local server. The browser harness should use the project's Node server or an injected server callback, not add a second runtime dependency.
+
+### GPU coverage is disabled by default
+
+The harness and transition smoke launch Chromium with `--disable-gpu`. This is useful for deterministic software-only diagnostics, but it does not establish hardware-WebGL behaviour. The harness must offer explicit, separately reported software and GPU-enabled modes. A PASS from a software renderer must never be labelled a hardware-GPU PASS.
+
+### Cleanup and process control are Unix-biased
+
+The harness kills child processes using `SIGKILL`. A Windows-compatible process lifecycle should be designed and tested explicitly. Cleanup must reliably terminate both the browser and the server even when a test fails mid-navigation.
+
+### No CAVE rendered-browser command exists
+
+`package.json` includes browser smoke commands for transition, grounding and feature projection, but no `browser:cave-inspect` command. The new CAVE camera/mode route currently has static contract tests only; it has not yet been subjected to an automated rendered matrix.
+
+### CI is manual-only by design
+
+`.github/workflows/ci.yml` has only `workflow_dispatch`; push and pull-request triggers are deliberately disabled by a safety lock. The latest commit has no GitHub Actions run. Do not silently restore automatic triggers or dispatch a workflow without the Owner's explicit approval. Native package verification can therefore not be delegated to CI under the current policy.
+
+## 3. Required architecture for the next verification campaign
+
+### BROWSER-RUNNER-001 — cross-platform local Chromium
+
+One shared runner should:
+1. accept `PML_CHROME_BIN` or discover supported Chrome/Chromium paths for Windows, Linux and macOS;
+2. use the existing Node static server by default;
+3. reserve dynamic or ephemeral ports rather than assume two fixed ports;
+4. run with a fresh isolated browser profile;
+5. expose explicit software-renderer and GPU-enabled modes;
+6. capture console errors, page errors, network failures, runtime identity and screenshots;
+7. terminate children safely on all supported operating systems;
+8. emit one machine-readable JSON report with exact source/build identifiers.
+
+The runner must fail closed when it cannot identify its browser or server version. It must not pretend that a headless software renderer is hardware validation.
+
+### BROWSER-CAVE-001 — six-state rendered matrix
+
+A focused `npm run browser:cave-inspect` should open:
+
+| View | Representation | URL parameters |
+|---|---|---|
+| Exterior | Mesh | `view=exterior&mode=mesh` |
+| Entrance | Mesh | `view=entrance&mode=mesh` |
+| Chamber | Mesh | `view=chamber&mode=mesh` |
+| Exterior | Field | `view=exterior&mode=field` |
+| Entrance | Field | `view=entrance&mode=field` |
+| Chamber | Field | `view=chamber&mode=field` |
+
+For each case verify:
+- page route and world identity;
+- `PML-CAVE-001-INSPECT-V0` runtime ID;
+- validated `pml-build.json` source/test SHA values;
+- WebGL context and actual renderer identity;
+- selected camera preset and representation;
+- no runtime exceptions, failed shaders or required asset requests;
+- screenshot and accessible label for the view;
+- expected camera position relative to the chamber/passage metadata.
+
+The matrix should also test invalid `view` and `mode` parameters fall back or reject explicitly, and that direct navigation back to Planet Specimen 001 restores the ordinary two-control UI.
+
+### Evidence schema
+
+Each matrix row should record at minimum:
+- archive/checkout commit (external package identity);
+- source checkpoint and test checkpoint from `pml-build.json`;
+- browser executable/version and OS;
+- renderer string and software/hardware classification;
+- URL, world ID, view, mode;
+- page/runtime errors;
+- screenshot path and screenshot SHA-256;
+- pass/fail plus exact failed assertion.
+
+Keep `NATIVE_PASS`, `BROWSER_SOFTWARE_PASS`, `BROWSER_GPU_PASS`, `OWNER_OBSERVED` and `OWNER_ACCEPTED` as distinct statuses.
+
+## 4. Owner/agent access contract
+
+The Owner should not need to upload screenshots for ordinary visual QA. A useful workflow is:
+1. the Owner receives one exact ZIP and runs the native package gate;
+2. after PASS, the Owner starts the local server once;
+3. the assistant uses the connected browser to navigate and capture the views;
+4. results, URLs, source identities and screenshot checksums are recorded in the repository.
+
+If the connected browser is unavailable, the agent must report that limitation instead of pretending the screenshot was captured. A cloud browser cannot be assumed to reach the Owner's loopback server.
+
+## 5. Priority and sequencing
+
+1. **Now:** use direct URLs and the connected Opera screenshot/accessibility path; this requires no upload and no new browser dependency.
+2. **Next:** implement the shared cross-platform local Chromium runner.
+3. **Then:** add the six-state CAVE smoke, source provenance validation and screenshot/JSON artifact outputs.
+4. **Later:** add full Play-mode, finite-body and save/load interaction matrices only after those systems exist.
+
+Do not rewrite the whole research lab's browser infrastructure for CAVE alone. Build one reusable runner and one narrow route-specific matrix. Keep the GitHub Actions manual-only safety lock unless the Owner explicitly changes it.
+
+## 6. Current status
+
+- Node local server: implemented.
+- Exact source/test manifest: implemented and wired into CAVE Inspect.
+- Connected Opera screenshot/navigation/accessibility path: available in the current session; limited to those actions.
+- Cross-platform Chromium runner: **not implemented**.
+- Hardware/software renderer split: **not implemented**.
+- CAVE six-state automated browser smoke: **not implemented**.
+- GitHub Actions: **manual-only; no run on current commit**.
+
+No source or CI workflow changes are made by this audit.
