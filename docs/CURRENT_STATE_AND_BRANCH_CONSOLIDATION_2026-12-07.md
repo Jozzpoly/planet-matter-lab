@@ -179,7 +179,7 @@ The single failure was not a runtime/renderer failure. In `tests/cave-planet-pro
 
 **Current provenance manifest:**
 - source code checkpoint: `1e9c158bb80f12c8230899cb86c39e54d04ff311`;
-- test checkpoint: `b9edc4d7d92ec2d5292ead64ec04e51fa74321d0`.
+- test checkpoint: `743945c47119b3c96daaeb6ef4dff1fe2f485904`.
 
 These repairs have **not** yet received a new full `npm test`, `npm run check` and `npm run build` on one exact archive. The next Owner package must target the final current HEAD. Do not start the server until that full gate passes.
 
@@ -192,3 +192,12 @@ A camera is no longer limited to three fixed presets. The page now exposes direc
 - `window.__planetViewer.getCameraDiagnostics()`, including current orbit state.
 
 This is the intended agent capability route: use linkable page states to navigate, inspect and compare without relying on manual Owner clicks or screenshot uploads. Browser runner work remains useful for batch evidence/automation, but it is not a prerequisite for opening each named state through the connected browser.
+
+
+## 11. Capability map and test checkpoint alignment — 2026-12-07
+
+The CAVE link contract now advertises all supported URL parameters: `world`, `view`, `mode`, `cameraVersion`, and `camera`. It also distinguishes named presets from custom camera payloads. The default route remains `?world=CAVE-001&view=entrance&mode=mesh`.
+
+The custom camera link schema is versioned (`cameraVersion=1`) and stores six bounded orbit values without decimal rounding. The map and its regression test were updated together. The latest source/test manifest values are source `1e9c158bb80f12c8230899cb86c39e54d04ff311` and test `743945c47119b3c96daaeb6ef4dff1fe2f485904`.
+
+The exact camera helper was also replayed in an isolated Node check: six radial orientations, exact URL round-trip, seven malformed/out-of-range payloads rejected, and invalid metadata rejected. This is limited helper evidence, **not** a substitute for the full repository test suite. No current full native gate or browser matrix has passed.
