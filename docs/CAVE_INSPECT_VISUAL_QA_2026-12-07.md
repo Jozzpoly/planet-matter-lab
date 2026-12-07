@@ -175,3 +175,24 @@ Current manifest checkpoints:
 - tests: `9da97ae6909c5793c3505209bb6863fc34f9a4bd`.
 
 These are source identities, **not execution receipts**. The full current package has not yet passed native tests/check/build, and the six new CAVE camera/representation views have not been captured in the connected browser. The older 374/374 gate still applies only to ZIP `224a1c8`.
+
+
+## 11. Owner's 2e58e9a native result and CAVE link corrections — 2026-12-07
+
+The Owner ran archive `2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae`:
+- `npm test`: 380/381 passed; the sole failure was a stale residual-unit assertion;
+- `npm run check`: 233 JavaScript modules, PASS;
+- `npm run build`: PASS.
+
+The source returned the correct non-distance residual label; one test retained the previous value. The same test compared a scalar implicit residual with `cellSize`, which was dimensionally invalid. It now uses fixed scalar-field bounds for this specific fixture, independent of world-space cell size.
+
+Subsequent code additions:
+- Exterior camera position follows the cave radial direction, including rotated placements.
+- Custom orbit/pan/zoom state is shareable with a validated `cameraVersion=1` payload.
+- The CAVE query card displays a live share URL.
+- Direct `mode=field` boot now labels the view as the stored trilinear zero-set immediately, rather than initially displaying the mesh label.
+- Tests enforce custom camera round-trip, invalid URL rejection and first-load mode labeling.
+
+Current manifest: source `1e9c158bb80f12c8230899cb86c39e54d04ff311`; tests `b9edc4d7d92ec2d5292ead64ec04e51fa74321d0`.
+
+The repairs are **committed but unverified by a full native package gate**. The next exact archive must pass all three native commands before the server starts. No new named-view screenshot matrix has yet been captured.
