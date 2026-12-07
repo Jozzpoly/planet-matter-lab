@@ -64,7 +64,17 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.match(html, /id="cave-test-revision"/);
   assert.match(html, /id="cave-field-backend"/);
   assert.match(html, /id="cave-opening-size"/);
-  assert.match(html, /id="view-entrance"/);
+  assert.match(html, /id="planet-view-buttons"/);
+  assert.match(html, /id="cave-view-buttons"[^>]*hidden/);
+  assert.match(html, /id="cave-view-exterior"/);
+  assert.match(html, /id="cave-view-entrance"/);
+  assert.match(html, /id="cave-view-chamber"/);
+  assert.ok(html.includes('id="view-outside" class="secondary" type="button">Outside</button>'));
+  assert.ok(html.includes('id="view-tunnel" class="secondary" type="button">Inside tunnel</button>'));
+  assert.ok(viewer.includes("hide('planet-view-buttons')"));
+  assert.ok(viewer.includes("byId('cave-view-buttons').hidden=false"));
+  assert.ok(viewer.includes("byId('cave-view-entrance').addEventListener('click'"));
+  assert.ok(viewer.includes("byId('view-tunnel').addEventListener('click',()=>{"));
   assert.match(html, /id="warning-card"/);
   assert.match(html, /id="viewer-back-link"/);
   assert.match(html, /aria-label="CAVE-001 camera presets"/);
