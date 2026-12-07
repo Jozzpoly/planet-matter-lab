@@ -304,3 +304,20 @@ Most R1/R2 input values and six-face boundary contracts are already present in r
 A donor integrity defect was found before import: the R2 canonical JSON for kill-008 conflicts with its source fixture and test (JSON says direct/refined both split into two; source/test says direct is one joined component and refined is two). Regenerate on the donor branch before using the canonical report. Do not mutate the read-only donor from revival.
 
 **Next scientific deliverable:** a deliberately independent numeric 3D interior-grouping oracle for R1/R2 hard fixtures, then an event-adjacency candidate that connects revival's exact sweep intervals and singular event strata. No whole-cell extractor or renderer is justified before this contract closes.
+
+
+### A5. Linkable custom camera and first-load representation contract
+
+CAVE camera state is part of the shareable link, not a local-only UI detail:
+- named camera presets use `view=exterior|entrance|chamber`;
+- renderer representation uses `mode=field|mesh`;
+- manual orbit/pan/zoom state uses a validated versioned `cameraVersion=1` payload;
+- the visible CAVE evidence card links to the current complete state;
+- switching representation preserves the custom camera pose;
+- the first-load representation label must match the renderer selected by the URL.
+
+This allows an agent to open and compare states through links alone. It avoids turning the connected browser's limited click/evaluate surface into a blocker and avoids asking the Owner to upload screenshots.
+
+### A6. Corrected residual contract
+
+The analytic residual is `abs(F_truth(vertex))`, a scalar implicit-field value. It is not a geometric distance and must not be bounded by a length such as `cellSize`. The current fixed specimen has explicit scalar-value acceptance limits; any later change to the implicit function scale or geometry requires deliberate re-baselining, not an automatic cell-size-derived threshold.
