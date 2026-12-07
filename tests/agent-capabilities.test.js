@@ -99,6 +99,9 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.ok(cave);
   assert.equal(cave.contractVersion, 'world=CAVE-001');
   assert.equal(cave.buildId, 'PML-CAVE-001-INSPECT-V0');
+  assert.ok(cave.sourcePaths.includes('pml-build.json'));
+  assert.equal(map.buildProvenance.manifestPath, 'pml-build.json');
+  assert.equal(map.buildProvenance.validation, 'manifest present; native execution status remains separate');
   assert.equal(cave.verification.reachability.EXPOSED, 'pass');
   assert.equal(cave.verification.reachability.PATH_COMPLETE, 'pass');
   assert.equal(cave.verification.reachability.EXECUTION_PASS, 'partial');
