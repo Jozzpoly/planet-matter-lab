@@ -330,3 +330,7 @@ The official `agent-capabilities.json` CAVE contract lists `world`, `view`, `mod
 ### A8. Chamber must read as a room, not merely a shaft continuation
 
 The Chamber view must be inside the chamber and offset from the entrance axis. The current preset offsets the camera laterally by 0.65 wu and axially by 0.35 wu from the chamber centre, while looking toward a target 0.90 wu toward the entrance. Test both positions remain within the chamber and that lateral offset is material. If screenshots still fail to show the room/entrance relationship, adjust camera composition before changing analytic truth or passage radius.
+
+### A9. Chamber-frame rotation battery
+
+The off-axis Chamber camera must be invariant as a design intent across radial placement. Six representative directions, including both vertical poles, are covered. Both camera and target remain inside the chamber; the camera has a material lateral offset and faces the entrance. This protects the composition from depending on one hand-picked orientation.
