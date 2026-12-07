@@ -253,3 +253,55 @@ The assertion now uses a case-insensitive regular expression. The correction is 
 - `pml-build.json` and `agent-capabilities.json` were aligned to the same test checkpoint. Their checkpoint values identify content; they do not assert execution.
 
 **Current gate status:** the post-fix exact package still requires a fresh `npm test`, `npm run check` and `npm run build`. The six-state browser matrix remains blocked until all three pass. The earlier 380/381 residual-unit failure on archive `2e58e9a` is a separate, already-corrected incident and must not be conflated with this latest capitalization-only assertion.
+
+## 15. Owner pass on e381b and browser-discovered CAVE regressions — 2026-12-07
+
+### Owner native gate
+
+The Owner ran exact archive `e381b808e870ca3c965cb86356537762fcf8c88b` in Windows PowerShell 5.1:
+
+- `npm test`: **384/384 passed**, 0 failed.
+- `npm run check`: **233 JavaScript modules**, PASS.
+- `npm run build`: PASS.
+- `npm run serve`: started at `http://127.0.0.1:8123/`.
+
+This is a full native package PASS for e381b only. It does not cover the source/test corrections committed after that archive.
+
+### Opera browser findings on e381b
+
+Connected local Opera inspected all six `view × mode` direct URLs with WebGL2 reported ready:
+
+- Exterior + Field: planet and small entrance rendered.
+- Entrance + Field: passage mouth visible.
+- Chamber + Field: cavity/wall rendered, but the interior is not yet spatially clear.
+- Exterior + Mesh: planet rendered; entrance poorly legible at the silhouette.
+- Entrance + Mesh: close-up surface dominates; opening is near the canvas edge.
+- Chamber + Mesh: fully black canvas in repeated screenshots.
+
+The ordinary PLANET-001 route was reopened and restored its two legacy camera controls and Presence. No CAVE controls leaked into it. These are screenshot/accessibility observations only; console/network logs were not collected and Owner product acceptance is not implied.
+
+### Corrections committed after e381b
+
+1. **Custom camera restoration.** Opera showed that `cameraVersion=1&camera=...` was overwritten during boot. `src/planetViewer.js` restored the custom pose, but a later duplicate `setCaveView(requestedView)` call replaced it and rewrote the URL. The duplicate initialization was removed in `e30720b4b0a4e588f13700e71b09ba902e92727a`. The Inspect contract now asserts that no later named-preset call overwrites the custom restoration.
+2. **Chamber framing.** The previous Chamber target lay on the radial passage axis. The new target is offset laterally while remaining inside the chamber, so the centre sight line clears the passage and intersects the chamber wall. Source commit: `e2309f63e4ae36b775835bd6d1ecc51a04e63a81`.
+3. **Camera tests.** Across six radial orientations, the Chamber test now requires camera and target inside the chamber, clearance from the radial passage greater than its radius plus 0.05 wu, and a forward ray/sphere intersection with the chamber wall beyond the target. Latest test checkpoint: `b5d18a87efe741e985a0f14584366de9a52231b3`.
+
+These are presentation/integration changes. They do not change analytic truth, stored samples, passage radius, planet geometry or the disposable mesh authority boundary.
+
+### Current provenance and gate status
+
+- `pml-build.json` source checkpoint: `e2309f63e4ae36b775835bd6d1ecc51a04e63a81`.
+- `pml-build.json` test checkpoint: `b5d18a87efe741e985a0f14584366de9a52231b3`.
+- `agent-capabilities.json` has the same two identities and records the e381b browser observations.
+- These SHAs identify source/test content, not successful execution.
+
+**Next gate:** package the resolved current revival HEAD and rerun `npm test`, `npm run check`, and `npm run build` on that exact archive. Do not treat e381b's 384/384 PASS as execution evidence for later changes and do not start a replacement browser session until the new package passes. Afterward repeat all six views plus custom camera restoration, then reassess Entrance Mesh framing separately.
+
+```
+npm test
+npm run check
+npm run build
+npm run serve
+```
+
+No source changes have been made on `main`; no merge, branch deletion, force-push or GitHub Actions dispatch was performed.
