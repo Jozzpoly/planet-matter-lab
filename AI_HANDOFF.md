@@ -91,6 +91,11 @@ The visible panel is the primary inspection route because the connected Opera to
 
 The instrumentation source/tests are **committed but not yet natively verified or browser-observed**. The previous 384/384, 233-module syntax and build PASS belong only to d590cc.
 
+Exact diagnostic package candidate (source/test checkpoints above):
+`https://github.com/Jozzpoly/planet-matter-lab/archive/e8e3f5203c5b951198b4645d8c1bfb77ac327d5f.zip`
+
+This archive is the next Owner native-gate target. Run `npm test`, `npm run check`, and `npm run build` on this exact extracted directory. The old d590cc server still occupies port 8123; stop it with Ctrl+C before starting the new package, and only start the new server after the three native commands pass.
+
 ### Current blockers and next action
 
 1. **Chamber + Mesh:** still a render failure on d590cc. The CPU reconstruction and nominal matrix predict an in-frustum mesh hit; actual WebGL output remains black.
