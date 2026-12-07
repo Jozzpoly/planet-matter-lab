@@ -856,3 +856,7 @@ The next milestone is a verified and observed CAVE Inspect experience, **not ano
 
 ### Chamber framing correction
 The `chamber` preset now deliberately looks across the chamber rather than down the passage axis. Its camera is displaced laterally by 0.65 wu and axially by 0.35 wu from the chamber centre; its target remains 0.90 wu toward the entrance. Both remain inside the 1.4-wu chamber radius. The focused camera test requires a lateral offset greater than 0.5 wu. This remains a camera-only change; analytic truth and stored samples are unchanged.
+
+
+### Chamber framing across rotations
+The latest camera regression test checks all six representative radial orientations, including both world-up poles. The camera must remain inside the chamber, retain a lateral offset greater than 0.5 wu, and aim toward the entrance. The source checkpoint remains 93b076f4445246717ff7c7e3aa6db830a6067ab9; the latest test checkpoint is 8b3b19af5668edf40ab8d0babc449d427d39d964. Neither is a test execution receipt.
