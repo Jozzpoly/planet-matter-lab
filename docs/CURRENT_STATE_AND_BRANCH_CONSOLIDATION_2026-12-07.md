@@ -110,3 +110,27 @@ The 17 ancestor refs plus `research/tournament-0-foundation` are cleanup candida
 The first Owner-connected local browser screenshot is recorded in [CAVE-001 Inspect Visual QA](CAVE_INSPECT_VISUAL_QA_2026-12-07.md). Runtime loaded with `WEBGL2 READY` and populated the query evidence, but the default camera showed a close brown surface rather than a legible chamber. Source inspection identifies a camera-placement issue: the initial camera sits at radial distance 11.0 wu, at the passage endpoint region, outside the chamber. The “Cave chamber” button repeats the same camera pose.
 
 The max/RMS residual display also labels a signed-implicit scalar residual as `wu`; it must not be interpreted as geometric distance. Next work is camera presets, metric correction, query markers and source-commit identification, followed by browser re-verification. No Presence v1 or persistent edit is authorized by the current evidence.
+
+
+## 7. Corrected CAVE interpretation and active camera campaign — 2026-12-07
+
+The Owner clarified that the visible entrance was small and did not resemble a tunnel through the entire planet. This is consistent with the analytic CAVE-001 truth: **one blind chamber connected to the outside by one radial capsule passage**. The opposite planetary shell remains solid. My previous assessment that the cave itself was not legible was too categorical; the one screenshot showed only one camera pose and did not establish a geometry failure.
+
+The 374/374 Owner package gate remains valid only for archive `224a1c8d761266ae5fc346a4a86d8a4673290981`. After that archive, source and test commits added:
+- camera preset geometry helper and focused tests;
+- distinct Exterior, Entrance and Chamber poses;
+- direct `view=` and `mode=` restoration;
+- camera-state diagnostics;
+- explicit small-entry/single-blind-chamber text and scale;
+- corrected implicit residual semantics;
+- capability map/test updates.
+
+**These new source changes have not yet passed a full `npm test`, `npm run check` and `npm run build` on one exact archive.** Do not reuse the older PASS as if it covered them. The next Owner-facing package gate must target the final current source commit.
+
+After that gate passes, the Owner should start the local server once. The assistant will use the connected Opera browser to open the six direct camera/representation combinations and capture its own screenshots. No Owner screenshot upload is required. The exact route contract and evidence plan are in [CAVE Inspect Visual QA](CAVE_INSPECT_VISUAL_QA_2026-12-07.md).
+
+The integrated campaign sequence, dependencies and exit conditions are in [Execution Campaigns and Roadmap](EXECUTION_CAMPAIGNS_AND_ROADMAP_2026-12-07.md). Track C's 23-commit / 57-file donor is mapped separately in [Track C Donor Reconciliation](TRACK_C_DONOR_RECONCILIATION_2026-12-07.md). Preserve its research branch; do not merge it wholesale or delete it.
+
+### Corrected branch delta
+
+The donor has **23 commits on its side not contained in revival and 57 changed files** relative to revival. The **4 ahead / 2 behind** figure describes only comparison against `main`. Do not use the latter as the full donor delta.
