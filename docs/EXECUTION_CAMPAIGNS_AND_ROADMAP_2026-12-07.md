@@ -326,3 +326,7 @@ The analytic residual is `abs(F_truth(vertex))`, a scalar implicit-field value. 
 ### A7. Capability metadata is the discovery path
 
 The official `agent-capabilities.json` CAVE contract lists `world`, `view`, `mode`, `cameraVersion`, and `camera`. The named route is the default entry; a custom camera URL is versioned and validated. The capability test checks that discovery metadata matches the actual route implementation. An agent should read this map before assuming that missing browser click automation blocks useful inspection.
+
+### A8. Chamber must read as a room, not merely a shaft continuation
+
+The Chamber view must be inside the chamber and offset from the entrance axis. The current preset offsets the camera laterally by 0.65 wu and axially by 0.35 wu from the chamber centre, while looking toward a target 0.90 wu toward the entrance. Test both positions remain within the chamber and that lateral offset is material. If screenshots still fail to show the room/entrance relationship, adjust camera composition before changing analytic truth or passage radius.
