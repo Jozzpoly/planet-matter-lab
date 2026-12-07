@@ -321,3 +321,8 @@ This allows an agent to open and compare states through links alone. It avoids t
 ### A6. Corrected residual contract
 
 The analytic residual is `abs(F_truth(vertex))`, a scalar implicit-field value. It is not a geometric distance and must not be bounded by a length such as `cellSize`. The current fixed specimen has explicit scalar-value acceptance limits; any later change to the implicit function scale or geometry requires deliberate re-baselining, not an automatic cell-size-derived threshold.
+
+
+### A7. Capability metadata is the discovery path
+
+The official `agent-capabilities.json` CAVE contract lists `world`, `view`, `mode`, `cameraVersion`, and `camera`. The named route is the default entry; a custom camera URL is versioned and validated. The capability test checks that discovery metadata matches the actual route implementation. An agent should read this map before assuming that missing browser click automation blocks useful inspection.
