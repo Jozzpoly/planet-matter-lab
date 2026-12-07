@@ -9,6 +9,7 @@ const readMap = async () => JSON.parse(await read('agent-capabilities.json'));
 test('agent capability map is consistent with the source tree and evidence ledger', async () => {
   const map = await readMap();
   const packageJson = JSON.parse(await read('package.json'));
+  const buildManifest = JSON.parse(await read('pml-build.json'));
   const readme = await read('README.md');
   const viewerHtml = await read('planet-viewer.html');
   const workbenchTests = await read('tests/workbench-link-state.test.js');
@@ -31,6 +32,12 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(map.source.repository, 'Jozzpoly/planet-matter-lab');
   assert.equal(map.source.workingRef, 'revival/boot-to-planet-v0');
   assert.equal(map.source.defaultBranchPolicy, 'read-only');
+  assert.equal(map.buildProvenance.manifestPath, 'pml-build.json');
+  assert.equal(map.buildProvenance.sourceCodeCheckpoint, buildManifest.sourceCodeCheckpoint);
+  assert.equal(map.buildProvenance.sourceTestCheckpoint, buildManifest.sourceTestCheckpoint);
+  assert.equal(buildManifest.repository, map.source.repository);
+  assert.equal(buildManifest.branch, map.source.workingRef);
+
   assert.equal(map.source.mainWritePolicy, 'Never write to main.');
   assert.match(map.source.snapshotPolicy, /committed capability snapshot/i);
   assert.match(map.source.snapshotPolicy, /Resolve the current HEAD/);
