@@ -35,13 +35,23 @@ test('chamber preset stays inside and off-axis for rotated cave placements', () 
     const cameraOffset = distance(view.position, chamberCenter);
     const axial = dot(cameraDelta, radial);
     const lateral = Math.hypot(...cameraDelta.map((value, index) => value - radial[index] * axial));
+    const sightLine = view.target.map((value, index) => value - view.position[index]);
+    const sightLineLengthSquared = dot(sightLine, sightLine);
+    const closestT = Math.max(0, Math.min(1, -dot(cameraDelta, sightLine) / sightLineLengthSquared));
+    const closestToPassageAxis = cameraDelta.map((value, index) => value + sightLine[index] * closestT);
+    const closestAxial = dot(closestToPassageAxis, radial);
+    const passageAxisClearance = Math.hypot(...closestToPassageAxis.map(
+      (value, index) => value - radial[index] * closestAxial,
+    ));
     assert.ok(cameraOffset < metadata.chamberRadius);
     assert.ok(targetOffset < metadata.chamberRadius);
     assert.ok(lateral > 0.5, 'the chamber camera must be deliberately off-axis');
-    assert.ok(dot(
-      view.target.map((value, index) => value - view.position[index]),
-      radial,
-    ) > 0);
+    assert.ok(closestAxial >= 0, 'the camera sight line approaches the radial passage segment');
+    assert.ok(
+      passageAxisClearance > metadata.passageRadius + 0.05,
+      'the chamber camera must look past the passage axis toward an interior wall',
+    );
+    assert.ok(dot(sightLine, radial) > 0);
   }
 });
 
