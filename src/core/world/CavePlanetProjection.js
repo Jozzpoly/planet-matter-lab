@@ -46,6 +46,7 @@ export const createCavePlanetProjection = (specimen) => {
       sourceCellSize: metadata.cellSize,
       projection: 'six-tetrahedron-piecewise-linear-surface',
       analyticReference: 'vertex-sampled-implicit-residual-only',
+      residualMetric: 'absolute-analytic-implicit-function-at-projection-vertices',
       maximumVertexResidual,
       rmsVertexResidual,
       residualUnit: 'implicit-field-unit-not-geometric-distance',
