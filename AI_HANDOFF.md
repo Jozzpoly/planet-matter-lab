@@ -69,7 +69,7 @@ The Owner ran exact archive `e418f586a98121789b7f8ef5a902a9b581c410d4`:
 
 The failure was caused by my previous documentation/metadata update changing `map.buildProvenance.validation` to a more detailed sentence. The test correctly rejected that contract drift. The exact stable literal has now been restored in commit `3dd6f018de12b0225bf73baa6a824df70c83b90d`, while current evidence remains in dedicated fields. The test was not weakened.
 
-The e418 source correction is browser-effect-confirmed. The current branch tip is `14910a9b1103e50225efe1b0af5455fdfaa59836`; it contains the restored invariant from metadata-repair commit `3dd6f018de12b0225bf73baa6a824df70c83b90d` plus this final handoff/evidence synchronization. It has not yet been run through the full native gate. The last fully green native gate remains 8f335.
+The e418 source correction is browser-effect-confirmed. The current branch tip contains the restored invariant from metadata-repair commit `3dd6f018de12b0225bf73baa6a824df70c83b90d` plus subsequent handoff/evidence synchronization. Resolve the exact HEAD immediately before packaging; it has not yet been run through the full native gate. The last fully green native gate remains 8f335.
 
 ### Renderer root cause identified
 Source inspection found a deterministic defect in `src/render/PlanetVolumeViewport.js`, `buildMeshData()`:
@@ -86,8 +86,8 @@ The current branch now:
 The patched source/test checkpoints are recorded in `pml-build.json` and `agent-capabilities.json`. **They are committed content, not a test result.** The patch still requires a fresh exact-archive `npm test`, `npm run check`, `npm run build`, followed by the same Chamber Mesh URL in Opera.
 
 ### Immediate sequence and stop conditions
-1. The stable `buildProvenance.validation` literal is already restored in commit `3dd6f018de12b0225bf73baa6a824df70c83b90d`; the current branch tip is `14910a9b1103e50225efe1b0af5455fdfaa59836`; keep the literal unchanged.
-2. Package the exact current branch HEAD `14910a9b1103e50225efe1b0af5455fdfaa59836` and run `npm test`, `npm run check`, and `npm run build` in the extracted folder. Do not reuse the e418 partial result or 8f335 PASS for this archive.
+1. The stable `buildProvenance.validation` literal is already restored in commit `3dd6f018de12b0225bf73baa6a824df70c83b90d`; resolve the current branch tip immediately before packaging and keep the literal unchanged.
+2. Resolve the exact current branch HEAD, package that commit, and run `npm test`, `npm run check`, and `npm run build` in the extracted folder. Do not reuse the e418 partial result or 8f335 PASS for this archive.
 3. Keep the currently running e418 server until the three commands pass. Then stop it with Ctrl+C and start the new package server; only then verify the new runtime provenance.
 4. Chamber Mesh is already rendering on e418. Reconfirm it on the new exact package, then keep Entrance Mesh framing and Chamber Field legibility as separate presentation work. Do not change CAVE truth, sample resolution, Marching Tetrahedra, material semantics or Presence to address those visual issues.
 5. Keep Play/Inspect on the same world data. Only after the cave is visually and geometrically understood should finite-body contact, gravity policy, Presence v1 and later persistent excavation be advanced.
