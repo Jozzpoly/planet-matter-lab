@@ -8,7 +8,7 @@
 
 ## 1. Observed result
 
-The local page loaded and drew a WebGL surface. The UI reported `WEBGL2 READY` and displayed the CAVE-001 data/query panels. The screenshot's main viewport, however, was dominated by a very close, nearly featureless brown surface. The cave entrance/chamber relationship was not visually legible as a place. This is a **visual-delivery failure for the current default framing**, not evidence that the underlying sampled cave field is absent.
+The local page loaded and drew a WebGL surface. The UI reported `WEBGL2 READY` and displayed the CAVE-001 data/query panels. The screenshot's main viewport was dominated by a close brown surface and showed only a small dark opening near the edge. The Owner independently reports seeing a small cave entrance, and explicitly distinguishes it from a hole through the entire planet. My earlier wording that the cave was not legible as a place was too categorical: one oblique/close screenshot is not enough to conclude that the geometry is wrong. The current issue is **insufficiently controlled camera presentation and insufficient visual evidence across independent views**, not an established missing entrance or through-planet tunnel.
 
 Visible runtime data:
 - CAVE-001, revision 1; runtime build ID `PML-CAVE-001-INSPECT-V0`.
@@ -115,3 +115,42 @@ The branch audit still supports the target of no more than three refs. There are
 However, `research/track-c-c0` should not be described as “only four commits to reconcile with revival.” It is 4 commits ahead / 2 behind `main`, but a direct comparison against revival reports 23 commits on the Track-C side not contained in revival. The exact unique changes and overlap with main must be inventoried before pruning or porting. Keep it as the temporary third ref. Do not delete it based only on the 4-ahead/2-behind comparison against main.
 
 No source changes or branch deletions are made by this observation record.
+
+
+## 7. Owner clarification and revised interpretation — 2026-12-07
+
+The Owner clarified the visual observation:
+- the opening looked small;
+- it did **not** look like a hole through the entire planet;
+- the view may have been rotated or framed poorly.
+
+This matches the actual analytic composition. CAVE-001 is a single blind chamber joined to the outside by one short radial capsule passage. The opposite planetary shell remains solid. The opening is intentionally small relative to the body: the default specimen uses passage radius 0.5 wu (diameter 1.0 wu) and planet diameter 20 wu, i.e. 5% of the planetary diameter. A separate truth test now checks that the opposite-side interior shell remains solid and that space beyond the opposite planetary surface is exterior air.
+
+**Correction to the previous assessment:** the captured screenshot does not establish a geometry failure. The camera starts outside the chamber and close to the passage end-cap, looking along the passage axis toward the chamber. The image may be visually unhelpful, but that is not proof of a wrong cave topology. Preserve the current geometry as a single-entry diagnostic fixture until independent named camera views have been inspected.
+
+## 8. Named camera presets — implementation status
+
+The following source changes are committed on `revival/boot-to-planet-v0` after the Owner-tested package commit `224a1c8`:
+
+- `src/core/world/CaveCameraPresets.js` defines deterministic `exterior`, `entrance`, and `chamber` camera poses.
+- `src/render/PlanetVolumeViewport.js` accepts a pose and applies those named presets.
+- `src/core/world/CavePlanetViewerSpecimen.js` now starts from the entrance approach rather than aiming from the chamber-centre target.
+- `planet-viewer.html` exposes three named camera controls.
+- `src/planetViewer.js` restores `view=exterior|entrance|chamber` and `mode=field|mesh` from the URL; these settings are directly navigable and the current camera/mode state is exposed through `window.__planetViewer`.
+- The query card describes a single blind chamber and one small radial entrance, reports the opening diameter/relative scale, and labels projection residuals as implicit-field residuals rather than geometric distance.
+- New focused tests cover camera-pose geometry, the single small entrance, and the direct-link contract.
+
+**Verification status:** these changes have not yet received a new full `npm test`, `npm run check`, or `npm run build` on one exact archive. The earlier 374/374 gate belongs to commit `224a1c8`; it does not transfer to these later source commits. No new camera preset has been captured in the connected browser yet.
+
+## 9. Next browser evidence — no Owner image upload
+
+Once the new exact package gate passes and the Owner starts the local server, use direct URLs rather than asking the Owner to click or upload screenshots:
+
+- `planet-viewer.html?world=CAVE-001&view=exterior&mode=mesh`
+- `planet-viewer.html?world=CAVE-001&view=entrance&mode=mesh`
+- `planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh`
+- repeat the same three views with `mode=field`.
+
+Capture screenshots and accessibility/runtime state from the connected Opera tab. Record exactly which URL, runtime build ID, WebGL status and view preset produced each image. Also verify the return route directly by navigating to `planet-viewer.html`. This verifies the route and page state, but it does not replace Owner acceptance of the experience.
+
+**Decision gate:** only after comparing these views should we decide whether to change the passage orientation, field resolution, mesh projection or cave geometry. Do not enlarge the entrance just to make a screenshot dramatic, and do not convert the blind chamber into a diametric through-hole.
