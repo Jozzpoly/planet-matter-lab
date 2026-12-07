@@ -398,9 +398,9 @@
     "Presence v0 is a replaceable spherical-proxy experiment; its movement, collision and gravity are not accepted as playable mechanics.",
     "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction.",
     "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel.",
-    "The exact d590cc Owner package passed 384/384 tests, syntax check of 233 modules and build. The current branch contains an opt-in WebGL draw diagnostic and its static regression contract; the resulting exact package still requires its own native gate.",
+    "The exact d590cc Owner package passed 384/384 tests, syntax check of 233 modules and build. The later c72ec70 package failed one static assertion due to a test variable-name mismatch; that assertion was corrected but not yet rerun.",
     "Chamber+Mesh was fully black on the d590cc runtime. The CPU reconstruction reproduces all 74,168 runtime triangles and finds in-frustum ray/triangle hits; the actual GPU/WebGL draw mismatch remains unresolved.",
-    "The renderDebug=1 panel is designed to expose camera/matrix uniform, mesh buffer/attributes, GL state, GL error stages and a 3x3 centre framebuffer RGBA readback. It has not yet been natively built or browser-observed. The default render path does not perform diagnostic GL polling or pixel readback.",
+    "The renderDebug=1 panel is designed to expose camera/matrix uniform, mesh buffer/attributes, GL state, GL error stages and a 3x3 centre framebuffer RGBA readback. The corrected test package has not yet passed native verification or browser observation. The default render path does not perform diagnostic GL polling or pixel readback.",
     "Entrance+Mesh framing remains unusable; Exterior+Mesh entrance legibility remains weak; Chamber+Field is not yet a clearly interpretable interior view.",
     "Custom cameraVersion=1 URL restoration and PLANET-001 control isolation were browser-verified on d590cc; this does not establish that the revised diagnostic package has passed or that every custom camera pose renders well.",
     "Owner product acceptance is not assessed; the six-state CAVE visual gate remains open."
@@ -494,7 +494,7 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
-    "sourceTestCheckpoint": "8e7520371faa4706830e26de0e7a7e7ecfe39b65",
+    "sourceTestCheckpoint": "f2345738ff2c461e442cde3168d96ee689d49852",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "manifest present; native execution status remains separate"
@@ -648,13 +648,13 @@
   },
   "currentEvidenceOverride": {
     "authoritative": true,
-    "note": "Root latestNativeGate and latestBrowserObservation describe the latest Owner-tested d590cc package. After d590cc, executable source/tests were changed to add opt-in WebGL draw diagnostics, including a 3x3 centre framebuffer readback. latestDiagnosticInstrumentation describes the current committed but unverified source/test snapshot. The older releaseGates and nested CAVE verification subrecords remain e381b-era test-locked historical snapshots; do not treat them as current.",
+    "note": "Root latestNativeGate remains the last complete native PASS on d590cc. Root latestOwnerNativeAttempt records the more recent c72ec70 run (383/384 tests; one test assertion naming mistake; check/build passed). Root latestDiagnosticInstrumentation identifies the corrected test checkpoint f234... but that corrected package has not yet been run. Root latestBrowserObservation remains the d590cc browser matrix. Older releaseGates and nested CAVE records are historical snapshots.",
     "sourceTestIdentity": "pml-build.json and buildProvenance identify the current committed source/test content. They do not prove execution."
   },
   "latestDiagnosticInstrumentation": {
     "date": "2026-12-07",
     "sourceCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
-    "testCheckpoint": "8e7520371faa4706830e26de0e7a7e7ecfe39b65",
+    "testCheckpoint": "f2345738ff2c461e442cde3168d96ee689d49852",
     "route": "/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1",
     "activation": "The diagnostic surface is hidden by default. Only the renderDebug=1 query flag enables viewport GL queries/error drains and reveals the panel.",
     "behavior": "The normal Mesh draw branch retains the original attribute and draw calls without additional GL polling. Enabling diagnostics triggers a fresh draw before the requested mode/preset restoration; later mode and camera draws update the visible panel.",
@@ -677,10 +677,41 @@
       "htmlPanel": "f42cfda2fdb3b9994b18197d9f80dca57a3cfc76",
       "cssPanel": "bf59866167208ec76834e7e32bb5459770f0f2e1",
       "viewerOptIn": "a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf",
-      "regressionTest": "569659bd79f0ffbd8a877f2d63ebfa854a2d3080",
+      "regressionTest": "f2345738ff2c461e442cde3168d96ee689d49852",
       "framebufferCentreReadback": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
       "framebufferReadbackRegressionTest": "8e7520371faa4706830e26de0e7a7e7ecfe39b65"
     },
-    "verification": "committed; native npm test/check/build gate and browser readout remain pending. The default Mesh path does not poll GL state, drain errors or call readPixels. The explicit renderDebug=1 path performs a synchronous 3x3 centre framebuffer RGBA readback, which may stall the GPU. The previous d590cc native/browser evidence applies to its earlier source/test checkpoints only."
+    "verification": "Attempted on exact archive c72ec70ac4235239e6268e9ceba74ff0a2421143: npm test failed 1/384 (383 passed) because a static assertion expected renderDebugEnabled while the implementation correctly used renderDiagnosticsEnabled. npm run check passed (233 JavaScript modules); npm run build passed. The assertion was corrected in test commit f2345738ff2c461e442cde3168d96ee689d49852. The corrected source/test combination still requires a fresh exact-package native gate and browser readout. The previous d590cc 384/384 PASS remains the last complete native pass."
+  },
+  "latestOwnerNativeAttempt": {
+    "date": "2026-12-07",
+    "packageCommit": "c72ec70ac4235239e6268e9ceba74ff0a2421143",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/c72ec70ac4235239e6268e9ceba74ff0a2421143.zip",
+    "sourceCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
+    "testCheckpoint": "8e7520371faa4706830e26de0e7a7e7ecfe39b65",
+    "npmTest": {
+      "status": "failed",
+      "total": 384,
+      "passed": 383,
+      "failed": 1,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "failingTest": "CAVE-001 Inspect is a view of the existing Planet Viewer and the same stored world specimen",
+    "failingAssertion": "viewer.includes(\"renderDebugEnabled=caveUrlParams.get('renderDebug')==='1'\")",
+    "cause": "The source variable is named renderDiagnosticsEnabled. The test incorrectly expected renderDebugEnabled. This was a test assertion naming mismatch, not a runtime or WebGL failure.",
+    "correctionCommit": "f2345738ff2c461e442cde3168d96ee689d49852",
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 233
+    },
+    "npmRunBuild": {
+      "status": "passed"
+    },
+    "npmRunServe": {
+      "status": "not-run; native test gate failed"
+    },
+    "acceptance": "failed native gate; corrected test has not yet been rerun."
   }
 }
