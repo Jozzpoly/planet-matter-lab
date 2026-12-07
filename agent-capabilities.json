@@ -398,12 +398,12 @@
     "Presence v0 is a replaceable spherical-proxy experiment; its movement, collision and gravity are not accepted as playable mechanics.",
     "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction.",
     "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel.",
-    "The latest Owner package d590cc passed 384/384 tests, syntax check of 233 modules and build; its server is running at http://127.0.0.1:8123/.",
-    "Chamber+Mesh remains fully black on the latest package. The camera preset geometry is mathematically valid and an independent CPU mesh replay finds an in-frustum ray/triangle intersection; the browser GPU/render path discrepancy is unresolved.",
-    "Entrance+Mesh framing remains unusable: a large surface close-up pushes the entrance toward the canvas edge. Exterior+Mesh only reveals a small notch near the silhouette.",
-    "Chamber+Field renders a cavity-like region but is not yet a clearly interpretable interior view.",
-    "Custom cameraVersion=1 URL restoration now passes a real Opera browser check; this does not prove that every restored camera pose renders well.",
-    "The six-state visual matrix is not accepted. Browser console/WebGL error diagnostics were unavailable and Owner product acceptance remains not-assessed."
+    "The exact d590cc Owner package passed 384/384 tests, syntax check of 233 modules and build. After that package, opt-in WebGL draw diagnostics were committed; their exact-package native gate is pending.",
+    "Chamber+Mesh was fully black on the d590cc runtime. The CPU reconstruction reproduces all 74,168 runtime triangles and finds in-frustum ray/triangle hits; the actual GPU/WebGL draw mismatch remains unresolved.",
+    "The new renderDebug=1 panel is intended to expose actual camera/matrix uniform, mesh buffer/attributes, GL state and GL error stages in the browser accessibility tree. It has not yet been natively built or browser-observed.",
+    "Entrance+Mesh framing remains unusable; Exterior+Mesh entrance legibility remains weak; Chamber+Field is not yet a clearly interpretable interior view.",
+    "Custom cameraVersion=1 URL restoration and PLANET-001 control isolation were browser-verified on d590cc; this does not establish that the revised diagnostic package has passed or that every custom camera pose renders well.",
+    "Owner product acceptance is not assessed; the six-state CAVE visual gate remains open."
   ],
   "safety": {
     "linkContractsAreReadOnly": true,
@@ -493,8 +493,8 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "04873017dc66fefcdaff441faa86163c1795efc8",
-    "sourceTestCheckpoint": "73ee571328d90ec68373f82736cb700b767443c8",
+    "sourceCodeCheckpoint": "9d0c2abd387b7bdff9dad03c3a4bc4dc1706e108",
+    "sourceTestCheckpoint": "5cf714ac9ec1f185601200bad3cc9db2f1280583",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "manifest present; native execution status remains separate"
@@ -648,7 +648,32 @@
   },
   "currentEvidenceOverride": {
     "authoritative": true,
-    "note": "The root latestNativeGate and latestBrowserObservation describe the latest Owner package and browser campaign. Older releaseGates and nested cave.verification.browserObservation fields are retained as historical snapshots because their regression test asserts those historical records; do not treat them as the latest package/browser state.",
-    "sourceTestIdentity": "pml-build.json and buildProvenance still identify the same test/source content used by archive d590cc; documentation/capability evidence updates do not alter executable source or test files."
+    "note": "Root latestNativeGate and latestBrowserObservation describe the latest Owner-tested d590cc package. After d590cc, executable source/tests were changed to add opt-in WebGL draw diagnostics. latestDiagnosticInstrumentation records the new unverified source/test snapshot. The older releaseGates and nested CAVE verification subrecords remain e381b-era test-locked historical snapshots; do not treat them as current.",
+    "sourceTestIdentity": "pml-build.json and buildProvenance identify the current committed source/test content. They do not prove execution."
+  },
+  "latestDiagnosticInstrumentation": {
+    "date": "2026-12-07",
+    "sourceCheckpoint": "9d0c2abd387b7bdff9dad03c3a4bc4dc1706e108",
+    "testCheckpoint": "5cf714ac9ec1f185601200bad3cc9db2f1280583",
+    "commits": {
+      "viewportDrawDiagnostics": "fc313d056b9a8fef56e0568d625f84e130dc7728",
+      "viewportErrorStageLedger": "9d0c2abd387b7bdff9dad03c3a4bc4dc1706e108",
+      "browserDebugPanel": "a177fd930ae91c9267cd81975385281a421f2593",
+      "htmlPanel": "f42cfda2fdb3b9994b18197d9f80dca57a3cfc76",
+      "cssPanel": "bf59866167208ec76834e7e32bb5459770f0f2e1",
+      "regressionTest": "5cf714ac9ec1f185601200bad3cc9db2f1280583"
+    },
+    "activation": "Open CAVE-001 with the query parameter renderDebug=1. The default UI is unchanged and the diagnostic block stays hidden otherwise.",
+    "captured": {
+      "actualCamera": "position, target, forward, right, up, yaw, pitch and orbit distance used by the current draw",
+      "projection": "CPU view-projection matrix, shader-uniform matrix readback, equality tolerance, aspect, clip planes and framebuffer pixel dimensions",
+      "meshUpload": "runtime triangle/vertex counts, expected vertex count, ARRAY_BUFFER byte length and expected CPU mesh byte length",
+      "attributes": "location, enabled state, size, type, normalized flag, stride, mesh-buffer identity and pointer offset for position and normal",
+      "glState": "current program, default VAO binding, depth test/function/write, face culling, front face, scissor, blend, color mask, viewport and framebuffer binding",
+      "clipping": "application clip settings and shader uniform values",
+      "errors": "separate GL error drains before frame, before draw, after setup/attribute/uniform inspection, after drawArrays and after attribute cleanup"
+    },
+    "intent": "Determine whether the black Chamber Mesh result is caused by runtime camera/matrix mismatch, missing or incorrectly bound mesh data, WebGL state, GL errors or draw execution. This is diagnostic instrumentation only; no cave geometry, sampling, meshing, material or camera-prescription values were changed.",
+    "verification": "committed; native npm test/check/build gate and browser readout remain pending. The previous d590cc native/browser evidence applies to its earlier source/test checkpoints only."
   }
 }
