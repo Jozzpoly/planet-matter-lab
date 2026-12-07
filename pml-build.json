@@ -4,14 +4,14 @@
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
   "sourceCodeCheckpoint": "e2309f63e4ae36b775835bd6d1ecc51a04e63a81",
-  "sourceTestCheckpoint": "7bb04bd2f9b115bc0dc1c5b3f3cd21c07459c9e2",
+  "sourceTestCheckpoint": "b5d18a87efe741e985a0f14584366de9a52231b3",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0"
   },
   "semantics": {
     "sourceCodeCheckpoint": "latest committed executable-source revision represented by this package; includes radial-aware Exterior framing, versioned custom camera restore without the duplicate late named-preset override, and a Chamber camera aimed toward an interior wall rather than down the radial passage.",
-    "sourceTestCheckpoint": "latest committed test-source snapshot represented by this package; includes six-orientation off-axis camera tests with a minimum passage-axis clearance contract, custom camera payload validation, capability provenance checks, and an Inspect boot-flow regression preventing a late named-preset call from overwriting restored custom camera state. Identifies test content, not test execution.",
+    "sourceTestCheckpoint": "latest committed test-source snapshot represented by this package; includes six-orientation off-axis camera tests, a passage-axis clearance requirement, a ray/sphere intersection check proving the Chamber centre sight line reaches the inner chamber wall beyond the target, custom camera payload validation, capability provenance checks, and an Inspect boot-flow regression preventing a late named-preset call from overwriting restored custom camera state. Identifies test content, not test execution.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
   "note": "These fields identify exact repository checkpoints for source and tests. They do not claim that the current code passed execution. Native validation must be recorded separately. The exact distributable archive is identified by its ZIP URL/ref in the handoff; packageArchiveCommit is intentionally not self-asserted here."
