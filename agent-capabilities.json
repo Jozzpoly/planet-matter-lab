@@ -42,7 +42,7 @@
       "routeQuery": "?world=CAVE-001&view=entrance&mode=mesh",
       "kind": "html",
       "buildId": "PML-CAVE-001-INSPECT-V0",
-      "purpose": "Open the existing Planet Viewer in Inspect mode for the data-backed CAVE-001 single-entry blind chamber, with directly addressable Exterior, Entrance and Chamber camera presets and Field/Mesh representation."
+      "purpose": "Open the existing Planet Viewer in Inspect mode for the data-backed CAVE-001 single-entry blind chamber. Named views, Field/Mesh representation and versioned custom camera state are directly addressable."
     },
     {
       "id": "foundation-grounding",
@@ -301,8 +301,8 @@
     {
       "id": "cave-001-inspect-world",
       "contractVersion": "world=CAVE-001",
-      "address": "/planet-viewer.html?world=CAVE-001&view=<exterior|entrance|chamber>&mode=<field|mesh>",
-      "purpose": "Open the existing Planet Viewer in Inspect mode for the data-backed CAVE-001 single-entry blind chamber. Camera preset and representation are restored from validated URL parameters.",
+      "address": "/planet-viewer.html?world=CAVE-001&view=<exterior|entrance|chamber>&mode=<field|mesh> or /planet-viewer.html?world=CAVE-001&cameraVersion=1&camera=<six-bounded-values>&mode=<field|mesh>",
+      "purpose": "Open CAVE-001 in the existing Planet Viewer. Restore a named Exterior/Entrance/Chamber preset or a validated custom orbit camera, together with the stored Field or disposable Mesh representation. The page exposes a visible link to the current complete state.",
       "sourcePaths": [
         "planet-viewer.html",
         "src/planetViewer.js",
@@ -318,7 +318,9 @@
       "parameters": [
         "world",
         "view",
-        "mode"
+        "mode",
+        "cameraVersion",
+        "camera"
       ],
       "verification": {
         "reachability": {
@@ -327,7 +329,7 @@
           "PERMITTED": "not-assessed",
           "PATH_COMPLETE": "pass",
           "EXECUTION_PASS": "partial",
-          "EFFECT_PASS": "initial view observed; named camera presets and mode URL restoration await new browser capture",
+          "EFFECT_PASS": "Historical initial CAVE route and query panel observed in Opera; latest named presets, custom camera restoration and Field/Mesh startup labels are committed but not yet browser-verified.",
           "OWNER_PRODUCT_PASS": "not-assessed"
         },
         "focusedUnitTests": {
@@ -347,12 +349,12 @@
           "webgl2": "ready",
           "screenshotCaptured": true,
           "initialObservation": "A single initial camera pose was captured. The Owner independently reports seeing a small entrance and explicitly says it is not a hole through the planet.",
-          "scope": "The screenshot did not exercise the new named presets. The newly committed camera and direct-link source changes are not verified in a browser."
+          "scope": "Historical screenshot covers only the original CAVE route and one camera pose. It does not verify the new named presets, versioned custom camera links, or direct Field/Mesh startup labels."
         },
         "cameraPresetTests": {
           "file": "tests/cave-camera-presets.test.js",
-          "authoredCases": 5,
-          "status": "committed; awaiting native package gate"
+          "authoredCases": 8,
+          "status": "8 focused camera/link tests committed; awaiting full native package gate"
         }
       },
       "boundaries": [
