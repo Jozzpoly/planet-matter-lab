@@ -4,11 +4,67 @@ const length = (v) => Math.hypot(v[0], v[1], v[2]);
 const add = (a, b) => a.map((value, index) => value + b[index]);
 const subtract = (a, b) => a.map((value, index) => value - b[index]);
 const scale = (v, amount) => v.map((value) => value * amount);
+const cross = (a, b) => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
+const normalize = (v) => {
+  const magnitude = length(v);
+  if (!(magnitude > 1e-10) || !Number.isFinite(magnitude)) {
+    throw new Error('Camera basis vector must be non-zero and finite.');
+  }
+  return scale(v, 1 / magnitude);
+};
 const finiteVector = (value, label) => {
   if (!Array.isArray(value) || value.length !== 3 || !value.every(Number.isFinite)) {
     throw new Error(`${label} must contain three finite coordinates.`);
   }
   return [...value];
+};
+
+const validCameraState = (state, metadata) => {
+  if (!state || !metadata || !(metadata.planetRadius > 0)) return false;
+  const target = state.target;
+  const values = [state.yaw, state.pitch, state.distance, ...(Array.isArray(target) ? target : [])];
+  if (values.length !== 6 || !values.every(Number.isFinite)) return false;
+  const radius = metadata.planetRadius;
+  return Math.abs(state.yaw) <= 1e6
+    && state.pitch >= -1.53 && state.pitch <= 1.53
+    && state.distance >= 0.35 && state.distance <= radius * 10
+    && target.every((value) => Math.abs(value) <= radius * 10);
+};
+
+/**
+ * Parses the six bounded orbit-camera values used by PlanetVolumeViewport.
+ * Invalid or incomplete URL state is rejected atomically by returning null.
+ */
+export const parseCaveCameraState = (encoded, metadata) => {
+  if (typeof encoded !== 'string' || !encoded.length) return null;
+  const parts = encoded.split(',');
+  if (parts.length !== 6 || parts.some((part) => !part.trim().length)) return null;
+  const [yaw, pitch, distance, x, y, z] = parts.map(Number);
+  const state = { yaw, pitch, distance, target: [x, y, z] };
+  if (!validCameraState(state, metadata)) return null;
+  return Object.freeze({
+    yaw,
+    pitch,
+    distance,
+    target: Object.freeze([...state.target]),
+  });
+};
+
+/** Serializes a validated orbit-camera state without lossy decimal rounding. */
+export const serializeCaveCameraState = (state, metadata) => {
+  if (!validCameraState(state, metadata)) {
+    throw new Error('CAVE-001 camera state is outside the supported URL contract.');
+  }
+  return [
+    state.yaw,
+    state.pitch,
+    state.distance,
+    ...state.target,
+  ].map((value) => String(value)).join(',');
 };
 
 /**
@@ -29,16 +85,17 @@ export const createCaveCameraPreset = (metadata, preset = 'entrance') => {
   let target;
 
   if (preset === 'exterior') {
-    const yaw = 0.78;
-    const pitch = 0.26;
-    const distance = metadata.planetRadius * 2.5;
-    const cp = Math.cos(pitch);
+    // Keep the entrance on the camera-facing hemisphere even when the cave
+    // specimen is rotated in world space. World-up fixes the orbit's roll.
+    const referenceUp = Math.abs(direction[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0];
+    const right = normalize(cross(referenceUp, direction));
+    const tangentUp = normalize(cross(direction, right));
+    const viewDirection = normalize(add(
+      direction,
+      add(scale(right, 0.30), scale(tangentUp, 0.14)),
+    ));
     target = [0, 0, 0];
-    position = [
-      Math.sin(yaw) * cp * distance,
-      Math.sin(pitch) * distance,
-      Math.cos(yaw) * cp * distance,
-    ];
+    position = scale(viewDirection, metadata.planetRadius * 2.5);
   } else if (preset === 'entrance') {
     // Look down the single radial entrance from outside the planetary shell.
     target = scale(direction, metadata.planetRadius - 0.25);
