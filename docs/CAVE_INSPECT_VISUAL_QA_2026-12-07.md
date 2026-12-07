@@ -261,24 +261,27 @@ The duplicate late initialization was removed in commit `e30720b4b0a4e588f13700e
 
 ### Chamber camera revision — presentation only
 
+The intermediate target offset of 0.45 wu described in earlier session notes has been superseded. The current final target uses a 0.65-wu lateral offset, matching the camera's lateral track; the current tests require a clearance margin greater than 0.10 wu beyond the passage radius.
+
+
 The earlier Chamber target lay exactly on the radial passage axis. This made the centre sight line look down the open passage rather than toward a chamber wall, a poor composition for an interior Mesh view.
 
-The preset was revised in `src/core/world/CaveCameraPresets.js`, commit `e2309f63e4ae36b775835bd6d1ecc51a04e63a81`:
+The preset was revised in `src/core/world/CaveCameraPresets.js`, final camera commit `04873017dc66fefcdaff441faa86163c1795efc8`:
 
 - Camera remains 0.35 wu behind the chamber centre along the radial axis and 0.65 wu laterally offset.
-- Target is now 0.65 wu toward the entrance and 0.45 wu laterally offset to the same side.
+- Target is now 0.65 wu toward the entrance and 0.65 wu laterally offset to the same side, parallel to the camera's lateral track.
 - Camera and target both remain inside the 1.4-wu chamber.
-- The centre sight line clears the passage axis by more than the passage radius plus 0.05 wu, and the extended ray intersects the chamber sphere wall beyond the target.
+- The centre sight line stays 0.65 wu from the passage axis, 0.15 wu outside the passage radius. The extended ray intersects the chamber sphere wall beyond the target.
 
-The eight camera tests still cover six radial orientations, including the vertical poles. Their contract now includes both passage-axis clearance and an actual forward intersection with the chamber boundary. Latest test-source checkpoint: `b5d18a87efe741e985a0f14584366de9a52231b3`.
+The eight camera tests still cover six radial orientations, including the vertical poles. Their contract now includes both passage-axis clearance and an actual forward intersection with the chamber boundary. Latest test-source checkpoint: `3867a03ecf72775d838b60cf6e4ca785b904bd2e`.
 
 This is a camera/presentation change only. It does not alter analytic truth, stored field samples, mesh generation, entrance diameter or topology. **The black Chamber Mesh screenshot remains a historical observed failure until the revised preset is loaded and captured in a fresh browser session.**
 
 ### Current next gate
 
 The current manifest and capability map are aligned:
-- source: `e2309f63e4ae36b775835bd6d1ecc51a04e63a81`;
-- tests: `b5d18a87efe741e985a0f14584366de9a52231b3`.
+- source: `04873017dc66fefcdaff441faa86163c1795efc8`;
+- tests: `3867a03ecf72775d838b60cf6e4ca785b904bd2e`.
 
 The exact resulting archive must pass `npm test`, `npm run check` and `npm run build`. Only then should its server replace the e381b server and the browser matrix be repeated, including:
 
