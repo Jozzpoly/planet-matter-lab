@@ -3,15 +3,15 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
-  "sourceCodeCheckpoint": "9d0c2abd387b7bdff9dad03c3a4bc4dc1706e108",
-  "sourceTestCheckpoint": "5cf714ac9ec1f185601200bad3cc9db2f1280583",
+  "sourceCodeCheckpoint": "a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf",
+  "sourceTestCheckpoint": "569659bd79f0ffbd8a877f2d63ebfa854a2d3080",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "latest committed executable-source revision represented by this package; includes the prior camera/custom-link corrections and opt-in renderDebug=1 WebGL mesh-draw diagnostics. When enabled on CAVE-001, the browser exposes the current camera and view-projection matrix, shader-uniform matrix readback, mesh CPU/GPU buffer sizes and vertex counts, attribute bindings, program/VAO, depth/culling/scissor/framebuffer state, clip uniforms and GL error stages. The default UI and CAVE analytic truth are unchanged.",
-    "sourceTestCheckpoint": "latest committed test-source snapshot represented by this package; includes the custom camera boot restore regression, the six-orientation Chamber sight-line geometry contract, capability provenance checks and static assertions for the opt-in WebGL diagnostic panel, actual draw-state fields and separate GL error stages. Identifies test content, not test execution.",
+    "sourceCodeCheckpoint": "latest committed executable-source revision represented by this package; includes the prior camera/custom-link corrections and opt-in renderDebug=1 WebGL mesh-draw diagnostics. Diagnostic GL queries and error drains are disabled by default; the explicit URL flag enables capture before the CAVE mode and camera are restored. The normal Mesh draw branch retains the original draw/attribute calls without diagnostic polling.",
+    "sourceTestCheckpoint": "latest committed test-source snapshot represented by this package; includes the custom camera boot restore regression, six-orientation Chamber sight-line geometry contract, capability provenance checks, static assertions for the WebGL diagnostic panel and draw-state/error snapshots, and assertions that expensive diagnostic polling is gated behind renderDebug=1. Identifies test content, not test execution.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
   "note": "These fields identify exact repository checkpoints for source and tests. They do not claim that the current code passed execution. Native validation must be recorded separately. The exact distributable archive is identified by its ZIP URL/ref in the handoff; packageArchiveCommit is intentionally not self-asserted here."
