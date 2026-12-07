@@ -367,3 +367,58 @@ The next diagnostic unit should expose or inspect the **actual runtime** camera 
 - Owner product acceptance: **not assessed**.
 
 The CAVE Inspect visual gate remains open. This package is a verified research snapshot, not an accepted cave experience.
+
+## 18. Opt-in WebGL draw diagnostics committed — native gate pending
+
+### Why this instrumentation exists
+
+The d590cc native gate passed, and the Opera camera/route audit still reproduced a fully black Chamber Mesh canvas. An independent CPU reconstruction produced the same 74,168 triangles as the runtime and found centre-ray mesh intersections inside the nominal clip volume. That does not reveal what the GPU actually received or how WebGL processed it.
+
+The camera-only hypothesis is insufficient. The next step is to inspect the real draw call before changing world geometry or meshing.
+
+### Diagnostic route
+
+The current branch now supports an opt-in panel on CAVE-001:
+
+```text
+/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1
+```
+
+The panel is hidden by default. It does not change the default page layout, analytic truth, stored samples, mesh generation, material semantics or camera presets. The source change is diagnostic-only.
+
+### Captured runtime evidence
+
+The panel reads the snapshot captured immediately around the actual `drawMesh` call:
+
+- Camera position, target, forward/right/up, yaw, pitch and orbit distance.
+- CPU view-projection matrix and the matrix read back from the active shader uniform, plus a tolerance comparison.
+- Render dimensions, aspect ratio, near/far clipping planes and device pixel ratio.
+- Runtime triangle/vertex counts, expected vertex count, uploaded mesh-buffer byte size and expected CPU buffer size.
+- Position/normal attribute locations, enabled state, size, type, stride, normalization, bound-buffer identity and pointer offset.
+- Current program identity; default VAO state; depth test/function/write; culling/front-face; scissor/blend; color mask; viewport and framebuffer binding.
+- CPU clipping settings and shader clip-uniform values.
+- Separate `gl.getError()` results before frame setup, before draw, after draw setup/attribute/uniform inspection, after `drawArrays`, and after attribute cleanup.
+
+The diagnostic code records errors at each boundary instead of discarding them silently. The snapshot is also available from `window.__planetViewer.getCameraDiagnostics().renderDiagnostics`, but the visible panel is the primary inspection route because the connected Opera tool cannot execute arbitrary page JavaScript from this chat.
+
+### Exact code/test checkpoints
+
+- `src/render/PlanetVolumeViewport.js` final diagnostic checkpoint: `9d0c2abd387b7bdff9dad03c3a4bc4dc1706e108`.
+- `src/planetViewer.js`: `a177fd930ae91c9267cd81975385281a421f2593`.
+- `planet-viewer.html`: `f42cfda2fdb3b9994b18197d9f80dca57a3cfc76`.
+- `src/styles/planet-viewer.css`: `bf59866167208ec76834e7e32bb5459770f0f2e1`.
+- `tests/cave-planet-inspect-contract.test.js`: `5cf714ac9ec1f185601200bad3cc9db2f1280583`.
+- `pml-build.json` source/test checkpoint fields and `agent-capabilities.json` build provenance are synchronized to the final IDs above.
+
+These identities indicate committed content only. **The diagnostic source/test package has not yet passed a new native gate and has not been run in Opera.** The previous 384/384, 233-module check and build PASS belong to exact archive d590cc and do not transfer to this new source/test snapshot.
+
+### Next verification
+
+1. Package the current `revival/boot-to-planet-v0` HEAD as one exact ZIP.
+2. On that exact archive run `npm test`, `npm run check`, `npm run build`.
+3. If all pass, start that extracted package's server. The currently running d590cc server must be stopped first with Ctrl+C; it occupies port 8123.
+4. Open the diagnostic route above in the connected local Opera and inspect the visible JSON-like readout.
+5. Compare reported camera/matrix, buffer/attributes, GL state and error stages. Use those observations to identify the first failing boundary. Do not patch based on intuition if the readout identifies a concrete failing stage.
+6. Re-test the regular six-state matrix after the specific renderer correction.
+
+The diagnostic panel is temporary research tooling. Keep it hidden by default and remove it only after the actual discrepancy is understood and a regression guard replaces the exploratory readout.
