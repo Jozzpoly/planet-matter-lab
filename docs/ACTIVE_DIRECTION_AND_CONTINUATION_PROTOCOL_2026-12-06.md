@@ -503,3 +503,6 @@ The Chamber preset now uses an off-axis viewpoint inside the chamber, keeping th
 
 ### Camera framing regression scope
 The off-axis Chamber camera is checked across six representative radial placements, including the world-up poles. Custom camera state remains versioned and linkable. This is still source-level and focused helper evidence until the latest full package and browser matrices run.
+
+### Provenance alignment is now executable
+The agent-capability test reads pml-build.json and asserts that its repository, branch and source/test checkpoints match the capability map. A stale SHA can no longer remain a documentation-only inconsistency once the native suite is run.
