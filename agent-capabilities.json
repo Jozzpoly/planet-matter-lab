@@ -354,7 +354,7 @@
         "cameraPresetTests": {
           "file": "tests/cave-camera-presets.test.js",
           "authoredCases": 8,
-          "status": "8 focused camera/link tests committed; e381b808 Owner suite passed them, but the later custom-camera boot-flow regression change still awaits a fresh package run."
+          "status": "8 focused camera/link tests committed; revised Chamber preset now requires passage-axis clearance and a forward chamber-wall intersection. The e381b808 Owner suite passed the previous 8 cases; the revised cases and current source still await a fresh full package gate."
         }
       },
       "boundaries": [
@@ -399,7 +399,7 @@
     "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction.",
     "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel.",
     "The e381b808 Owner native gate passed 384/384 tests, 233-module syntax check and build. Subsequent custom-camera boot-flow and Chamber framing corrections are committed; the exact resulting package gate is outstanding.",
-    "Chamber+Mesh was fully black in repeated Opera screenshots on e381b808 despite WEBGL2 READY. The Chamber target has since been moved off the passage axis to face a chamber wall, but the revised preset has not yet been rendered.",
+    "Chamber+Mesh was fully black in repeated Opera screenshots on e381b808 despite WEBGL2 READY. The Chamber target has since been moved off the passage axis, and the camera test now requires a forward wall intersection; the revised preset has not yet been rendered.",
     "Entrance+Mesh frames the surface too tightly and leaves the small opening near the edge; no correction has been verified.",
     "The six-state visual matrix has therefore not passed. Browser console/network diagnostics and Owner product acceptance remain outstanding."
   ],
@@ -492,7 +492,7 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "e2309f63e4ae36b775835bd6d1ecc51a04e63a81",
-    "sourceTestCheckpoint": "7bb04bd2f9b115bc0dc1c5b3f3cd21c07459c9e2",
+    "sourceTestCheckpoint": "b5d18a87efe741e985a0f14584366de9a52231b3",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "manifest present; native execution status remains separate"
@@ -562,8 +562,8 @@
     ],
     "chamberCameraRevision": {
       "sourceCommit": "e2309f63e4ae36b775835bd6d1ecc51a04e63a81",
-      "testCommit": "ebec1bb5446caca263055aa847fc8acff2666721",
-      "change": "Chamber target moved off the passage axis while remaining inside the chamber. The preset's centre sight line is required to clear the radial passage radius by at least 0.05 wu, directing the view toward an interior wall rather than down the exit.",
+      "testCommit": "b5d18a87efe741e985a0f14584366de9a52231b3",
+      "change": "Chamber target moved off the passage axis while remaining inside the chamber. Tests require the centre sight line to clear the radial passage radius by at least 0.05 wu and to intersect the chamber sphere wall beyond the camera target, directing the view toward an interior wall rather than down the exit.",
       "verification": "native and browser retest pending"
     }
   }
