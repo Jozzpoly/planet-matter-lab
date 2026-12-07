@@ -18,6 +18,37 @@ const isCaveMode=new URLSearchParams(location.search).get('world')==='CAVE-001';
 const BUILD_ID='PML-PLANET-001-PRESENCE-V0';
 const ACTIVE_BUILD_ID=isCaveMode?'PML-CAVE-001-INSPECT-V0':BUILD_ID;
 const format=(value,digits=3)=>Number(value).toFixed(digits);
+const attachBuildProvenance=()=>{
+  fetch('./pml-build.json',{cache:'no-store'})
+    .then((response)=>{
+      if(!response.ok)throw new Error('Build provenance manifest returned HTTP '+response.status+'.');
+      return response.json();
+    })
+    .then((manifest)=>{
+      const isSha=(value)=>typeof value==='string'&&/^[0-9a-f]{40}$/i.test(value);
+      if(manifest?.schema!=='pml.build-provenance'||manifest?.schemaVersion!==1
+        ||manifest?.repository!=='Jozzpoly/planet-matter-lab'
+        ||!isSha(manifest.sourceCodeCheckpoint)||!isSha(manifest.sourceTestCheckpoint)){
+        throw new Error('Build provenance manifest is invalid or incomplete.');
+      }
+      document.documentElement.dataset.pmlSourceRevision=manifest.sourceCodeCheckpoint;
+      document.documentElement.dataset.pmlTestRevision=manifest.sourceTestCheckpoint;
+      document.documentElement.dataset.pmlProvenanceStatus='verified-manifest';
+      byId('cave-source-revision').textContent=manifest.sourceCodeCheckpoint.slice(0,12);
+      byId('cave-test-revision').textContent=manifest.sourceTestCheckpoint.slice(0,12);
+      byId('build-stamp').title='Runtime build '+ACTIVE_BUILD_ID+' · source '+manifest.sourceCodeCheckpoint+' · tests '+manifest.sourceTestCheckpoint;
+      const footer=byId('footer-build-stamp');
+      footer.textContent+=' · SRC '+manifest.sourceCodeCheckpoint.slice(0,12)+' · TEST '+manifest.sourceTestCheckpoint.slice(0,12);
+      if(window.__planetViewer)window.__planetViewer.buildProvenance=manifest;
+    })
+    .catch((error)=>{
+      document.documentElement.dataset.pmlProvenanceStatus='unavailable';
+      byId('cave-source-revision').textContent='UNAVAILABLE';
+      byId('cave-test-revision').textContent='UNAVAILABLE';
+      byId('build-stamp').title='Runtime build '+ACTIVE_BUILD_ID+' · source provenance unavailable';
+      if(window.__planetViewer)window.__planetViewer.buildProvenance={status:'unavailable',reason:String(error)};
+    });
+};
 document.documentElement.dataset.pmlBuildId=BUILD_ID;
 if(isCaveMode)document.documentElement.dataset.pmlBuildId=ACTIVE_BUILD_ID;
 const buildMeta=document.querySelector('meta[name="pml-build-id"]');
@@ -196,6 +227,7 @@ const bootCaveViewer=()=>{
       softwareRenderer:stats.softwareRenderer,
     }),
   };
+  attachBuildProvenance();
 };
 
 const bootPlanetViewer=()=>{
