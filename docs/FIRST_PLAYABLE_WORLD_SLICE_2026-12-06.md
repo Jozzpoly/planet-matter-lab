@@ -227,3 +227,30 @@ The route builds one CAVE-001 specimen, one mesh projection from that specimen's
 ### Next gate
 
 Run full `npm test`, `npm run check` and `npm run build` on one exact current commit containing CAVE Inspect. The Owner's 352/352 receipt still closes Gate 0 for ZIP `84a7f023...`; it does not transfer to this later source. Do not start the server or request Owner review until this newer exact package passes. After that, the only requested browser observation should be to open the existing viewer's CAVE-001 Inspect direct link, confirm WebGL rendering, switch stored field/mesh, inspect the five query probes and return to Planet Specimen 001. This is an Inspect-only observation, not an acceptance test of Play or Presence v1.
+
+## 14. CAVE-001 Inspect — corrected geometry interpretation and camera verification — 2026-12-07
+
+CAVE-001 is currently a bounded **single-entry blind chamber**:
+- one off-centre chamber;
+- one short radial capsule passage connecting it to the exterior;
+- no second opening on the opposite side of the planet.
+
+The Owner confirmed that the visible entrance looked small and did not resemble a through-planet tunnel. This is expected from the analytic truth composition. The current fixture's default passage radius is 0.5 wu (diameter 1.0 wu) against a planet diameter of 20 wu. Its opposite inner shell is solid. This is a deterministic geometry test, not yet a natural cave design.
+
+The first browser screenshot was one camera pose. It showed a close brown surface and a small opening, but did not establish that the geometry itself was incorrect. The previous camera target was the chamber centre with a 3.2-wu offset, placing the camera outside the chamber near the passage end-cap. Do not infer a through-hole or redesign the truth geometry from that image.
+
+The viewer now has named, directly addressable presentation states:
+- `view=exterior` — planet overview;
+- `view=entrance` — approach to the small entrance;
+- `view=chamber` — camera inside the chamber looking toward the entrance;
+- `mode=field` or `mode=mesh` — stored trilinear surface or disposable six-tetrahedron projection.
+
+These changes are committed but have not yet passed a new full package gate or been captured in the connected browser. The prior 374/374 Owner package gate is for ZIP `224a1c8`, before these camera changes.
+
+The next acceptance sequence is:
+1. pass full native tests/check/build on one exact current ZIP;
+2. capture the three views in both representations through the connected browser, without asking the Owner to upload screenshots;
+3. verify the direct return to PLANET-001;
+4. decide whether a new cave geometry revision is needed.
+
+Preserve the current primitive chamber as a control even if the next cave becomes curved, sloped and more natural. The first playable cave must eventually support a finite body and meaningful floor contact; a visually attractive mesh alone is not sufficient.
