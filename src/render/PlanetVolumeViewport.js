@@ -773,6 +773,7 @@ export class PlanetVolumeViewport {
       errors:{
         beforeFrame:frame.errorsBeforeFrame,
         beforeDraw:frame.errorsBeforeDraw,
+        afterSetup:setupErrors,
         afterDraw:drawErrors,
         afterAttributeCleanup:cleanupErrors,
       },
