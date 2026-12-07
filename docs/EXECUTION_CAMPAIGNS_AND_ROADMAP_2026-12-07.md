@@ -297,7 +297,7 @@ CAVE-specific camera controls must be isolated from the existing Planet Specimen
 
 ## 13. First Track C → S0b fixture crosswalk result
 
-The first fixture-level map is complete: [Track C C0 → revival S0b Fixture Crosswalk](TRACK_C_S0B_FIXTURE_CROSSWALK_2026-12-07.md).
+The first fixture-level map is complete and embedded in section 9 of [Track C Donor Reconciliation](TRACK_C_DONOR_RECONCILIATION_2026-12-07.md).
 
 Most R1/R2 input values and six-face boundary contracts are already present in revival. The unsolved piece is the independent 3D interior component grouping. The two 13.5.2 orientations are the key pair: same boundary-loop set, different interior topology signatures. The eight Lewiner cases additionally exercise both false-split and false-join directions while holding boundary loops fixed.
 
