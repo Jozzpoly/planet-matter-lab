@@ -113,7 +113,9 @@ const bootCaveViewer=()=>{
   const caveUrlParams=new URLSearchParams(location.search);
   const allowedViews=new Set(['exterior','entrance','chamber']);
   const allowedModes=new Set(['field','mesh']);
-  const requestedCamera=parseCaveCameraState(caveUrlParams.get('camera'),meta);
+  const requestedCamera=caveUrlParams.get('cameraVersion')==='1'
+    ? parseCaveCameraState(caveUrlParams.get('camera'),meta)
+    : null;
   const requestedView=allowedViews.has(caveUrlParams.get('view'))?caveUrlParams.get('view'):'entrance';
   const requestedMode=allowedModes.has(caveUrlParams.get('mode'))?caveUrlParams.get('mode'):'mesh';
   let activeCaveView=requestedCamera?'custom':requestedView;
@@ -136,9 +138,11 @@ const bootCaveViewer=()=>{
     url.searchParams.set('world','CAVE-001');
     if(activeCaveView==='custom'){
       url.searchParams.delete('view');
+      url.searchParams.set('cameraVersion','1');
       url.searchParams.set('camera',serializeCaveCameraState(viewport.getCameraState(),meta));
     }else{
       url.searchParams.set('view',activeCaveView);
+      url.searchParams.delete('cameraVersion');
       url.searchParams.delete('camera');
     }
     url.searchParams.set('mode',byId('surface-mode').value);
