@@ -165,3 +165,6 @@ The agent capability map lists the CAVE route's five supported URL parameters: `
 
 ### Off-axis chamber framing as a linkable state
 The Chamber preset is deliberately off-axis inside the chamber. Its route remains a stable `view=chamber` link, and manual adjustments remain serializable through the versioned custom-camera link contract. The camera must clarify the room/entrance relationship without changing geometry.
+
+### Off-axis camera rotation coverage
+The capability-discovery contract points to a Chamber preset tested across six radial orientations. Agents can open named views or the exact custom camera state via link; the camera test still needs the full Windows package gate before being treated as an execution PASS.
