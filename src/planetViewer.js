@@ -28,6 +28,7 @@ const attachBuildProvenance=()=>{
       const isSha=(value)=>typeof value==='string'&&/^[0-9a-f]{40}$/i.test(value);
       if(manifest?.schema!=='pml.build-provenance'||manifest?.schemaVersion!==1
         ||manifest?.repository!=='Jozzpoly/planet-matter-lab'
+        ||manifest?.buildIds?.planet!==BUILD_ID||manifest?.buildIds?.cave!=='PML-CAVE-001-INSPECT-V0'
         ||!isSha(manifest.sourceCodeCheckpoint)||!isSha(manifest.sourceTestCheckpoint)){
         throw new Error('Build provenance manifest is invalid or incomplete.');
       }
