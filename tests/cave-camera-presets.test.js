@@ -23,22 +23,26 @@ test('entrance preset observes the one cave mouth from outside the planet', () =
   assert.ok(Math.abs(dot(view.target, radial) - targetRadius) < 1e-10);
 });
 
-test('chamber preset places the camera inside the chamber and faces its entrance', () => {
-  const view = createCaveCameraPreset(metadata, 'chamber');
-  const cameraDelta = view.position.map((value, index) => value - metadata.chamberCenter[index]);
-  const targetOffset = distance(view.target, metadata.chamberCenter);
-  const cameraOffset = distance(view.position, metadata.chamberCenter);
-  const radialLength = Math.hypot(...metadata.radialDirection);
-  const radial = metadata.radialDirection.map((value) => value / radialLength);
-  const axial = dot(cameraDelta, radial);
-  const lateral = Math.hypot(...cameraDelta.map((value, index) => value - radial[index] * axial));
-  assert.ok(cameraOffset < metadata.chamberRadius);
-  assert.ok(targetOffset < metadata.chamberRadius);
-  assert.ok(lateral > 0.5, 'the chamber camera must be deliberately off-axis');
-  assert.ok(dot(
-    view.target.map((value, index) => value - view.position[index]),
-    radial,
-  ) > 0);
+test('chamber preset stays inside and off-axis for rotated cave placements', () => {
+  for (const radialDirection of [[3, 2, 6], [-6, 2, 1], [1, 8, -3], [-2, -4, -7], [0, 1, 0], [0, -1, 0]]) {
+    const radialLength = Math.hypot(...radialDirection);
+    const radial = radialDirection.map((value) => value / radialLength);
+    const chamberCenter = radial.map((value) => value * 7.8);
+    const rotatedMetadata = { ...metadata, radialDirection, chamberCenter };
+    const view = createCaveCameraPreset(rotatedMetadata, 'chamber');
+    const cameraDelta = view.position.map((value, index) => value - chamberCenter[index]);
+    const targetOffset = distance(view.target, chamberCenter);
+    const cameraOffset = distance(view.position, chamberCenter);
+    const axial = dot(cameraDelta, radial);
+    const lateral = Math.hypot(...cameraDelta.map((value, index) => value - radial[index] * axial));
+    assert.ok(cameraOffset < metadata.chamberRadius);
+    assert.ok(targetOffset < metadata.chamberRadius);
+    assert.ok(lateral > 0.5, 'the chamber camera must be deliberately off-axis');
+    assert.ok(dot(
+      view.target.map((value, index) => value - view.position[index]),
+      radial,
+    ) > 0);
+  }
 });
 
 test('exterior preset frames the planetary specimen from a stable overview', () => {
