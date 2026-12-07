@@ -10,7 +10,7 @@
     "cave": "PML-CAVE-001-INSPECT-V0"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "last committed executable-source revision represented by this package; includes camera URL restoration, representation label initialization and CAVE share-link UI",
+    "sourceCodeCheckpoint": "last committed executable-source revision represented by this package; includes camera URL restoration, Field/Mesh startup label initialization and CAVE share-link UI",
     "sourceTestCheckpoint": "latest committed test-source revision represented by this package; identifies test content, not test execution",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
