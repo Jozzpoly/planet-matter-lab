@@ -483,3 +483,12 @@ The `pml-build.json` manifest now identifies executable source and test-source c
 The first fixture-level R0/R1/R2/S0a → S0b comparison is complete and embedded in section 9 of [Track C Donor Reconciliation](TRACK_C_DONOR_RECONCILIATION_2026-12-07.md). Revival already contains most R1/R2 values and boundary-loop coverage; the missing contract is independent 3D interior component grouping, especially the distinct 13.5.2 orientations.
 
 A donor provenance discrepancy must be repaired before import: R2 kill-008 source fixture/tests show one direct component versus two refined components, while the canonical JSON shows two in both. Preserve the donor; do not rely on that JSON row until regenerated. Next scientific work is an independent numeric grouping oracle and then an event-adjacency graph candidate, not another renderer or whole-cell table.
+
+
+## 22. Owner test evidence and link-driven CAVE camera restoration — 2026-12-07
+
+The Owner's archive `2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae` produced 380/381 tests, 233-module syntax check PASS and build PASS. The single test failure was a stale expected residual-unit string; the test also carried an invalid comparison between a scalar implicit-field residual and `cellSize`. Both have been corrected. Further CAVE camera/link changes followed; they still need a fresh full native package gate.
+
+CAVE now exposes custom orbit state as a validated, versioned direct link (`cameraVersion=1`) and restores it on load. Exterior framing follows the cave radial direction; direct Field/Mesh routes label the active renderer correctly on first load. The current share link is visible in the CAVE evidence card.
+
+This implements the intended link-driven Medium capability: the agent should use self-describing routes to navigate and inspect states through the connected local browser, rather than treating missing manual click/evaluate access as a hard blocker. Browser-runner work remains a separate enhancement for batch capture and interaction/console testing.
