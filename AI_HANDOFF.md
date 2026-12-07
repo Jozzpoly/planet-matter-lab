@@ -65,9 +65,9 @@ A temporary, opt-in WebGL draw diagnostic is now committed.
 Current source checkpoint:
 - `src/render/PlanetVolumeViewport.js` final diagnostic checkpoint: `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0`;
 - `src/planetViewer.js` final viewer checkpoint: `a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf`;
-- latest test checkpoint: `tests/cave-planet-inspect-contract.test.js` = `8e7520371faa4706830e26de0e7a7e7ecfe39b65`.
+- latest test checkpoint: `tests/cave-planet-inspect-contract.test.js` = `f2345738ff2c461e442cde3168d96ee689d49852` (the assertion now uses the source's actual `renderDiagnosticsEnabled` name).
 
-The exact manifest and capability map are aligned to source checkpoint `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0` and test checkpoint `8e7520371faa4706830e26de0e7a7e7ecfe39b65`.
+The exact manifest and capability map are aligned to source checkpoint `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0` and test checkpoint `f2345738ff2c461e442cde3168d96ee689d49852`.
 
 Activate the visible diagnostic panel with:
 ```text
@@ -89,7 +89,9 @@ When enabled, the actual draw snapshot reports:
 
 The visible panel is the primary inspection route because the connected Opera tool cannot execute arbitrary page JavaScript. The same snapshot is also available through `window.__planetViewer.getCameraDiagnostics().renderDiagnostics`.
 
-The instrumentation source/tests are **committed but not yet natively verified or browser-observed**. The previous 384/384, 233-module syntax and build PASS belong only to d590cc.
+The instrumentation source/tests are **committed but not yet natively verified or browser-observed**. The previous complete 384/384, 233-module syntax and build PASS belong only to d590cc.
+
+**Most recent Owner attempt:** exact archive `c72ec70ac4235239e6268e9ceba74ff0a2421143` produced `npm test` 383/384, with the single failure caused by my own static assertion using `renderDebugEnabled` instead of the implementation's `renderDiagnosticsEnabled`. `npm run check` passed 233 modules and `npm run build` passed. The test assertion was corrected in `f2345738ff2c461e442cde3168d96ee689d49852`. A 74/74 cross-file literal-assertion audit passed, but the corrected exact package still has **no native rerun**. Do not start the server or claim the diagnostic candidate passes until the three commands pass on its exact new ZIP.
 
 The exact ZIP must be generated from the **current** `revival/boot-to-planet-v0` HEAD when packaging. Do not reuse the previous candidate URL from an older handoff snapshot: documentation commits can advance HEAD without changing source/test checkpoints. Resolve the current branch commit first, then use its exact commit ZIP URL and verify that `pml-build.json` still reports source `d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0` and tests `8e7520371faa4706830e26de0e7a7e7ecfe39b65`.
 
