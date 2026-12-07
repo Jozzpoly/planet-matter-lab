@@ -111,6 +111,8 @@ const bootCaveViewer=()=>{
   if(specimenEyebrow)specimenEyebrow.textContent='BOUNDED WORLD SPECIMEN';
   byId('stat-resolution').textContent=`${meta.cellResolution}³`;
   const caveUrlParams=new URLSearchParams(location.search);
+  const renderDiagnosticsEnabled=caveUrlParams.get('renderDebug')==='1';
+  viewport.setRenderDiagnosticsEnabled(renderDiagnosticsEnabled);
   const allowedViews=new Set(['exterior','entrance','chamber']);
   const allowedModes=new Set(['field','mesh']);
   const requestedCamera=caveUrlParams.get('cameraVersion')==='1'
@@ -217,7 +219,6 @@ const bootCaveViewer=()=>{
   queryCard.hidden=false;
   const renderDiagnosticsPanel=byId('cave-render-diagnostics');
   const renderDiagnosticsText=byId('cave-render-diagnostics-text');
-  const renderDiagnosticsEnabled=caveUrlParams.get('renderDebug')==='1';
   renderDiagnosticsPanel.hidden=!renderDiagnosticsEnabled;
   const updateRenderDiagnostics=()=>{
     const diagnostics=viewport.getRenderDiagnostics();
