@@ -45,7 +45,7 @@ The connected browser can navigate, read accessibility state and screenshot; it 
 
 ### Additional regression and provenance guardrails
 - PLANET-001 and CAVE-001 camera controls are now separate. PLANET-001 keeps its original `Outside` / `Inside tunnel` controls; CAVE reveals its own hidden-by-default Exterior / Entrance / Chamber controls only in `world=CAVE-001`.
-- `pml-build.json` records two distinct source identities: executable source checkpoint `1e9c158bb80f12c8230899cb86c39e54d04ff311` and test-source checkpoint `b9edc4d7d92ec2d5292ead64ec04e51fa74321d0`. The build copies it to `dist/pml-build.json`; the CAVE page validates and displays both IDs.
+- `pml-build.json` records two distinct source identities: executable source checkpoint `1e9c158bb80f12c8230899cb86c39e54d04ff311` and test-source checkpoint `743945c47119b3c96daaeb6ef4dff1fe2f485904`. The build copies it to `dist/pml-build.json`; the CAVE page validates and displays both IDs.
 - The provenance manifest is not a test receipt. Neither checkpoint claims execution. No new native package gate has been run since the 224a1c8 Owner archive.
 - Current UI regression contract is in `tests/cave-planet-inspect-contract.test.js`; it checks that Planet and Cave controls stay isolated and that the manifest is exposed.
 
@@ -844,3 +844,11 @@ The CAVE implementation was committed remotely before interruption. The unresolv
 5. Fix any observed rendering/query discrepancy before designing CAVE Presence v1. Keep gravity direction, character-up policy, contact normal and support classification separate. Persistent excavation follows only after the Owner can inhabit the cave.
 
 The next milestone is a verified and observed CAVE Inspect experience, **not another feature, not a universal kernel, and not a claim that the cave is playable**.
+
+
+### Capability-discovery contract for the CAVE camera
+- The official CAVE link contract now lists `world`, `view`, `mode`, `cameraVersion` and `camera`.
+- Named presets use `view=exterior|entrance|chamber`; custom orbit links use `cameraVersion=1` plus six bounded values (yaw, pitch, distance and target XYZ).
+- The CAVE query card contains a visible share link. Switching Field/Mesh preserves the current camera; switching back to a named preset clears the custom camera payload.
+- `tests/cave-camera-presets.test.js` now has **8** cases; `tests/agent-capabilities.test.js` asserts that the custom camera parameters are discoverable from the capability map.
+- The manifest's latest test-source checkpoint is `743945c47119b3c96daaeb6ef4dff1fe2f485904`. It identifies test content, not successful execution.
