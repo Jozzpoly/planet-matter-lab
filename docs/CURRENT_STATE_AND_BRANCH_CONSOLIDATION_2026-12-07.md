@@ -224,3 +224,32 @@ Current provenance manifest: source 93b076f4445246717ff7c7e3aa6db830a6067ab9; te
 The agent-capability regression now loads pml-build.json and asserts exact equality of source/test checkpoints, repository identity and branch identity. A mismatch between the runtime manifest and the agent's discovery map will therefore fail the next full npm test instead of silently drifting.
 
 Current provenance: source 93b076f4445246717ff7c7e3aa6db830a6067ab9; test 256959740344c247e7c787b17c25747236e9ed90. Both identify committed content, not successful execution.
+
+## 14. Owner native gate on archive 1ebceb5 and capability-test correction — 2026-12-07
+
+The Owner ran the exact ZIP `1ebceb5ea4c26efd395ddc28fc6db7012e4d78eb` in Windows PowerShell 5.1:
+
+- `npm test`: **383/384 passed**; one failure in `tests/agent-capabilities.test.js:110`.
+- `npm run check`: **233 JavaScript modules**, PASS.
+- `npm run build`: PASS.
+
+### Exact failure and repair
+
+The sole failing assertion searched for lowercase text with a case-sensitive regular expression:
+
+```js
+/initial view observed/
+```
+
+The capability-map evidence value is a normal sentence beginning with uppercase `Initial view observed`. This was a test wording/capitalization mismatch, not a CAVE geometry, camera, rendering, syntax or build regression.
+
+The assertion now uses a case-insensitive regular expression. The correction is committed in `794b7ab5db274a9621f8fe21c8c336a4e55e5b40`. The capability test's release-gate assertions were updated to require the latest 383/384 evidence and to keep the post-fix package run explicitly pending; that test-source revision is `5897729431415707b05807888b3f5110bdd96713`.
+
+### Provenance and exact scope
+
+- Executable source checkpoint remains `93b076f4445246717ff7c7e3aa6db830a6067ab9`.
+- Test-source checkpoint is now `5897729431415707b05807888b3f5110bdd96713`.
+- No executable source or CAVE test logic changed after the Owner's `1ebceb5...` ZIP. The post-run commits change the capability test assertions, build provenance and evidence documentation.
+- `pml-build.json` and `agent-capabilities.json` were aligned to the same test checkpoint. Their checkpoint values identify content; they do not assert execution.
+
+**Current gate status:** the post-fix exact package still requires a fresh `npm test`, `npm run check` and `npm run build`. The six-state browser matrix remains blocked until all three pass. The earlier 380/381 residual-unit failure on archive `2e58e9a` is a separate, already-corrected incident and must not be conflated with this latest capitalization-only assertion.
