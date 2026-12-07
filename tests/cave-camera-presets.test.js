@@ -25,13 +25,19 @@ test('entrance preset observes the one cave mouth from outside the planet', () =
 
 test('chamber preset places the camera inside the chamber and faces its entrance', () => {
   const view = createCaveCameraPreset(metadata, 'chamber');
-  const cameraOffset = distance(view.position, metadata.chamberCenter);
+  const cameraDelta = view.position.map((value, index) => value - metadata.chamberCenter[index]);
   const targetOffset = distance(view.target, metadata.chamberCenter);
+  const cameraOffset = distance(view.position, metadata.chamberCenter);
+  const radialLength = Math.hypot(...metadata.radialDirection);
+  const radial = metadata.radialDirection.map((value) => value / radialLength);
+  const axial = dot(cameraDelta, radial);
+  const lateral = Math.hypot(...cameraDelta.map((value, index) => value - radial[index] * axial));
   assert.ok(cameraOffset < metadata.chamberRadius);
   assert.ok(targetOffset < metadata.chamberRadius);
+  assert.ok(lateral > 0.5, 'the chamber camera must be deliberately off-axis');
   assert.ok(dot(
     view.target.map((value, index) => value - view.position[index]),
-    metadata.radialDirection,
+    radial,
   ) > 0);
 });
 
