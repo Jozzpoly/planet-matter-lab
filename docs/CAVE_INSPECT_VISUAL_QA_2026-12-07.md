@@ -203,3 +203,8 @@ The repairs are **committed but unverified by a full native package gate**. The 
 The CAVE agent link contract now advertises `world`, `view`, `mode`, `cameraVersion`, and `camera`. An agent can open one of three named presets or a versioned custom orbit pose from a direct link. The visible share link keeps camera and representation together. The capability map and its self-validation test were updated together.
 
 Current manifest: source `1e9c158bb80f12c8230899cb86c39e54d04ff311`; test source `743945c47119b3c96daaeb6ef4dff1fe2f485904`. These are identities, not execution receipts.
+
+
+## 13. Off-axis chamber inspection frame
+
+The chamber preset previously looked exactly along the entrance axis. Although it put the camera inside the chamber, that composition could still make the room look like an extension of the shaft. It now uses a deliberate lateral offset of 0.65 wu and an axial offset of 0.35 wu from the chamber centre, looking toward a point 0.90 wu along the entrance direction. Both camera and target remain inside the chamber. A regression test requires this off-axis separation. This is a presentation correction, not a geometry or sampling change.
