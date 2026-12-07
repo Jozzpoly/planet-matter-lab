@@ -3,15 +3,15 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
-  "sourceCodeCheckpoint": "ccaeed18cda936b5a40a1c919edb9bc9c4ff3b82",
-  "sourceTestCheckpoint": "7b3960a84ec65d1975d1970fbee37a651cab20a0",
+  "sourceCodeCheckpoint": "d57ab3e7b859a66b8536f6f7de7f8dd340f03aa0",
+  "sourceTestCheckpoint": "8e7520371faa4706830e26de0e7a7e7ecfe39b65",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "latest committed executable-source revision represented by this package; includes the prior camera/custom-link fixes and opt-in renderDebug=1 WebGL mesh-draw diagnostics. Diagnostic GL queries, error drains and a synchronous one-pixel centre framebuffer readback are disabled by default; only the explicit URL flag enables them. The normal Mesh draw branch retains the original draw/attribute calls without diagnostic polling or readback.",
-    "sourceTestCheckpoint": "latest committed test-source snapshot represented by this package; includes the custom camera boot restore regression, six-orientation Chamber sight-line geometry contract, capability provenance checks, opt-in WebGL draw diagnostics, a debug-only centre-pixel framebuffer readback and separate GL error-stage assertions. Identifies test content, not test execution.",
+    "sourceCodeCheckpoint": "latest committed executable-source revision represented by this package; includes the prior camera/custom-link fixes and opt-in renderDebug=1 WebGL mesh-draw diagnostics. Diagnostic GL queries, error drains and a synchronous 3x3 centre framebuffer readback are disabled by default; only the explicit URL flag enables them. The normal Mesh draw branch retains the original draw/attribute calls without diagnostic polling or readback.",
+    "sourceTestCheckpoint": "latest committed test-source snapshot represented by this package; includes the custom camera boot restore regression, six-orientation Chamber sight-line geometry contract, capability provenance checks, opt-in WebGL draw diagnostics, a debug-only 3x3 centre framebuffer RGBA patch readback and separate GL error-stage assertions. Identifies test content, not test execution.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
   "note": "These fields identify exact repository checkpoints for source and tests. They do not claim that the current code passed execution. Native validation must be recorded separately. The exact distributable archive is identified by its ZIP URL/ref in the handoff; packageArchiveCommit is intentionally not self-asserted here."
