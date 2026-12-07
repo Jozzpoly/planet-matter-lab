@@ -141,3 +141,19 @@ Do not rewrite the whole research lab's browser infrastructure for CAVE alone. B
 - GitHub Actions: **manual-only; no run on current commit**.
 
 No source or CI workflow changes are made by this audit.
+
+
+## 7. Link-driven competence is a capability, not a browser limitation
+
+The Owner clarified the intended Medium/Jaskinia-style approach: provide page states as direct, self-describing links so an agent can gain useful operational reach through the available browser channel instead of depending on manual clicking.
+
+The CAVE viewer now supports:
+- six fixed direct URLs (three named views × Field/Mesh);
+- versioned direct custom-camera URLs, including full yaw/pitch/distance/target state;
+- a visible share link in the CAVE evidence card;
+- active camera and representation labels initialized from the URL;
+- a read-only runtime diagnostic API.
+
+The connected Opera connector can navigate to each URL, inspect the accessibility tree and capture a screenshot. That is sufficient for the six-state visual matrix once the Owner has started the exact local package server. No click automation or Owner screenshot upload is required for those routes. The separate CDP runner remains valuable for exercising manual interaction sequences, checking console/network errors and generating structured reports, but it is an enhancement to the link-driven contract rather than a prerequisite for basic route inspection.
+
+**Important boundary:** a cloud browser cannot be assumed to reach an Owner's loopback address. Use the connected local Opera installation for a locally served package. Do not send a localhost URL to a remote browser and claim it saw the Owner's build.
