@@ -157,3 +157,8 @@ The CAVE viewer now supports:
 The connected Opera connector can navigate to each URL, inspect the accessibility tree and capture a screenshot. That is sufficient for the six-state visual matrix once the Owner has started the exact local package server. No click automation or Owner screenshot upload is required for those routes. The separate CDP runner remains valuable for exercising manual interaction sequences, checking console/network errors and generating structured reports, but it is an enhancement to the link-driven contract rather than a prerequisite for basic route inspection.
 
 **Important boundary:** a cloud browser cannot be assumed to reach an Owner's loopback address. Use the connected local Opera installation for a locally served package. Do not send a localhost URL to a remote browser and claim it saw the Owner's build.
+
+
+## 8. Capability discovery now includes custom camera state
+
+The agent capability map lists the CAVE route's five supported URL parameters: `world`, `view`, `mode`, `cameraVersion`, and `camera`. The custom payload is versioned and validated. A browser agent can use the visible share link or the named six-state matrix without needing manual Owner clicks. This metadata is committed but does not imply a browser run.
