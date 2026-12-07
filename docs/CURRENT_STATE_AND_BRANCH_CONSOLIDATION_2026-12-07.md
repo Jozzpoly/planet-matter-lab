@@ -146,3 +146,12 @@ A new `pml-build.json` manifest now identifies:
 The build copies it to `dist`; the CAVE query panel displays the shortened identifiers and the runtime exposes the full manifest for authorized diagnostics. The manifest is not a test result. It explicitly does not claim that either checkpoint has been executed.
 
 The current branch package still needs a fresh full `npm test`, `npm run check`, and `npm run build` on its exact ZIP. Only after that package gate passes should the Owner start the local server and the assistant capture the six named camera/representation views from Opera.
+
+
+## 9. Crosswalk availability and main-branch write incident — 2026-12-07
+
+The full R1/R2 fixture-level crosswalk is embedded as section 9A in [Track C Donor Reconciliation](TRACK_C_DONOR_RECONCILIATION_2026-12-07.md). A separate crosswalk file is **not** present on either branch.
+
+A GitHub create-file operation intended for revival unexpectedly created that new crosswalk file on `main`, parented to the original `main` SHA `351f7005555b65e63d1f1fee501c6246c7ef9531`. The file was immediately deleted in commit `0d19a54f80af3a8e7212fc4246cd767fa5ec4820`. The exact comparison from original main to its current HEAD `0d19a54f...` reports **2 commits ahead, 0 behind, and 0 net file differences**. The current main tree therefore matches its pre-incident file tree, but its commit history includes the temporary add and revert. No product source, tests, build scripts or Actions workflows were changed on main.
+
+**Process correction:** new durable material from this campaign has been embedded by updating existing files on the explicitly named revival branch. Until create-file branch routing is independently verified, do not use create-file for new repo documents. For every GitHub write, verify the resulting commit's parent, target branch HEAD and affected tree before continuing. Do not describe main's history as untouched.
