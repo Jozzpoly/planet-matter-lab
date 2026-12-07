@@ -407,7 +407,7 @@ export class PlanetVolumeViewport {
       ? this.gl.getParameter(debugRenderer.UNMASKED_RENDERER_WEBGL)
       : this.gl.getParameter(this.gl.RENDERER) || 'WebGL2 renderer');
     this.softwareRenderer=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(this.rendererName);
-    this.meshOnly=specimen.metadata.viewerProfile==='cave-inspect-v0';
+    this.meshOnly=specimen.metadata.viewerProfile==='cave-inspect-v0';this.renderDiagnosticsEnabled=false;
     this.mode=this.meshOnly?'mesh':'field';this.clipEnabled=false;this.clipX=specimen.metadata.radius*0.3;this.clipSign=1;this.showSamples=false;this.probePoint=null;
     this.presenceView=false;this.pawnState=null;this.pawnUnitData=null;
     this.target=Array.isArray(specimen.metadata.initialTarget)?[...specimen.metadata.initialTarget]:[0,0,0];
@@ -669,12 +669,17 @@ export class PlanetVolumeViewport {
     gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null);
   }
 
-  drawMesh(matrix,frame){
+  drawMesh(matrix,frame,diagnosticsEnabled=this.renderDiagnosticsEnabled){
     const gl=this.gl;const p=this.useProgram(this.geometryProgram);this.setMatrix(p,matrix);this.setClipUniforms(p);gl.uniform3f(this.uniform(p,'uColor'),0.65,0.48,0.30);
     gl.bindBuffer(gl.ARRAY_BUFFER,this.meshBuffer);const stride=6*4;
     const pos=gl.getAttribLocation(p,'aPosition'),normal=gl.getAttribLocation(p,'aNormal');
     gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,stride,0);
     gl.enableVertexAttribArray(normal);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,stride,3*4);
+    if(!diagnosticsEnabled){
+      gl.drawArrays(gl.TRIANGLES,0,this.meshVertexCount);
+      gl.disableVertexAttribArray(pos);gl.disableVertexAttribArray(normal);
+      return;
+    }
 
     const inspectAttribute=(location)=>({
       location,
@@ -843,20 +848,23 @@ export class PlanetVolumeViewport {
 
   draw(){
     const gl=this.gl;
-    const errorsBeforeFrame=drainGlErrors(gl);
+    const diagnosticsEnabled=this.renderDiagnosticsEnabled;
+    const errorsBeforeFrame=diagnosticsEnabled?drainGlErrors(gl):[];
     const rect=this.canvas.getBoundingClientRect();const devicePixelRatio=window.devicePixelRatio||1;
     const dpr=this.softwareRenderer?Math.min(0.55,devicePixelRatio):Math.min(1.35,devicePixelRatio);
     const width=Math.max(1,Math.round(rect.width*dpr)),height=Math.max(1,Math.round(rect.height*dpr));
     if(this.canvas.width!==width||this.canvas.height!==height){this.canvas.width=width;this.canvas.height=height;}
     gl.viewport(0,0,width,height);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.disable(gl.BLEND);gl.clearColor(0.012,0.020,0.029,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const view=this.viewProjection();
-    const errorsBeforeDraw=drainGlErrors(gl);
-    const frame={camera:view.camera,aspect:view.aspect,width,height,devicePixelRatio,errorsBeforeFrame,errorsBeforeDraw};
+    const errorsBeforeDraw=diagnosticsEnabled?drainGlErrors(gl):[];
+    const frame=diagnosticsEnabled
+      ? {camera:view.camera,aspect:view.aspect,width,height,devicePixelRatio,errorsBeforeFrame,errorsBeforeDraw}
+      : null;
     if(this.mode==='mesh'){
-      this.drawMesh(view.matrix,frame);
+      this.drawMesh(view.matrix,frame,diagnosticsEnabled);
     }else{
       this.drawRaySurface(view.camera,view.aspect);
-      this.lastRenderDiagnostics={
+      this.lastRenderDiagnostics=diagnosticsEnabled?{
         mode:this.mode,
         renderer:this.rendererName,
         softwareRenderer:this.softwareRenderer,
@@ -872,14 +880,25 @@ export class PlanetVolumeViewport {
           distance:this.distance,
         },
         projection:{aspect:view.aspect,near:this.near,far:this.far,canvasPixels:[width,height],devicePixelRatio},
-        fieldDraw:{path:'raymarch-field',errorsAfterDraw:drainGlErrors(gl)},
-      };
+        errors:{beforeFrame:errorsBeforeFrame,beforeDraw:errorsBeforeDraw,afterDraw:drainGlErrors(gl)},
+      }:null;
     }
     if(this.clipEnabled){this.drawCap(view.matrix);gl.depthFunc(gl.LEQUAL);gl.depthMask(false);this.drawLines(view.matrix,'truth',[0.44,0.84,0.70,1],2);this.drawLines(view.matrix,'field',[0.40,0.70,0.95,1],1.7);this.drawLines(view.matrix,'mesh',[0.94,0.65,0.36,1],1.5);gl.depthMask(true);}
     this.drawPawn(view.matrix);
     this.drawProbe(view.matrix);
     this.drawSamples(view.matrix);
-    this.canvas.dispatchEvent(new CustomEvent('pml:renderdiagnostics',{detail:this.lastRenderDiagnostics}));
+    if(diagnosticsEnabled){
+      if(this.lastRenderDiagnostics?.errors)this.lastRenderDiagnostics.errors.afterFrame=drainGlErrors(gl);
+      this.canvas.dispatchEvent(new CustomEvent('pml:renderdiagnostics',{detail:this.lastRenderDiagnostics}));
+    }
+  }
+
+  setRenderDiagnosticsEnabled(enabled){
+    const next=Boolean(enabled);
+    if(next===this.renderDiagnosticsEnabled)return;
+    this.renderDiagnosticsEnabled=next;
+    this.lastRenderDiagnostics=null;
+    if(next)this.draw();
   }
 
   getRenderDiagnostics(){return this.lastRenderDiagnostics;}
