@@ -329,7 +329,7 @@
           "PERMITTED": "not-assessed",
           "PATH_COMPLETE": "pass",
           "EXECUTION_PASS": "partial",
-          "EFFECT_PASS": "Historical initial CAVE route and query panel observed in Opera; latest named presets, custom camera restoration and Field/Mesh startup labels are committed but not yet browser-verified.",
+          "EFFECT_PASS": "Initial CAVE view and query panel observed historically in Opera; latest named presets, off-axis Chamber framing, custom camera restore and Field/Mesh startup labels are not yet browser-verified.",
           "OWNER_PRODUCT_PASS": "not-assessed"
         },
         "focusedUnitTests": {
@@ -349,7 +349,7 @@
           "webgl2": "ready",
           "screenshotCaptured": true,
           "initialObservation": "A single initial camera pose was captured. The Owner independently reports seeing a small entrance and explicitly says it is not a hole through the planet.",
-          "scope": "Historical screenshot covers only the original CAVE route and one camera pose. It does not verify the new named presets, versioned custom camera links, or direct Field/Mesh startup labels."
+          "scope": "The historical screenshot covers one camera pose only. It does not verify the new named presets, off-axis Chamber frame, versioned custom camera restore, or direct Field/Mesh startup labels."
         },
         "cameraPresetTests": {
           "file": "tests/cave-camera-presets.test.js",
