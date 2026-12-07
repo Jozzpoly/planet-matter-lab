@@ -45,7 +45,7 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewer.includes("byId('surface-mode').addEventListener('change',()=>applyCaveMode(byId('surface-mode').value))"));
   assert.ok(viewer.includes("setCameraPreset:(preset)=>setCaveView(preset)"));
   assert.ok(viewer.includes("getCameraDiagnostics:()=>({"));
-  assert.ok(viewer.includes("renderDebugEnabled=caveUrlParams.get('renderDebug')==='1'"));
+  assert.ok(viewer.includes("renderDiagnosticsEnabled=caveUrlParams.get('renderDebug')==='1'"));
   assert.ok(viewer.includes("renderDiagnosticsPanel.hidden=!renderDiagnosticsEnabled"));
   assert.ok(viewer.includes("canvas.addEventListener('pml:renderdiagnostics',updateRenderDiagnostics)"));
   assert.ok(viewer.includes("renderDiagnostics:viewport.getRenderDiagnostics()"));
