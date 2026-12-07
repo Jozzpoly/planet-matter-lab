@@ -1,7 +1,7 @@
 {
   "schema": "pml.agent-capability-map",
   "schemaVersion": 1,
-  "updatedOn": "2026-12-06",
+  "updatedOn": "2026-12-07",
   "purpose": "Machine-readable entry map for agents inspecting or operating this laboratory. Verification fields distinguish source presence, browser reachability, actual execution, observed effect, and Owner acceptance.",
   "source": {
     "repository": "Jozzpoly/planet-matter-lab",
@@ -487,7 +487,7 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "ce7322f3d56d1ccd408044648daaf411ab350164",
-    "sourceTestCheckpoint": "8042036b057f68d7b20f4fc016fe7b76e344c584",
+    "sourceTestCheckpoint": "a7ec7786c2f74b095deb84cf497c0cf2d86e96e6",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "manifest present; native execution status remains separate"
