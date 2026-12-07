@@ -384,10 +384,10 @@
     "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0."
   },
   "releaseGates": {
-    "nativeTests": "Owner package gate closed on exact archive 224a1c8d761266ae5fc346a4a86d8a4673290981: npm test 374/374 PASS, 0 failures/skips. New CAVE camera and direct-link source changes after 224a1c8 have not yet received a full native run.",
-    "nativeSyntaxCheck": "Owner package gate on 224a1c8: 231 JavaScript modules syntax-checked. Re-run on the current source revision after the new camera/direct-link changes.",
-    "staticBuild": "Owner build passed on archive 224a1c8. Re-run on the current source revision before delivery.",
-    "fullBrowserVerification": "partial: one initial CAVE route screenshot and query panel were observed in Opera; the new named camera presets and Field/Mesh deep links have not yet been captured.",
+    "nativeTests": "Owner ran npm test on exact archive 2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae: 380/381 passed; the sole failure was a stale expected residualUnit string in tests/cave-planet-projection.test.js (test expected world-unit-of-analytic-implicit-function, source returned implicit-field-unit-not-geometric-distance). The same test also compared scalar-field residual to cellSize; that dimensional mismatch has been removed. Fixes and further CAVE link/camera contracts are committed after 2e58e9. A new full native test run is outstanding.",
+    "nativeSyntaxCheck": "Owner ran npm run check on exact archive 2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae: 233 JavaScript modules syntax-checked, PASS. Later source/test changes after this archive still require a fresh check.",
+    "staticBuild": "Owner ran npm run build on exact archive 2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae: PASS. Later source/HTML changes after this archive still require a fresh build.",
+    "fullBrowserVerification": "partial: one initial CAVE route screenshot and query panel were observed in Opera. Named views, direct Field/Mesh startup labels and custom camera URL restore have not yet been captured in a fresh browser session.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
     "githubActions": "not-triggered; manual-only"
   },
@@ -395,8 +395,9 @@
     "Workbench links still need additive source/build and measurement-implementation identity before cross-revision scientific reproduction can be claimed.",
     "Presence v0 is a replaceable spherical-proxy experiment; its movement, collision and gravity are not accepted as playable mechanics.",
     "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction.",
-    "The named CAVE camera presets and view/mode direct links are committed after the 374-test Owner archive but still need a new native package gate and browser screenshot matrix.",
-    "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel."
+    "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel.",
+    "The exact archive 2e58e9 Owner test run exposed one stale residualUnit assertion (380/381); the assertion and its dimensional threshold were repaired, and custom camera sharing/versioning plus direct-mode label startup were added. New full native gate is still outstanding.",
+    "The six camera/representation states have not yet been captured in a browser after the named preset and custom-camera URL changes."
   ],
   "safety": {
     "linkContractsAreReadOnly": true,
@@ -486,8 +487,8 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "9451d6a743ad15a7a0ce3071af94c1bebfedf643",
-    "sourceTestCheckpoint": "9da97ae6909c5793c3505209bb6863fc34f9a4bd",
+    "sourceCodeCheckpoint": "1e9c158bb80f12c8230899cb86c39e54d04ff311",
+    "sourceTestCheckpoint": "b9edc4d7d92ec2d5292ead64ec04e51fa74321d0",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "manifest present; native execution status remains separate"
