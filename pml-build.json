@@ -3,15 +3,15 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
-  "sourceCodeCheckpoint": "04873017dc66fefcdaff441faa86163c1795efc8",
-  "sourceTestCheckpoint": "73ee571328d90ec68373f82736cb700b767443c8",
+  "sourceCodeCheckpoint": "9d0c2abd387b7bdff9dad03c3a4bc4dc1706e108",
+  "sourceTestCheckpoint": "5cf714ac9ec1f185601200bad3cc9db2f1280583",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "latest committed executable-source revision represented by this package; includes radial-aware Exterior framing, validated custom camera restoration, and an off-axis Chamber view that runs parallel to the radial direction while remaining 0.65 wu from the passage centreline, so its central ray reaches a chamber wall instead of looking down the open passage.",
-    "sourceTestCheckpoint": "latest committed test-source snapshot represented by this package; includes six-orientation Chamber sight-line geometry (passage-radius clearance plus 0.10 wu and forward chamber-wall intersection), custom camera URL validation and boot-flow regression, capability-map assertions aligned to the Owner's 384/384 e381b native result and the exact six-state Opera findings, and provenance consistency checks. Identifies test content, not test execution.",
+    "sourceCodeCheckpoint": "latest committed executable-source revision represented by this package; includes the prior CAVE camera/custom-link fixes and an opt-in renderDebug=1 diagnostic surface that captures the actual WebGL mesh draw camera, CPU and shader-uniform matrices, mesh vertex/buffer lengths, attribute bindings, program/VAO, clip/depth/cull/scissor/framebuffer state, and GL errors at frame/setup/draw/cleanup boundaries. The diagnostic panel is hidden by default and does not change world geometry or normal Inspect presentation.",
+    "sourceTestCheckpoint": "latest committed test-source snapshot represented by this package; includes the previous six-orientation Chamber sight-line geometry contract, custom camera boot restore regression, capability evidence self-check, and static regression assertions for opt-in WebGL draw diagnostics, mesh buffer/attribute evidence and distinct GL error stages. Identifies test content, not test execution.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
   "note": "These fields identify exact repository checkpoints for source and tests. They do not claim that the current code passed execution. Native validation must be recorded separately. The exact distributable archive is identified by its ZIP URL/ref in the handoff; packageArchiveCommit is intentionally not self-asserted here."
