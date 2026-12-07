@@ -389,7 +389,7 @@
     "nativeTests": "Owner ran npm test on exact archive 2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae: 380/381 passed; the sole failure was a stale expected residualUnit string in tests/cave-planet-projection.test.js (test expected world-unit-of-analytic-implicit-function, source returned implicit-field-unit-not-geometric-distance). The same test also compared scalar-field residual to cellSize; that dimensional mismatch has been removed. Fixes and further CAVE link/camera contracts are committed after 2e58e9. A new full native test run is outstanding.",
     "nativeSyntaxCheck": "Owner ran npm run check on exact archive 2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae: 233 JavaScript modules syntax-checked, PASS. Later source/test changes after this archive still require a fresh check.",
     "staticBuild": "Owner ran npm run build on exact archive 2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae: PASS. Later source/HTML changes after this archive still require a fresh build.",
-    "fullBrowserVerification": "partial: one initial CAVE route screenshot and query panel were observed in Opera. Named views, direct Field/Mesh startup labels and custom camera URL restore have not yet been captured in a fresh browser session.",
+    "fullBrowserVerification": "partial: one initial CAVE route screenshot and query panel were observed in Opera. Named presets, direct Field/Mesh startup labels and versioned custom camera URL restore have not yet been captured in a fresh connected-browser session.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
     "githubActions": "not-triggered; manual-only"
   },
