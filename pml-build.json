@@ -3,15 +3,15 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
-  "sourceCodeCheckpoint": "ce7322f3d56d1ccd408044648daaf411ab350164",
-  "sourceTestCheckpoint": "a7ec7786c2f74b095deb84cf497c0cf2d86e96e6",
+  "sourceCodeCheckpoint": "923d5dcf83844682674dfd2ec4e9ff24223fd748",
+  "sourceTestCheckpoint": "d2523ad23b3a7bdd238e96a37e0089a2b327b081",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "last committed source revision represented by this package; subsequent package metadata and documentation commits may follow it without changing executable source",
-    "sourceTestCheckpoint": "last committed test/capability snapshot represented by this package; this identifies source state, not evidence that the tests were executed",
+    "sourceCodeCheckpoint": "last committed executable-source revision represented by this package; package metadata and documentation commits may follow without changing executable source",
+    "sourceTestCheckpoint": "last committed test-source revision represented by this package; this identifies source state, not evidence that tests executed",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
   "note": "These fields identify exact repository checkpoints for source and tests. They do not claim that the current code passed execution. Native validation must be recorded separately. The exact distributable archive is identified by its ZIP URL and package commit in the handoff; packageArchiveCommit is intentionally not self-asserted here."
