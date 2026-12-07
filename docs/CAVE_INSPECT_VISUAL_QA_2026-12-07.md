@@ -273,7 +273,7 @@ The preset was revised in `src/core/world/CaveCameraPresets.js`, final camera co
 - Camera and target both remain inside the 1.4-wu chamber.
 - The centre sight line stays 0.65 wu from the passage axis, 0.15 wu outside the passage radius. The extended ray intersects the chamber sphere wall beyond the target.
 
-The eight camera tests still cover six radial orientations, including the vertical poles. Their contract now includes both passage-axis clearance and an actual forward intersection with the chamber boundary. Latest test-source checkpoint: `3867a03ecf72775d838b60cf6e4ca785b904bd2e`.
+The eight camera tests still cover six radial orientations, including the vertical poles. Their contract now includes both passage-axis clearance and an actual forward intersection with the chamber boundary. Latest test-source checkpoint: `73ee571328d90ec68373f82736cb700b767443c8`.
 
 This is a camera/presentation change only. It does not alter analytic truth, stored field samples, mesh generation, entrance diameter or topology. **The black Chamber Mesh screenshot remains a historical observed failure until the revised preset is loaded and captured in a fresh browser session.**
 
@@ -281,7 +281,7 @@ This is a camera/presentation change only. It does not alter analytic truth, sto
 
 The current manifest and capability map are aligned:
 - source: `04873017dc66fefcdaff441faa86163c1795efc8`;
-- tests: `3867a03ecf72775d838b60cf6e4ca785b904bd2e`.
+- tests: `73ee571328d90ec68373f82736cb700b767443c8`.
 
 The exact resulting archive must pass `npm test`, `npm run check` and `npm run build`. Only then should its server replace the e381b server and the browser matrix be repeated, including:
 
