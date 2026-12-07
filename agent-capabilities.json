@@ -312,7 +312,8 @@
         "src/core/world/CavePlanetProjection.js",
         "src/core/world/createTrilinearWorldQuery.js",
         "src/core/fields/trilinearScalarSampler.js",
-        "src/core/world/CaveCameraPresets.js"
+        "src/core/world/CaveCameraPresets.js",
+        "pml-build.json"
       ],
       "parameters": [
         "world",
@@ -482,5 +483,13 @@
       "cause": "A valid pmlw=1 URL was incorrectly included among negative fixtures.",
       "repair": "Gate 0 evidence-repair commit e68c08b1a7c97ad5c04c1fd690bf43573047a971 corrected the versionless negative case and added a positive assertion."
     }
-  ]
+  ],
+  "buildProvenance": {
+    "manifestPath": "pml-build.json",
+    "sourceCodeCheckpoint": "ce7322f3d56d1ccd408044648daaf411ab350164",
+    "sourceTestCheckpoint": "8042036b057f68d7b20f4fc016fe7b76e344c584",
+    "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
+    "packageArchiveIdentity": "separate exact ZIP ref in handoff",
+    "validation": "manifest present; native execution status remains separate"
+  }
 }
