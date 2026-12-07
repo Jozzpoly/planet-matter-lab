@@ -748,7 +748,7 @@
     "testFile": "tests/cave-planet-inspect-contract.test.js",
     "testBlob": "2c04c6c19225b8db0416f585605a9910e91f13e8",
     "test": "unpacks the interleaved buffer and compares every position with source order; checks triangle count, finite values and face-normal consistency",
-    "result": "passed in Owner's 384/385 test run",
+    "result": "The direct GPU mesh-buffer packing regression passed as part of the Owner's 385/385 native test run on exact archive dd72.",
     "browserEffect": "Chamber Mesh rendered; all nine centre pixels were [85,63,40,255], with no GL errors",
     "remainingGate": "The renderer packing correction passed the Owner's exact dd72 native gate and was confirmed in Opera. A separate oblique Entrance camera source/test patch is now committed (source bb94f9a, tests d07b679) and needs its own exact-package npm test/check/build gate and browser review.",
     "metadataCorrectionCommit": "3dd6f018de12b0225bf73baa6a824df70c83b90d",
