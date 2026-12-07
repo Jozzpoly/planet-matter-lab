@@ -99,9 +99,14 @@ export const createCaveCameraPreset = (metadata, preset = 'entrance') => {
     target = [0, 0, 0];
     position = scale(viewDirection, metadata.planetRadius * 2.5);
   } else if (preset === 'entrance') {
-    // Look down the single radial entrance from outside the planetary shell.
+    // Approach the mouth obliquely: the sightline still crosses the shell
+    // inside the aperture, but the camera can see its rim and surrounding
+    // planetary surface instead of looking straight down the passage axis.
     target = scale(direction, metadata.planetRadius - 0.25);
-    position = scale(direction, metadata.planetRadius + 2.8);
+    position = add(
+      scale(direction, metadata.planetRadius + 2.8),
+      scale(right, 1.25),
+    );
   } else if (preset === 'chamber') {
     // Look across the room at its inner wall, not down the radial passage.
     // The target stays inside the chamber but off the passage axis so the
