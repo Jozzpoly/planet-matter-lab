@@ -356,3 +356,48 @@ The CAVE Inspect acceptance state is therefore:
 - Owner product acceptance: **not assessed**.
 
 No Play, Presence v1, excavation, persistence or construction work should be promoted from this checkpoint. The current task is to isolate the renderer discrepancy and make the Inspect specimen legible without distorting its analytic truth.
+
+## 17. Runtime WebGL diagnostic instrumentation — committed, native gate pending
+
+### Context carried forward
+
+The Owner's exact d590cc package passed:
+- `npm test`: 384/384;
+- `npm run check`: 233 JavaScript modules;
+- `npm run build`: PASS.
+
+On the same package, Opera confirmed custom camera URL restoration and PLANET-001 return/control isolation. The six-state visual matrix still has three non-accepted Mesh/Field presentation outcomes and a critical Chamber Mesh black-canvas failure.
+
+An independent CPU replay reconstructed **74,168 triangles**, matching the runtime count. The Chamber preset centre ray hit the reconstructed mesh within the nominal clip volume. This does not prove the GPU draw was valid, but it means “there are no mesh triangles where the camera looks” is not a sufficient explanation.
+
+### New diagnostic implementation
+
+A small, opt-in browser readout was committed without changing world geometry or meshing:
+- Activate with `renderDebug=1` on a CAVE-001 URL.
+- Default UI is unchanged; diagnostic panel remains hidden otherwise.
+- The panel records actual camera basis and orbit parameters, CPU view-projection matrix, shader-uniform matrix readback and equality comparison.
+- It records uploaded mesh buffer length/expected length, triangle and vertex counts, attribute locations and bindings, current program and VAO state.
+- It records depth, culling, front-face, scissor, blend, color mask, viewport, framebuffer and clip-uniform state.
+- It drains and reports GL errors at separate frame/setup/draw/cleanup boundaries; errors are not silently discarded.
+
+The primary readout appears directly in the CAVE evidence card so the connected Opera accessibility tree can read it. The same snapshot is also returned through `window.__planetViewer.getCameraDiagnostics().renderDiagnostics`.
+
+### Provenance
+
+- Final source checkpoint: `9d0c2abd387b7bdff9dad03c3a4bc4dc1706e108`.
+- Final test checkpoint: `5cf714ac9ec1f185601200bad3cc9db2f1280583`.
+- `pml-build.json` and `agent-capabilities.json` are synchronized to these IDs.
+- The latest Owner native execution remains the prior d590cc package: **384/384, 233 modules, build PASS**. The diagnostic source/test change has **not** yet received its own native gate.
+- No browser observation exists for the new diagnostic panel yet.
+
+### Next gate and decision
+
+Package the current revival HEAD and run `npm test`, `npm run check`, `npm run build` on that exact ZIP. After a clean gate, stop the old d590cc server with Ctrl+C, start the new package server, and open:
+
+```text
+http://127.0.0.1:8123/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1
+```
+
+Read the actual runtime panel and identify the first mismatch/error. Do not change cave truth, sampling resolution, mesh algorithm, material semantics or camera offsets until these measurements isolate the failure. Entrance Mesh framing remains a separate visual issue and should not be mixed into the Chamber Mesh root-cause investigation.
+
+The instrumentation is temporary and opt-in. Keep it hidden by default; remove it only after the actual discrepancy is explained and a stronger regression test replaces the exploratory readout.
