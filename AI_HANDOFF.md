@@ -1,38 +1,61 @@
 ## CURRENT OVERRIDE — 2026-12-07
 
-**Read this before relying on older snapshots below.** Current source/evidence records:
+**Read this block first.** Older session snapshots below may contain stale test counts, camera descriptions and next steps.
+
+### Authoritative current records
 - [Current Recovery, Evidence and Branch Consolidation](docs/CURRENT_STATE_AND_BRANCH_CONSOLIDATION_2026-12-07.md)
 - [CAVE-001 Inspect Visual QA](docs/CAVE_INSPECT_VISUAL_QA_2026-12-07.md)
+- [Execution Campaigns and Roadmap](docs/EXECUTION_CAMPAIGNS_AND_ROADMAP_2026-12-07.md)
+- [Track C Donor Reconciliation](docs/TRACK_C_DONOR_RECONCILIATION_2026-12-07.md)
+- [Active Direction](docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md), sections 19–21
 
-### Current evidence
-- Owner's exact package gate on ZIP commit `224a1c8d761266ae5fc346a4a86d8a4673290981`: `npm test` **374/374 PASS**, `npm run check` **231 modules**, `npm run build` **PASS**.
-- A screenshot was captured from the Owner-connected local browser at `127.0.0.1:8123/planet-viewer.html?world=CAVE-001`. Runtime reported `WEBGL2 READY` and `PML-CAVE-001-INSPECT-V0`, but the viewport was dominated by a close brown surface; the chamber/entrance was not legible as a place.
-- Camera source diagnosis: chamber centre radius 7.8, initial camera offset 3.2 => camera radius 11.0; passage endpoint radius 10.7 and radius 0.5. The default camera is in the passage end-cap region, outside the chamber radius 1.4. The “Cave chamber” button repeats the same `caveView()` pose.
-- The displayed `wu` unit on max/RMS vertex residual is invalid as a geometric distance claim: the source field is explicitly signed-implicit, not exact signed distance.
-- Local runtime does not expose a source commit SHA. Treat the screenshot as a runtime observation, not cryptographic proof that the local server was built from a particular commit.
-- No complete browser interaction matrix or Owner product acceptance is established.
+### Product interpretation
+CAVE-001 is **one blind chamber connected to the outside by one small radial entrance**. It is not a tunnel through the planet. The opposite shell remains solid. The Owner independently reports seeing a small entrance; the earlier screenshot was one camera pose and did not prove a geometry failure. Do not enlarge the entrance or redesign the truth geometry to compensate for a possibly poor camera view.
 
-### Next work
-1. Fix and test distinct Exterior / Entrance / Chamber camera presets; make Chamber camera start inside the chamber volume.
-2. Correct residual labels/units and add visible reference markers for query points.
-3. Add exact source commit identity to builds and a focused browser smoke/evidence path.
-4. Only then judge whether cave geometry itself needs revision. Preserve the current radial capsule as a deterministic diagnostic control.
-5. Do not implement Presence v1 or persistent matter edits before the cave is visibly understandable and its support/gravity contracts are measured.
+### Native evidence boundary
+Owner's exact archive `224a1c8d761266ae5fc346a4a86d8a4673290981` passed:
+- `npm test`: **374/374 PASS**;
+- `npm run check`: **231 JavaScript modules**;
+- `npm run build`: **PASS**.
 
-### Branch caution
-There are 21 refs and no currently open PRs. Seventeen historical refs are ancestors of revival; `research/tournament-0-foundation` is an ancestor of main. `research/track-c-c0` is 4 ahead / 2 behind main, but a direct comparison against revival reports **23 commits on the Track-C side not contained in revival**. Do not describe the donor delta as only four commits. Keep it as the temporary third branch pending a full unique-commit/file/provenance inventory. Revival is the only writable branch. No refs have yet been deleted.
+After that tested archive, new source/test changes added named camera presets, direct view/mode URLs, camera diagnostics, the small-opening data display, corrected residual semantics and updated contracts. **Those later changes have not yet received a new full native package gate.** Never carry 374/374 forward to the newer source. The next Owner ZIP must target one resolved exact current commit and receive a fresh test/check/build run before any server/browser request.
 
----
+### Browser evidence
+The connected Opera tab previously opened `/planet-viewer.html?world=CAVE-001`. It reported `WEBGL2 READY` and populated the five query classifications. A screenshot was captured by the assistant; the Owner did not upload one. The new named camera presets have not yet been captured.
 
-## CURRENT OVERRIDE — 2026-12-07
+After the new native gate passes, ask the Owner only to start the exact delivered archive's local server once. Then the assistant should navigate and capture:
+- `?world=CAVE-001&view=exterior&mode=mesh`
+- `?world=CAVE-001&view=entrance&mode=mesh`
+- `?world=CAVE-001&view=chamber&mode=mesh`
+- same three URLs with `mode=field`
 
-**Read this before relying on older snapshots below.** The detailed current record is [Current Recovery, Evidence and Branch Consolidation](docs/CURRENT_STATE_AND_BRANCH_CONSOLIDATION_2026-12-07.md).
+The connected browser can navigate, read accessibility state and screenshot; it cannot click/run arbitrary page JavaScript from this chat surface. Direct links and `window.__planetViewer.getCameraDiagnostics()` prepare the route for stronger automated verification. No Owner image upload is required.
 
-- Owner's exact package gate on ZIP commit `224a1c8d761266ae5fc346a4a86d8a4673290981`: `npm test` **374/374 PASS**, `npm run check` **231 modules**, `npm run build` **PASS**. This supersedes older pending-gate language below.
-- This is not browser/WebGL verification or Owner acceptance of CAVE Inspect. Next step: run `npm run serve` from that exact extracted archive and inspect `planet-viewer.html?world=CAVE-001`; see the current-state document for the precise observation scope.
-- Current repository branch inventory: 21 refs. Seventeen old refs are ancestors of revival; `research/tournament-0-foundation` is an ancestor of main; `research/track-c-c0` is a distinct donor line (4 ahead / 2 behind main).
-- Owner's repository-wide target: maximum 1–3 branches. Temporary target topology: `main`, `revival/boot-to-planet-v0`, `research/track-c-c0`. Revival is the only writable branch. No branch deletion has yet occurred.
-- Do not repeat the full package gate without a code change or new reason. Do not start Presence v1 or persistent editing before the CAVE Inspect browser observation is understood.
+### Current implementation status — unverified source changes
+- `src/core/world/CaveCameraPresets.js`: deterministic Exterior/Entrance/Chamber poses.
+- `src/render/PlanetVolumeViewport.js`: pose application and named preset support.
+- `src/core/world/CavePlanetViewerSpecimen.js`: entrance-first initial framing.
+- `src/planetViewer.js`: direct `view=` / `mode=` parameters; camera diagnostic API; custom orbit distinction.
+- `planet-viewer.html` / stylesheet: three named camera controls; opening-size and residual labels.
+- `src/core/world/CavePlanetProjection.js`: residual no longer labelled as geometric world distance.
+- New/updated tests: camera geometry, single small entrance, adapter initial pose and Inspect route contract.
+- Capability map updated to advertise camera/mode parameters and current evidence boundary.
+
+No current native result has been run on this source set. Do not claim the new code passes until Owner's exact new archive confirms it.
+
+### Track C donor and branch policy
+- There are 21 branch refs.
+- 17 historical refs are ancestors of revival; `research/tournament-0-foundation` is an ancestor of `main`.
+- `research/track-c-c0` is 4 ahead / 2 behind `main`, but **23 commits and 57 changed files** on its side are not contained in revival. Its R0/R1/R2/S0a reference gates complement revival's S0b work.
+- Preserve three refs during convergence: `main` (read-only), `revival/boot-to-planet-v0` (only writable), `research/track-c-c0` (read-only donor). Reduce to two only after unique donor evidence is reconciled. No branch deletion, wholesale merge or force-push has occurred.
+
+### Next operations
+1. Finish source, capability map and handoff consistency; resolve live branch HEAD.
+2. Deliver one exact ZIP; Owner runs `npm test`, `npm run check`, `npm run build`.
+3. If all pass, Owner starts local server once; assistant performs the six-view/mode browser screenshot matrix and checks return navigation.
+4. Only after that decide whether the geometry itself needs a new revision. Preserve the current primitive chamber as a control.
+5. In parallel, build the Track C R0/R1/R2/S0a → revival S0b fixture/provenance crosswalk.
+6. Do not begin Presence v1, persistent excavation, construction, or a new general kernel before the cave is inspectable and finite-body support/gravity contracts are understood.
 
 ---
 
