@@ -497,3 +497,6 @@ This implements the intended link-driven Medium capability: the agent should use
 ### Link-driven camera discovery is part of the Medium contract
 
 The agent capability map now lists `cameraVersion` and `camera` as first-class CAVE route parameters. This allows an agent to discover custom camera state alongside named views and Field/Mesh representation. The capability snapshot is committed; runtime verification remains separate.
+
+### Off-axis chamber framing
+The Chamber preset now uses an off-axis viewpoint inside the chamber, keeping the opening visible without looking straight down the passage. The exact camera pose and direct custom-camera URLs remain shareable; this is a visual framing correction only.
