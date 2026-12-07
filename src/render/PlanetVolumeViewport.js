@@ -711,11 +711,16 @@ export class PlanetVolumeViewport {
     const setupErrors=drainGlErrors(gl);
     gl.drawArrays(gl.TRIANGLES,0,this.meshVertexCount);
     const drawErrors=drainGlErrors(gl);
-    const centrePixel=new Uint8Array(4);
-    const readPixelX=Math.max(0,Math.min(frame.width-1,Math.floor(frame.width/2)));
-    const readPixelY=Math.max(0,Math.min(frame.height-1,Math.floor(frame.height/2)));
-    gl.readPixels(readPixelX,readPixelY,1,1,gl.RGBA,gl.UNSIGNED_BYTE,centrePixel);
+    const readPixelWidth=Math.min(3,frame.width);
+    const readPixelHeight=Math.min(3,frame.height);
+    const readPixelX=Math.max(0,Math.min(frame.width-readPixelWidth,Math.floor(frame.width/2)-Math.floor(readPixelWidth/2)));
+    const readPixelY=Math.max(0,Math.min(frame.height-readPixelHeight,Math.floor(frame.height/2)-Math.floor(readPixelHeight/2)));
+    const centrePixels=new Uint8Array(readPixelWidth*readPixelHeight*4);
+    gl.readPixels(readPixelX,readPixelY,readPixelWidth,readPixelHeight,gl.RGBA,gl.UNSIGNED_BYTE,centrePixels);
     const pixelReadErrors=drainGlErrors(gl);
+    const pixelSamples=[];
+    for(let offset=0;offset<centrePixels.length;offset+=4)pixelSamples.push(Array.from(centrePixels.subarray(offset,offset+4)));
+    const centrePixelIndex=(Math.floor(readPixelHeight/2)*readPixelWidth+Math.floor(readPixelWidth/2))*4;
     gl.disableVertexAttribArray(pos);gl.disableVertexAttribArray(normal);
     const cleanupErrors=drainGlErrors(gl);
     const matrixMatches=Array.isArray(actualMatrix)&&actualMatrix.length===matrix.length
@@ -783,8 +788,10 @@ export class PlanetVolumeViewport {
       framebufferReadback:{
         x:readPixelX,
         y:readPixelY,
-        rgba:Array.from(centrePixel),
-        normalized:Array.from(centrePixel,value=>value/255),
+        width:readPixelWidth,
+        height:readPixelHeight,
+        centreRGBA:Array.from(centrePixels.subarray(centrePixelIndex,centrePixelIndex+4)),
+        pixelSamples,
       },
       errors:{
         beforeFrame:frame.errorsBeforeFrame,
