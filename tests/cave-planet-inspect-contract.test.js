@@ -25,7 +25,9 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewer.includes("createCavePlanetViewerSpecimen(caveSource,caveProjection)"));
   assert.ok(viewer.includes("createTrilinearWorldQuery({specimen:caveSource})"));
   assert.ok(viewer.includes("sampleWorldPoint:(point)=>caveQuery.samplePoint(point)"));
-  assert.ok(viewer.includes("const requestedCamera=parseCaveCameraState(caveUrlParams.get('camera'),meta);"));
+  assert.ok(viewer.includes("caveUrlParams.get('cameraVersion')==='1'"));
+  assert.ok(viewer.includes("url.searchParams.set('cameraVersion','1')"));
+  assert.ok(viewer.includes("parseCaveCameraState(caveUrlParams.get('camera'),meta)"));
   assert.ok(viewer.includes("serializeCaveCameraState(viewport.getCameraState(),meta)"));
   assert.ok(viewer.includes("viewport.setCameraState(requestedCamera)"));
   assert.ok(viewer.includes("canvas.addEventListener('pml:viewchange',()=>markCustomCaveCamera())"));
