@@ -260,3 +260,5 @@ CI runs complete numerical evidence and rendered interaction as independent gate
 
 
 The CAVE capability map now advertises custom camera restoration explicitly: `cameraVersion=1` plus six bounded orbit values. The named view/representation route remains the default entrypoint; the custom link is available from the visible CAVE evidence card. This is committed capability metadata, not a browser or Owner acceptance result.
+
+The chamber preset has a deliberate off-axis camera position inside the chamber (not a view aligned with the shaft). It leaves the cave geometry unchanged and still awaits the new native/browser gates.
