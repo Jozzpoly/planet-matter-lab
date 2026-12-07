@@ -16,7 +16,10 @@ test('CAVE-001 viewer adapter preserves the world grid and passes its projection
   assert.equal(viewer.grid, specimen.grid);
   assert.equal(viewer.mesh, projection.mesh);
   assert.equal(viewer.truth, specimen.analyticTruth);
-  assert.deepEqual(viewer.metadata.initialTarget, specimen.metadata.chamberCenter);
+  const radial = specimen.metadata.radialDirection;
+  const expectedEntranceTarget = radial.map((component) => component * (specimen.metadata.planetRadius - 0.25));
+  assert.deepEqual(viewer.metadata.initialTarget, expectedEntranceTarget);
+  assert.equal(viewer.metadata.initialDistance, 3.05);
 });
 
 test('CAVE-001 viewer adapter rejects a mesh without its specimen reference', () => {
