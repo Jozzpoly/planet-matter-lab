@@ -7,6 +7,7 @@
 - [CAVE-001 Inspect Visual QA](docs/CAVE_INSPECT_VISUAL_QA_2026-12-07.md)
 - [Execution Campaigns and Roadmap](docs/EXECUTION_CAMPAIGNS_AND_ROADMAP_2026-12-07.md)
 - [Track C Donor Reconciliation](docs/TRACK_C_DONOR_RECONCILIATION_2026-12-07.md)
+- [Agent Verification Environment Gaps](docs/AGENT_VERIFICATION_ENVIRONMENT_GAPS_2026-12-07.md)
 - [Active Direction](docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md), sections 19–21
 
 ### Product interpretation
