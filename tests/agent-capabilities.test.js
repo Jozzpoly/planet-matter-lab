@@ -117,18 +117,20 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.match(cave.verification.reachability.EFFECT_PASS, /initial view observed/i);
   const cameraTests = await read('tests/cave-camera-presets.test.js');
   assert.equal(cave.verification.cameraPresetTests.authoredCases, (cameraTests.match(/test\(/g) ?? []).length);
-  assert.equal(cave.verification.cameraPresetTests.status, '8 focused camera/link tests committed; awaiting full native package gate');
+  assert.equal(cave.verification.cameraPresetTests.status, '8 focused camera/link tests committed; revised Chamber preset requires more than 0.10 wu clearance beyond passage radius and a forward chamber-wall intersection. The e381b808 Owner suite passed the previous 8 cases; the revised cases and current source still await a fresh full package gate.');
   assert.equal(cave.verification.browserObservation.webgl2, 'ready');
   assert.equal(cave.verification.browserObservation.screenshotCaptured, true);
   assert.match(cave.verification.browserObservation.scope, /does not verify the new named presets/i);
   assert.equal(cave.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
   assert.match(cave.boundaries.join(' '), /Inspect only/);
-  assert.match(map.releaseGates.nativeTests, /383\/384 passed/i);
-  assert.match(map.releaseGates.nativeTests, /case-sensitive evidence-phrase assertion/i);
-  assert.match(map.releaseGates.nativeTests, /post-fix full native test run is outstanding/i);
+  assert.match(map.releaseGates.nativeTests, /384\/384 passed/i);
+  assert.match(map.releaseGates.nativeTests, /exact archive e381b808e870ca3c965cb86356537762fcf8c88b/i);
+  assert.match(map.releaseGates.nativeTests, /new exact-package native gate is required/i);
   assert.match(map.releaseGates.nativeSyntaxCheck, /233 JavaScript modules.*PASS/);
   assert.match(map.releaseGates.staticBuild, /build.*PASS/);
-  assert.match(map.releaseGates.fullBrowserVerification, /named presets.*have not yet been captured/i);
+  assert.match(map.releaseGates.fullBrowserVerification, /Chamber\+Mesh produced a fully black canvas/i);
+  assert.match(map.releaseGates.fullBrowserVerification, /Entrance\+Mesh framed an oversized close-up/i);
+  assert.match(map.releaseGates.fullBrowserVerification, /custom camera restore/i);
   assert.match(planet.verification.browserObservation.scope, /Historical.*LINK-CONTROL-V1/i);
 
   const presence = map.latestOwnerObservation;
