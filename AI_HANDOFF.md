@@ -859,4 +859,8 @@ The `chamber` preset now deliberately looks across the chamber rather than down 
 
 
 ### Chamber framing across rotations
-The latest camera regression test checks all six representative radial orientations, including both world-up poles. The camera must remain inside the chamber, retain a lateral offset greater than 0.5 wu, and aim toward the entrance. The source checkpoint remains 93b076f4445246717ff7c7e3aa6db830a6067ab9; the latest test checkpoint is 8b3b19af5668edf40ab8d0babc449d427d39d964. Neither is a test execution receipt.
+The latest camera regression test checks all six representative radial orientations, including both world-up poles. The camera must remain inside the chamber, retain a lateral offset greater than 0.5 wu, and aim toward the entrance. The source checkpoint remains 93b076f4445246717ff7c7e3aa6db830a6067ab9; the latest test checkpoint is 256959740344c247e7c787b17c25747236e9ed90. Neither is a test execution receipt.
+
+
+### Provenance self-check
+The capability regression test now loads pml-build.json and asserts that its code/test SHA values exactly equal agent-capabilities.json, and that repository/branch identities match. This catches manifest drift inside the next native npm test run. Latest test checkpoint: 256959740344c247e7c787b17c25747236e9ed90.
