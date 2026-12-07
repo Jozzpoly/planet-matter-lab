@@ -134,3 +134,15 @@ The integrated campaign sequence, dependencies and exit conditions are in [Execu
 ### Corrected branch delta
 
 The donor has **23 commits on its side not contained in revival and 57 changed files** relative to revival. The **4 ahead / 2 behind** figure describes only comparison against `main`. Do not use the latter as the full donor delta.
+
+## 8. PLANET/CAVE control isolation and build provenance — 2026-12-07
+
+A further code review found and corrected a shared-control regression risk. PLANET-001 retains only its original `Outside` / `Inside tunnel` controls; the CAVE-only Exterior / Entrance / Chamber controls are in a separate hidden-by-default group shown only on the CAVE route. The focused Inspect test checks this isolation and the old Planet handler remains connected to the original controls.
+
+A new `pml-build.json` manifest now identifies:
+- executable source checkpoint: `9451d6a743ad15a7a0ce3071af94c1bebfedf643`;
+- test-source checkpoint: `9da97ae6909c5793c3505209bb6863fc34f9a4bd`.
+
+The build copies it to `dist`; the CAVE query panel displays the shortened identifiers and the runtime exposes the full manifest for authorized diagnostics. The manifest is not a test result. It explicitly does not claim that either checkpoint has been executed.
+
+The current branch package still needs a fresh full `npm test`, `npm run check`, and `npm run build` on its exact ZIP. Only after that package gate passes should the Owner start the local server and the assistant capture the six named camera/representation views from Opera.
