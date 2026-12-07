@@ -346,7 +346,7 @@
           "webgl2": "ready",
           "screenshotCaptured": true,
           "initialObservation": "A single initial camera pose was captured. The Owner independently reports seeing a small entrance and explicitly says it is not a hole through the planet.",
-          "scope": "The screenshot did not exercise the new named presets. New source changes remain unverified in a browser."
+          "scope": "The screenshot did not exercise the new named presets. The newly committed camera and direct-link source changes are not verified in a browser."
         },
         "cameraPresetTests": {
           "file": "tests/cave-camera-presets.test.js",
