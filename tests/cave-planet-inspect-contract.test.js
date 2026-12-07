@@ -45,6 +45,10 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewer.includes("byId('surface-mode').addEventListener('change',()=>applyCaveMode(byId('surface-mode').value))"));
   assert.ok(viewer.includes("setCameraPreset:(preset)=>setCaveView(preset)"));
   assert.ok(viewer.includes("getCameraDiagnostics:()=>({"));
+  assert.ok(viewer.includes("renderDebugEnabled=caveUrlParams.get('renderDebug')==='1'"));
+  assert.ok(viewer.includes("renderDiagnosticsPanel.hidden=!renderDiagnosticsEnabled"));
+  assert.ok(viewer.includes("canvas.addEventListener('pml:renderdiagnostics',updateRenderDiagnostics)"));
+  assert.ok(viewer.includes("renderDiagnostics:viewport.getRenderDiagnostics()"));
   assert.ok(viewer.includes("fetch('./pml-build.json',{cache:'no-store'})"));
   assert.ok(viewer.includes("dataset.pmlSourceRevision"));
   assert.ok(viewer.includes("manifest?.buildIds?.cave!=='PML-CAVE-001-INSPECT-V0'"));
@@ -75,6 +79,15 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewport.includes("caveView(preset='chamber')"));
   assert.ok(viewport.includes("createCaveCameraPreset(this.specimen.metadata,preset)"));
   assert.ok(viewport.includes("setCameraPose(position,target)"));
+  assert.ok(viewport.includes("const drainGlErrors = (gl) => {"));
+  assert.ok(viewport.includes("drawMesh(matrix,frame)"));
+  assert.ok(viewport.includes("gl.getVertexAttrib(location,gl.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING)"));
+  assert.ok(viewport.includes("gl.getUniform(p,location)"));
+  assert.ok(viewport.includes("shaderMatrixMatchesCpu:matrixMatches"));
+  assert.ok(viewport.includes("gl.isEnabled(gl.CULL_FACE)"));
+  assert.ok(viewport.includes("gl.drawArrays(gl.TRIANGLES,0,this.meshVertexCount)"));
+  assert.ok(viewport.includes("getRenderDiagnostics(){return this.lastRenderDiagnostics;}"));
+  assert.ok(viewport.includes("pml:renderdiagnostics"));
 
   assert.match(html, /id="cave-query-card"/);
   assert.match(html, /id="cave-world-identity"/);
@@ -83,6 +96,8 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.match(html, /id="cave-field-backend"/);
   assert.match(html, /id="cave-opening-size"/);
   assert.match(html, /id="cave-share-view-url"/);
+  assert.match(html, /id="cave-render-diagnostics"[^>]*hidden/);
+  assert.match(html, /id="cave-render-diagnostics-text"/);
   assert.match(html, /id="planet-view-buttons"/);
   assert.match(html, /id="cave-view-buttons"[^>]*hidden/);
   assert.match(html, /id="cave-view-exterior"/);
@@ -100,6 +115,7 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(html.includes('planet-viewer.html?world=CAVE-001'));
   assert.ok(css.includes('[hidden]{display:none!important}'));
   assert.ok(css.includes('.cave-view-buttons button[aria-pressed=true]'));
+  assert.ok(css.includes('.render-diagnostics pre{'));
 
   // The legacy specimen route retains its original stable HTML build contract.
   assert.match(html, /data-pml-build-id="PML-PLANET-001-PRESENCE-V0"/);
