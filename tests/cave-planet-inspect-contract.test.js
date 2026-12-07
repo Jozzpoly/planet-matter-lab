@@ -80,7 +80,7 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewport.includes("createCaveCameraPreset(this.specimen.metadata,preset)"));
   assert.ok(viewport.includes("setCameraPose(position,target)"));
   assert.ok(viewport.includes("const drainGlErrors = (gl) => {"));
-  assert.ok(viewport.includes("drawMesh(matrix,frame)"));
+  assert.ok(viewport.includes("drawMesh(matrix,frame,diagnosticsEnabled=this.renderDiagnosticsEnabled)"));
   assert.ok(viewport.includes("gl.getVertexAttrib(location,gl.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING)"));
   assert.ok(viewport.includes("gl.getUniform(p,location)"));
   assert.ok(viewport.includes("shaderMatrixMatchesCpu:matrixMatches"));
@@ -92,6 +92,9 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewport.includes("expectedBufferBytes:this.meshData.byteLength"));
   assert.ok(viewport.includes("shaderMatrixMatchesCpu:matrixMatches"));
   assert.ok(viewport.includes("getRenderDiagnostics(){return this.lastRenderDiagnostics;}"));
+  assert.ok(viewport.includes("setRenderDiagnosticsEnabled(enabled)"));
+  assert.ok(viewport.includes("if(!diagnosticsEnabled){"));
+  assert.ok(viewer.includes("viewport.setRenderDiagnosticsEnabled(renderDiagnosticsEnabled)"));
   assert.ok(viewport.includes("pml:renderdiagnostics"));
 
   assert.match(html, /id="cave-query-card"/);
