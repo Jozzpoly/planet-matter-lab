@@ -39,10 +39,10 @@
     {
       "id": "cave-001-inspect",
       "path": "./planet-viewer.html",
-      "routeQuery": "?world=CAVE-001",
+      "routeQuery": "?world=CAVE-001&view=entrance&mode=mesh",
       "kind": "html",
       "buildId": "PML-CAVE-001-INSPECT-V0",
-      "purpose": "Off-centre cave Inspect view in the existing Planet Viewer; uses the same stored CAVE-001 Float64 grid as its trilinear query and a separately labelled disposable surface projection."
+      "purpose": "Open the existing Planet Viewer in Inspect mode for the data-backed CAVE-001 single-entry blind chamber, with directly addressable Exterior, Entrance and Chamber camera presets and Field/Mesh representation."
     },
     {
       "id": "foundation-grounding",
@@ -301,8 +301,8 @@
     {
       "id": "cave-001-inspect-world",
       "contractVersion": "world=CAVE-001",
-      "address": "/planet-viewer.html?world=CAVE-001",
-      "purpose": "Open the existing Planet Viewer in Inspect mode for the data-backed CAVE-001 specimen. It exposes the same stored field/query and a separate non-authoritative mesh projection.",
+      "address": "/planet-viewer.html?world=CAVE-001&view=<exterior|entrance|chamber>&mode=<field|mesh>",
+      "purpose": "Open the existing Planet Viewer in Inspect mode for the data-backed CAVE-001 single-entry blind chamber. Camera preset and representation are restored from validated URL parameters.",
       "sourcePaths": [
         "planet-viewer.html",
         "src/planetViewer.js",
@@ -311,40 +311,56 @@
         "src/core/world/CavePlanetViewerSpecimen.js",
         "src/core/world/CavePlanetProjection.js",
         "src/core/world/createTrilinearWorldQuery.js",
-        "src/core/fields/trilinearScalarSampler.js"
+        "src/core/fields/trilinearScalarSampler.js",
+        "src/core/world/CaveCameraPresets.js"
       ],
       "parameters": [
-        "world"
+        "world",
+        "view",
+        "mode"
       ],
       "verification": {
         "reachability": {
           "DOCUMENTED": "pass",
           "EXPOSED": "pass",
           "PERMITTED": "not-assessed",
-          "PATH_COMPLETE": "not-assessed",
-          "EXECUTION_PASS": "not-run",
-          "EFFECT_PASS": "not-observed",
+          "PATH_COMPLETE": "pass",
+          "EXECUTION_PASS": "partial",
+          "EFFECT_PASS": "initial view observed; named camera presets and mode URL restoration await new browser capture",
           "OWNER_PRODUCT_PASS": "not-assessed"
         },
         "focusedUnitTests": {
           "file": "tests/cave-planet-inspect-contract.test.js",
           "authoredCases": 1,
-          "status": "committed; full package run pending"
+          "status": "committed; awaiting native package gate"
         },
         "focusedSourceTests": {
           "cases": "32/32 PASS across CAVE truth, World Query, specimen sampling, projection, viewer adapter and Presence v0 regression",
           "status": "local focused exact-blob fixture; not a current full-repository run"
         },
         "browserObservation": {
-          "status": "not-run",
-          "note": "CAVE-001 viewer route has not yet been opened in a real browser; WebGL rendering and Owner experience remain unverified."
+          "date": "2026-12-07",
+          "browser": "Owner-connected Opera",
+          "route": "/planet-viewer.html?world=CAVE-001",
+          "runtimeBuildId": "PML-CAVE-001-INSPECT-V0",
+          "webgl2": "ready",
+          "screenshotCaptured": true,
+          "initialObservation": "A single initial camera pose was captured. The Owner independently reports seeing a small entrance and explicitly says it is not a hole through the planet.",
+          "scope": "The screenshot did not exercise the new named presets. New source changes remain unverified in a browser."
+        },
+        "cameraPresetTests": {
+          "file": "tests/cave-camera-presets.test.js",
+          "authoredCases": 5,
+          "status": "committed; awaiting native package gate"
         }
       },
       "boundaries": [
         "Inspect only; it is not a playable character controller or a Play mode.",
+        "CAVE-001 is a single blind chamber connected to the outside by one small radial entrance; the opposite shell remains solid.",
         "The stored trilinear field and six-tetrahedron mesh are distinct representations; the mesh is disposable and not matter authority.",
+        "The current specimen is a deterministic geometry fixture, not a natural authored cave or a final cave architecture.",
         "Gravity, material composition, feature ownership, persistence and save/load are not provided by this route.",
-        "Do not infer browser rendering, path completion, effect or Owner acceptance from source presence or focused local tests."
+        "Do not infer browser rendering of a new preset, path completion, effect or Owner acceptance from source presence or authored tests."
       ],
       "buildId": "PML-CAVE-001-INSPECT-V0"
     }
@@ -367,19 +383,19 @@
     "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0."
   },
   "releaseGates": {
-    "nativeTests": "Gate 0 closed for the Owner-delivered source snapshot 84a7f023ab752701f0177c81c77bd92fd59a718f: Node v24.16.0, npm test 352/352 PASS, 0 failures/skips. The later CAVE-001 Inspect integration has not yet had a full-repository native test run.",
-    "nativeSyntaxCheck": "Gate 0 closed for the Owner-delivered snapshot: 218 JavaScript modules syntax-checked. Re-run on the current CAVE-001 branch HEAD before delivery.",
-    "staticBuild": "Gate 0 build passed on the Owner-delivered snapshot 84a7f023ab752701f0177c81c77bd92fd59a718f. The current CAVE-001 integration has not yet had a fresh full build.",
-    "fullBrowserVerification": "partial: historical PLANET-001 link-control and Presence v0 observations exist; the new CAVE-001 Inspect route is source-integrated but has not been opened/rendered in a real browser.",
+    "nativeTests": "Owner package gate closed on exact archive 224a1c8d761266ae5fc346a4a86d8a4673290981: npm test 374/374 PASS, 0 failures/skips. New CAVE camera and direct-link source changes after 224a1c8 have not yet received a full native run.",
+    "nativeSyntaxCheck": "Owner package gate on 224a1c8: 231 JavaScript modules syntax-checked. Re-run on the current source revision after the new camera/direct-link changes.",
+    "staticBuild": "Owner build passed on archive 224a1c8. Re-run on the current source revision before delivery.",
+    "fullBrowserVerification": "partial: one initial CAVE route screenshot and query panel were observed in Opera; the new named camera presets and Field/Mesh deep links have not yet been captured.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
     "githubActions": "not-triggered; manual-only"
   },
   "knownGaps": [
     "Workbench links still need additive source/build and measurement-implementation identity before cross-revision scientific reproduction can be claimed.",
-    "The 352/352 Gate 0 receipt belongs to source snapshot 84a7f023ab752701f0177c81c77bd92fd59a718f; full npm test/check/build must run on the newer CAVE-001 integration before packaging.",
     "Presence v0 is a replaceable spherical-proxy experiment; its movement, collision and gravity are not accepted as playable mechanics.",
-    "CAVE-001 Inspect is integrated into the existing viewer but has not yet received real-browser/WebGL verification or Owner review.",
-    "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction."
+    "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction.",
+    "The named CAVE camera presets and view/mode direct links are committed after the 374-test Owner archive but still need a new native package gate and browser screenshot matrix.",
+    "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel."
   ],
   "safety": {
     "linkContractsAreReadOnly": true,
