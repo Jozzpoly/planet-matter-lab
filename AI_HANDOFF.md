@@ -31,6 +31,12 @@ After the new native gate passes, ask the Owner only to start the exact delivere
 
 The connected browser can navigate, read accessibility state and screenshot; it cannot click/run arbitrary page JavaScript from this chat surface. Direct links and `window.__planetViewer.getCameraDiagnostics()` prepare the route for stronger automated verification. No Owner image upload is required.
 
+### Additional regression and provenance guardrails
+- PLANET-001 and CAVE-001 camera controls are now separate. PLANET-001 keeps its original `Outside` / `Inside tunnel` controls; CAVE reveals its own hidden-by-default Exterior / Entrance / Chamber controls only in `world=CAVE-001`.
+- `pml-build.json` records two distinct source identities: executable source checkpoint `9451d6a743ad15a7a0ce3071af94c1bebfedf643` and test-source checkpoint `9da97ae6909c5793c3505209bb6863fc34f9a4bd`. The build copies it to `dist/pml-build.json`; the CAVE page validates and displays both IDs.
+- The provenance manifest is not a test receipt. Neither checkpoint claims execution. No new native package gate has been run since the 224a1c8 Owner archive.
+- Current UI regression contract is in `tests/cave-planet-inspect-contract.test.js`; it checks that Planet and Cave controls stay isolated and that the manifest is exposed.
+
 ### Current implementation status — unverified source changes
 - `src/core/world/CaveCameraPresets.js`: deterministic Exterior/Entrance/Chamber poses.
 - `src/render/PlanetVolumeViewport.js`: pose application and named preset support.
