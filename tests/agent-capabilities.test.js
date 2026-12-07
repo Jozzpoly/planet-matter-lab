@@ -118,10 +118,10 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.match(cave.boundaries.join(' '), /Inspect only/);
   assert.match(map.releaseGates.nativeTests, /380\/381 passed/i);
   assert.match(map.releaseGates.nativeTests, /stale expected residualUnit/i);
-  assert.match(map.releaseGates.nativeTests, /full native gate is still outstanding/i);
+  assert.match(map.releaseGates.nativeTests, /full native test run is outstanding/i);
   assert.match(map.releaseGates.nativeSyntaxCheck, /233 JavaScript modules.*PASS/);
   assert.match(map.releaseGates.staticBuild, /build.*PASS/);
-  assert.match(map.releaseGates.fullBrowserVerification, /named presets.*not yet been captured/i);
+  assert.match(map.releaseGates.fullBrowserVerification, /named presets.*have not yet been captured/i);
   assert.match(planet.verification.browserObservation.scope, /Historical.*LINK-CONTROL-V1/i);
 
   const presence = map.latestOwnerObservation;
