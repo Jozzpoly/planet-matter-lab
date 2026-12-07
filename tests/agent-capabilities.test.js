@@ -116,8 +116,12 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.match(cave.verification.browserObservation.scope, /does not verify the new named presets/i);
   assert.equal(cave.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
   assert.match(cave.boundaries.join(' '), /Inspect only/);
-  assert.match(map.releaseGates.nativeTests, /374\/374 PASS/);
-  assert.match(map.releaseGates.nativeTests, /New CAVE camera and direct-link source changes.*not yet received a full native run/);
+  assert.match(map.releaseGates.nativeTests, /380\/381 passed/i);
+  assert.match(map.releaseGates.nativeTests, /stale expected residualUnit/i);
+  assert.match(map.releaseGates.nativeTests, /full native gate is still outstanding/i);
+  assert.match(map.releaseGates.nativeSyntaxCheck, /233 JavaScript modules.*PASS/);
+  assert.match(map.releaseGates.staticBuild, /build.*PASS/);
+  assert.match(map.releaseGates.fullBrowserVerification, /named presets.*not yet been captured/i);
   assert.match(planet.verification.browserObservation.scope, /Historical.*LINK-CONTROL-V1/i);
 
   const presence = map.latestOwnerObservation;
