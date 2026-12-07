@@ -155,3 +155,22 @@ No new long-lived branch is needed for routine work. Do not merge the donor whol
 ## 7. Immediate scientific next action
 
 Do not start adaptive LOD, a whole new mesher, or an app rewrite. Produce the R0/R1/R2/S0a → S0b fixture crosswalk and compare it with revival's existing C0-S0b.4 evidence. Then choose one missing discriminating fixture at a time. This is the shortest path to preserving both research lines without duplicating them.
+
+## 8. First fixture-level crosswalk completed — 2026-12-07
+
+The first R0/R1/R2/S0a → revival S0b fixture-level crosswalk is now recorded in [Track C C0 → revival S0b Fixture Crosswalk](TRACK_C_S0B_FIXTURE_CROSSWALK_2026-12-07.md).
+
+The important result is that most R1/R2 scalar input arrays and their six-face boundary expectations already exist in revival. Re-importing the arrays would create duplication. The real missing contract is independent **3D interior component grouping**:
+- R1 13.5.2 orientations have identical sets of six-face boundary loops but different topology signatures;
+- the R2 kill fixtures preserve boundary loops while the donor's numeric refinement reports different interior grouping;
+- revival's current face/event/sweep tests do not yet establish those 3D groups.
+
+### Donor report integrity issue
+
+The source fixture module `src/trackC/r2LewinerKillFixtures.js` and `tests/track-c-c0.test.js` classify kill-008 as a false join (direct one component, refined two). The canonical JSON `results/track-c-c0-r2-lewiner-kills-v1.canonical.json` instead records two components in both direct and refined outcomes. This contradicts the source/test contract and the stated 5 false-split / 3 false-join total.
+
+Do not import that JSON row or cite it as evidence. The donor must regenerate the report and update its provenance/hash before we rely on that artifact. No change was made to the donor branch.
+
+### Updated immediate science task
+
+Build an independent numeric 3D grouping oracle for the bounded R1/R2 fixtures, then evaluate revival's event-adjacency graph as a candidate. The oracle must not reuse the candidate resolver. Keep refinement explicitly numeric and non-symbolic. Do not select or port MC33/TPMC tables until the new battery kills broken false-split and false-join policies.
