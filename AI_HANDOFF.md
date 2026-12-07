@@ -1,6 +1,6 @@
 ## CURRENT OVERRIDE — 2026-12-07
 
-**Read this block first.** Older session snapshots below may contain stale test counts, camera descriptions and next steps.
+**Read this block first.** Older records below are historical snapshots and may contain superseded native counts, camera geometry or next actions.
 
 ### Authoritative current records
 - [Current Recovery, Evidence and Branch Consolidation](docs/CURRENT_STATE_AND_BRANCH_CONSOLIDATION_2026-12-07.md)
@@ -8,73 +8,60 @@
 - [Execution Campaigns and Roadmap](docs/EXECUTION_CAMPAIGNS_AND_ROADMAP_2026-12-07.md)
 - [Track C Donor Reconciliation](docs/TRACK_C_DONOR_RECONCILIATION_2026-12-07.md)
 - [Agent Verification Environment Gaps](docs/AGENT_VERIFICATION_ENVIRONMENT_GAPS_2026-12-07.md)
-- [Active Direction](docs/ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md), sections 19–21
 
 ### Product interpretation
-CAVE-001 is **one blind chamber connected to the outside by one small radial entrance**. It is not a tunnel through the planet. The opposite shell remains solid. The Owner independently reports seeing a small entrance; the earlier screenshot was one camera pose and did not prove a geometry failure. Do not enlarge the entrance or redesign the truth geometry to compensate for a possibly poor camera view.
+CAVE-001 is **one blind chamber connected to the outside by one small radial entrance**. It is not a tunnel through the planet; the opposite shell remains solid. Preserve the current specimen as a deterministic diagnostic fixture. Do not enlarge or redesign its analytic geometry to compensate for a camera or mesh-display defect. CAVE remains Inspect-only, not a playable/persistent world.
 
-### Native evidence boundary — latest Owner run
-The Owner ran the exact archive `1ebceb5ea4c26efd395ddc28fc6db7012e4d78eb` on Windows PowerShell 5.1:
-- `npm test`: **383/384 passed**, one failure in `tests/agent-capabilities.test.js`;
+### Latest Owner native package gate
+The Owner ran the exact archive `e381b808e870ca3c965cb86356537762fcf8c88b` in Windows PowerShell 5.1:
+- `npm test`: **384/384 PASS**, 0 failures;
 - `npm run check`: **233 JavaScript modules**, PASS;
-- `npm run build`: **PASS**.
+- `npm run build`: PASS;
+- `npm run serve`: started at `http://127.0.0.1:8123/`.
 
-The single failure was a case-sensitive phrase assertion: the test searched for `initial view observed`, while the evidence sentence correctly began with `Initial view observed`. This was a test-contract defect, not a CAVE, camera, renderer or build failure. The assertion was corrected to be case-insensitive in commit `794b7ab5db274a9621f8fe21c8c336a4e55e5b40`; the capability test's release-gate assertions were updated in `5897729431415707b05807888b3f5110bdd96713`.
+This is valid native evidence for that exact archive only. It is not evidence for the later camera corrections currently committed on revival. The existing server was launched from the e381b package and does not contain those later changes.
 
-The exact post-fix package has **not** yet received its own full `npm test`, `npm run check` and `npm run build` run. Do not promote 383/384 to PASS, and do not start the local server/browser matrix until the post-fix package passes all three gates.
+### Browser observations on the e381b package
+The connected local Opera tab opened all six CAVE view/representation routes. WebGL2 reported ready. Results:
+- **Exterior + Field:** planet and the small entrance rendered.
+- **Entrance + Field:** passage mouth rendered and was visible.
+- **Chamber + Field:** the cave void/wall rendered, but the interior remained difficult to interpret spatially.
+- **Exterior + Mesh:** planet rendered, but the entrance was only a small notch at the silhouette and was poorly legible.
+- **Entrance + Mesh:** an oversized close-up dominated the canvas; the opening was pushed near the canvas edge.
+- **Chamber + Mesh:** the canvas was fully black on repeated screenshots, despite the ready WebGL2 status.
 
-### Previous resolved native regression — archive 2e58e9a
+A valid `cameraVersion=1&camera=...` custom-camera URL was also overwritten during CAVE boot: source restored the custom pose, then a later unconditional named-preset call replaced it and rewrote the URL. This is a real integration defect, independently reproduced in Opera.
 
-The earlier `2e58e9aef4bb520db1e6ed0508c2f0d57f4e79ae` run reported 380/381. Its sole stale residual-unit assertion and dimensionally invalid comparison were corrected in the later CAVE work. That earlier failure is not the failure in the latest Owner run; keep the two incidents distinct.
+The ordinary `/planet-viewer.html` return route was checked: PLANET-001 restored its original `Outside` / `Inside tunnel` controls and Presence UI; no CAVE-only controls leaked into it.
 
-### Browser evidence
-The connected Opera tab previously opened `/planet-viewer.html?world=CAVE-001`. It reported `WEBGL2 READY` and populated the five query classifications. A screenshot was captured by the assistant; the Owner did not upload one. The new named camera presets have not yet been captured.
+Browser evidence was limited to screenshots and the accessibility tree. Console/network logs were not collected. This is not Owner product acceptance.
 
-After the new native gate passes, ask the Owner only to start the exact delivered archive's local server once. Then the assistant should navigate and capture:
-- `?world=CAVE-001&view=exterior&mode=mesh`
-- `?world=CAVE-001&view=entrance&mode=mesh`
-- `?world=CAVE-001&view=chamber&mode=mesh`
-- same three URLs with `mode=field`
+### Corrections committed after the observed package — not yet natively verified
+1. `src/planetViewer.js` commit `e30720b4b0a4e588f13700e71b09ba902e92727a` removes the duplicate late named-preset application that overwrote a restored custom camera. `tests/cave-planet-inspect-contract.test.js` now guards the boot sequence.
+2. `src/core/world/CaveCameraPresets.js` commit `e2309f63e4ae36b775835bd6d1ecc51a04e63a81` retargets Chamber away from the passage axis toward an interior chamber wall. The camera and target remain inside the chamber. The new camera tests require the centre sight line to clear the passage radius by at least 0.05 wu and to intersect the chamber boundary beyond the target.
+3. `pml-build.json` and `agent-capabilities.json` are aligned to source checkpoint `e2309f63e4ae36b775835bd6d1ecc51a04e63a81` and test checkpoint `b5d18a87efe741e985a0f14584366de9a52231b3`.
 
-The connected browser can navigate, read accessibility state and screenshot; it cannot click/run arbitrary page JavaScript from this chat surface. Direct links and `window.__planetViewer.getCameraDiagnostics()` prepare the route for stronger automated verification. No Owner image upload is required.
+These changes are committed but **do not yet have a new full Owner package gate or browser verification**. In particular, do not claim Chamber Mesh is fixed; the new camera pose has not yet been rendered.
 
-### Additional regression and provenance guardrails
-- PLANET-001 and CAVE-001 camera controls are now separate. PLANET-001 keeps its original `Outside` / `Inside tunnel` controls; CAVE reveals its own hidden-by-default Exterior / Entrance / Chamber controls only in `world=CAVE-001`.
-- `pml-build.json` records two distinct content identities: executable source checkpoint `93b076f4445246717ff7c7e3aa6db830a6067ab9` and test-source checkpoint `5897729431415707b05807888b3f5110bdd96713`. The build copies it to `dist/pml-build.json`; the CAVE page validates and displays both IDs.
-- The provenance manifest is not a test receipt. These SHAs identify source/test content, not successful execution. The latest Owner run was 383/384 on archive `1ebceb5...`; the post-fix package gate remains outstanding.
-- Current UI regression contract is in `tests/cave-planet-inspect-contract.test.js`; it checks that Planet and Cave controls stay isolated and that the manifest is exposed.
-
-### Current camera/link behaviour after the latest source changes
-- Exterior framing follows the cave radial direction, including rotated placements, instead of using a fixed world-space camera vector.
-- Named views remain `view=exterior|entrance|chamber`; representation is `mode=field|mesh`.
-- A manually orbit/pan/zoomed camera is encoded as `cameraVersion=1&camera=<yaw,pitch,distance,target-x,target-y,target-z>` and restored on load. The visible CAVE query card contains a shareable link.
-- The representation label is initialized from the URL on first load, not only after a manual selector change.
-- The latest Owner package run exercised the full 384-case suite: 383 passed, with only the case-sensitive capability-map phrase assertion failing. The correction changes test assertions only; no CAVE source, geometry, camera or renderer code changed after archive `1ebceb5...`. The new exact package still requires a clean rerun.
-
-### Current implementation status — source exercised; post-fix gate pending
-The CAVE source checkpoint `93b076f4445246717ff7c7e3aa6db830a6067ab9` was included in the Owner's `1ebceb5...` archive. The Owner's full suite executed all 384 tests; 383 passed, including the CAVE truth, projection, camera, adapter and URL cases. The only failure was the capability evidence phrase's capitalization assertion, now corrected. The Owner also reported the 233-module syntax check and build passing.
-
-Since that archive, no executable source or test target outside `tests/agent-capabilities.test.js` changed. The test-source checkpoint and capability-evidence metadata were updated. The exact resulting package must still pass the complete native gate before browser inspection.
-
-### Track C crosswalk and GitHub write guardrail
-- The detailed R1/R2 fixture-level crosswalk is embedded in section 9 of `docs/TRACK_C_DONOR_RECONCILIATION_2026-12-07.md`. There is no separate `TRACK_C_S0B_FIXTURE_CROSSWALK` file in either branch.
-- The crosswalk found a donor artifact inconsistency: K008's source fixture/test says direct one component vs refined two (false join), while the donor canonical JSON records two vs two. Do not rely on that JSON row until the read-only donor regenerates it and updates the hash.
-- **Repository write incident:** a create-file operation intended for revival unexpectedly created the crosswalk as a commit on `main` (parent `351f700...`). It was immediately removed by a deletion commit `0d19a54f80af3a8e7212fc4246cd767fa5ec4820`. The current `main` tree is identical to its pre-incident tree (comparison has 0 file diffs), but its history contains both commits. No source, tests, build files or workflows were changed on main. Until create-file branch targeting is independently verified, add durable documents by updating an existing file on explicitly named `revival/boot-to-planet-v0`; after each write, verify parent and tree.
-- Do not claim that main's commit history was untouched. Its content tree is restored; its history records the temporary add/revert.
-
-### Track C donor and branch policy
-- There are 21 branch refs.
-- 17 historical refs are ancestors of revival; `research/tournament-0-foundation` is an ancestor of `main`.
-- `research/track-c-c0` is 4 ahead / 2 behind `main`, but **23 commits and 57 changed files** on its side are not contained in revival. Its R0/R1/R2/S0a reference gates complement revival's S0b work.
-- Preserve three refs during convergence: `main` (read-only), `revival/boot-to-planet-v0` (only writable), `research/track-c-c0` (read-only donor). Reduce to two only after unique donor evidence is reconciled. No branch deletion, wholesale merge or force-push has occurred.
+### Current blockers
+- Chamber + Mesh was fully black in repeated screenshots on e381b. The off-axis wall-facing camera change is an evidence-led correction, not yet a confirmed fix.
+- Entrance + Mesh framing remains poor; the opening is near the canvas edge. No correction has yet been confirmed.
+- Chamber + Field renders but its composition remains difficult to read.
+- Custom camera restore was broken on e381b; the code and regression test are now changed, but both require native and browser retest.
+- No character controller, physical gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load or construction is provided.
 
 ### Next operations
-1. Deliver the resolved post-fix revival HEAD and have the Owner rerun all three native gates on that exact ZIP.
-2. Do not start the local server or browser matrix unless the new package is green.
-3. After a clean gate, use the connected local Opera session to capture the six named view/representation states and validate visible state restoration.
-4. Keep CAVE-001 as the current primitive diagnostic fixture; change geometry only if browser evidence shows a real geometry defect, not to compensate for camera framing.
-5. Continue the Track C R0/R1/R2/S0a → revival S0b fixture/provenance crosswalk as a separate research thread.
-6. Do not begin Presence v1, persistent excavation, construction, or a new general kernel before CAVE inspectability and finite-body support/gravity contracts are understood.
+1. Resolve the current HEAD of `revival/boot-to-planet-v0` and deliver one exact ZIP.
+2. On that exact archive run `npm test`, `npm run check`, and `npm run build`. Do not reuse the e381b PASS after later source/test edits.
+3. Only after all three pass, start the **new** archive's local server. Then re-run the six direct camera/representation routes and custom-camera URL restore in connected local Opera.
+4. Keep Entrance Mesh framing and Chamber Mesh/Field readability as separate visual acceptance checks. Capture actual screenshots; do not infer them from unit tests or `WEBGL2 READY`.
+5. Do not change cave truth geometry, begin Presence v1, or add persistence until Inspect is genuinely legible and accepted.
+
+### Repository safety
+- Only `revival/boot-to-planet-v0` is writable.
+- Keep `main` read-only and preserve the Track C donor until its unique evidence is reconciled.
+- Do not merge/delete/force-push branches or dispatch manual GitHub Actions without explicit Owner approval.
+- Keep source checkpoint, test checkpoint, native execution, browser observation and Owner acceptance as separate evidence fields.
 
 ---
 
