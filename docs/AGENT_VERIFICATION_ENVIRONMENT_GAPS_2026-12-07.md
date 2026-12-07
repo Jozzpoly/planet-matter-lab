@@ -168,3 +168,6 @@ The Chamber preset is deliberately off-axis inside the chamber. Its route remain
 
 ### Off-axis camera rotation coverage
 The capability-discovery contract points to a Chamber preset tested across six radial orientations. Agents can open named views or the exact custom camera state via link; the camera test still needs the full Windows package gate before being treated as an execution PASS.
+
+### Manifest/map consistency regression
+The capability self-test now compares pml-build.json with agent-capabilities.json, including the exact executable-source and test-source checkpoints and repository/branch identity. This is committed test coverage; it still awaits a full native execution on the current package.
