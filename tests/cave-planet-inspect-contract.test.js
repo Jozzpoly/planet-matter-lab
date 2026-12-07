@@ -31,6 +31,7 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
   assert.ok(viewer.includes("getCameraDiagnostics:()=>({"));
   assert.ok(viewer.includes("fetch('./pml-build.json',{cache:'no-store'})"));
   assert.ok(viewer.includes("dataset.pmlSourceRevision"));
+  assert.ok(viewer.includes("manifest?.buildIds?.cave!=='PML-CAVE-001-INSPECT-V0'"));
   assert.ok(buildScript.includes("await cp('pml-build.json', 'dist/pml-build.json');"));
   const buildManifest=JSON.parse(manifestText);
   assert.equal(buildManifest.schema,'pml.build-provenance');
