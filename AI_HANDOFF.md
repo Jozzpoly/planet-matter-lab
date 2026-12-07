@@ -38,8 +38,8 @@ Browser evidence was limited to screenshots and the accessibility tree. Console/
 
 ### Corrections committed after the observed package — not yet natively verified
 1. `src/planetViewer.js` commit `e30720b4b0a4e588f13700e71b09ba902e92727a` removes the duplicate late named-preset application that overwrote a restored custom camera. `tests/cave-planet-inspect-contract.test.js` now guards the boot sequence.
-2. `src/core/world/CaveCameraPresets.js` commit `e2309f63e4ae36b775835bd6d1ecc51a04e63a81` retargets Chamber away from the passage axis toward an interior chamber wall. The camera and target remain inside the chamber. The new camera tests require the centre sight line to clear the passage radius by at least 0.05 wu and to intersect the chamber boundary beyond the target.
-3. `pml-build.json` and `agent-capabilities.json` are aligned to source checkpoint `e2309f63e4ae36b775835bd6d1ecc51a04e63a81` and test checkpoint `b5d18a87efe741e985a0f14584366de9a52231b3`.
+2. `src/core/world/CaveCameraPresets.js` commit `04873017dc66fefcdaff441faa86163c1795efc8` places the Chamber camera and target at the same 0.65-wu lateral offset, with the target 0.65 wu toward the entrance. Both remain inside the chamber. The central sight ray runs parallel to the passage axis at 0.65 wu clearance (0.15 wu outside the passage radius) and intersects the chamber wall beyond the target. Camera tests require clearance greater than passage radius +0.10 wu and a forward wall hit.
+3. `pml-build.json` and `agent-capabilities.json` are aligned to source checkpoint `04873017dc66fefcdaff441faa86163c1795efc8` and test checkpoint `3867a03ecf72775d838b60cf6e4ca785b904bd2e`.
 
 These changes are committed but **do not yet have a new full Owner package gate or browser verification**. In particular, do not claim Chamber Mesh is fixed; the new camera pose has not yet been rendered.
 
