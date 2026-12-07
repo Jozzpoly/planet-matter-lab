@@ -711,6 +711,11 @@ export class PlanetVolumeViewport {
     const setupErrors=drainGlErrors(gl);
     gl.drawArrays(gl.TRIANGLES,0,this.meshVertexCount);
     const drawErrors=drainGlErrors(gl);
+    const centrePixel=new Uint8Array(4);
+    const readPixelX=Math.max(0,Math.min(frame.width-1,Math.floor(frame.width/2)));
+    const readPixelY=Math.max(0,Math.min(frame.height-1,Math.floor(frame.height/2)));
+    gl.readPixels(readPixelX,readPixelY,1,1,gl.RGBA,gl.UNSIGNED_BYTE,centrePixel);
+    const pixelReadErrors=drainGlErrors(gl);
     gl.disableVertexAttribArray(pos);gl.disableVertexAttribArray(normal);
     const cleanupErrors=drainGlErrors(gl);
     const matrixMatches=Array.isArray(actualMatrix)&&actualMatrix.length===matrix.length
@@ -775,11 +780,18 @@ export class PlanetVolumeViewport {
         shaderSign:actualClipSign,
       },
       uniforms:{color:actualColor},
+      framebufferReadback:{
+        x:readPixelX,
+        y:readPixelY,
+        rgba:Array.from(centrePixel),
+        normalized:Array.from(centrePixel,value=>value/255),
+      },
       errors:{
         beforeFrame:frame.errorsBeforeFrame,
         beforeDraw:frame.errorsBeforeDraw,
         afterSetup:setupErrors,
         afterDraw:drawErrors,
+        afterPixelRead:pixelReadErrors,
         afterAttributeCleanup:cleanupErrors,
       },
       drawCall:{primitive:'TRIANGLES',first:0,count:this.meshVertexCount},
