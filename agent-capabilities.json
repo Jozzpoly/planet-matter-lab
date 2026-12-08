@@ -624,8 +624,8 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "1bd720806c21988efde6508e176763093d524593",
-    "sourceTestCheckpoint": "1bd720806c21988efde6508e176763093d524593",
+    "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
+    "sourceTestCheckpoint": "15fd9a5958b5d1341c6baee0c9e7df8cf36d60b0",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "walkable-room-v1 source and tests committed; exact native package execution, browser inspection and Owner acceptance remain separate"
@@ -857,5 +857,55 @@
       "url": "http://127.0.0.1:8123/"
     },
     "evidence": "Owner supplied complete Windows PowerShell 5.1 output for exact archive dd72. The local server was then inspected through Owner-connected Opera. This gate predates the subsequent oblique Entrance camera source/test commits."
+  },
+  "latestOwnerNativeRun": {
+    "observedAt": "2026-12-08T05:59:49Z",
+    "testedCommit": "e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e",
+    "node": "v24.16.0",
+    "npmTest": {
+      "total": 391,
+      "passed": 386,
+      "failed": 5,
+      "failures": [
+        {
+          "test": "agent capability map is consistent with the source tree and evidence ledger",
+          "finding": "The historical CAVE browser observation said screenshots were captured/reviewed, but the screenshotCaptured field was missing from the capability map."
+        },
+        {
+          "test": "oblique entrance approach remains valid across rotated cave placements",
+          "finding": "The radial reference preset reused an entrance direction and surface centre from the original placement instead of deriving them from the rotated radial axis."
+        },
+        {
+          "test": "exterior preset keeps the rotated cave entrance on the camera-facing hemisphere",
+          "finding": "The exterior preset used the same stale entrance frame when only the radial placement changed."
+        },
+        {
+          "test": "CAVE-001 Inspect is a view of the existing Planet Viewer and the same stored world specimen",
+          "finding": "The test required the old inline URLSearchParams expression although the viewer now correctly caches the query in initialUrlParams."
+        },
+        {
+          "test": "CAVE-001 viewer adapter preserves the world grid and passes its projection separately",
+          "finding": "The radial profile's initial target was reconstructed by subtraction from the entrance centre, producing harmless last-bit Float64 drift instead of preserving the reference radial multiplication."
+        }
+      ]
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 235
+    },
+    "npmRunBuild": {
+      "status": "passed"
+    },
+    "npmRunServe": {
+      "status": "started",
+      "address": "http://127.0.0.1:8123/"
+    },
+    "repairCommits": [
+      "abf266c93614291d3d2b844d0fe3f3b08053077f",
+      "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
+      "56d56f4fe65d3b5cf29e9f0ed5f5d6b7e0d6f85e",
+      "bd0afd2631d9b28f3e6fbda145e0f34c7fd5f92c"
+    ],
+    "status": "pre-fix receipt only; latest source/test checkpoint has not yet been rerun"
   }
 }
