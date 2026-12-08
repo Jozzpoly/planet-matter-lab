@@ -10,6 +10,7 @@
 - [Track C Donor Reconciliation](docs/TRACK_C_DONOR_RECONCILIATION_2026-12-07.md)
 - [CAVE-001 walkable-room and adaptive band research — 2026-12-08](docs/LOCAL_BAND_REFINEMENT_SPIKE_2026-12-08.md)
 - [Adaptive PL query and section-inspection evidence — 2026-12-08](docs/LOCAL_ADAPTIVE_PL_QUERY_AND_SECTION_2026-12-08.md)
+- [CAVE walkable-room research recovery — 2026-12-08](docs/CAVE_WALKABLE_RESEARCH_RECOVERY_2026-12-08.md)
 
 ### Project direction and product boundary
 PML is a research path toward one persistent, globally curved, genuinely volumetric planetary world. The lab, meshing, topology, query and rendering systems serve that destination. A passing fixture is not a finished world system; projections and prototypes remain replaceable.
@@ -82,6 +83,12 @@ Do not mask this with camera changes, arbitrary normal averaging/snapping, or ch
 **Next action:** reconstruct the 49-point probe, commit its source + raw observations + reproducible command, then expand around the outer bend and entrance to determine whether the 106° spread is a measure-zero boundary tie or persists over a finite spatial neighborhood. No product integration and no Owner package until this is understood.
 
 Full detail is appended to [Adaptive PL query and section-inspection evidence](docs/LOCAL_ADAPTIVE_PL_QUERY_AND_SECTION_2026-12-08.md).
+
+### Recovery boundary — 2026-12-08
+
+The original isolated `walkable-room-v1` / adaptive 80/40 research workspace has been recovered locally as a 535,172-byte ZIP with 83 regular files (source, tests, scripts, raw scenario JSON, logs and preview data). SHA-256: `c6b4bdc9299d4a5ff19785923d4c08915daf199709336cb61b049226a7f03438`. Recovery details and the exact boundary are in [CAVE walkable-room research recovery](docs/CAVE_WALKABLE_RESEARCH_RECOVERY_2026-12-08.md).
+
+**Do not overstate recovery:** the archive predates the later 49-point one-sided-gradient investigation. Its exact coordinates, one-sided vectors and sweep script are not present in the recovered ZIP. The saved trilinear query and geometry are present, so the investigation can be reconstructed, but regenerated points must be labeled as reconstructed until count and angular spread are independently matched. The ZIP is currently recovered in the working environment, not yet committed as a binary archive/source tree in this repository. Product code and default CAVE remain unchanged.
 
 ### Immediate sequence and stop conditions
 1. Resolve the exact current branch HEAD and package that commit. Do not use dd72 as the archive for the newer camera patch.
