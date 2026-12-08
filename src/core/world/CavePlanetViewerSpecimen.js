@@ -10,13 +10,16 @@ export const createCavePlanetViewerSpecimen = (specimen, projection) => {
     || !projection?.mesh?.positions || projection.authority !== 'disposable-projection-not-matter-authority') {
     throw new Error('A data-backed CAVE-001 specimen and its disposable projection are required.');
   }
-  const initialDirection = specimen.metadata.entranceDirection ?? specimen.metadata.radialDirection;
+  const usesBentEntrance = specimen.metadata.geometryProfile === 'walkable-room-v1';
+  const initialDirection = usesBentEntrance
+    ? specimen.metadata.entranceDirection ?? specimen.metadata.radialDirection
+    : specimen.metadata.radialDirection;
   const metadata = Object.freeze({
     ...specimen.metadata,
     radius: specimen.metadata.planetRadius,
     tunnelRadius: specimen.metadata.passageRadius,
     viewerProfile: 'cave-inspect-v0',
-    initialTarget: specimen.metadata.entranceSurfaceCenter
+    initialTarget: usesBentEntrance && specimen.metadata.entranceSurfaceCenter
       ? specimen.metadata.entranceSurfaceCenter.map((component, index) => component - initialDirection[index] * 0.25)
       : initialDirection.map((component) => component * (specimen.metadata.planetRadius - 0.25)),
     initialDistance: 3.05,
