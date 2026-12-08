@@ -652,7 +652,7 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "e7b138bd871f67f196bc9862356c53f40cd12d06",
+    "sourceTestCheckpoint": "5f461ec8e668aaaffa12570d7553d68e0726b439",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "Walkable-room-v1 source and five focused tests are committed. Three distinct Owner package receipts are preserved. The most recent attempt has one reported failure in the capability-map self-check, caused by a free-text historical QA phrase. The self-check now verifies structured evidence/status codes and typed receipts. The corrected exact package still requires a fresh native run. Browser inspection and Owner product acceptance remain separate.",
