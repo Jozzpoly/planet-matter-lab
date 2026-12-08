@@ -517,9 +517,9 @@
     "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0."
   },
   "releaseGates": {
-    "nativeTests": "Historical Owner gate: exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e passed 385/385. Later source/test commits require a fresh exact-package gate. The Owner then ran the exact working branch at pre-fix HEAD e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e on Node v24.16.0 and received 386/391 PASS, 5 FAIL; see latestOwnerNativeRun for the failure inventory. Targeted corrective commits are now on the branch, but the corrected source/test checkpoint has not been rerun. A new exact-package native gate is required.",
-    "nativeSyntaxCheck": "Historical Owner gate on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: 233 JavaScript modules syntax-checked, PASS. The Owner's pre-fix branch run on e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e passed syntax checking 235 JavaScript modules. The later camera/adaptor corrections require a fresh exact-checkpoint check.",
-    "staticBuild": "Historical Owner build on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: PASS. The Owner's pre-fix branch run on e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e also built successfully. The later camera/adaptor corrections require a fresh exact-checkpoint build.",
+    "nativeTests": "Historical Owner gate: exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e passed 385/385. Later source/test changes require their own exact-package gate. The Owner then ran pre-fix HEAD e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e and received 386/391 PASS, 5 FAIL; see previousOwnerNativeRun. After the targeted product/regression repairs, the Owner ran HEAD b5faa6bdff5b9d14d2b081da426ec262c644e16d and received 390/391 PASS, 1 FAIL: the capability-map self-check's prose assertion expected '385/385 passed' while the string said 'passed 385/385'. This remaining failure is documentation-contract wording, not a product test failure. Corrected wording and self-check are committed separately; exact rerun still required.",
+    "nativeSyntaxCheck": "Historical Owner gate on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: 233 JavaScript modules syntax-checked, PASS. Owner's branch run on HEAD b5faa6bdff5b9d14d2b081da426ec262c644e16d: 235 JavaScript modules syntax-checked, PASS. The capability-map test correction requires a fresh exact-branch npm test/check/build run.",
+    "staticBuild": "Historical Owner build on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: PASS. Owner's branch run on HEAD b5faa6bdff5b9d14d2b081da426ec262c644e16d: PASS. The capability-map test correction requires a fresh exact-branch package gate.",
     "fullBrowserVerification": "partial: on exact dd72 in Owner-connected Opera, all six Exterior/Entrance/Chamber × Field/Mesh routes rendered and screenshots were inspected. Chamber+Mesh produced visible surface pixels and a clean diagnostic readback, resolving the former black canvas. Entrance+Mesh remains strongly faceted in the straight-on preset; Chamber+Field and Chamber+Mesh still do not communicate the chamber as a room. A custom oblique Entrance camera URL showed more shell context and a centred mouth; this has now been promoted into a source preset and awaits the next exact-package browser gate. Owner product acceptance remains not-assessed. The new walkable-room profile has not been opened in the product browser; its six named view/representation states require inspection after the exact package gate.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
     "githubActions": "not-triggered; manual-only"
@@ -859,6 +859,37 @@
     "evidence": "Owner supplied complete Windows PowerShell 5.1 output for exact archive dd72. The local server was then inspected through Owner-connected Opera. This gate predates the subsequent oblique Entrance camera source/test commits."
   },
   "latestOwnerNativeRun": {
+    "observedAt": "2026-12-08T18:24:49Z",
+    "testedCommit": "b5faa6bdff5b9d14d2b081da426ec262c644e16d",
+    "node": "v24.16.0",
+    "npmTest": {
+      "total": 391,
+      "passed": 390,
+      "failed": 1,
+      "failures": [
+        {
+          "test": "agent capability map is consistent with the source tree and evidence ledger",
+          "file": "tests/agent-capabilities.test.js:150",
+          "assertion": "/385\\/385 passed/i",
+          "actual": "The historical run was described as 'passed 385/385', so the prose did not match the test's expected phrase '385/385 passed'.",
+          "finding": "Evidence wording mismatch only. The other 390 tests, including all CAVE radial camera, bent entrance, viewer adapter, route, geometry and projection cases, passed."
+        }
+      ]
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 235
+    },
+    "npmRunBuild": {
+      "status": "passed"
+    },
+    "npmRunServe": {
+      "status": "started",
+      "address": "http://127.0.0.1:8123/"
+    },
+    "status": "one remaining capability-map prose self-check failure; no other failing tests in this run"
+  },
+  "previousOwnerNativeRun": {
     "observedAt": "2026-12-08T05:59:49Z",
     "testedCommit": "e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e",
     "node": "v24.16.0",
