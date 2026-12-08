@@ -71,6 +71,18 @@ The adaptive PL zero-set is not identical to the stored-trilinear zero-set: a sa
 
 Next: build a research-only inspect preview that displays section choices, 2:1 boundaries and unresolved-gradient zones. Keep it outside the product path until visual readability and query semantics are understood.
 
+### Latest continuation checkpoint — finite-body gradient ambiguity (2026-12-08)
+
+After the 60/60 section matrix and the 49/49 isolated test set, the next investigation examined gradients at finite-body surface samples that lie exactly on grid-cell boundaries. A targeted probe reported 49 such points, all classified as air. Eight had neighboring one-sided gradient directions available on both sides; the median angular spread was 1.61°, with several points near the outer bend and entrance reaching 106°.
+
+This is a **normal/gradient ambiguity**, not evidence that those points are solid or that the passage is closed. It may still be a serious obstacle to contact response: a body can be in classified air while the local contact normal is unstable. The aggregate is not yet a durable numerical artifact: the raw coordinates, eight gradient vectors per point, per-point distribution and exact probe source had not yet been committed. Reproduce and save them before treating the finding as fully established.
+
+Do not mask this with camera changes, arbitrary normal averaging/snapping, or changes to analytic truth, passage radius or sampling resolution. Separate ordinary tetrahedron-face jumps from 2:1 interface effects and exact coordinate-tie behavior. Compare PL and stored-trilinear queries at identical points without conflating their semantics.
+
+**Next action:** reconstruct the 49-point probe, commit its source + raw observations + reproducible command, then expand around the outer bend and entrance to determine whether the 106° spread is a measure-zero boundary tie or persists over a finite spatial neighborhood. No product integration and no Owner package until this is understood.
+
+Full detail is appended to [Adaptive PL query and section-inspection evidence](docs/LOCAL_ADAPTIVE_PL_QUERY_AND_SECTION_2026-12-08.md).
+
 ### Immediate sequence and stop conditions
 1. Resolve the exact current branch HEAD and package that commit. Do not use dd72 as the archive for the newer camera patch.
 2. Run `npm test`, `npm run check`, and `npm run build` on that exact package.

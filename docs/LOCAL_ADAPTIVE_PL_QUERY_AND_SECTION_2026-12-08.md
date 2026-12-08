@@ -48,3 +48,37 @@ Next: build a **research-only inspect preview** from the tested section contours
 - four-panel preview SHA-256: `a1e6e88d788834ddadcff87e8e7ba6e56ec2542807f2b628bf700beed9ffa911`.
 
 The isolated workspace is outside the product tree and its npm scripts. The Owner's 385/385, 233-module check and build PASS still apply only to exact archive dd72. No Owner native/browser gate exists for this research candidate or current product branch HEAD.
+
+
+## 7. Latest finite-body gradient investigation — 2026-12-08 03:13 CET
+
+**Status:** exploratory finding from the continuing isolated research session. This is not a product test, collision acceptance, or Owner observation. The raw point-by-point dataset and executable probe were not yet committed at the time this note was written; reproduce and persist them before treating the aggregate as a durable numerical result.
+
+### What was observed
+
+A denser finite-body surface probe was used to inspect points that the previous clearance battery classified as air but for which the adaptive PL query did not return a unique gradient. The investigation isolated **49 points landing exactly on grid-cell boundaries**. At each such point, eight neighboring samples were used to inspect one-sided gradient directions.
+
+- All 49 points retained the classification **air**.
+- 8 of the 49 points had neighboring one-sided gradient directions available on both sides for comparison.
+- Median angular spread among the compared directions: **1.61°**.
+- Several locations near the outer passage bend and entrance showed angular spread up to **106°**.
+- The observed issue is therefore not a sampled solid/air collision at those points. It is potentially severe normal/gradient ambiguity at a subset of exact grid-boundary contacts.
+
+The 106° value must not be interpreted as a global maximum over the entire passage or all orientations. It is the largest reported value in this targeted probe. The available record does not yet include a committed raw sample table, exact point coordinates, all eight gradient vectors, or a full per-point distribution.
+
+### Interpretation and constraints
+
+This is the first concrete indication that a finite body may fit through the sampled air corridor while still encountering unstable contact normals in the piecewise-linear field. A clear-air classification is not sufficient for a reliable character controller or collision response. Conversely, an unresolved gradient is not itself a collision and must not be re-labelled as solid.
+
+Do **not** hide the issue with camera changes, normal snapping, arbitrary gradient averaging, or by changing the analytic cave truth / passage radius / sample resolution. Do not silently use a smoothed normal as authoritative physics. The PL query is still a research-only alternative to the production stored-trilinear query, and its near-surface classifications were already shown not to be identical to trilinear semantics.
+
+### Next required investigation
+
+1. Re-run the exact 49-point probe and persist a machine-readable record: point coordinates, grid-cell/tetrahedron identity, classification, all eight neighboring sample coordinates, all available gradient vectors, and angular spread.
+2. Separate causes: ordinary tetrahedron-face gradient jumps, fine/coarse 2:1 interface effects, and exact grid-coordinate tie handling. Do not pool them into one category.
+3. Expand sampling around the outer bend and entrance where the largest spread was observed; include nearby offsets on both sides of each boundary, not just exact ties.
+4. Determine whether the high spread is localized to a measure-zero boundary convention or persists over a finite spatial neighborhood. Report the distribution and spatial extent, not only the maximum.
+5. Compare against the stored-trilinear query at the same coordinates, but preserve each query's own semantics. Do not claim equivalence.
+6. Only after the cause and spatial extent are understood, assess whether a well-defined contact-normal policy is possible without changing the underlying field. Any such policy remains non-authoritative until separately validated.
+
+**Current decision:** no product integration and no Owner package. Continue the isolated investigation. The next durable checkpoint must contain the probe source, raw JSON/CSV observations, reproducible command, and an honest test result before further interpretation.
