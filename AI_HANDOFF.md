@@ -13,23 +13,37 @@ The radial CAVE-001 profile remains the default reference fixture. A separate, e
 
 Current source correction checkpoint: **`50d3c05a08c01d7c1f0086fe359e43b643c15bb6`**. Current source/test checkpoint: **`e7b138bd871f67f196bc9862356c53f40cd12d06`** on `revival/boot-to-planet-v0`. The current profile build ID is `PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL`. Read [Walkable Room Inspect Candidate](docs/CAVE_WALKABLE_ROOM_CANDIDATE_2026-12-08.md).
 
-### Latest Owner package attempt — 2026-12-08 evening
+### Owner native package attempts — 2026-12-08
 
-The Owner ran the exact branch ZIP at pre-self-check-refactor HEAD `b80b554fa138ec4ad2eee24d781a5ab36aa6ac21` on Node v24.16.0:
-- `npm test`: **390/391 PASS; 1 FAIL**;
-- `npm run check`: **235 JavaScript modules**, PASS;
-- `npm run build`: PASS;
+Three distinct runs are preserved in `agent-capabilities.json`; do not collapse them into one result.
+
+**Latest supplied excerpt — pre-self-check-refactor HEAD `b80b554fa138ec4ad2eee24d781a5ab36aa6ac21`, Node v24.16.0**
+- `npm test`: the capability-map self-validation test is marked failed; the first reported assertion expected the prose phrase `custom camera restore`. The excerpt contains the full test output around that failure but omits the final aggregate summary.
+- `npm run check`: **235 JavaScript modules**, PASS.
+- `npm run build`: command was issued, but its result is not present in the supplied excerpt.
+- `npm run serve`: not reported in this run.
+
+**Previous attempt — pre-metadata-repair HEAD `b5faa6bdff5b9d14d2b081da426ec262c644e16d`, Node v24.16.0**
+- `npm test`: **390/391 PASS; 1 FAIL**. The first failing assertion expected `385/385 passed` while the historical text said `passed 385/385`.
+- `npm run check`: **235 JavaScript modules**, PASS.
+- `npm run build`: PASS.
 - `npm run serve`: started at `http://127.0.0.1:8123/`.
 
-All five previous failures were gone. The only remaining failure was a capability-map self-check asserting the exact prose order `385/385 passed`, while the evidence sentence used the equivalent wording `passed 385/385`. It is a metadata/test-contract mismatch, not a CAVE, camera, field, projection or renderer failure.
+**Earlier regression attempt — HEAD `e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e`, Node v24.16.0**
+- `npm test`: **386/391 PASS; 5 FAIL**. These were the missing screenshot-evidence flag, two radial camera-orientation regressions, a brittle route-source assertion, and a radial adapter Float64 target mismatch.
+- `npm run check`: **235 JavaScript modules**, PASS.
+- `npm run build`: PASS.
+- `npm run serve`: started at `http://127.0.0.1:8123/`.
 
-The latest supplied 390/391 attempt on b80b554 is preserved as `latestOwnerNativeRun`; the earlier 390/391 attempt on b5faa6b is under `previousOwnerNativeRun`, and the 386/391 attempt on e2b257f is under `priorRegressionOwnerRun`. The latest excerpt does not include its terminal summary or build result.
+### What changed after the latest supplied run
 
-The capability self-check was hardened in source/test checkpoint **`e7b138bd871f67f196bc9862356c53f40cd12d06`**: it now validates structured historical/current Owner receipts and semantic provenance fields rather than depending on exact natural-language wording. The map and `pml-build.json` now agree on:
+The capability self-check was hardened in source/test checkpoint **`e7b138bd871f67f196bc9862356c53f40cd12d06`**. It no longer asserts historical QA prose such as `custom camera restore`, `385/385 passed`, or exact descriptive sentences. It verifies structured evidence/status codes, typed Owner receipts, stable file paths, link contracts and HTTP response contracts instead.
+
+The map and `pml-build.json` agree on:
 - source checkpoint: `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`;
 - test checkpoint: `e7b138bd871f67f196bc9862356c53f40cd12d06`.
 
-The exact corrected package has **not yet been rerun**. The 391/391 result is not claimed. Current branch docs now preserve the Owner's real run, but a fresh exact-HEAD native test/check/build gate is still required.
+This refactor has **not yet been executed by the Owner** on an exact package. No 391/391 result is claimed. The latest supplied excerpt confirms the product regressions are gone from its visible test matrix, but the self-check itself still failed on historical prose before this refactor. The exact corrected package needs one fresh native run.
 
 ### Verification boundary
 The recovered isolated workbench's local smoke battery passed **5/5** on Node v22.16.0: default-profile preservation, six-orientation analytic geometry, six-orientation entrance-camera targeting, stored-trilinear passage/floor samples, and one closed genus-zero mesh projection.
