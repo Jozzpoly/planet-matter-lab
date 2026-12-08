@@ -18,7 +18,8 @@ test('CAVE-001 Inspect is a view of the existing Planet Viewer and the same stor
     readFile(new URL('../scripts/build.mjs', import.meta.url), 'utf8'),
   ]);
 
-  assert.match(viewer, /new URLSearchParams\(location\.search\)\.get\('world'\)==='CAVE-001'/);
+  assert.ok(viewer.includes("const initialUrlParams=new URLSearchParams(location.search);"));
+  assert.ok(viewer.includes("const isCaveMode=initialUrlParams.get('world')==='CAVE-001';"));
   assert.ok(viewer.includes("const BUILD_ID='PML-PLANET-001-PRESENCE-V0';"));
   assert.ok(viewer.includes("const ACTIVE_BUILD_ID=isWalkableCaveMode?'PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL':isCaveMode?'PML-CAVE-001-INSPECT-V0':BUILD_ID;"));
   assert.ok(viewer.includes("createCavePlanetSpecimen(isWalkableCaveMode?{geometryProfile:'walkable-room-v1'}:{}):null;"));
