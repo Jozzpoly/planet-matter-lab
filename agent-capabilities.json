@@ -623,8 +623,8 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "4fbd55ad32bc6c8f15caf7faed286ea24d1cc2ca",
-    "sourceTestCheckpoint": "4fbd55ad32bc6c8f15caf7faed286ea24d1cc2ca",
+    "sourceCodeCheckpoint": "7cdf2cdf02fe853d68535287e5362a57fdc5e5e1",
+    "sourceTestCheckpoint": "7cdf2cdf02fe853d68535287e5362a57fdc5e5e1",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "walkable-room-v1 source and tests committed; exact native package execution, browser inspection and Owner acceptance remain separate"
