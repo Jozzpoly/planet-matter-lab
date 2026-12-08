@@ -44,40 +44,44 @@ No product source, tests, build configuration, default CAVE profile, or product 
 Preserve the recovered archive byte-for-byte in the repository under a clearly isolated research path, then add a separate reproducible one-sided-gradient reconstruction script and raw JSON output. Keep all of this research-only. Do not integrate it into the default specimen, renderer, production query, collision authority or build.
 
 
-## Latest continuation — first resolution/phase/orientation matrix (2026-12-08)
+## Latest continuation — full 15-scenario resolution matrix (2026-12-08)
 
-The recovered isolated walkable-room suite passed 50/50 on Node v22.16.0 (12 adaptive PL query, 8 camera, 9 analytic truth, 21 sampled integration). After adding two matrix scripts, all 29 JavaScript/ESM source, test and script files passed node --check. This is research-only evidence, not the product npm gate or Owner acceptance.
+The recovered isolated walkable-room suite passed **50/50** on Node v22.16.0 (12 adaptive PL query, 8 camera, 9 analytic truth, 21 sampled integration). All **32** JavaScript/ESM source, test and script files pass node --check. Tests were run in documented separate processes; this is research-only evidence, not the product npm gate or Owner acceptance.
 
-The historical 49-point one-sided-gradient dataset remains unrecovered as original evidence. All new point sets described here are controlled reconstructions, not a reproduction of those 49 original points.
+The original 49-point one-sided-gradient dataset remains unrecovered as original evidence. All later point sets are controlled reconstructions, not a reproduction of those 49 original points.
 
 ### Mechanism-separated gradient evidence
 
 1. Fine-grid coordinate-cell faces: 129,008 exact coordinate-plane surface points across 15 radial/phase scenarios and radii 0.32/0.475 wu. Of 8,488 near-surface air samples, one-sided gradient angle median 7.03°, p95 42.91°, maximum 110.32°. 62/129,003 PL/trilinear classifications disagreed, each PL-solid / trilinear-air at radius 0.475 wu.
-2. Internal six-tetrahedron faces: 7,085 near-surface contacts: median 6.77°, p95 33.63°, maximum 109.08°. The exact finite-body/PL-zero/internal-face solver found 1,083 roots, all at radius 0.475 wu and none at 0.32 wu in the tested matrix; median jump 4.64°, p95 13.73°, maximum 95.49°. All 1,083 have positive analytic-truth values (+0.02500 to +0.03973).
-3. 2:1 exits: 77,760 matched scalar pairs across 60 region exits; maximum value delta 5.33e-15. For 1,000 near-surface pairs, maximum one-sided gradient angle 2.60° near the exit and 3.77° at 0.055 wu.
+2. Internal six-tetrahedron faces: 7,085 near-surface samples; median jump 6.77°, p95 33.63°, max 109.08°. Exact finite-body/PL-zero/internal-face solver found **1,083 roots** across twelve radial/phase configurations, all at radius 0.475 wu, with none for the 0.32-wu negative control. Exact-contact angle median 4.64°, p95 13.73°, max 95.49°. All roots have positive analytic-truth values (+0.02500 to +0.03973).
+3. 2:1 exits: 77,760 matched scalar pairs across 60 region exits; max value delta 5.33e-15. For 1,000 near-surface pairs, maximum one-sided angle was 2.60° near the exit and 3.77° at 0.055 wu.
 
 ### Research-only diagnostic correction
 
-The alternate CaveWalkablePlanetTruth.sampleDetailed() mixed a rounded-box gradient in cave-local coordinates with capsule gradients in world coordinates before transforming the blend. The implementation now transforms the rounded-box gradient before smooth-union blending. The scalar field formula/sample values are unchanged. A new six-orientation finite-difference regression test passes. Over the 1,083 exact contacts, corrected analytic-gradient direction agrees with the independent finite-difference reference within 1.71e-6° maximum; finite-difference directions at steps 5e-4 and 1e-4 wu agree within 7.78e-6°.
+The alternate CaveWalkablePlanetTruth.sampleDetailed() mixed a rounded-box gradient in cave-local coordinates with capsule gradients in world coordinates before transforming the blend. The implementation now transforms the rounded-box gradient before smooth-union blending. Scalar field formula/sample values are unchanged. A six-orientation finite-difference regression test passes. Over the 1,083 exact contacts, corrected analytic-gradient direction agrees with the independent finite-difference reference within 1.71e-6° maximum; finite-difference directions at steps 5e-4 and 1e-4 wu agree within 7.78e-6°.
 
-### First bounded resolution / phase / orientation matrix
+### Full resolution / phase / orientation matrix
 
-Four contrasting radial/phase combinations were tested at resolutions 80/120/160 and radii 0.32/0.472/0.475/0.478 wu. The outer passage segment used 31 centre positions and 256 deterministic sphere directions per centre: 48 cases / 380,928 paired samples, with no out-of-domain points.
+The complete five-radial × three-phase screen uses the outer passage segment, 31 centre positions, 256 deterministic sphere directions and body radii 0.32/0.472/0.475/0.478 wu.
 
-| Resolution | Samples | PL-solid / analytic-air | PL/trilinear sign disagreements | Trilinear-solid / analytic-air |
-|---:|---:|---:|---:|---:|
-| 80 | 126,976 | 387 | 387 | 0 |
-| 120 | 126,976 | 0 | 0 | 0 |
-| 160 | 126,976 | 0 | 0 | 0 |
+| Fine resolution | Scenarios screened | Paired samples | PL-solid / analytic-air |
+|---:|---:|---:|---:|
+| 80 | 15 | 476,101 | **1,667** |
+| 120 | all 12 affected at 80 | 412,672 | 0 |
+| 160 | all 12 affected at 80 | 412,672 | 0 |
 
-All 387 false-solid samples occurred at 80 cells across three non-default radial/phase cases, at radii 0.472–0.478 wu. The 0.32-wu negative control had zero. The default radial / zero-phase scenario had no false-solid samples. At 120/160 all four tested cases had zero false-solid samples.
+At resolution 80, 59 additional points were outside the adaptive query domain and excluded; none were outside the fine-trilinear domain. All 1,667 false-solid samples were also PL/trilinear sign disagreements. There were zero trilinear-solid / analytic-air samples. Radius breakdown: 0.32 wu = 0; 0.472 wu = 254; 0.475 wu = 515; 0.478 wu = 898.
 
-The matrix trilinear evaluator was checked against the existing stored-trilinear World Query at 7,936 points across the four scenarios. Maximum absolute value delta was 2.22e-16, with zero mismatches above 1e-13.
+The 12 affected radial/phase combinations are all three phases for vertical entrance [0,1,0], oblique bend [-2,4,1], equatorial [1,0,0], and south pole [0,0,-1]. None occurred in the three base-radial [3,2,6] phases. The false-solid count increased with radius in every affected scenario.
 
-This supports a phase/orientation-dependent interpolation/resolution sensitivity hypothesis. It is not continuous clearance, a global convergence proof, or a recommendation to ship 120 cells. The outer passage was sampled at finite centres/directions only.
+At 120 and 160, all twelve affected combinations were checked again. Each higher-resolution matrix covers 52 cases / 412,672 paired samples when combined with the original four-scenario matrix; both had zero PL-solid / analytic-air, zero PL/trilinear sign disagreement and zero trilinear-solid / analytic-air samples. The three unaffected base-radial cases were not all redundantly checked at higher resolution.
+
+The local trilinear evaluator was parity-checked against the existing stored-trilinear World Query at 7,936 points across the original four scenarios (maximum value delta 2.22e-16; zero differences above 1e-13). The later eleven 80-cell scenarios used the same local evaluator but did not receive a separate wrapper-parity run.
+
+**Interpretation:** the bounded evidence indicates a repeatable phase/orientation-sensitive false-solid pattern in the 80-cell six-tetrahedron PL interpolant near the body-clearance limit. The trilinear interpolant over the same samples did not produce those classifications in the tested points. The pattern was absent in the tested 120/160 sweeps for all twelve affected combinations. This is not continuous swept-volume clearance, a global convergence theorem, or a recommendation to ship 120 cells. One passage segment, 31 centres and 256 directions remain the sampling boundary.
 
 ### Next task
 
-Extend the same screening contract to the remaining eleven radial/phase combinations from the original 15-case set. Preserve analytic truth, adaptive PL, trilinear, exact PL-zero face roots and sampled finite-sphere signs as separate evidence. Run expensive exact face-root extraction only on cases/radii whose sphere screen reports false-solid points. Do not integrate any of this into product CAVE, renderer, collision authority or Presence.
+Increase centre-path and sphere-direction density for the twelve 80-cell affected cases, repeat a smaller matched 120/160 control, and extract exact PL-zero contacts at radii 0.472 and 0.478 in the worst affected orientations. Keep analytic truth, PL, trilinear, exact roots and finite sphere samples separate. No product integration, collision-authority decision or Owner package.
 
-The extended local archive PML-CAVE-ADAPTIVE-RESEARCH-2026-12-08-EXTENDED.zip has SHA-256 47696e485b2c0d041c83c01d019b9357be6345f449ed7d7eda56b2598c680301. It contains the recovered source, scripts, raw JSON results, tests and reproducibility documentation. It is available in this conversation but is not committed as a binary archive to GitHub.
+The extended local archive PML-CAVE-ADAPTIVE-RESEARCH-2026-12-08-EXTENDED.zip has SHA-256 41b8057bcdb23822178c7b5c68966c94fe1e879b2ad0f0cc87fb5ce7c7b8ccee. It contains the recovered source, tests, scripts, raw JSON results and updated reproduction documentation. It is available in this conversation but is not committed as a binary archive to GitHub.
