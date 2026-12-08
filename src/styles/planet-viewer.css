@@ -27,3 +27,9 @@
 .render-diagnostics{margin-top:12px;padding:10px;border:1px solid #554b37;background:#151610}
 .render-diagnostics .eyebrow{color:#c3a778}
 .render-diagnostics pre{max-height:420px;margin:9px 0 0;padding:9px;overflow:auto;border:1px solid var(--line);background:#091118;color:#b8c7ce;font:8px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Explicit alternate CAVE geometry selector; hidden outside CAVE Inspect. */
+.cave-profile-control{margin:10px 16px 2px;padding:10px 11px;border:1px solid var(--line);border-radius:7px;background:var(--panel2)}
+.cave-profile-control .field-label{margin:0 0 6px}
+.cave-profile-control select{width:100%;min-height:32px;padding:6px 8px;border:1px solid #344955;border-radius:4px;background:#0b141c;color:var(--text);font-size:10px}
+.cave-profile-control .hint{margin:7px 0 0;line-height:1.45}

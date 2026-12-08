@@ -18,9 +18,12 @@ import {
 } from './core/geometry/planetaryPresence.js';
 
 const byId=(id)=>{const el=document.getElementById(id);if(!el)throw new Error(`Missing #${id}`);return el;};
-const isCaveMode=new URLSearchParams(location.search).get('world')==='CAVE-001';
+const initialUrlParams=new URLSearchParams(location.search);
+const isCaveMode=initialUrlParams.get('world')==='CAVE-001';
+const caveProfile=initialUrlParams.get('profile')==='walkable-room-v1'?'walkable-room-v1':'radial-chamber-v0';
+const isWalkableCaveMode=isCaveMode&&caveProfile==='walkable-room-v1';
 const BUILD_ID='PML-PLANET-001-PRESENCE-V0';
-const ACTIVE_BUILD_ID=isCaveMode?'PML-CAVE-001-INSPECT-V0':BUILD_ID;
+const ACTIVE_BUILD_ID=isWalkableCaveMode?'PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL':isCaveMode?'PML-CAVE-001-INSPECT-V0':BUILD_ID;
 const format=(value,digits=3)=>Number(value).toFixed(digits);
 const attachBuildProvenance=()=>{
   fetch('./pml-build.json',{cache:'no-store'})
@@ -58,13 +61,13 @@ document.documentElement.dataset.pmlBuildId=BUILD_ID;
 if(isCaveMode)document.documentElement.dataset.pmlBuildId=ACTIVE_BUILD_ID;
 const buildMeta=document.querySelector('meta[name="pml-build-id"]');
 if(buildMeta)buildMeta.setAttribute('content',ACTIVE_BUILD_ID);
-if(isCaveMode)document.title='Planet Matter Lab — CAVE-001 Inspect';
-if(isCaveMode){const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.setAttribute('content','CAVE-001 — off-centre planetary cave specimen with shared stored-field Inspect view.');}
+if(isCaveMode)document.title=isWalkableCaveMode?'Planet Matter Lab — CAVE-001 Walkable Room Candidate':'Planet Matter Lab — CAVE-001 Inspect';
+if(isCaveMode){const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.setAttribute('content',isWalkableCaveMode?'CAVE-001 walkable-room-v1 — experimental rounded room and bent entrance using the shared stored-field Inspect view.':'CAVE-001 — off-centre planetary cave specimen with shared stored-field Inspect view.');}
 
 const canvas=/** @type {HTMLCanvasElement} */(byId('planet-canvas'));
 const status=byId('renderer-status');
 const state=byId('frame-info');
-const caveSource=isCaveMode?createCavePlanetSpecimen():null;
+const caveSource=isCaveMode?createCavePlanetSpecimen(isWalkableCaveMode?{geometryProfile:'walkable-room-v1'}:{}):null;
 const caveProjection=isCaveMode?createCavePlanetProjection(caveSource):null;
 const specimen=isCaveMode
   ? createCavePlanetViewerSpecimen(caveSource,caveProjection)
@@ -85,12 +88,12 @@ const bootCaveViewer=()=>{
   hide('planet-view-buttons');
   byId('cave-view-buttons').hidden=false;
   const title=document.querySelector('.brand-lockup h1');
-  if(title)title.textContent='CAVE-001 · Planet interior';
+  if(title)title.textContent=isWalkableCaveMode?'CAVE-001 · Walkable room candidate':'CAVE-001 · Planet interior';
   const eyebrow=document.querySelector('.brand-lockup .eyebrow');
   if(eyebrow)eyebrow.textContent='PLANET MATTER LAB · WORLD INSPECT';
   byId('build-stamp').textContent=ACTIVE_BUILD_ID;
   const backLink=byId('viewer-back-link');backLink.href='./planet-viewer.html';backLink.textContent='Planet Specimen 001 ↗';
-  byId('footer-build-stamp').textContent='CAVE-001@1 · STORED F64 FIELD + SIX-TET PL PROJECTION · '+ACTIVE_BUILD_ID;
+  byId('footer-build-stamp').textContent='CAVE-001@'+meta.specimenVersion+' · '+meta.geometryProfile+' · STORED F64 FIELD + DISPOSABLE SIX-TET PROJECTION · '+ACTIVE_BUILD_ID;
   status.textContent=stats.softwareRenderer?'WEBGL2 · SOFTWARE BACKEND':'WEBGL2 READY';
   status.previousElementSibling?.classList.add('ready');
   document.documentElement.dataset.viewerState='ready';
@@ -106,9 +109,9 @@ const bootCaveViewer=()=>{
   byId('stat-triangles').textContent=stats.meshTriangles.toLocaleString();
   byId('mesh-triangles').textContent=stats.meshTriangles.toLocaleString();
   const specimenLabel=document.querySelector('.specimen-name');
-  if(specimenLabel)specimenLabel.textContent='CAVE-001 · OFF-CENTRE CHAMBER';
+  if(specimenLabel)specimenLabel.textContent=isWalkableCaveMode?'CAVE-001 · WALKABLE ROOM CANDIDATE':'CAVE-001 · OFF-CENTRE CHAMBER';
   const specimenEyebrow=document.querySelector('.specimen-card .eyebrow');
-  if(specimenEyebrow)specimenEyebrow.textContent='BOUNDED WORLD SPECIMEN';
+  if(specimenEyebrow)specimenEyebrow.textContent=isWalkableCaveMode?'EXPERIMENTAL ALTERNATE PROFILE':'BOUNDED WORLD SPECIMEN';
   byId('stat-resolution').textContent=`${meta.cellResolution}³`;
   const caveUrlParams=new URLSearchParams(location.search);
   const renderDiagnosticsEnabled=caveUrlParams.get('renderDebug')==='1';
@@ -123,8 +126,8 @@ const bootCaveViewer=()=>{
   let activeCaveView=requestedCamera?'custom':requestedView;
   const caveViewLabels={
     exterior:'PLANET OVERVIEW · WORLD SPACE',
-    entrance:'CAVE ENTRANCE · RADIAL APPROACH',
-    chamber:'CHAMBER INTERIOR · WORLD SPACE',
+    entrance:isWalkableCaveMode?'BENT CAVE ENTRANCE · WORLD SPACE':'CAVE ENTRANCE · RADIAL APPROACH',
+    chamber:isWalkableCaveMode?'WALKABLE ROOM INTERIOR · WORLD SPACE':'CHAMBER INTERIOR · WORLD SPACE',
   };
   const updateCaveCameraControls=()=>{
     for(const [id,value] of [['cave-view-exterior','exterior'],['cave-view-entrance','entrance'],['cave-view-chamber','chamber']]){
@@ -138,6 +141,8 @@ const bootCaveViewer=()=>{
   const syncCaveUrl=()=>{
     const url=new URL(location.href);
     url.searchParams.set('world','CAVE-001');
+    if(isWalkableCaveMode)url.searchParams.set('profile','walkable-room-v1');
+    else url.searchParams.delete('profile');
     if(activeCaveView==='custom'){
       url.searchParams.delete('view');
       url.searchParams.set('cameraVersion','1');
@@ -187,6 +192,24 @@ const bootCaveViewer=()=>{
   byId('cave-view-exterior').addEventListener('click',()=>setCaveView('exterior'));
   byId('cave-view-entrance').addEventListener('click',()=>setCaveView('entrance'));
   byId('cave-view-chamber').addEventListener('click',()=>setCaveView('chamber'));
+  const profileControl=byId('cave-profile-control');
+  const profileSelect=/** @type {HTMLSelectElement} */(byId('cave-profile-select'));
+  profileControl.hidden=false;
+  profileSelect.value=caveProfile;
+  byId('cave-profile-hint').textContent=isWalkableCaveMode
+    ? 'Experimental rounded room + bent entrance. This profile is Inspect-only; the field and mesh are not player collision or editable matter.'
+    : 'Reference baseline: one radial blind chamber. Switch profiles to compare the separate walkable-room candidate.';
+  profileSelect.addEventListener('change',()=>{
+    const url=new URL(location.href);
+    if(profileSelect.value==='walkable-room-v1')url.searchParams.set('profile','walkable-room-v1');
+    else url.searchParams.delete('profile');
+    const nextView=activeCaveView==='custom'?'entrance':activeCaveView;
+    url.searchParams.set('view',nextView);
+    url.searchParams.delete('cameraVersion');
+    url.searchParams.delete('camera');
+    url.searchParams.set('mode',byId('surface-mode').value);
+    location.assign(url.pathname+url.search);
+  });
   if(requestedCamera){
     viewport.setCameraState(requestedCamera);
     markCustomCaveCamera({updateUrl:false});
@@ -203,10 +226,10 @@ const bootCaveViewer=()=>{
   byId('data-contract-card').querySelector('.section-heading h2').textContent='CAVE-001 data contract';
   const contractRows=byId('data-contract-card').querySelectorAll('.contract-row');
   const contractValues=[
-    ['Analytic truth','Sphere − chamber − entrance'],
+    ['Analytic truth',isWalkableCaveMode?'Sphere − rounded room − bent passage':'Sphere − chamber − entrance'],
     ['Stored field','Float64 vertex samples'],
     ['GPU upload','Float32 display copy'],
-    ['Mesh','Six-tet PL projection'],
+    ['Mesh','Six-tet PL projection · display only'],
     ['Clipping','Not enabled in this scene'],
   ];
   contractRows.forEach((row,index)=>{
@@ -235,22 +258,39 @@ const bootCaveViewer=()=>{
   byId('cave-field-semantics').textContent=caveQuery.fieldContract.valueSemantics;
   const radial=meta.radialDirection;
   const radialPoint=(radius)=>({x:radial[0]*radius,y:radial[1]*radius,z:radial[2]*radius});
+  const worldPoint=(vector)=>({x:vector[0],y:vector[1],z:vector[2]});
+  const offsetPoint=(origin,direction,amount)=>worldPoint(origin.map((value,index)=>value+direction[index]*amount));
   const formatProbe=(point)=>{
     const result=caveQuery.samplePoint(point);
     if(result.status!=='resolved')return result.status.toUpperCase();
     return `${result.classification.toUpperCase()} · ${format(result.field.value,4)} · grad ${result.field.gradientStatus}`;
   };
-  byId('cave-probe-exterior').textContent=formatProbe(radialPoint(10.1));
-  byId('cave-probe-entrance').textContent=formatProbe(radialPoint(9.7));
-  byId('cave-probe-chamber').textContent=formatProbe(radialPoint(Math.hypot(...meta.chamberCenter)));
-  byId('cave-probe-floor-air').textContent=formatProbe(radialPoint(Math.hypot(...meta.chamberCenter)-meta.chamberRadius+0.22));
-  byId('cave-probe-below-floor').textContent=formatProbe(radialPoint(Math.hypot(...meta.chamberCenter)-meta.chamberRadius-0.22));
+  const probePoints=isWalkableCaveMode?{
+    exterior:offsetPoint(meta.entranceSurfaceCenter,meta.entranceDirection,0.5),
+    entrance:offsetPoint(meta.entranceSurfaceCenter,meta.entranceDirection,-0.35),
+    chamber:worldPoint(meta.chamberCenter),
+    floorAir:offsetPoint(meta.chamberCenter,meta.tangentUp,-1.1),
+    belowFloor:offsetPoint(meta.chamberCenter,meta.tangentUp,-1.85),
+  }:{
+    exterior:radialPoint(10.1),
+    entrance:radialPoint(9.7),
+    chamber:radialPoint(Math.hypot(...meta.chamberCenter)),
+    floorAir:radialPoint(Math.hypot(...meta.chamberCenter)-meta.chamberRadius+0.22),
+    belowFloor:radialPoint(Math.hypot(...meta.chamberCenter)-meta.chamberRadius-0.22),
+  };
+  byId('cave-probe-exterior').textContent=formatProbe(probePoints.exterior);
+  byId('cave-probe-entrance').textContent=formatProbe(probePoints.entrance);
+  byId('cave-probe-chamber').textContent=formatProbe(probePoints.chamber);
+  byId('cave-probe-floor-air').textContent=formatProbe(probePoints.floorAir);
+  byId('cave-probe-below-floor').textContent=formatProbe(probePoints.belowFloor);
   byId('cave-projection-topology').textContent=`${caveProjection.topology.connectedComponentCount} comp · χ ${caveProjection.topology.eulerCharacteristic} · 0 boundary`;
   byId('cave-projection-residual').textContent=`max ${format(caveProjection.diagnostics.maximumVertexResidual,4)} · RMS ${format(caveProjection.diagnostics.rmsVertexResidual,5)} · implicit units`;
   const openingDiameter=meta.passageRadius*2;
   const openingRatio=100*openingDiameter/(meta.planetRadius*2);
   byId('cave-opening-size').textContent=`${format(openingDiameter,2)} wu · ${format(openingRatio,1)}% of diameter`;
-  byId('warning-card')?.querySelector('p')?.replaceChildren('One blind chamber connects to the exterior through one small radial entrance. This is a bounded geometry specimen, not a playable or persistent world. Gravity is not supplied; material identity and edit ownership remain unavailable.');
+  byId('warning-card')?.querySelector('p')?.replaceChildren(isWalkableCaveMode
+    ? 'Experimental geometry candidate: rounded room and bent entrance, inspected through the same stored-field pipeline. This is not a playable character controller, continuous collision system, gravity model, editable matter volume, or persistence layer.'
+    : 'One blind chamber connects to the exterior through one small radial entrance. This is a bounded geometry specimen, not a playable or persistent world. Gravity is not supplied; material identity and edit ownership remain unavailable.');
   // The selected preset or custom camera was already restored above. Do not
   // apply requestedView again here: doing so would overwrite cameraVersion=1.
 
@@ -260,6 +300,7 @@ const bootCaveViewer=()=>{
     buildId:ACTIVE_BUILD_ID,
     buildBranch:'revival/boot-to-planet-v0',
     worldId:'CAVE-001',
+    geometryProfile:meta.geometryProfile,
     specimen,
     analyticTruth:caveSource.analyticTruth,
     projection:caveProjection,

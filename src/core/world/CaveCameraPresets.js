@@ -82,6 +82,14 @@ export const createCaveCameraPreset = (metadata, preset = 'entrance') => {
   const radialLength = length(radial);
   if (!(radialLength > 1e-10)) throw new Error('Radial direction must be non-zero.');
   const direction = scale(radial, 1 / radialLength);
+  const entranceDirection = normalize(finiteVector(metadata.entranceDirection ?? direction, 'Entrance direction'));
+  const entranceSurfaceCenter = finiteVector(
+    metadata.entranceSurfaceCenter ?? scale(entranceDirection, metadata.planetRadius),
+    'Entrance surface centre',
+  );
+  const entranceReferenceUp = Math.abs(entranceDirection[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0];
+  const entranceRight = normalize(cross(entranceReferenceUp, entranceDirection));
+  const entranceUp = normalize(cross(entranceDirection, entranceRight));
   // A stable tangent frame lets every preset follow a rotated cave placement.
   const referenceUp = Math.abs(direction[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0];
   const right = normalize(cross(referenceUp, direction));
@@ -93,8 +101,8 @@ export const createCaveCameraPreset = (metadata, preset = 'entrance') => {
     // Keep the entrance on the camera-facing hemisphere even when the cave
     // specimen is rotated in world space. World-up fixes the orbit's roll.
     const viewDirection = normalize(add(
-      direction,
-      add(scale(right, 0.30), scale(tangentUp, 0.14)),
+      entranceDirection,
+      add(scale(entranceRight, 0.30), scale(entranceUp, 0.14)),
     ));
     target = [0, 0, 0];
     position = scale(viewDirection, metadata.planetRadius * 2.5);
@@ -102,10 +110,10 @@ export const createCaveCameraPreset = (metadata, preset = 'entrance') => {
     // Approach the mouth obliquely: the sightline still crosses the shell
     // inside the aperture, but the camera can see its rim and surrounding
     // planetary surface instead of looking straight down the passage axis.
-    target = scale(direction, metadata.planetRadius - 0.25);
+    target = subtract(entranceSurfaceCenter, scale(entranceDirection, 0.25));
     position = add(
-      scale(direction, metadata.planetRadius + 2.8),
-      scale(right, 1.25),
+      scale(entranceDirection, metadata.planetRadius + 2.8),
+      scale(entranceRight, 1.25),
     );
   } else if (preset === 'chamber') {
     // Look across the room at its inner wall, not down the radial passage.

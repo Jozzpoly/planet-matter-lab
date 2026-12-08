@@ -1,5 +1,6 @@
 // @ts-check
 import { createCavePlanetTruth } from '../geometry/caveWorldTruth.js';
+import { createCaveWalkablePlanetTruth } from '../geometry/CaveWalkablePlanetTruth.js';
 import { ScalarVertexGrid } from '../surface/ScalarVertexGrid.js';
 
 const length = (v) => Math.hypot(v[0], v[1], v[2]);
@@ -16,19 +17,26 @@ const vector = (value, label) => {
 };
 
 /**
- * Creates a bounded data-backed CAVE-001 specimen. Analytic truth remains a
- * separate reference; the populated Float64 grid is the sampled backend.
- * No mesh is generated here: every visible/collision surface remains a
- * disposable projection to be derived by a later consumer.
+ * Creates a bounded data-backed CAVE-001 specimen. radial-chamber-v0 remains
+ * the reference default; walkable-room-v1 is an explicit alternate geometry
+ * candidate and does not silently replace the established baseline.
  */
 export const createCavePlanetSpecimen = (options = {}) => {
+  const geometryProfile = options.geometryProfile ?? 'radial-chamber-v0';
+  if (!['radial-chamber-v0', 'walkable-room-v1'].includes(geometryProfile)) {
+    throw new Error(`Unsupported CAVE-001 geometry profile: ${geometryProfile}`);
+  }
+  const walkable = geometryProfile === 'walkable-room-v1';
   const planetRadius = options.planetRadius ?? 10;
-  const chamberRadius = options.chamberRadius ?? 1.4;
+  const chamberRadius = options.chamberRadius ?? (walkable ? 1.53 : 1.4);
   const passageRadius = options.passageRadius ?? 0.5;
-  const chamberDistance = options.chamberDistance ?? 7.8;
-  const passageEndRadius = options.passageEndRadius ?? 10.7;
-  const cellResolution = options.cellResolution ?? 56;
-  const halfExtent = options.halfExtent ?? 11;
+  const chamberDistance = options.chamberDistance ?? (walkable ? 6.6 : 7.8);
+  const passageEndRadius = options.passageEndRadius ?? (walkable ? planetRadius + 0.7 : 10.7);
+  const halfExtent = options.halfExtent ?? (walkable ? Math.max(11, planetRadius + 1) : 11);
+  const referenceCellSize = 22 / 56;
+  const cellResolution = options.cellResolution ?? (walkable
+    ? Math.max(56, Math.ceil((2 * halfExtent) / referenceCellSize))
+    : 56);
   const offsetFractions = vector(options.offsetFractions ?? [0, 0, 0], 'Grid offsets');
   const radial = normalize(vector(options.radialDirection ?? [3, 2, 6], 'Radial direction'), 'Radial direction');
 
@@ -36,7 +44,7 @@ export const createCavePlanetSpecimen = (options = {}) => {
   if (!(chamberRadius > 0) || !Number.isFinite(chamberRadius)) throw new Error('Chamber radius must be finite and positive.');
   if (!(passageRadius > 0) || !Number.isFinite(passageRadius)) throw new Error('Passage radius must be finite and positive.');
   if (!(chamberDistance > 0) || !Number.isFinite(chamberDistance)) throw new Error('Chamber distance must be finite and positive.');
-  if (!(passageEndRadius > planetRadius + passageRadius) || !Number.isFinite(passageEndRadius)) {
+  if (!walkable && (!(passageEndRadius > planetRadius + passageRadius) || !Number.isFinite(passageEndRadius))) {
     throw new Error('Passage end must extend beyond the exterior by more than its radius.');
   }
   if (!Number.isInteger(cellResolution) || cellResolution < 40 || cellResolution > 80) {
@@ -49,21 +57,39 @@ export const createCavePlanetSpecimen = (options = {}) => {
 
   const cellSize = (2 * halfExtent) / cellResolution;
   const chamberCenter = radial.map((component) => component * chamberDistance);
-  const passageEnd = radial.map((component) => component * passageEndRadius);
-  const truth = createCavePlanetTruth({
-    planetRadius,
-    chamberCenter,
-    chamberRadius,
-    passageStart: chamberCenter,
-    passageEnd,
-    passageRadius,
-  });
-  const grid = new ScalarVertexGrid({
-    cellResolution,
-    cellSize,
-    offsetFractions,
-    sampler: truth.sample,
-  });
+  let truth;
+  let passagePoints;
+  if (walkable) {
+    truth = createCaveWalkablePlanetTruth({
+      planetRadius,
+      chamberCenter,
+      chamberDistance,
+      radialDirection: radial,
+      passageRadius,
+      chamberHalfExtents: options.chamberHalfExtents,
+      chamberCornerRadius: options.chamberCornerRadius,
+      unionBlend: options.unionBlend,
+    });
+    passagePoints = truth.metadata.passagePoints.map((point) => [...point]);
+  } else {
+    const passageEnd = radial.map((component) => component * passageEndRadius);
+    truth = createCavePlanetTruth({
+      planetRadius,
+      chamberCenter,
+      chamberRadius,
+      passageStart: chamberCenter,
+      passageEnd,
+      passageRadius,
+    });
+    passagePoints = [chamberCenter, passageEnd];
+  }
+  const passageStart = passagePoints[0];
+  const passageEnd = passagePoints[passagePoints.length - 1];
+  const effectiveChamberRadius = truth.metadata.chamberBoundingRadius ?? truth.metadata.chamberRadius ?? chamberRadius;
+  const entranceDirection = truth.metadata.entranceDirection ?? radial;
+  const entranceSurfaceCenter = truth.metadata.entranceSurfaceCenter
+    ?? radial.map((component) => component * planetRadius);
+  const grid = new ScalarVertexGrid({ cellResolution, cellSize, offsetFractions, sampler: truth.sample });
 
   // Sampling is complete. Future queries use the immutable-by-contract values,
   // not a retained callable sampler or a second live truth evaluation.
@@ -71,15 +97,25 @@ export const createCavePlanetSpecimen = (options = {}) => {
 
   const metadata = Object.freeze({
     specimenId: 'CAVE-001',
-    specimenVersion: 1,
+    specimenVersion: walkable ? 2 : 1,
+    geometryProfile,
     truthId: truth.metadata.truthId,
     planetRadius,
     chamberCenter: Object.freeze([...chamberCenter]),
-    chamberRadius,
-    passageStart: Object.freeze([...chamberCenter]),
+    chamberDistance,
+    chamberRadius: effectiveChamberRadius,
+    passageStart: Object.freeze([...passageStart]),
     passageEnd: Object.freeze([...passageEnd]),
+    passagePoints: Object.freeze(passagePoints.map((point) => Object.freeze([...point]))),
+    entranceSurfaceCenter: Object.freeze([...entranceSurfaceCenter]),
+    entranceDirection: Object.freeze([...entranceDirection]),
     passageRadius,
     radialDirection: Object.freeze([...radial]),
+    chamberHalfExtents: truth.metadata.chamberHalfExtents ?? null,
+    chamberCornerRadius: truth.metadata.chamberCornerRadius ?? null,
+    chamberBoundingRadius: truth.metadata.chamberBoundingRadius ?? null,
+    tangentRight: truth.metadata.tangentRight ? Object.freeze([...truth.metadata.tangentRight]) : null,
+    tangentUp: truth.metadata.tangentUp ? Object.freeze([...truth.metadata.tangentUp]) : null,
     cellResolution,
     vertexResolution: grid.vertexResolution,
     cellSize,

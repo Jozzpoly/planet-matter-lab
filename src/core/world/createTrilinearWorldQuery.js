@@ -54,7 +54,9 @@ export const createTrilinearWorldQuery = (options) => {
     sampleField,
     sampleGravity: options.sampleGravity,
     fieldContract: {
-      backendId: 'CAVE-001-stored-trilinear-f64-v0',
+      backendId: metadata.geometryProfile && metadata.geometryProfile !== 'radial-chamber-v0'
+        ? `CAVE-001-stored-trilinear-f64-${metadata.geometryProfile}`
+        : 'CAVE-001-stored-trilinear-f64-v0',
       authority: 'specimen-reference',
       valueSemantics: 'trilinear-interpolant-of-stored-vertex-samples',
       signConvention: metadata.fieldSignConvention,
