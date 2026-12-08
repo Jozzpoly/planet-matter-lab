@@ -90,6 +90,25 @@ The original isolated `walkable-room-v1` / adaptive 80/40 research workspace has
 
 **Do not overstate recovery:** the archive predates the later 49-point one-sided-gradient investigation. Its exact coordinates, one-sided vectors and sweep script are not present in the recovered ZIP. The saved trilinear query and geometry are present, so the investigation can be reconstructed, but regenerated points must be labeled as reconstructed until count and angular spread are independently matched. The ZIP is currently recovered in the working environment, not yet committed as a binary archive/source tree in this repository. Product code and default CAVE remain unchanged.
 
+### Latest continuation checkpoint — recovered gradient probes separated by mechanism (2026-12-08)
+
+The Owner-provided walkable-room research archive has been recovered and its isolated test suite was rerun: **49/49 PASS** on Node v22.16.0 (12 adaptive PL, 8 camera, 8 analytic truth, 21 sampled integration). These are isolated research tests, not the repository-wide product gate. All extracted source/test/script files pass `node --check`.
+
+The historical 49-point one-sided-gradient dataset is **still not reproduced**: its original coordinates, vectors and probe source were absent from the archive. A new controlled finite-body coordinate-plane probe was built instead; do not identify its result with the historical 49 points.
+
+New coordinate-plane probe (15 radial/phase scenarios, body radii 0.32 and 0.475 wu; all 129,008 unique samples lie inside the fine 80-cell region):
+- 8,488 air samples with `abs(PL field value) <= 0.05` implicit-field units; one-sided angle median **7.03°**, p95 **42.91°**, maximum **110.32°**.
+- The 110.32° case occurs near the outer entrance for body radius 0.475 wu and persists unchanged across tested offsets up to 0.055 wu on either side. Its same-point uniform-80 trilinear control measures about 36.5–45.4° across those offsets.
+- **62/129,003** PL-versus-stored-trilinear classifications disagree; every disagreement is PL-solid / trilinear-air, all at radius 0.475 wu, with none in the 0.32-wu set. The two interpolants have distinct zero sets; neither result is a collision-authority decision.
+
+A separate 2:1 region-exit probe covered 15 scenarios × four exits × 1,296 points = **77,760 scalar pairs**. Maximum value delta was **5.33e-15**. For 1,000 near-surface offset pairs, maximum one-sided gradient angle was **2.60°** very close to the exit and **3.77°** at 0.055 wu offset. Exact shared-plane gradients remain unresolved because the selected simplices are on tetrahedron faces.
+
+**Current interpretation:** the large observed changes are associated with fine-grid coordinate-cell faces in the tested region, not with the two 2:1 exits in this matrix. Internal tetrahedron faces not coincident with coordinate-grid planes remain untested. Do not average/snap normals or change analytic truth, sampling, radius, product query, renderer or Presence.
+
+**Artifact boundary:** the extended local archive `PML-CAVE-ADAPTIVE-RESEARCH-2026-12-08-EXTENDED.zip` (SHA-256 `b5e7895665803238ba4d6aed3a888e04672df0849f847535299427f837468259`) contains the recovered source/tests plus both new probe scripts and raw JSON outputs. It is downloadable from the current conversation, but is **not committed to GitHub**. Repository documentation records the numerical summary; another agent needs this extended archive to reproduce the new probes byte-for-byte.
+
+**Next operation:** enumerate the internal faces of the six-tetrahedron fine-cell decomposition that do not coincide with coordinate-grid planes. Sample both incident tetrahedra at identical points, save cell/tet IDs, barycentric coordinates, values and gradients, and keep those results separate from the coordinate-cell and 2:1 interface buckets. No product integration or Owner package.
+
 ### Immediate sequence and stop conditions
 1. Resolve the exact current branch HEAD and package that commit. Do not use dd72 as the archive for the newer camera patch.
 2. Run `npm test`, `npm run check`, and `npm run build` on that exact package.
