@@ -13,21 +13,23 @@ The radial CAVE-001 profile remains the default reference fixture. A separate, e
 
 Current source correction checkpoint: **`50d3c05a08c01d7c1f0086fe359e43b643c15bb6`**. Current source/test checkpoint: **`15fd9a5958b5d1341c6baee0c9e7df8cf36d60b0`** on `revival/boot-to-planet-v0`. The current profile build ID is `PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL`. Read [Walkable Room Inspect Candidate](docs/CAVE_WALKABLE_ROOM_CANDIDATE_2026-12-08.md).
 
-### Latest Owner native package run — pre-fix HEAD
+### Latest Owner package attempt — 2026-12-08 evening
 
-The Owner ran the package locally against pre-fix commit `e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e` on Node v24.16.0:
-- `npm test`: **386/391 PASS; 5 FAIL**;
+The Owner ran the exact branch ZIP at pre-metadata-repair HEAD `b5faa6bdff5b9d14d2b081da426ec262c644e16d` on Node v24.16.0:
+- `npm test`: **390/391 PASS; 1 FAIL**;
 - `npm run check`: **235 JavaScript modules**, PASS;
 - `npm run build`: PASS;
 - `npm run serve`: started at `http://127.0.0.1:8123/`.
 
-The five failures were triaged and corrective changes committed:
-- radial camera presets now follow the rotated radial axis; the bent profile still follows its true bent-entrance direction;
-- the radial viewer adapter preserves the reference target calculation rather than introducing last-bit Float64 drift;
-- the Inspect contract test now checks the cached `initialUrlParams` route implementation;
-- the capability map again includes the recorded `screenshotCaptured` evidence.
+All five previous failures were gone. The only remaining failure was a capability-map self-check asserting the exact prose order `385/385 passed`, while the evidence sentence used the equivalent wording `passed 385/385`. It is a metadata/test-contract mismatch, not a CAVE, camera, field, projection or renderer failure.
 
-Repair commits: `abf266c93614291d3d2b844d0fe3f3b08053077f`, `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`, `56d56f4fe65d3b5cf29e9f0ed5f5d6b7e0d6f85e`, `bd0afd2631d9b28f3e6fbda145e0f34c7fd5f92c`. This receipt is for the preceding HEAD only. **The corrected source/test checkpoint has not yet been rerun**; do not report a green exact-branch gate or browser acceptance until it is.
+The 390/391 receipt is preserved as `latestOwnerNativeRun` in `agent-capabilities.json`. The previous 386/391 receipt remains under `previousOwnerNativeRun`; neither is presented as validation of a later HEAD.
+
+The wording and self-test were corrected in source/test checkpoint **`9e3021129a28ecb93e09a1b651feb56606378895`**. The map and `pml-build.json` now agree on:
+- source checkpoint: `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`;
+- test checkpoint: `9e3021129a28ecb93e09a1b651feb56606378895`.
+
+The exact corrected package has **not yet been rerun**. The 391/391 result is not claimed. Current branch docs now preserve the Owner's real run, but a fresh exact-HEAD native test/check/build gate is still required.
 
 ### Verification boundary
 The recovered isolated workbench's local smoke battery passed **5/5** on Node v22.16.0: default-profile preservation, six-orientation analytic geometry, six-orientation entrance-camera targeting, stored-trilinear passage/floor samples, and one closed genus-zero mesh projection.
