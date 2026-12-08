@@ -4,7 +4,7 @@
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
   "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-  "sourceTestCheckpoint": "e7b138bd871f67f196bc9862356c53f40cd12d06",
+  "sourceTestCheckpoint": "5f461ec8e668aaaffa12570d7553d68e0726b439",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
@@ -12,7 +12,7 @@
   },
   "semantics": {
     "sourceCodeCheckpoint": "Exact source commit containing the explicit walkable-room-v1 CAVE geometry profile, profile-aware stored-sample specimen, true entrance-direction camera, and the radial-reference camera compatibility correction. This identifies source presence only; validation remains a separate gate.",
-    "sourceTestCheckpoint": "Exact source/test commit containing five walkable-room product-contract tests, the cached-route source contract, and capability-map self-validation against structured evidence/status codes and three distinct Owner package receipts. This identifies test source, not a test execution result.",
+    "sourceTestCheckpoint": "Exact source/test commit containing five walkable-room product-contract tests, the cached-route source contract, and capability-map self-validation using structured evidence/status codes and typed Owner receipts. Explanatory prose is not used as a machine contract. This identifies test source, not a test execution result.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
   "note": "Source and test checkpoints identify the exact repository commit containing this candidate. They do not claim that the current code passed execution. Native validation and browser inspection remain separate gates. The radial-chamber-v0 profile remains the default; walkable-room-v1 is an explicit experimental Inspect candidate only."
