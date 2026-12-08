@@ -2,8 +2,9 @@
 
 **Date:** 2026-12-08  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Source and focused test checkpoint:** `1bd720806c21988efde6508e176763093d524593`  
-**Status:** source committed; exact current-branch native package, browser and Owner gates pending
+**Source checkpoint:** `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`  
+**Source/test checkpoint:** `15fd9a5958b5d1341c6baee0c9e7df8cf36d60b0`  
+**Status:** corrective source and test changes committed; exact current-branch package, browser and Owner gates pending
 
 ## Purpose
 
@@ -55,6 +56,12 @@ On the recovered workbench snapshot, Node v22.16.0 ran a focused **5/5** smoke b
 - the 56-cell disposable surface is one closed genus-zero component with no boundary, non-manifold or degenerate faces.
 
 The isolated source archive also contains a larger research suite (50/50 in its documented separate Node processes). Neither result is the current repository-wide product gate. The five-test smoke result was run against the recovered workbench source snapshot; do not describe it as a pass on the current GitHub branch.
+
+## Latest Owner package run and repair status
+
+The Owner's local run was against the immediately preceding HEAD `e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e` on Node v24.16.0: `npm test` reported 386/391 passing and five failures; `npm run check` passed (235 JavaScript modules), `npm run build` passed, and the local server started. The failures exposed two radial-camera orientation regressions, one missing screenshot-evidence field, one brittle source-string assertion, and a last-bit initial-target mismatch.
+
+Those issues have corrective commits on this branch. This run is retained as a pre-fix diagnostic receipt, **not** as validation of the corrected checkpoint. The corrected package still requires a fresh `npm test`, `npm run check`, `npm run build`, then direct browser inspection of all six candidate states. No product or Owner acceptance is inferred.
 
 ## Explicit non-goals and limits
 
