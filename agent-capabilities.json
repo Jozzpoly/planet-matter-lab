@@ -534,16 +534,16 @@
     "observationScopeKind": "historical-link-control-v1-observation"
   },
   "releaseGates": {
-    "nativeTests": "Two Owner runs on the prior package are preserved: 386/391 with five regressions, then 390/391 after product repairs with one capability-map prose assertion failure. The self-check has now been refactored to validate structured evidence/status codes and typed receipts. The corrected exact package has not yet been rerun; do not claim a green gate until then.",
-    "nativeSyntaxCheck": "Historical Owner gate on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: 233 JavaScript modules syntax-checked, PASS. Owner's branch run on HEAD b5faa6bdff5b9d14d2b081da426ec262c644e16d: 235 JavaScript modules syntax-checked, PASS. The capability-map test correction requires a fresh exact-branch npm test/check/build run.",
-    "staticBuild": "Historical Owner build on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: PASS. Owner's branch run on HEAD b5faa6bdff5b9d14d2b081da426ec262c644e16d: PASS. The capability-map test correction requires a fresh exact-branch package gate.",
+    "nativeTests": "Three distinct Owner package attempts are preserved: e2b257f (386/391; five regressions), b5faa6b (390/391; first self-validation prose mismatch), and b80b554 (one reported self-validation failure on the phrase 'custom camera restore'; the supplied excerpt does not include the full summary). The self-check is now being refactored to validate structured evidence/status codes and typed receipts instead of exact human-readable QA prose. The newest exact package has not been rerun; do not claim a green gate.",
+    "nativeSyntaxCheck": "The Owner's latest supplied attempt on b80b554 reports npm run check PASS, 235 JavaScript modules. The corrected self-check change has not yet been rerun.",
+    "staticBuild": "The Owner's b5faa6b attempt reported npm run build PASS. The latest b80b554 excerpt ends at the npm run build command without its result, so the latest build is unconfirmed.",
     "fullBrowserVerification": "partial: on exact dd72 in Owner-connected Opera, all six Exterior/Entrance/Chamber × Field/Mesh routes rendered and screenshots were inspected. Chamber+Mesh produced visible surface pixels and a clean diagnostic readback, resolving the former black canvas. Entrance+Mesh remains strongly faceted in the straight-on preset; Chamber+Field and Chamber+Mesh still do not communicate the chamber as a room. A custom oblique Entrance camera URL showed more shell context and a centred mouth; this has now been promoted into a source preset and awaits the next exact-package browser gate. Owner product acceptance remains not-assessed. The new walkable-room profile has not been opened in the product browser; its six named view/representation states require inspection after the exact package gate.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
     "githubActions": "not-triggered; manual-only",
     "statuses": {
-      "nativeTests": "pending-exact-rerun-after-structured-self-check",
-      "syntaxCheck": "passed-on-preceding-head",
-      "staticBuild": "passed-on-preceding-head",
+      "nativeTests": "pending-exact-rerun-after-self-check-hardening",
+      "syntaxCheck": "passed-on-latest-owner-attempted-head",
+      "staticBuild": "not-confirmed-in-latest-owner-excerpt",
       "browser": "partial-historical-radial-profile-only",
       "walkableRoomBrowser": "not-run",
       "ownerProductAcceptance": "not-assessed"
@@ -887,6 +887,36 @@
     "evidence": "Owner supplied complete Windows PowerShell 5.1 output for exact archive dd72. The local server was then inspected through Owner-connected Opera. This gate predates the subsequent oblique Entrance camera source/test commits."
   },
   "latestOwnerNativeRun": {
+    "observedAt": "2026-12-08T18:46:15Z",
+    "testedCommit": "b80b554fa138ec4ad2eee24d781a5ab36aa6ac21",
+    "node": "v24.16.0",
+    "npmTest": {
+      "total": 391,
+      "passed": 390,
+      "failed": 1,
+      "failures": [
+        {
+          "test": "agent capability map is consistent with the source tree and evidence ledger",
+          "file": "tests/agent-capabilities.test.js:174",
+          "assertion": "/custom camera restore/i",
+          "actual": "The historical browser QA paragraph describes a custom oblique Entrance URL and promotion to a source preset, but does not contain the exact words 'custom camera restore'.",
+          "finding": "The test still couples a machine-readable capability check to one human-readable historical QA phrase. The later assertions also contain historical free-text checks, so the self-validation test is being refactored to consume stable status fields instead."
+        }
+      ]
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 235
+    },
+    "npmRunBuild": {
+      "status": "result-not-included-in-owner-message"
+    },
+    "npmRunServe": {
+      "status": "not-reported"
+    },
+    "status": "one reported metadata self-check failure; full terminal summary and build result not included in the supplied excerpt"
+  },
+  "previousOwnerNativeRun": {
     "observedAt": "2026-12-08T18:24:49Z",
     "testedCommit": "b5faa6bdff5b9d14d2b081da426ec262c644e16d",
     "node": "v24.16.0",
@@ -918,7 +948,20 @@
     "status": "single-metadata-self-check-failure",
     "statusNote": "390/391 tests passed. The one failure was an exact-phrase assertion on historical browser-observation prose, not a product behavior failure."
   },
-  "previousOwnerNativeRun": {
+  "historicalOwnerNativeRun": {
+    "archiveCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
+    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+    "npmTest": {
+      "total": 385,
+      "passed": 385,
+      "failed": 0
+    },
+    "scope": "Exact historical Owner ZIP gate for the radial CAVE Inspect snapshot. This PASS does not validate later source commits or walkable-room-v1.",
+    "appliesOnlyToRecordedArchive": true,
+    "scopeKind": "exact-historical-archive-only"
+  },
+  "priorRegressionOwnerRun": {
     "observedAt": "2026-12-08T05:59:49Z",
     "testedCommit": "e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e",
     "node": "v24.16.0",
@@ -967,18 +1010,5 @@
       "bd0afd2631d9b28f3e6fbda145e0f34c7fd5f92c"
     ],
     "status": "pre-fix receipt only; latest source/test checkpoint has not yet been rerun"
-  },
-  "historicalOwnerNativeRun": {
-    "archiveCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
-    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
-    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
-    "npmTest": {
-      "total": 385,
-      "passed": 385,
-      "failed": 0
-    },
-    "scope": "Exact historical Owner ZIP gate for the radial CAVE Inspect snapshot. This PASS does not validate later source commits or walkable-room-v1.",
-    "appliesOnlyToRecordedArchive": true,
-    "scopeKind": "exact-historical-archive-only"
   }
 }
