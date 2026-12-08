@@ -914,7 +914,9 @@
     "npmRunServe": {
       "status": "not-reported"
     },
-    "status": "one reported metadata self-check failure; full terminal summary and build result not included in the supplied excerpt"
+    "status": "One capability-map metadata assertion failed on the phrase 'custom camera restore'.",
+    "statusCode": "metadata-self-check-failure-summary-incomplete",
+    "statusNote": "One metadata self-check failure was reported. The supplied excerpt does not contain the final aggregate summary or npm run build result."
   },
   "previousOwnerNativeRun": {
     "observedAt": "2026-12-08T18:24:49Z",
@@ -946,7 +948,8 @@
       "address": "http://127.0.0.1:8123/"
     },
     "status": "single-metadata-self-check-failure",
-    "statusNote": "390/391 tests passed. The one failure was an exact-phrase assertion on historical browser-observation prose, not a product behavior failure."
+    "statusNote": "390/391 tests passed. The one failure was an exact-phrase assertion on historical browser-observation prose, not a product behavior failure.",
+    "statusCode": "metadata-self-check-failure"
   },
   "historicalOwnerNativeRun": {
     "archiveCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
@@ -1009,6 +1012,8 @@
       "56d56f4fe65d3b5cf29e9f0ed5f5d6b7e0d6f85e",
       "bd0afd2631d9b28f3e6fbda145e0f34c7fd5f92c"
     ],
-    "status": "pre-fix receipt only; latest source/test checkpoint has not yet been rerun"
+    "status": "pre-fix receipt only; latest source/test checkpoint has not yet been rerun",
+    "statusCode": "five-native-test-failures",
+    "statusNote": "Five actual failures: two radial camera regressions, missing screenshot evidence field, brittle route-source assertion, and Float64 target exact-equality mismatch."
   }
 }
