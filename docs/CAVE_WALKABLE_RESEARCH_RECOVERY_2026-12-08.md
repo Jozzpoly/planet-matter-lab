@@ -44,16 +44,27 @@ No product source, tests, build configuration, default CAVE profile, or product 
 Preserve the recovered archive byte-for-byte in the repository under a clearly isolated research path, then add a separate reproducible one-sided-gradient reconstruction script and raw JSON output. Keep all of this research-only. Do not integrate it into the default specimen, renderer, production query, collision authority or build.
 
 
-## Follow-up after recovery — controlled gradient separation (2026-12-08)
+## Latest continuation — exact internal-face contacts and resolution sensitivity (2026-12-08)
 
-The 49-test research suite was rerun on the recovered archive: **49/49 PASS** in separate Node processes on Node v22.16.0. This does not constitute a product npm gate or Owner acceptance.
+The extended research workspace now has **50/50 isolated tests PASS** on Node v22.16.0 (12 adaptive PL query, 8 camera, 9 analytic truth, 21 sampled integration); all 27 JavaScript/ESM source, test and script files pass node --check. Tests were run in separate processes; this is not a product repository npm gate or Owner acceptance.
 
-The historical 49-point normal-spread probe is still not recovered as original raw evidence. A new controlled coordinate-plane finite-body probe has been created instead. It covers 15 radial/phase cases, two body radii and 129,008 unique points, all inside the fine 80-cell band. Of 8,488 near-surface air samples (`abs(PL value) <= 0.05` implicit-field units), the one-sided gradient-angle distribution has median 7.03°, p95 42.91° and maximum 110.32°. The peak persists across tested offsets up to 0.055 wu. Separately, 62 of 129,003 same-point classifications differ between PL and stored-trilinear: every case is PL-solid / trilinear-air, only at radius 0.475 wu.
+The old 49-point one-sided-gradient set remains unrecovered as original evidence. The new data are controlled reconstructions, not a reproduction of those 49 original points.
 
-A separate 2:1 exit matrix covers 60 exits and 77,760 matched scalar pairs. Maximum scalar delta is 5.33e-15. The maximum measured near-surface one-sided angle is 2.60° near the interface and 3.77° at 0.055 wu offset. Exact-plane gradients are not treated as unique where the selected tetrahedra report a shared face.
+### Mechanism-separated results
 
-**Decision:** the large gradient changes are associated with fine-grid coordinate-cell faces in this tested set, not the two 2:1 exits. Internal tetrahedron faces that do not coincide with coordinate-grid planes are still an open discriminator. No product integration, contact-normal policy, Presence work, or Owner package.
+1. **Fine-grid coordinate-cell faces:** 129,008 exact coordinate-plane surface points across 15 radial/phase scenarios and radii 0.32/0.475 wu. Of 8,488 near-surface air samples, one-sided gradient angle median 7.03°, p95 42.91°, maximum 110.32°. All compared pairs crossed fine-grid coordinate-cell faces. 62/129,003 PL/trilinear classifications disagreed, each PL-solid / trilinear-air at radius 0.475 wu.
+2. **Internal six-tetrahedron faces:** 7,085 near-surface contacts: median 6.77°, p95 33.63°, maximum 109.08°. Exact finite-body/PL-zero/internal-face solver: **1,083** roots, all at radius 0.475 wu, none at 0.32 wu in the tested matrix; median jump 4.64°, p95 13.73°, max 95.49°. All 1,083 have positive analytic-truth values (+0.02500 to +0.03973), so the tested points are air in the analytic scalar truth despite lying on the adaptive PL zero set.
+3. **2:1 exits:** 77,760 matched scalar pairs across 60 region exits; max value delta 5.33e-15. For 1,000 near-surface pairs, maximum one-sided gradient angle 2.60° near the exit and 3.77° at 0.055 wu.
+4. **Targeted resolution discriminator:** for one radial/phase/outer-passage route and body radius 0.475 wu, 31 centres ×1,024 sphere directions produced 214/31,744 PL-solid / analytic-truth-air samples at 80 cells (minimum PL -0.01265); zero such samples at 120 (minimum +0.00820) and 160 (minimum +0.01551). This is one finite sampled case, not a general convergence or clearance proof.
 
-The extended research pack `PML-CAVE-ADAPTIVE-RESEARCH-2026-12-08-EXTENDED.zip` has SHA-256 `1c1f9a76207d1e5ec6b4e145416643326e4157e0d80e74e187e83da0c9630fb1`. It includes the recovered workspace, both new probe scripts, full JSON outputs and this checkpoint. It is available as a download in the current conversation, **not committed as a binary archive in this repository**.
+### Research-only diagnostic correction
 
-**Current next task:** enumerate and probe the internal faces of the six-tetrahedron fine-cell decomposition that are not coordinate-grid planes. Keep coordinate cell faces, internal tetrahedron faces and 2:1 exits as three separate evidence classes. The exact historical 49-point sample set remains unrecovered.
+The alternate CaveWalkablePlanetTruth.sampleDetailed() mixed a rounded-box gradient in cave-local coordinates with capsule gradients in world coordinates before transforming the blend. The implementation now transforms the rounded-box gradient before smooth-union blending. The scalar field formula/sample values are unchanged. A new six-orientation finite-difference regression test passes. Over the 1,083 exact contacts, corrected analytic-gradient direction agrees with the independent finite-difference reference within 1.71e-6° maximum; finite-difference directions at steps 5e-4 and 1e-4 wu agree within 7.78e-6°.
+
+**Interpretation:** large one-sided PL gradient changes occur on coordinate and internal tetrahedron faces in the bounded tests, not in the tested 2:1 exits. The 80-cell PL field also produces a finite set of false-solid samples for one near-limit body case; that set did not appear in the same 120/160 sampled sweep. This makes resolution/phase sensitivity the next discriminator, not normal smoothing.
+
+### Next task
+
+Run a bounded resolution/phase/orientation matrix at 80/120/160, multiple radial placements and phases, comparison radii around 0.46–0.478 wu and the 0.32-wu negative control. Preserve analytic truth, PL, trilinear, exact face roots and sampled sphere signs separately. The exact historical 49-point set remains unrecovered. Do not integrate any of this into product CAVE, renderer, collision authority or Presence.
+
+The extended local archive PML-CAVE-ADAPTIVE-RESEARCH-2026-12-08-EXTENDED.zip has SHA-256 3419e39e35631070bf62c6553ca1fcb80d427ddac5d4baadcf5349724a3de38f. It contains the recovered source, scripts, raw JSON results and tests; it is available in this conversation but is not committed as a binary archive to GitHub.
