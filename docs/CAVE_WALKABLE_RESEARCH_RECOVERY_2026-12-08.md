@@ -54,6 +54,6 @@ A separate 2:1 exit matrix covers 60 exits and 77,760 matched scalar pairs. Maxi
 
 **Decision:** the large gradient changes are associated with fine-grid coordinate-cell faces in this tested set, not the two 2:1 exits. Internal tetrahedron faces that do not coincide with coordinate-grid planes are still an open discriminator. No product integration, contact-normal policy, Presence work, or Owner package.
 
-The extended research pack `PML-CAVE-ADAPTIVE-RESEARCH-2026-12-08-EXTENDED.zip` has SHA-256 `b5e7895665803238ba4d6aed3a888e04672df0849f847535299427f837468259`. It includes the recovered workspace, both new probe scripts, full JSON outputs and this checkpoint. It is available as a download in the current conversation, **not committed as a binary archive in this repository**.
+The extended research pack `PML-CAVE-ADAPTIVE-RESEARCH-2026-12-08-EXTENDED.zip` has SHA-256 `1c1f9a76207d1e5ec6b4e145416643326e4157e0d80e74e187e83da0c9630fb1`. It includes the recovered workspace, both new probe scripts, full JSON outputs and this checkpoint. It is available as a download in the current conversation, **not committed as a binary archive in this repository**.
 
 **Current next task:** enumerate and probe the internal faces of the six-tetrahedron fine-cell decomposition that are not coordinate-grid planes. Keep coordinate cell faces, internal tetrahedron faces and 2:1 exits as three separate evidence classes. The exact historical 49-point sample set remains unrecovered.
