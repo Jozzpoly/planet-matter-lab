@@ -57,11 +57,19 @@ On the recovered workbench snapshot, Node v22.16.0 ran a focused **5/5** smoke b
 
 The isolated source archive also contains a larger research suite (50/50 in its documented separate Node processes). Neither result is the current repository-wide product gate. The five-test smoke result was run against the recovered workbench source snapshot; do not describe it as a pass on the current GitHub branch.
 
-## Latest Owner package run and repair status
+## Latest Owner package attempt — 2026-12-08 evening
 
-The Owner's local run was against the immediately preceding HEAD `e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e` on Node v24.16.0: `npm test` reported 386/391 passing and five failures; `npm run check` passed (235 JavaScript modules), `npm run build` passed, and the local server started. The failures exposed two radial-camera orientation regressions, one missing screenshot-evidence field, one brittle source-string assertion, and a last-bit initial-target mismatch.
+The Owner ran the branch package at pre-metadata-repair HEAD `b5faa6bdff5b9d14d2b081da426ec262c644e16d` on Node v24.16.0:
+- `npm test`: **390/391 PASS; 1 FAIL**;
+- `npm run check`: **235 JavaScript modules**, PASS;
+- `npm run build`: PASS;
+- local server started at `http://127.0.0.1:8123/`.
 
-Those issues have corrective commits on this branch. This run is retained as a pre-fix diagnostic receipt, **not** as validation of the corrected checkpoint. The corrected package still requires a fresh `npm test`, `npm run check`, `npm run build`, then direct browser inspection of all six candidate states. No product or Owner acceptance is inferred.
+All five prior product/regression failures were resolved. The sole remaining failure was the capability-map test comparing human-readable wording against an exact phrase (`385/385 passed` versus `passed 385/385`). The source/test correction is committed, with current checkpoints:
+- source: `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`;
+- tests: `9e3021129a28ecb93e09a1b651feb56606378895`.
+
+The corrected exact branch package has not yet been rerun; this note does not claim 391/391. The previous 386/391 result and the new 390/391 result are both retained as separate diagnostics in `agent-capabilities.json`.
 
 ## Explicit non-goals and limits
 
