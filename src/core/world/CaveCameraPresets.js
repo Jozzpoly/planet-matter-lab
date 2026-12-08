@@ -82,11 +82,18 @@ export const createCaveCameraPreset = (metadata, preset = 'entrance') => {
   const radialLength = length(radial);
   if (!(radialLength > 1e-10)) throw new Error('Radial direction must be non-zero.');
   const direction = scale(radial, 1 / radialLength);
-  const entranceDirection = normalize(finiteVector(metadata.entranceDirection ?? direction, 'Entrance direction'));
-  const entranceSurfaceCenter = finiteVector(
-    metadata.entranceSurfaceCenter ?? scale(entranceDirection, metadata.planetRadius),
-    'Entrance surface centre',
-  );
+  // The reference radial profile is defined by radialDirection. A bent
+  // candidate may override that axis with the actual final passage segment.
+  const usesRadialEntrance = metadata.geometryProfile === 'radial-chamber-v0';
+  const entranceDirection = usesRadialEntrance
+    ? direction
+    : normalize(finiteVector(metadata.entranceDirection ?? direction, 'Entrance direction'));
+  const entranceSurfaceCenter = usesRadialEntrance
+    ? scale(direction, metadata.planetRadius)
+    : finiteVector(
+      metadata.entranceSurfaceCenter ?? scale(entranceDirection, metadata.planetRadius),
+      'Entrance surface centre',
+    );
   const entranceReferenceUp = Math.abs(entranceDirection[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0];
   const entranceRight = normalize(cross(entranceReferenceUp, entranceDirection));
   const entranceUp = normalize(cross(entranceDirection, entranceRight));
