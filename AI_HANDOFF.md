@@ -27,7 +27,7 @@ The 390/391 receipt is preserved as `latestOwnerNativeRun` in `agent-capabilitie
 
 The capability self-check was hardened in source/test checkpoint **`75619dd5f7922a7993214b57b568c73efc09895e`**: it now validates typed historical/current Owner receipts rather than depending on exact natural-language wording. The map and `pml-build.json` now agree on:
 - source checkpoint: `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`;
-- test checkpoint: `9e3021129a28ecb93e09a1b651feb56606378895`.
+- test checkpoint: `75619dd5f7922a7993214b57b568c73efc09895e`.
 
 The exact corrected package has **not yet been rerun**. The 391/391 result is not claimed. Current branch docs now preserve the Owner's real run, but a fresh exact-HEAD native test/check/build gate is still required.
 
