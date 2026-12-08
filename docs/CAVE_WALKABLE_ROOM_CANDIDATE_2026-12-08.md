@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-08  
 **Working branch:** `revival/boot-to-planet-v0`  
-**Source and focused test checkpoint:** `7cdf2cdf02fe853d68535287e5362a57fdc5e5e1`  
+**Source and focused test checkpoint:** `1bd720806c21988efde6508e176763093d524593`  
 **Status:** source committed; exact current-branch native package, browser and Owner gates pending
 
 ## Purpose

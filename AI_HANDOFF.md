@@ -11,7 +11,7 @@ The radial CAVE-001 profile remains the default reference fixture. A separate, e
 - shareable route: `planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=entrance&mode=mesh`;
 - profile selection is explicit; switching back returns to the unchanged radial reference profile.
 
-Source + focused tests are committed at **`7cdf2cdf02fe853d68535287e5362a57fdc5e5e1`** on `revival/boot-to-planet-v0`. The current profile build ID is `PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL`. Read [Walkable Room Inspect Candidate](docs/CAVE_WALKABLE_ROOM_CANDIDATE_2026-12-08.md).
+Source + focused tests are committed at **`1bd720806c21988efde6508e176763093d524593`** on `revival/boot-to-planet-v0`. The current profile build ID is `PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL`. Read [Walkable Room Inspect Candidate](docs/CAVE_WALKABLE_ROOM_CANDIDATE_2026-12-08.md).
 
 ### Verification boundary
 The recovered isolated workbench's local smoke battery passed **5/5** on Node v22.16.0: default-profile preservation, six-orientation analytic geometry, six-orientation entrance-camera targeting, stored-trilinear passage/floor samples, and one closed genus-zero mesh projection.

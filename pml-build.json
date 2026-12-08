@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
-  "sourceCodeCheckpoint": "7cdf2cdf02fe853d68535287e5362a57fdc5e5e1",
-  "sourceTestCheckpoint": "7cdf2cdf02fe853d68535287e5362a57fdc5e5e1",
+  "sourceCodeCheckpoint": "1bd720806c21988efde6508e176763093d524593",
+  "sourceTestCheckpoint": "1bd720806c21988efde6508e176763093d524593",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
