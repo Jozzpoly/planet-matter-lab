@@ -57,19 +57,17 @@ On the recovered workbench snapshot, Node v22.16.0 ran a focused **5/5** smoke b
 
 The isolated source archive also contains a larger research suite (50/50 in its documented separate Node processes). Neither result is the current repository-wide product gate. The five-test smoke result was run against the recovered workbench source snapshot; do not describe it as a pass on the current GitHub branch.
 
-## Latest Owner package attempt — 2026-12-08 evening
+## Owner package attempts — 2026-12-08
 
-The Owner ran the branch package at pre-metadata-repair HEAD `b5faa6bdff5b9d14d2b081da426ec262c644e16d` on Node v24.16.0:
-- `npm test`: **390/391 PASS; 1 FAIL**;
-- `npm run check`: **235 JavaScript modules**, PASS;
-- `npm run build`: PASS;
-- local server started at `http://127.0.0.1:8123/`.
+The three package attempts are separate receipts; the newest supplied excerpt is not a full terminal summary.
 
-All five prior product/regression failures were resolved. The sole remaining failure was the capability-map test comparing human-readable wording against an exact phrase (`385/385 passed` versus `passed 385/385`). The evidence self-check validates structured historical/current Owner receipts rather than brittle prose matching. The source/test correction is committed, with current checkpoints:
-- source: `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`;
-- tests: `9e3021129a28ecb93e09a1b651feb56606378895`.
+**Latest supplied attempt:** pre-self-check-refactor HEAD `b80b554fa138ec4ad2eee24d781a5ab36aa6ac21`, Node v24.16.0. The capability-map test failed first on the obsolete `custom camera restore` prose assertion. `npm run check` passed (235 JavaScript modules). The excerpt ends after the `npm run build` command, so the latest build result is unconfirmed and `npm run serve` is not reported.
 
-The corrected exact branch package has not yet been rerun; this note does not claim 391/391. The previous 386/391 result and the new 390/391 result are both retained as separate diagnostics in `agent-capabilities.json`.
+**Previous attempt:** pre-metadata-repair HEAD `b5faa6bdff5b9d14d2b081da426ec262c644e16d`: `npm test` 390/391 with one obsolete `385/385 passed` prose assertion; check, build and server startup were reported successful.
+
+**Earlier attempt:** HEAD `e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e`: `npm test` 386/391 with five regressions, all subsequently corrected; check, build and server startup were reported successful.
+
+The self-check was refactored in test checkpoint `e7b138bd871f67f196bc9862356c53f40cd12d06` to validate structured evidence/status fields and typed receipts instead of exact historical prose. This refactor has not yet been rerun on an exact package. No 391/391 result is claimed.
 
 ## Explicit non-goals and limits
 
