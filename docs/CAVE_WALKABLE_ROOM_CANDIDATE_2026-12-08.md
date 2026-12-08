@@ -3,7 +3,7 @@
 **Date:** 2026-12-08  
 **Working branch:** `revival/boot-to-planet-v0`  
 **Source checkpoint:** `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`  
-**Source/test checkpoint:** `15fd9a5958b5d1341c6baee0c9e7df8cf36d60b0`  
+**Source/test checkpoint:** `75619dd5f7922a7993214b57b568c73efc09895e`  
 **Status:** corrective source and test changes committed; exact current-branch package, browser and Owner gates pending
 
 ## Purpose
@@ -65,7 +65,7 @@ The Owner ran the branch package at pre-metadata-repair HEAD `b5faa6bdff5b9d14d2
 - `npm run build`: PASS;
 - local server started at `http://127.0.0.1:8123/`.
 
-All five prior product/regression failures were resolved. The sole remaining failure was the capability-map test comparing human-readable wording against an exact phrase (`385/385 passed` versus `passed 385/385`). The source/test correction is committed, with current checkpoints:
+All five prior product/regression failures were resolved. The sole remaining failure was the capability-map test comparing human-readable wording against an exact phrase (`385/385 passed` versus `passed 385/385`). The evidence self-check validates structured historical/current Owner receipts rather than brittle prose matching. The source/test correction is committed, with current checkpoints:
 - source: `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`;
 - tests: `9e3021129a28ecb93e09a1b651feb56606378895`.
 
