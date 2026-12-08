@@ -3,16 +3,17 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
-  "sourceCodeCheckpoint": "bb94f9a4fe49cdc9e49b7347abf65c720d93e6c7",
-  "sourceTestCheckpoint": "d07b6790980835707cf7441f5e80741f2c5627f5",
+  "sourceCodeCheckpoint": "4fbd55ad32bc6c8f15caf7faed286ea24d1cc2ca",
+  "sourceTestCheckpoint": "4fbd55ad32bc6c8f15caf7faed286ea24d1cc2ca",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
-    "cave": "PML-CAVE-001-INSPECT-V0"
+    "cave": "PML-CAVE-001-INSPECT-V0",
+    "caveWalkable": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "Latest committed executable-source revision represented by this package. Includes the CAVE-001 renderer diagnostic path and the corrected GPU mesh interleaving: the output cursor advances exactly once per packed triangle, preserving every source triangle and vertex in order. Includes the oblique CAVE entrance camera preset: its sightline crosses the planetary shell within the small aperture while retaining surrounding surface context.",
-    "sourceTestCheckpoint": "Latest committed test-source snapshot represented by this package. Includes CAVE-001 route/provenance/diagnostic contracts and a runtime regression that unpacks the GPU interleaved mesh buffer and checks every source vertex, triangle count, and face normal. Includes a six-orientation regression proving the oblique approach still crosses the shell inside the entrance aperture.",
+    "sourceCodeCheckpoint": "Exact source commit containing the explicit walkable-room-v1 CAVE geometry profile, profile-aware stored-sample specimen, true entrance-direction camera, profile-aware trilinear backend identity and Inspect UI. This identifies source presence only; validation remains a separate gate.",
+    "sourceTestCheckpoint": "Exact source commit containing five focused walkable-room product-contract tests and updated Inspect route-contract assertions. This identifies test source, not a test execution result.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "These fields identify exact repository checkpoints for source and tests. They do not claim that the current code passed execution. Native validation must be recorded separately. The exact distributable archive is identified by its ZIP URL/ref in the handoff; packageArchiveCommit is intentionally not self-asserted here."
+  "note": "Source and test checkpoints identify the exact repository commit containing this candidate. They do not claim that the current code passed execution. Native validation and browser inspection remain separate gates. The radial-chamber-v0 profile remains the default; walkable-room-v1 is an explicit experimental Inspect candidate only."
 }

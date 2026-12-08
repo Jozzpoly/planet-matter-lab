@@ -1,3 +1,33 @@
+## CURRENT OVERRIDE — 2026-12-08 · WALKABLE ROOM INSPECT CANDIDATE
+
+**This block supersedes older next-step instructions where they conflict.**
+
+### Current product direction
+The radial CAVE-001 profile remains the default reference fixture. A separate, explicit `walkable-room-v1` profile has been added to the same Planet Viewer / CAVE Inspect pipeline:
+- rounded interior room and a laterally bent two-segment entrance;
+- actual bent shell-exit centre/direction used by the entrance and overview camera presets;
+- the same stored Float64 sample grid and trilinear World Query path;
+- the existing six-tetrahedron mesh remains a disposable projection, not matter authority;
+- shareable route: `planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=entrance&mode=mesh`;
+- profile selection is explicit; switching back returns to the unchanged radial reference profile.
+
+Source + focused tests are committed at **`4fbd55ad32bc6c8f15caf7faed286ea24d1cc2ca`** on `revival/boot-to-planet-v0`. The current profile build ID is `PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL`. Read [Walkable Room Inspect Candidate](docs/CAVE_WALKABLE_ROOM_CANDIDATE_2026-12-08.md).
+
+### Verification boundary
+The recovered isolated workbench's local smoke battery passed **5/5** on Node v22.16.0: default-profile preservation, six-orientation analytic geometry, six-orientation entrance-camera targeting, stored-trilinear passage/floor samples, and one closed genus-zero mesh projection.
+
+This is not a full repository `npm test`, `npm run check`, `npm run build`, product-browser or Owner gate. The existing **385/385** Owner receipt applies only to exact archive dd72 and the older radial profile. Do not copy that PASS to the new branch HEAD. The new profile must pass an exact-branch package gate and browser review before it is treated as an observed product result.
+
+### Stop conditions
+- Do not change the default radial profile to walkable-room-v1.
+- Do not use the isolated adaptive PL/80-40 research query for this product path.
+- Do not call the rounded-room signed implicit field an exact SDF.
+- Do not promote the mesh to collision or matter authority.
+- Do not claim a playable character, gravity, persistent edits, material ownership or save/load.
+- Next work should evaluate the actual room/entrance presentation and then identify the smallest real player-presence capability that the world needs. Do not resume numerical optimization unless a visible product failure requires it.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-07
 
 **Read this block first.** Everything below the divider is historical context. Where it conflicts with this override or the linked current records, the current evidence here takes precedence.

@@ -45,6 +45,14 @@
       "purpose": "Open the existing Planet Viewer in Inspect mode for the data-backed CAVE-001 single-entry blind chamber. Named views, Field/Mesh representation and versioned custom camera state are directly addressable."
     },
     {
+      "id": "cave-walkable-room-v1",
+      "path": "./planet-viewer.html",
+      "routeQuery": "?world=CAVE-001&profile=walkable-room-v1&view=entrance&mode=mesh",
+      "kind": "html",
+      "buildId": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL",
+      "purpose": "Inspect the explicit alternate CAVE-001 rounded-room and laterally bent entrance candidate through the same stored-field and disposable-mesh viewer. This is not Play, collision authority or editable matter."
+    },
+    {
       "id": "foundation-grounding",
       "path": "./foundation-grounding.html",
       "kind": "html",
@@ -301,8 +309,8 @@
     {
       "id": "cave-001-inspect-world",
       "contractVersion": "world=CAVE-001",
-      "address": "/planet-viewer.html?world=CAVE-001&view=<exterior|entrance|chamber>&mode=<field|mesh> or /planet-viewer.html?world=CAVE-001&cameraVersion=1&camera=<six-bounded-values>&mode=<field|mesh>",
-      "purpose": "Open CAVE-001 in the existing Planet Viewer. Restore a named Exterior/Entrance/Chamber preset or a validated custom orbit camera, together with the stored Field or disposable Mesh representation. The page exposes a visible link to the current complete state.",
+      "address": "/planet-viewer.html?world=CAVE-001&view=<exterior|entrance|chamber>&mode=<field|mesh> or /planet-viewer.html?world=CAVE-001&cameraVersion=1&camera=<six-bounded-values>&mode=<field|mesh> or /planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=<exterior|entrance|chamber>&mode=<field|mesh>",
+      "purpose": "Open CAVE-001 in the existing Planet Viewer. Restore a named Exterior/Entrance/Chamber preset or a validated custom orbit camera, together with the stored Field or disposable Mesh representation. The page exposes a visible link to the current complete state. The default remains radial-chamber-v0; profile=walkable-room-v1 selects the explicit experimental rounded-room/bent-entry candidate.",
       "sourcePaths": [
         "planet-viewer.html",
         "src/planetViewer.js",
@@ -317,6 +325,7 @@
       ],
       "parameters": [
         "world",
+        "profile",
         "view",
         "mode",
         "cameraVersion",
@@ -423,6 +432,70 @@
         "Do not infer browser rendering of a new preset, path completion, effect or Owner acceptance from source presence or authored tests."
       ],
       "buildId": "PML-CAVE-001-INSPECT-V0"
+    },
+    {
+      "id": "cave-walkable-room-v1-inspect",
+      "contractVersion": "profile=walkable-room-v1",
+      "address": "/planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=<exterior|entrance|chamber>&mode=<field|mesh> or the same route with a validated cameraVersion=1 custom camera",
+      "purpose": "Inspect the rounded walkable room and laterally bent entrance in the existing CAVE pipeline. It reuses the CAVE viewer, stored Float64 samples, trilinear World Query and disposable six-tetrahedron projection; the radial reference profile remains the default.",
+      "sourcePaths": [
+        "src/core/geometry/CaveWalkablePlanetTruth.js",
+        "src/core/world/CavePlanetSpecimen.js",
+        "src/core/world/CaveCameraPresets.js",
+        "src/core/world/CavePlanetViewerSpecimen.js",
+        "src/core/world/createTrilinearWorldQuery.js",
+        "src/planetViewer.js",
+        "planet-viewer.html",
+        "pml-build.json"
+      ],
+      "parameters": [
+        "world",
+        "profile",
+        "view",
+        "mode",
+        "cameraVersion",
+        "camera"
+      ],
+      "buildId": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL",
+      "verification": {
+        "reachability": {
+          "DOCUMENTED": "pass",
+          "EXPOSED": "pass",
+          "PERMITTED": "not-assessed",
+          "PATH_COMPLETE": "pass",
+          "EXECUTION_PASS": "partial",
+          "EFFECT_PASS": "The profile route, selector, actual entrance camera direction and profile-specific sample probes are implemented in source. Product browser execution is pending.",
+          "OWNER_PRODUCT_PASS": "not-assessed"
+        },
+        "focusedUnitTests": {
+          "file": "tests/cave-walkable-room-inspect.test.js",
+          "authoredCases": 5,
+          "status": "Committed with the candidate; exact current-branch npm test gate has not yet been run."
+        },
+        "localRecoveredWorkbench": {
+          "status": "5/5 focused smoke tests passed on the recovered Node 22.16.0 workbench snapshot; this is not the full repository gate or an Owner package result.",
+          "coverage": [
+            "legacy radial default unchanged",
+            "six radial orientations of rounded room and bent entrance",
+            "six-orientation actual-aperture camera targeting",
+            "stored trilinear room/floor/two-segment passage sampling",
+            "56-cell closed genus-zero disposable projection"
+          ]
+        },
+        "browserObservation": {
+          "status": "not-run-on-this-branch-profile",
+          "webgl2": "not-assessed",
+          "screenshotCaptured": false,
+          "notes": "Historical dd72 browser observations apply only to radial-chamber-v0."
+        }
+      },
+      "boundaries": [
+        "Explicit alternate Inspect profile only; default remains radial-chamber-v0.",
+        "Analytic geometry is a signed implicit reference, not an exact signed-distance field.",
+        "Stored trilinear samples are the reference query backend; the six-tetrahedron mesh is a disposable display projection.",
+        "No continuous swept-volume clearance, character controller, collision authority, gravity, material ownership, destructive editing or persistence is supplied.",
+        "Do not import the adaptive PL experiment or choose a production resolution based on its isolated numerical screens."
+      ]
     }
   ],
   "lastObservedBrowserBuild": {
