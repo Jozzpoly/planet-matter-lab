@@ -90,41 +90,43 @@ The original isolated `walkable-room-v1` / adaptive 80/40 research workspace has
 
 **Do not overstate recovery:** the archive predates the later 49-point one-sided-gradient investigation. Its exact coordinates, one-sided vectors and sweep script are not present in the recovered ZIP. The saved trilinear query and geometry are present, so the investigation can be reconstructed, but regenerated points must be labeled as reconstructed until count and angular spread are independently matched. The ZIP is currently recovered in the working environment, not yet committed as a binary archive/source tree in this repository. Product code and default CAVE remain unchanged.
 
-### Latest continuation checkpoint — first multi-orientation resolution matrix (2026-12-08)
+### Latest continuation checkpoint — full 15-scenario resolution matrix (2026-12-08)
 
-**Validation:** the isolated walkable-room research suite passed 50/50 on Node v22.16.0 (12 adaptive PL query, 8 camera, 9 analytic truth, 21 sampled integration). After adding two new scripts, all 29 JavaScript/ESM source, test and script files passed node --check. Tests were split across processes. This is not the product npm test/check/build gate or Owner/browser acceptance.
+**Validation:** the isolated walkable-room suite passed **50/50** on Node v22.16.0 (12 adaptive PL query, 8 camera, 9 analytic truth, 21 sampled integration). All **32** JavaScript/ESM source, test and script files pass `node --check`. The test suite was run in documented separate Node processes; this is not the product npm test/check/build gate or Owner/browser acceptance.
 
-**Historical boundary:** the original 49-point one-sided-gradient dataset remains unrecovered. All later probe sets are controlled reconstructions; do not identify them with those historical 49 points.
+**Historical boundary:** the original 49-point one-sided-gradient dataset remains unrecovered. All later probe sets are controlled reconstructions, not that historical point set.
 
 ### Mechanism-separated gradient evidence
 
 - Fine-grid coordinate-cell faces: 129,008 exact-plane finite-body points across 15 radial/phase scenarios, radii 0.32 and 0.475 wu. Of 8,488 near-surface air samples, one-sided angle median 7.03°, p95 42.91°, maximum 110.32°. 62/129,003 PL/trilinear classifications disagreed, each PL-solid / trilinear-air at radius 0.475 wu.
-- Internal six-tetrahedron faces: 7,085 near-surface samples had median jump 6.77°, p95 33.63°, maximum 109.08°. The exact finite-body / PL-zero / internal-face solver found 1,083 contacts, all at radius 0.475 wu and none at 0.32 wu in that discrete matrix. Exact-contact jump median 4.64°, p95 13.73°, maximum 95.49°. All 1,083 have positive analytic-truth values (+0.02500 to +0.03973).
+- Internal six-tetrahedron faces: 7,085 near-surface samples had median jump 6.77°, p95 33.63°, maximum 109.08°. Exact finite-body / PL-zero / internal-face solver found **1,083 roots** across twelve radial/phase configurations, all at radius 0.475 wu in the tested matrix; none for the 0.32-wu negative control. Exact-contact jump median 4.64°, p95 13.73°, maximum 95.49°. All roots have positive analytic-truth values (+0.02500 to +0.03973).
 - 2:1 region exits: 77,760 matched scalar pairs across 60 exits; maximum value delta 5.33e-15. In 1,000 near-surface pairs, maximum one-sided gradient angle was 2.60° near the exit and 3.77° at 0.055 wu.
 
 ### Research-only gradient reference correction
 
-The alternate CaveWalkablePlanetTruth.sampleDetailed() mixed a rounded-box gradient in cave-local coordinates with capsule gradients already in world coordinates. The rounded-box gradient is now transformed before smooth-union blending. The scalar formula and values are unchanged. A six-orientation finite-difference regression test was added. Across the 1,083 exact contacts, corrected analytic-gradient direction agrees with central finite differences within 1.71e-6° maximum; finite-difference directions at steps 5e-4 and 1e-4 wu agree within 7.78e-6°.
+The alternate `CaveWalkablePlanetTruth.sampleDetailed()` mixed a rounded-box gradient in cave-local coordinates with capsule gradients already in world coordinates. The rounded-box gradient is now transformed before smooth-union blending. The scalar formula and values are unchanged. A six-orientation finite-difference regression test was added. Across the 1,083 exact contacts, corrected analytic-gradient direction agrees with central finite differences within 1.71e-6° maximum; finite-difference directions at steps 5e-4 and 1e-4 wu agree within 7.78e-6°.
 
-### First resolution / phase / orientation matrix
+### Full resolution / phase / orientation screen
 
-A deterministic outer-passage screen covered four contrasting radial/phase combinations, resolutions 80/120/160, radii 0.32/0.472/0.475/0.478 wu, 31 centres and 256 Fibonacci directions per centre: 48 cases / 380,928 paired samples, with no out-of-domain samples.
+The screen covers all **15** combinations of five radial placements and three sample-grid phases, using the outer passage segment, 31 centre positions, 256 deterministic Fibonacci-sphere directions and body radii 0.32/0.472/0.475/0.478 wu.
 
-| Resolution | Samples | PL-solid / analytic-air | PL/trilinear disagreements | Trilinear-solid / analytic-air |
-|---:|---:|---:|---:|---:|
-| 80 | 126,976 | 387 | 387 | 0 |
-| 120 | 126,976 | 0 | 0 | 0 |
-| 160 | 126,976 | 0 | 0 | 0 |
+| Fine resolution | Scenarios screened | Paired samples | PL-solid / analytic-air |
+|---:|---:|---:|---:|
+| 80 | 15 | 476,101 | **1,667** |
+| 120 | all 12 affected at 80 | 412,672 | 0 |
+| 160 | all 12 affected at 80 | 412,672 | 0 |
 
-All 387 false-solid samples occurred at 80 cells across three of the four scenarios, at radii 0.472–0.478 wu. The 0.32-wu negative control had zero. The default radial / zero-phase case had no false-solid samples at any tested radius. Per affected 80-cell case, counts across radii 0.32, 0.472, 0.475, 0.478 were vertical [0,8,19,35], oblique [-2,4,1] [0,22,57,94], and equatorial [0,27,44,81]. At 120/160, all four scenarios had zero false-solid samples.
+At 80, 59 additional points lay outside the adaptive query domain and were excluded; no fine-trilinear samples were outside the domain. All 1,667 false-solid samples were also PL/trilinear sign disagreements; there were zero trilinear-solid / analytic-air samples. Radius breakdown at 80: 0.32 wu = 0; 0.472 wu = 254; 0.475 wu = 515; 0.478 wu = 898. False-solid samples occurred in **12/15** radial/phase combinations: all three phases for vertical entrance [0,1,0], oblique bend [-2,4,1], equatorial [1,0,0] and south pole [0,0,-1]. None occurred in the three phases of base radial [3,2,6]. Counts rose with radius in every affected scenario.
 
-The custom trilinear comparison was checked against the existing stored-trilinear World Query at 7,936 points across the four scenarios: maximum absolute value delta 2.22e-16, zero mismatches above 1e-13.
+All twelve affected combinations were screened again at 120 and 160. Each higher-resolution matrix covers 52 cases / 412,672 paired samples when combined with the original four-scenario matrix; both have zero PL-solid / analytic-air, zero PL/trilinear disagreement and zero trilinear-solid / analytic-air samples. The three unaffected base-radial phases were not all redundantly rerun at higher resolution.
 
-**Interpretation:** the 80-cell false-contact pattern depends on radial placement and grid phase, not only body radius. It was absent from the same finite sample at 120/160. This strengthens the interpolation/resolution sensitivity hypothesis but is not a continuous clearance proof, global convergence result, or production-resolution recommendation.
+The trilinear evaluator was independently parity-checked against the existing `createTrilinearWorldQuery` at 7,936 points across the original four scenarios: maximum absolute delta 2.22e-16 and zero mismatches above 1e-13. The later eleven scenarios use the same local stored-sample evaluator but do not have a separate wrapper-parity run.
 
-**Next task:** extend the same screen to the remaining eleven radial/phase combinations in the original 15-case set. Run exact PL-zero face-root extraction only where the sphere screen detects false-solid samples. Preserve analytic truth, PL, trilinear and exact face-root evidence separately. Do not select 120 as production, smooth/snap normals, or change default CAVE, product query, renderer or Presence.
+**Interpretation:** this is a repeatable, radial-placement / phase-sensitive false-solid pattern in the 80-cell six-tetrahedron PL interpolant near the body-clearance limit. The stored trilinear interpolant over the same samples did not produce such classifications in the tested points. The sampled false-solid set is absent in all twelve affected cases at 120/160. This is not a continuous clearance guarantee, general convergence theorem, or production-resolution recommendation. The finite sweep still covers one passage segment only.
 
-**Artifact:** the extended local archive PML-CAVE-ADAPTIVE-RESEARCH-2026-12-08-EXTENDED.zip has SHA-256 47696e485b2c0d041c83c01d019b9357be6345f449ed7d7eda56b2598c680301. It includes recovered source, tests, scripts, raw JSON reports, logs and reproduction documentation. It is available in this conversation but not committed as a GitHub binary archive. Product code and default CAVE remain unchanged.
+**Next task:** increase centre-path and sphere-direction density for the 80-cell affected cases, repeat a smaller matched 120/160 control, and extract exact PL-zero contacts at radii 0.472 and 0.478 in the worst affected orientations. Preserve analytic truth, PL, trilinear and finite samples as separate evidence lanes. Do not select 120 as a product default, smooth/snap normals, or change default CAVE, product query, renderer or Presence.
+
+**Artifact:** the extended local archive `PML-CAVE-ADAPTIVE-RESEARCH-2026-12-08-EXTENDED.zip` has SHA-256 `41b8057bcdb23822178c7b5c68966c94fe1e879b2ad0f0cc87fb5ce7c7b8ccee`. It includes recovered source, tests, scripts, raw JSON reports, logs and reproduction documentation. It is not committed as a GitHub binary archive. Product code and default CAVE remain unchanged.
 
 ### Immediate sequence and stop conditions
 1. Resolve the exact current branch HEAD and package that commit. Do not use dd72 as the archive for the newer camera patch.
