@@ -3,16 +3,16 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
-  "sourceCodeCheckpoint": "1bd720806c21988efde6508e176763093d524593",
-  "sourceTestCheckpoint": "1bd720806c21988efde6508e176763093d524593",
+  "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
+  "sourceTestCheckpoint": "15fd9a5958b5d1341c6baee0c9e7df8cf36d60b0",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
     "caveWalkable": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "Exact source commit containing the explicit walkable-room-v1 CAVE geometry profile, profile-aware stored-sample specimen, true entrance-direction camera, profile-aware trilinear backend identity and Inspect UI. This identifies source presence only; validation remains a separate gate.",
-    "sourceTestCheckpoint": "Exact source commit containing five focused walkable-room product-contract tests and updated Inspect route-contract assertions. This identifies test source, not a test execution result.",
+    "sourceCodeCheckpoint": "Exact source commit containing the explicit walkable-room-v1 CAVE geometry profile, profile-aware stored-sample specimen, true entrance-direction camera, and the radial-reference camera compatibility correction. This identifies source presence only; validation remains a separate gate.",
+    "sourceTestCheckpoint": "Exact source/test commit containing the five walkable-room product-contract tests, the updated cached-route source contract, and checks for the latest Owner package-run receipt. This identifies test source, not a test execution result.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
   "note": "Source and test checkpoints identify the exact repository commit containing this candidate. They do not claim that the current code passed execution. Native validation and browser inspection remain separate gates. The radial-chamber-v0 profile remains the default; walkable-room-v1 is an explicit experimental Inspect candidate only."
