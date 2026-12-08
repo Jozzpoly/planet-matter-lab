@@ -938,5 +938,16 @@
       "bd0afd2631d9b28f3e6fbda145e0f34c7fd5f92c"
     ],
     "status": "pre-fix receipt only; latest source/test checkpoint has not yet been rerun"
+  },
+  "historicalOwnerNativeRun": {
+    "archiveCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
+    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+    "npmTest": {
+      "total": 385,
+      "passed": 385,
+      "failed": 0
+    },
+    "scope": "Exact historical Owner ZIP gate for the radial CAVE Inspect snapshot. This PASS does not validate later source commits or walkable-room-v1."
   }
 }
