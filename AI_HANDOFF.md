@@ -11,7 +11,7 @@ The radial CAVE-001 profile remains the default reference fixture. A separate, e
 - shareable route: `planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=entrance&mode=mesh`;
 - profile selection is explicit; switching back returns to the unchanged radial reference profile.
 
-Current source correction checkpoint: **`50d3c05a08c01d7c1f0086fe359e43b643c15bb6`**. Current source/test checkpoint: **`75619dd5f7922a7993214b57b568c73efc09895e`** on `revival/boot-to-planet-v0`. The current profile build ID is `PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL`. Read [Walkable Room Inspect Candidate](docs/CAVE_WALKABLE_ROOM_CANDIDATE_2026-12-08.md).
+Current source correction checkpoint: **`50d3c05a08c01d7c1f0086fe359e43b643c15bb6`**. Current source/test checkpoint: **`52e71bd05e452b31299cfec9a83c47667963ff2c`** on `revival/boot-to-planet-v0`. The current profile build ID is `PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL`. Read [Walkable Room Inspect Candidate](docs/CAVE_WALKABLE_ROOM_CANDIDATE_2026-12-08.md).
 
 ### Latest Owner package attempt — 2026-12-08 evening
 
@@ -25,9 +25,9 @@ All five previous failures were gone. The only remaining failure was a capabilit
 
 The 390/391 receipt is preserved as `latestOwnerNativeRun` in `agent-capabilities.json`. The previous 386/391 receipt remains under `previousOwnerNativeRun`; neither is presented as validation of a later HEAD.
 
-The capability self-check was hardened in source/test checkpoint **`75619dd5f7922a7993214b57b568c73efc09895e`**: it now validates typed historical/current Owner receipts rather than depending on exact natural-language wording. The map and `pml-build.json` now agree on:
+The capability self-check was hardened in source/test checkpoint **`52e71bd05e452b31299cfec9a83c47667963ff2c`**: it now validates structured historical/current Owner receipts and semantic provenance fields rather than depending on exact natural-language wording. The map and `pml-build.json` now agree on:
 - source checkpoint: `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`;
-- test checkpoint: `75619dd5f7922a7993214b57b568c73efc09895e`.
+- test checkpoint: `52e71bd05e452b31299cfec9a83c47667963ff2c`.
 
 The exact corrected package has **not yet been rerun**. The 391/391 result is not claimed. Current branch docs now preserve the Owner's real run, but a fresh exact-HEAD native test/check/build gate is still required.
 
