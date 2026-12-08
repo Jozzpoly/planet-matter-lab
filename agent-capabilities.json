@@ -517,7 +517,7 @@
     "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0."
   },
   "releaseGates": {
-    "nativeTests": "Historical Owner gate: exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: 385/385 passed. Later source/test changes require their own exact-package gate. The Owner then ran pre-fix HEAD e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e and received 386/391 PASS, 5 FAIL; see previousOwnerNativeRun. After the targeted product/regression repairs, the Owner ran HEAD b5faa6bdff5b9d14d2b081da426ec262c644e16d and received 390/391 PASS, 1 FAIL: the capability-map self-check's prose assertion expected '385/385 passed' while the string said 'passed 385/385'. This remaining failure is documentation-contract wording, not a product test failure. Corrected wording and self-check are committed separately; exact rerun still required.",
+    "nativeTests": "Historical Owner gate dd72: 385/385, on the exact archived snapshot only. Subsequent Owner attempts on e2b257f and b5faa6b are recorded as structured receipts: first 386/391 with five product/source-contract regressions, then 390/391 after those repairs with one capability-map prose assertion failure. The prose assertion has now been replaced by structured receipt validation. This latest test/source change has not yet been rerun on an exact package; do not claim a green gate until that run completes.",
     "nativeSyntaxCheck": "Historical Owner gate on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: 233 JavaScript modules syntax-checked, PASS. Owner's branch run on HEAD b5faa6bdff5b9d14d2b081da426ec262c644e16d: 235 JavaScript modules syntax-checked, PASS. The capability-map test correction requires a fresh exact-branch npm test/check/build run.",
     "staticBuild": "Historical Owner build on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: PASS. Owner's branch run on HEAD b5faa6bdff5b9d14d2b081da426ec262c644e16d: PASS. The capability-map test correction requires a fresh exact-branch package gate.",
     "fullBrowserVerification": "partial: on exact dd72 in Owner-connected Opera, all six Exterior/Entrance/Chamber × Field/Mesh routes rendered and screenshots were inspected. Chamber+Mesh produced visible surface pixels and a clean diagnostic readback, resolving the former black canvas. Entrance+Mesh remains strongly faceted in the straight-on preset; Chamber+Field and Chamber+Mesh still do not communicate the chamber as a room. A custom oblique Entrance camera URL showed more shell context and a centred mouth; this has now been promoted into a source preset and awaits the next exact-package browser gate. Owner product acceptance remains not-assessed. The new walkable-room profile has not been opened in the product browser; its six named view/representation states require inspection after the exact package gate.",
@@ -625,10 +625,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "9e3021129a28ecb93e09a1b651feb56606378895",
+    "sourceTestCheckpoint": "75619dd5f7922a7993214b57b568c73efc09895e",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Walkable-room-v1 source and five focused tests are committed. The latest Owner package receipt is 390/391 with one remaining prose self-check mismatch; its wording correction is committed separately and requires an exact rerun. Browser inspection and Owner product acceptance remain separate."
+    "validation": "Walkable-room-v1 source and five focused tests are committed. The latest Owner package receipt is 390/391 with one failure caused by the former prose self-check; the self-check now validates structured Owner receipts rather than wording. The corrected exact package still requires a fresh native run. Browser inspection and Owner product acceptance remain separate."
   },
   "latestBrowserObservation": {
     "date": "2026-12-07",
