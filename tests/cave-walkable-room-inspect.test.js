@@ -138,6 +138,8 @@ test('CAVE Inspect exposes the alternate profile as a shareable route without ch
   assert.match(viewer,/createCavePlanetSpecimen\(isWalkableCaveMode\?\{geometryProfile:'walkable-room-v1'\}:\{\}\)/);
   assert.match(viewer,/url\.searchParams\.set\('profile','walkable-room-v1'\)/);
   assert.ok(viewer.includes("isWalkableCaveMode&&manifest?.buildIds?.caveWalkable!=='PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL'"));
+  assert.ok(viewer.includes("floorAir:offsetPoint(meta.chamberCenter,meta.radialDirection,-1.1)"));
+  assert.ok(viewer.includes("belowFloor:offsetPoint(meta.chamberCenter,meta.radialDirection,-1.85)"));
   assert.match(html,/id="cave-profile-select"/);
   assert.match(html,/profile=walkable-room-v1/);
   const data=JSON.parse(manifest);

@@ -270,8 +270,8 @@ const bootCaveViewer=()=>{
     exterior:offsetPoint(meta.entranceSurfaceCenter,meta.entranceDirection,0.5),
     entrance:offsetPoint(meta.entranceSurfaceCenter,meta.entranceDirection,-0.35),
     chamber:worldPoint(meta.chamberCenter),
-    floorAir:offsetPoint(meta.chamberCenter,meta.tangentUp,-1.1),
-    belowFloor:offsetPoint(meta.chamberCenter,meta.tangentUp,-1.85),
+    floorAir:offsetPoint(meta.chamberCenter,meta.radialDirection,-1.1),
+    belowFloor:offsetPoint(meta.chamberCenter,meta.radialDirection,-1.85),
   }:{
     exterior:radialPoint(10.1),
     entrance:radialPoint(9.7),
