@@ -42,7 +42,7 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(ownerRun.npmRunCheck.javascriptModules, 235);
   assert.equal(ownerRun.npmRunBuild.status, 'result-not-included-in-owner-message');
   assert.equal(ownerRun.npmRunServe.status, 'not-reported');
-  assert.equal(ownerRun.status, 'one reported metadata self-check failure; full terminal summary and build result not included in the supplied excerpt');
+  assert.equal(ownerRun.statusCode, 'metadata-self-check-failure-summary-incomplete');
   const previousOwnerRun = map.previousOwnerNativeRun;
   assert.equal(previousOwnerRun.testedCommit, 'b5faa6bdff5b9d14d2b081da426ec262c644e16d');
   assert.equal(previousOwnerRun.npmTest.total, 391);
