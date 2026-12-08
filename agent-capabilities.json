@@ -1,7 +1,7 @@
 {
   "schema": "pml.agent-capability-map",
   "schemaVersion": 1,
-  "updatedOn": "2026-12-07",
+  "updatedOn": "2026-12-08",
   "purpose": "Machine-readable entry map for agents inspecting or operating this laboratory. Verification fields distinguish source presence, browser reachability, actual execution, observed effect, and Owner acceptance.",
   "source": {
     "repository": "Jozzpoly/planet-matter-lab",
@@ -309,8 +309,8 @@
     {
       "id": "cave-001-inspect-world",
       "contractVersion": "world=CAVE-001",
-      "address": "/planet-viewer.html?world=CAVE-001&view=<exterior|entrance|chamber>&mode=<field|mesh> or /planet-viewer.html?world=CAVE-001&cameraVersion=1&camera=<six-bounded-values>&mode=<field|mesh> or /planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=<exterior|entrance|chamber>&mode=<field|mesh>",
-      "purpose": "Open CAVE-001 in the existing Planet Viewer. Restore a named Exterior/Entrance/Chamber preset or a validated custom orbit camera, together with the stored Field or disposable Mesh representation. The page exposes a visible link to the current complete state. The default remains radial-chamber-v0; profile=walkable-room-v1 selects the explicit experimental rounded-room/bent-entry candidate.",
+      "address": "/planet-viewer.html?world=CAVE-001&view=<exterior|entrance|chamber>&mode=<field|mesh> or /planet-viewer.html?world=CAVE-001&cameraVersion=1&camera=<six-bounded-values>&mode=<field|mesh> or /planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=<exterior|entrance|chamber>&mode=<field|mesh> or /planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=<exterior|entrance|chamber>&mode=<field|mesh>",
+      "purpose": "Open CAVE-001 in the existing Planet Viewer. Restore a named Exterior/Entrance/Chamber preset or a validated custom orbit camera, together with the stored Field or disposable Mesh representation. The page exposes a visible link to the current complete state. The default remains radial-chamber-v0; profile=walkable-room-v1 selects the explicit experimental rounded-room/bent-entry candidate. The radial-chamber-v0 profile remains the default; profile=walkable-room-v1 selects the explicit experimental rounded-room/bent-entry candidate.",
       "sourcePaths": [
         "planet-viewer.html",
         "src/planetViewer.js",
@@ -420,7 +420,7 @@
         "cameraPresetTests": {
           "file": "tests/cave-camera-presets.test.js",
           "authoredCases": 9,
-          "status": "9 focused camera/link tests are committed. The previous 8 cases were included in the dd72 385/385 Owner gate; the new six-orientation oblique entrance/aperture test is in the later test commit and awaits the next exact-package gate."
+          "status": "9 focused camera/link tests are committed; the previous 8 cases were included in the dd72 385/385 Owner gate. The oblique entrance patch and walkable-room camera changes still await the next exact-package gate."
         }
       },
       "boundaries": [
@@ -516,10 +516,10 @@
     "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0."
   },
   "releaseGates": {
-    "nativeTests": "Owner ran npm test on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: 385/385 passed, 0 failed. This is the latest complete native gate for the renderer-packing correction. Later source/test commits bb94f9a4fe49cdc9e49b7347abf65c720d93e6c7 and d07b6790980835707cf7441f5e80741f2c5627f5 introduce an oblique Entrance camera preset and its six-orientation aperture regression; they require a fresh exact-package gate.",
-    "nativeSyntaxCheck": "Owner ran npm run check on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: 233 JavaScript modules syntax-checked, PASS. The later camera patch requires a fresh exact-package check.",
-    "staticBuild": "Owner ran npm run build on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: PASS. The later camera patch requires a fresh exact-package build.",
-    "fullBrowserVerification": "partial: on exact dd72 in Owner-connected Opera, all six Exterior/Entrance/Chamber × Field/Mesh routes rendered and screenshots were inspected. Chamber+Mesh produced visible surface pixels and a clean diagnostic readback, resolving the former black canvas. Entrance+Mesh remains strongly faceted in the straight-on preset; Chamber+Field and Chamber+Mesh still do not communicate the chamber as a room. A custom oblique Entrance camera URL showed more shell context and a centred mouth; this has now been promoted into a source preset and awaits the next exact-package browser gate. Owner product acceptance remains not-assessed.",
+    "nativeTests": "Owner ran npm test on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: 385/385 passed, 0 failed. This is the latest complete native gate for the renderer-packing correction. Later source/test commits bb94f9a4fe49cdc9e49b7347abf65c720d93e6c7 and d07b6790980835707cf7441f5e80741f2c5627f5 introduce an oblique Entrance camera preset and its six-orientation aperture regression; they require a fresh exact-package gate. The walkable-room Inspect profile and its five focused product-contract tests are committed at 4fbd55ad32bc6c8f15caf7faed286ea24d1cc2ca; no current exact-branch npm test receipt exists yet.",
+    "nativeSyntaxCheck": "Owner ran npm run check on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: 233 JavaScript modules syntax-checked, PASS. The later camera patch requires a fresh exact-package check. The walkable-room source additions require a fresh exact-branch check.",
+    "staticBuild": "Owner ran npm run build on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: PASS. The later camera patch requires a fresh exact-package build. The walkable-room Inspect route requires a fresh exact-branch build.",
+    "fullBrowserVerification": "partial: on exact dd72 in Owner-connected Opera, all six Exterior/Entrance/Chamber × Field/Mesh routes rendered and screenshots were inspected. Chamber+Mesh produced visible surface pixels and a clean diagnostic readback, resolving the former black canvas. Entrance+Mesh remains strongly faceted in the straight-on preset; Chamber+Field and Chamber+Mesh still do not communicate the chamber as a room. A custom oblique Entrance camera URL showed more shell context and a centred mouth; this has now been promoted into a source preset and awaits the next exact-package browser gate. Owner product acceptance remains not-assessed. The new walkable-room profile has not been opened in the product browser; its six named view/representation states require inspection after the exact package gate.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
     "githubActions": "not-triggered; manual-only"
   },
@@ -545,7 +545,7 @@
   "selfValidation": {
     "testFile": "tests/agent-capabilities.test.js",
     "authoredCases": 2,
-    "nativeExecution": "previous exact archive dd72 passed; latest camera-preset source/test patch awaits its own package gate",
+    "nativeExecution": "walkable-room-v1 Inspect profile is committed; latest exact source/test package gate is pending",
     "purpose": "Checks that this map, entrypoints, link contracts, evidence labels, and its own advertised test count still match the source tree; also verifies the local server route."
   },
   "latestOwnerObservation": {
@@ -623,11 +623,11 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "bb94f9a4fe49cdc9e49b7347abf65c720d93e6c7",
-    "sourceTestCheckpoint": "d07b6790980835707cf7441f5e80741f2c5627f5",
+    "sourceCodeCheckpoint": "4fbd55ad32bc6c8f15caf7faed286ea24d1cc2ca",
+    "sourceTestCheckpoint": "4fbd55ad32bc6c8f15caf7faed286ea24d1cc2ca",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "manifest present; native execution status remains separate"
+    "validation": "walkable-room-v1 source and tests committed; exact native package execution, browser inspection and Owner acceptance remain separate"
   },
   "latestBrowserObservation": {
     "date": "2026-12-07",

@@ -28,7 +28,7 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(map.schemaVersion, 1);
   assert.equal(map.selfValidation.testFile, 'tests/agent-capabilities.test.js');
   assert.equal(map.selfValidation.authoredCases, (capabilityTest.match(/test\(/g) ?? []).length);
-  assert.equal(map.selfValidation.nativeExecution, 'previous exact archive dd72 passed; latest camera-preset source/test patch awaits its own package gate');
+  assert.equal(map.selfValidation.nativeExecution, 'walkable-room-v1 Inspect profile is committed; latest exact source/test package gate is pending');
   assert.equal(map.source.repository, 'Jozzpoly/planet-matter-lab');
   assert.equal(map.source.workingRef, 'revival/boot-to-planet-v0');
   assert.equal(map.source.defaultBranchPolicy, 'read-only');
@@ -105,7 +105,7 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.ok(instrumentPages[4].includes('planet-viewer.html?world=CAVE-001'));
   assert.ok(cave);
   assert.equal(cave.contractVersion, 'world=CAVE-001');
-  assert.deepEqual(cave.parameters, ['world', 'view', 'mode', 'cameraVersion', 'camera']);
+  assert.deepEqual(cave.parameters, ['world', 'profile', 'view', 'mode', 'cameraVersion', 'camera']);
   assert.match(cave.address, /cameraVersion=1&camera=/);
   assert.equal(cave.buildId, 'PML-CAVE-001-INSPECT-V0');
   assert.ok(cave.sourcePaths.includes('pml-build.json'));
@@ -117,12 +117,24 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.match(cave.verification.reachability.EFFECT_PASS, /six named.*states.*visually inspected/i);
   const cameraTests = await read('tests/cave-camera-presets.test.js');
   assert.equal(cave.verification.cameraPresetTests.authoredCases, (cameraTests.match(/test\(/g) ?? []).length);
-  assert.equal(cave.verification.cameraPresetTests.status, '9 focused camera/link tests are committed. The previous 8 cases were included in the dd72 385/385 Owner gate; the new six-orientation oblique entrance/aperture test is in the later test commit and awaits the next exact-package gate.');
+  assert.equal(cave.verification.cameraPresetTests.status, '9 focused camera/link tests are committed; the previous 8 cases were included in the dd72 385/385 Owner gate. The oblique entrance patch and walkable-room camera changes still await the next exact-package gate.');
   assert.equal(cave.verification.browserObservation.webgl2, 'ready');
   assert.equal(cave.verification.browserObservation.screenshotCaptured, true);
   assert.match(cave.verification.browserObservation.screenshotReview, /six named states/i);
   assert.equal(cave.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
   assert.match(cave.boundaries.join(' '), /Inspect only/);
+
+  const walkableEntry = map.entrypoints.find((entry) => entry.id === 'cave-walkable-room-v1');
+  assert.ok(walkableEntry);
+  assert.equal(walkableEntry.routeQuery, '?world=CAVE-001&profile=walkable-room-v1&view=entrance&mode=mesh');
+  assert.equal(walkableEntry.buildId, 'PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL');
+  const walkable = map.linkContracts.find((contract) => contract.id === 'cave-walkable-room-v1-inspect');
+  assert.ok(walkable);
+  assert.deepEqual(walkable.parameters, ['world', 'profile', 'view', 'mode', 'cameraVersion', 'camera']);
+  assert.equal(walkable.verification.focusedUnitTests.authoredCases, 5);
+  assert.equal(walkable.verification.browserObservation.status, 'not-run-on-this-branch-profile');
+  assert.equal(walkable.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
+  assert.match(walkable.boundaries.join(' '), /collision authority/);
   assert.match(map.releaseGates.nativeTests, /385\/385 passed/i);
   assert.match(map.releaseGates.nativeTests, /exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e/i);
   assert.match(map.releaseGates.nativeTests, /new exact-package native gate is required/i);
