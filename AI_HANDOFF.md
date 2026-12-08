@@ -9,6 +9,7 @@
 - [Agent Verification Environment Gaps](docs/AGENT_VERIFICATION_ENVIRONMENT_GAPS_2026-12-07.md)
 - [Track C Donor Reconciliation](docs/TRACK_C_DONOR_RECONCILIATION_2026-12-07.md)
 - [CAVE-001 walkable-room and adaptive band research — 2026-12-08](docs/LOCAL_BAND_REFINEMENT_SPIKE_2026-12-08.md)
+- [Adaptive PL query and section-inspection evidence — 2026-12-08](docs/LOCAL_ADAPTIVE_PL_QUERY_AND_SECTION_2026-12-08.md)
 
 ### Project direction and product boundary
 PML is a research path toward one persistent, globally curved, genuinely volumetric planetary world. The lab, meshing, topology, query and rendering systems serve that destination. A passing fixture is not a finished world system; projections and prototypes remain replaceable.
@@ -57,6 +58,18 @@ The isolated test suite was de-duplicated and rerun at 37/37 PASS. A corrected 8
 **This work is not integrated.** The default radial CAVE profile, product renderer, production query, build and branch source/test checkpoints remain unchanged. Current HEAD `39db093` still has no Owner native receipt; dd72 remains the last Owner-passed archive. No new Owner package is required for the next research task.
 
 Next: implement a read-only adaptive PL scalar query over the same fine/coarse/transition partition, prove value continuity at all four exits, and make gradient uncertainty explicit. Keep this separate from the current stored-trilinear query until the semantic comparison is complete.
+
+### Adaptive PL query and section evidence — 2026-12-08
+
+The isolated research workspace now has a read-only adaptive piecewise-linear query over the 80/40 fine/coarse/22-tetrahedron transition partition. It preserves stored Float64 sample provenance, reports unresolved gradients rather than inventing a transition normal, and reproduces the saved 94,900-triangle adaptive mesh exactly for the baseline case. All four scalar exits were checked in 15 radial/phase cases; maximum side-to-side value delta was 5.33e-15.
+
+A mesh-plane section extractor was validated across 15 radial-placement / phase combinations and four cuts per case: room, both bent-passage segments and entrance. **60/60 generic sections** contain two closed contours, no open ends or branches, and no duplicate/coplanar/tangent segments; maximum section-midpoint PL residual was 5.1564e-7. The exact Y-axis/zero-phase plane coincidence remains a separate explicit regression: it still yields two closed loops after deduplication but reports 360 coincident duplicate segments and 720 tangent triangle hits.
+
+The isolated test set is **49/49 PASS** across four test files. The 12 adaptive query tests ran in filtered, separate Node processes; the complete heavy adaptive test-file run timed out when matrix and extraction workloads shared one process. Do not call this a repository-wide npm test or product package gate. A four-panel section preview demonstrates the room, both bent-passage cuts and entrance.
+
+The adaptive PL zero-set is not identical to the stored-trilinear zero-set: a sampled ±0.01 wu near-surface comparison had 12/2,980 sign disagreements, while ±0.025 and ±0.05 had none in that finite sample. **Do not replace production trilinear semantics.** The current adaptive query, alternate geometry and section tool remain isolated research only; no production renderer, default CAVE profile, build or source/test checkpoint changed. Full evidence and limits are in [Adaptive PL query and section-inspection evidence](docs/LOCAL_ADAPTIVE_PL_QUERY_AND_SECTION_2026-12-08.md).
+
+Next: build a research-only inspect preview that displays section choices, 2:1 boundaries and unresolved-gradient zones. Keep it outside the product path until visual readability and query semantics are understood.
 
 ### Immediate sequence and stop conditions
 1. Resolve the exact current branch HEAD and package that commit. Do not use dd72 as the archive for the newer camera patch.
