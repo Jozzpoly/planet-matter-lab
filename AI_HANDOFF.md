@@ -8,6 +8,7 @@
 - [Execution Campaigns and Roadmap](docs/EXECUTION_CAMPAIGNS_AND_ROADMAP_2026-12-07.md)
 - [Agent Verification Environment Gaps](docs/AGENT_VERIFICATION_ENVIRONMENT_GAPS_2026-12-07.md)
 - [Track C Donor Reconciliation](docs/TRACK_C_DONOR_RECONCILIATION_2026-12-07.md)
+- [CAVE-001 walkable-room and adaptive band research — 2026-12-08](docs/LOCAL_BAND_REFINEMENT_SPIKE_2026-12-08.md)
 
 ### Project direction and product boundary
 PML is a research path toward one persistent, globally curved, genuinely volumetric planetary world. The lab, meshing, topology, query and rendering systems serve that destination. A passing fixture is not a finished world system; projections and prototypes remain replaceable.
@@ -44,6 +45,18 @@ A direct custom-camera experiment showed that an oblique Entrance approach gives
 This camera patch is **not included** in the dd72 archive and has not yet passed a native package gate or browser review. The previous eight camera tests were in the 385/385 run; the new ninth camera test is pending. The current branch tip must be resolved immediately before packaging.
 
 A separate custom Chamber camera experiment did not improve room legibility; it was not promoted. Do not make a Chamber camera change by intuition alone. The chamber needs a better spatial presentation strategy, not an unverified preset adjustment.
+
+### 2026-12-08 walkable-room and adaptive-band research — isolated only
+
+A separate, replaceable `walkable-room-v1` geometry candidate and 80/40 local-band refinement experiment have been recovered and documented in [CAVE-001 walkable-room and adaptive band research](docs/LOCAL_BAND_REFINEMENT_SPIKE_2026-12-08.md).
+
+Key result: the 15 saved 80/40 scenarios re-aggregate with one closed genus-zero surface, exact four exits, no duplicate triangles, exact fine/coarse sample agreement, and 49.51–51.67% fewer stored samples than full 80-cell sampling. Mesh-buffer savings are 39.95–42.28%; maximum measured exit-normal mismatch is 2.651°. One forward/reverse determinism pair covers only the baseline orientation/phase.
+
+The isolated test suite was de-duplicated and rerun at 37/37 PASS. A corrected 80-cell finite-body battery uses 31 centre positions per passage segment and 143,964 samples per tested body radius, with an extended sample domain to avoid misclassifying outside-domain points as collisions. Its results are discrete static clearance evidence only.
+
+**This work is not integrated.** The default radial CAVE profile, product renderer, production query, build and branch source/test checkpoints remain unchanged. Current HEAD `39db093` still has no Owner native receipt; dd72 remains the last Owner-passed archive. No new Owner package is required for the next research task.
+
+Next: implement a read-only adaptive PL scalar query over the same fine/coarse/transition partition, prove value continuity at all four exits, and make gradient uncertainty explicit. Keep this separate from the current stored-trilinear query until the semantic comparison is complete.
 
 ### Immediate sequence and stop conditions
 1. Resolve the exact current branch HEAD and package that commit. Do not use dd72 as the archive for the newer camera patch.
