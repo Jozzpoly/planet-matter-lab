@@ -3,7 +3,7 @@
 **Date:** 2026-12-08  
 **Working branch:** `revival/boot-to-planet-v0`  
 **Source checkpoint:** `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`  
-**Source/test checkpoint:** `e7b138bd871f67f196bc9862356c53f40cd12d06`  
+**Source/test checkpoint:** `5f461ec8e668aaaffa12570d7553d68e0726b439`  
 **Status:** corrective source and test changes committed; exact current-branch package, browser and Owner gates pending
 
 ## Purpose
@@ -67,7 +67,7 @@ The three package attempts are separate receipts; the newest supplied excerpt is
 
 **Earlier attempt:** HEAD `e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e`: `npm test` 386/391 with five regressions, all subsequently corrected; check, build and server startup were reported successful.
 
-The self-check was refactored in test checkpoint `e7b138bd871f67f196bc9862356c53f40cd12d06` to validate structured evidence/status fields and typed receipts instead of exact historical prose. This refactor has not yet been rerun on an exact package. No 391/391 result is claimed.
+The self-check was refactored in test checkpoint `5f461ec8e668aaaffa12570d7553d68e0726b439` to validate structured evidence/status fields and typed receipts instead of exact historical prose. This refactor has not yet been rerun on an exact package. No 391/391 result is claimed.
 
 ## Explicit non-goals and limits
 
