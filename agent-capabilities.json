@@ -625,10 +625,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "75619dd5f7922a7993214b57b568c73efc09895e",
+    "sourceTestCheckpoint": "52e71bd05e452b31299cfec9a83c47667963ff2c",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Walkable-room-v1 source and five focused tests are committed. The latest Owner package receipt is 390/391 with one failure caused by the former prose self-check; the self-check now validates structured Owner receipts rather than wording. The corrected exact package still requires a fresh native run. Browser inspection and Owner product acceptance remain separate."
+    "validation": "Walkable-room-v1 source and five focused tests are committed. The latest Owner package receipt is 390/391 with one failure caused by the old prose self-check; the self-check now validates structured Owner receipts and semantic provenance fields. The corrected exact package still requires a fresh native run. Browser inspection and Owner product acceptance remain separate."
   },
   "latestBrowserObservation": {
     "date": "2026-12-07",
