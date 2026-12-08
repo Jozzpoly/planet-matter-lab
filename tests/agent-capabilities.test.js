@@ -130,7 +130,9 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(cave.buildId, 'PML-CAVE-001-INSPECT-V0');
   assert.ok(cave.sourcePaths.includes('pml-build.json'));
   assert.equal(map.buildProvenance.manifestPath, 'pml-build.json');
-  assert.equal(map.buildProvenance.validation, 'walkable-room-v1 source and tests committed; exact native package execution, browser inspection and Owner acceptance remain separate');
+  assert.match(map.buildProvenance.validation, /source and five focused tests are committed/i);
+  assert.match(map.buildProvenance.validation, /fresh native run/i);
+  assert.match(map.buildProvenance.validation, /browser inspection and Owner product acceptance remain separate/i);
   assert.equal(cave.verification.reachability.EXPOSED, 'pass');
   assert.equal(cave.verification.reachability.PATH_COMPLETE, 'pass');
   assert.equal(cave.verification.reachability.EXECUTION_PASS, 'partial');
