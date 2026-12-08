@@ -534,14 +534,14 @@
     "observationScopeKind": "historical-link-control-v1-observation"
   },
   "releaseGates": {
-    "nativeTests": "Historical Owner gate dd72: 385/385, on the exact archived snapshot only. Subsequent Owner attempts on e2b257f and b5faa6b are recorded as structured receipts: first 386/391 with five product/source-contract regressions, then 390/391 after those repairs with one capability-map prose assertion failure. The prose assertion has now been replaced by structured receipt validation. This latest test/source change has not yet been rerun on an exact package; do not claim a green gate until that run completes.",
+    "nativeTests": "Two Owner runs on the prior package are preserved: 386/391 with five regressions, then 390/391 after product repairs with one capability-map prose assertion failure. The self-check has now been refactored to validate structured evidence/status codes and typed receipts. The corrected exact package has not yet been rerun; do not claim a green gate until then.",
     "nativeSyntaxCheck": "Historical Owner gate on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: 233 JavaScript modules syntax-checked, PASS. Owner's branch run on HEAD b5faa6bdff5b9d14d2b081da426ec262c644e16d: 235 JavaScript modules syntax-checked, PASS. The capability-map test correction requires a fresh exact-branch npm test/check/build run.",
     "staticBuild": "Historical Owner build on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: PASS. Owner's branch run on HEAD b5faa6bdff5b9d14d2b081da426ec262c644e16d: PASS. The capability-map test correction requires a fresh exact-branch package gate.",
     "fullBrowserVerification": "partial: on exact dd72 in Owner-connected Opera, all six Exterior/Entrance/Chamber × Field/Mesh routes rendered and screenshots were inspected. Chamber+Mesh produced visible surface pixels and a clean diagnostic readback, resolving the former black canvas. Entrance+Mesh remains strongly faceted in the straight-on preset; Chamber+Field and Chamber+Mesh still do not communicate the chamber as a room. A custom oblique Entrance camera URL showed more shell context and a centred mouth; this has now been promoted into a source preset and awaits the next exact-package browser gate. Owner product acceptance remains not-assessed. The new walkable-room profile has not been opened in the product browser; its six named view/representation states require inspection after the exact package gate.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
     "githubActions": "not-triggered; manual-only",
     "statuses": {
-      "nativeTests": "pending-exact-rerun-after-self-check-hardening",
+      "nativeTests": "pending-exact-rerun-after-structured-self-check",
       "syntaxCheck": "passed-on-preceding-head",
       "staticBuild": "passed-on-preceding-head",
       "browser": "partial-historical-radial-profile-only",
@@ -652,10 +652,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "52e71bd05e452b31299cfec9a83c47667963ff2c",
+    "sourceTestCheckpoint": "de58666cab87593babc10db93eddd9f6ca2e2e7f",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Walkable-room-v1 source and five focused tests are committed. The latest Owner package receipt is 390/391 with one failure caused by the old prose self-check; the self-check now validates structured Owner receipts and semantic provenance fields. The corrected exact package still requires a fresh native run. Browser inspection and Owner product acceptance remain separate.",
+    "validation": "The walkable-room-v1 source and five focused tests are committed. The latest Owner package attempt was 390/391; its sole failure was a brittle capability-map prose assertion. The self-check now verifies structured evidence/status codes and typed Owner receipts. The corrected exact package still requires a fresh native run. Browser inspection and Owner product acceptance remain separate.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
