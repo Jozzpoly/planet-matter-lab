@@ -28,7 +28,7 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(map.schemaVersion, 1);
   assert.equal(map.selfValidation.testFile, 'tests/agent-capabilities.test.js');
   assert.equal(map.selfValidation.authoredCases, (capabilityTest.match(/test\(/g) ?? []).length);
-  assert.equal(map.selfValidation.nativeExecution, 'walkable-room-v1 Inspect profile is committed; latest exact source/test package gate is pending');
+  assert.equal(map.selfValidation.nativeExecution, 'pending-exact-package-rerun');
   const ownerRun = map.latestOwnerNativeRun;
   assert.equal(ownerRun.testedCommit, 'b5faa6bdff5b9d14d2b081da426ec262c644e16d');
   assert.equal(ownerRun.node, 'v24.16.0');
@@ -42,7 +42,7 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(ownerRun.npmRunCheck.javascriptModules, 235);
   assert.equal(ownerRun.npmRunBuild.status, 'passed');
   assert.equal(ownerRun.npmRunServe.status, 'started');
-  assert.equal(ownerRun.status, 'one remaining capability-map prose self-check failure; no other failing tests in this run');
+  assert.equal(ownerRun.status, 'single-metadata-self-check-failure');
   const previousOwnerRun = map.previousOwnerNativeRun;
   assert.equal(previousOwnerRun.testedCommit, 'e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e');
   assert.equal(previousOwnerRun.npmTest.total, 391);
@@ -59,13 +59,12 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(buildManifest.branch, map.source.workingRef);
 
   assert.equal(map.source.mainWritePolicy, 'Never write to main.');
-  assert.match(map.source.snapshotPolicy, /committed capability snapshot/i);
-  assert.match(map.source.snapshotPolicy, /Resolve the current HEAD/);
+  assert.equal(map.source.snapshotPolicyKind, 'committed-snapshot-requires-current-head-resolution');
   assert.equal(map.runtime.node, packageJson.engines.node);
   assert.equal(map.runtime.startCommand, 'npm run serve');
   assert.equal(map.runtime.defaultAddress, 'http://127.0.0.1:8123/');
-  assert.match(map.runtime.addressScope, /only from the machine hosting the server/);
-  assert.match(map.runtime.remoteAccess, /not provided by the local static server/);
+  assert.equal(map.runtime.addressScopeKind, 'host-loopback-only');
+  assert.equal(map.runtime.remoteAccessKind, 'not-provided-by-local-static-server');
   assert.ok(readme.includes('agent-capabilities.json'));
   for (const html of instrumentPages) {
     assert.match(html, /<link rel="alternate" type="application\/json" title="Planet Matter Lab agent capability map" href="\.\/agent-capabilities\.json" \/>/);
@@ -97,7 +96,7 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(workbench.verification.reachability.PERMITTED, 'observed');
   assert.equal(workbench.verification.reachability.PATH_COMPLETE, 'pass');
   assert.equal(workbench.verification.reachability.EXECUTION_PASS, 'pass');
-  assert.match(workbench.verification.reachability.EFFECT_PASS, /manifest.*layers.*section.*report/i);
+  assert.equal(workbench.verification.reachability.effectStatus, 'report-produced');
   assert.equal(workbench.verification.browserObservation.reportId, 'top-004-3d435d19');
   assert.equal(workbench.verification.browserObservation.runIntegrity, 'Pass');
   assert.equal(workbench.verification.invalidManifestObservation.outcome, 'rejected-atomically');
@@ -111,7 +110,7 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(planet.verification.reachability.PERMITTED, 'observed');
   assert.equal(planet.verification.reachability.PATH_COMPLETE, 'pass');
   assert.equal(planet.verification.reachability.EXECUTION_PASS, 'pass');
-  assert.match(planet.verification.reachability.EFFECT_PASS, /probe state restored/i);
+  assert.equal(planet.verification.reachability.effectStatus, 'restored-state-observed');
   assert.equal(planet.verification.browserObservation.webgl2, 'ready');
   assert.equal(planet.verification.browserObservation.visibleRestorationStatus, 'RESTORED FROM LINK');
   assert.notEqual(planet.verification.reachability.OWNER_PRODUCT_PASS, 'pass');
@@ -130,21 +129,24 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(cave.buildId, 'PML-CAVE-001-INSPECT-V0');
   assert.ok(cave.sourcePaths.includes('pml-build.json'));
   assert.equal(map.buildProvenance.manifestPath, 'pml-build.json');
-  assert.match(map.buildProvenance.validation, /source and five focused tests are committed/i);
-  assert.match(map.buildProvenance.validation, /fresh native run/i);
-  assert.match(map.buildProvenance.validation, /browser inspection and Owner product acceptance remain separate/i);
+  assert.equal(map.buildProvenance.validationStatus, 'pending-exact-package-rerun');
   assert.equal(cave.verification.reachability.EXPOSED, 'pass');
   assert.equal(cave.verification.reachability.PATH_COMPLETE, 'pass');
   assert.equal(cave.verification.reachability.EXECUTION_PASS, 'partial');
-  assert.match(cave.verification.reachability.EFFECT_PASS, /six named.*states.*visually inspected/i);
+  assert.equal(cave.verification.reachability.effectStatus, 'partial-historical-browser-observation');
   const cameraTests = await read('tests/cave-camera-presets.test.js');
   assert.equal(cave.verification.cameraPresetTests.authoredCases, (cameraTests.match(/test\(/g) ?? []).length);
-  assert.equal(cave.verification.cameraPresetTests.status, '9 focused camera/link tests are committed; the previous 8 cases were included in the dd72 385/385 Owner gate. The oblique entrance patch and walkable-room camera changes still await the next exact-package gate.');
+  assert.equal(cave.verification.cameraPresetTests.status, 'committed-awaiting-exact-package-gate');
+  assert.equal(cave.verification.cameraPresetTests.historicalCasesInLastFullGate, 8);
+  assert.equal(cave.verification.cameraPresetTests.requiresFreshExactPackageGate, true);
   assert.equal(cave.verification.browserObservation.webgl2, 'ready');
   assert.equal(cave.verification.browserObservation.screenshotCaptured, true);
-  assert.match(cave.verification.browserObservation.screenshotReview, /six named states/i);
+  assert.equal(cave.verification.browserObservation.scopeKind, 'historical-radial-profile-only');
+  assert.equal(cave.verification.browserObservation.statesInspected, 6);
+  assert.equal(cave.verification.browserObservation.states.length, 6);
   assert.equal(cave.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
-  assert.match(cave.boundaries.join(' '), /Inspect only/);
+  assert.equal(cave.productMode, 'inspect-only');
+  assert.equal(cave.collisionAuthority, false);
 
   const walkableEntry = map.entrypoints.find((entry) => entry.id === 'cave-walkable-room-v1');
   assert.ok(walkableEntry);
@@ -156,7 +158,8 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(walkable.verification.focusedUnitTests.authoredCases, 5);
   assert.equal(walkable.verification.browserObservation.status, 'not-run-on-this-branch-profile');
   assert.equal(walkable.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
-  assert.match(walkable.boundaries.join(' '), /collision authority/);
+  assert.equal(walkable.productMode, 'inspect-only');
+  assert.equal(walkable.collisionAuthority, false);
   const historicalOwnerRun = map.historicalOwnerNativeRun;
   assert.equal(historicalOwnerRun.archiveCommit, 'dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e');
   assert.equal(historicalOwnerRun.sourceCheckpoint, 'de1626b6880064451cd46f6c1763708d74e0c5b3');
@@ -164,15 +167,16 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(historicalOwnerRun.npmTest.total, 385);
   assert.equal(historicalOwnerRun.npmTest.passed, 385);
   assert.equal(historicalOwnerRun.npmTest.failed, 0);
-  assert.match(historicalOwnerRun.scope, /does not validate later source commits/i);
+  assert.equal(historicalOwnerRun.scopeKind, 'exact-historical-archive-only');
+  assert.equal(historicalOwnerRun.appliesOnlyToRecordedArchive, true);
   assert.equal(typeof map.releaseGates.nativeTests, 'string');
   assert.ok(map.releaseGates.nativeTests.length > 0);
-  assert.match(map.releaseGates.nativeSyntaxCheck, /233 JavaScript modules.*PASS/);
-  assert.match(map.releaseGates.staticBuild, /build.*PASS/);
-  assert.match(map.releaseGates.fullBrowserVerification, /Chamber\+Mesh produced visible surface pixels/i);
-  assert.match(map.releaseGates.fullBrowserVerification, /Entrance\+Mesh remains strongly faceted/i);
-  assert.match(map.releaseGates.fullBrowserVerification, /custom camera restore/i);
-  assert.match(planet.verification.browserObservation.scope, /Historical.*LINK-CONTROL-V1/i);
+  assert.equal(map.releaseGates.statuses.nativeTests, 'pending-exact-rerun-after-self-check-hardening');
+  assert.equal(map.releaseGates.statuses.syntaxCheck, 'passed-on-preceding-head');
+  assert.equal(map.releaseGates.statuses.staticBuild, 'passed-on-preceding-head');
+  assert.equal(map.releaseGates.statuses.browser, 'partial-historical-radial-profile-only');
+  assert.equal(map.releaseGates.statuses.walkableRoomBrowser, 'not-run');
+  assert.equal(planet.verification.browserObservation.scopeKind, 'historical-link-control-v1-observation');
 
   const presence = map.latestOwnerObservation;
   assert.equal(presence.buildId, 'PML-PLANET-001-PRESENCE-V0');
@@ -182,7 +186,7 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(presence.ownerLocalChecks.npmRunCheck.javascriptModules, 218);
   assert.equal(presence.ownerLocalChecks.npmRunBuild.status, 'passed');
   assert.equal(presence.browserInspection.chrome.webgl2, 'ready');
-  assert.equal(presence.ownerProductAcceptance, 'Presence v0 is an Owner-observed first step; its mechanics quality is explicitly not accepted as playable.');
+  assert.equal(presence.ownerProductAcceptance, 'not-accepted');
 
   const defaultRun = map.linkContracts.find((contract) => contract.id === 'workbench-default-experiment');
   assert.equal(defaultRun.verification.liveObservation.registeredDefaultRuns, 15);
@@ -190,10 +194,10 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(defaultRun.verification.reachability.EFFECT_PASS, 'report-produced');
   assert.equal(defaultRun.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
 
-  assert.match(map.lastObservedBrowserBuild.observationScope, /Historical.*LINK-CONTROL-V1/i);
+  assert.equal(map.lastObservedBrowserBuild.observationScopeKind, 'historical-link-control-v1-observation');
   assert.equal(map.lastObservedBrowserBuild.newPlanetLinkControlLoaded, true);
   assert.equal(map.lastObservedBrowserBuild.newWorkbenchPmlwLoaded, true);
-  assert.match(map.releaseGates.fullBrowserVerification, /^partial:/);
+  assert.equal(map.releaseGates.statuses.ownerProductAcceptance, 'not-assessed');
   assert.equal(map.safety.linkContractsAreReadOnly, true);
 });
 
