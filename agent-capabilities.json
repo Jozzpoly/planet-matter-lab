@@ -361,6 +361,7 @@
           "webgl2": "ready",
           "renderer": "ANGLE / NVIDIA GeForce GTX 1080 / Direct3D11",
           "sixStateMatrixComplete": true,
+          "screenshotCaptured": true,
           "screenshotReview": "All six named states were opened and screenshots visually inspected.",
           "states": [
             {
