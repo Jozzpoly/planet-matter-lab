@@ -42,3 +42,18 @@ No product source, tests, build configuration, default CAVE profile, or product 
 ## Next action
 
 Preserve the recovered archive byte-for-byte in the repository under a clearly isolated research path, then add a separate reproducible one-sided-gradient reconstruction script and raw JSON output. Keep all of this research-only. Do not integrate it into the default specimen, renderer, production query, collision authority or build.
+
+
+## Follow-up after recovery — controlled gradient separation (2026-12-08)
+
+The 49-test research suite was rerun on the recovered archive: **49/49 PASS** in separate Node processes on Node v22.16.0. This does not constitute a product npm gate or Owner acceptance.
+
+The historical 49-point normal-spread probe is still not recovered as original raw evidence. A new controlled coordinate-plane finite-body probe has been created instead. It covers 15 radial/phase cases, two body radii and 129,008 unique points, all inside the fine 80-cell band. Of 8,488 near-surface air samples (`abs(PL value) <= 0.05` implicit-field units), the one-sided gradient-angle distribution has median 7.03°, p95 42.91° and maximum 110.32°. The peak persists across tested offsets up to 0.055 wu. Separately, 62 of 129,003 same-point classifications differ between PL and stored-trilinear: every case is PL-solid / trilinear-air, only at radius 0.475 wu.
+
+A separate 2:1 exit matrix covers 60 exits and 77,760 matched scalar pairs. Maximum scalar delta is 5.33e-15. The maximum measured near-surface one-sided angle is 2.60° near the interface and 3.77° at 0.055 wu offset. Exact-plane gradients are not treated as unique where the selected tetrahedra report a shared face.
+
+**Decision:** the large gradient changes are associated with fine-grid coordinate-cell faces in this tested set, not the two 2:1 exits. Internal tetrahedron faces that do not coincide with coordinate-grid planes are still an open discriminator. No product integration, contact-normal policy, Presence work, or Owner package.
+
+The extended research pack `PML-CAVE-ADAPTIVE-RESEARCH-2026-12-08-EXTENDED.zip` has SHA-256 `b5e7895665803238ba4d6aed3a888e04672df0849f847535299427f837468259`. It includes the recovered workspace, both new probe scripts, full JSON outputs and this checkpoint. It is available as a download in the current conversation, **not committed as a binary archive in this repository**.
+
+**Current next task:** enumerate and probe the internal faces of the six-tetrahedron fine-cell decomposition that are not coordinate-grid planes. Keep coordinate cell faces, internal tetrahedron faces and 2:1 exits as three separate evidence classes. The exact historical 49-point sample set remains unrecovered.
