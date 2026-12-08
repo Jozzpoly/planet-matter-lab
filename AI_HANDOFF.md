@@ -11,7 +11,7 @@ The radial CAVE-001 profile remains the default reference fixture. A separate, e
 - shareable route: `planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=entrance&mode=mesh`;
 - profile selection is explicit; switching back returns to the unchanged radial reference profile.
 
-Current source correction checkpoint: **`50d3c05a08c01d7c1f0086fe359e43b643c15bb6`**. Current source/test checkpoint: **`e7b138bd871f67f196bc9862356c53f40cd12d06`** on `revival/boot-to-planet-v0`. The current profile build ID is `PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL`. Read [Walkable Room Inspect Candidate](docs/CAVE_WALKABLE_ROOM_CANDIDATE_2026-12-08.md).
+Current source correction checkpoint: **`50d3c05a08c01d7c1f0086fe359e43b643c15bb6`**. Current source/test checkpoint: **`5f461ec8e668aaaffa12570d7553d68e0726b439`** on `revival/boot-to-planet-v0`. The current profile build ID is `PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL`. Read [Walkable Room Inspect Candidate](docs/CAVE_WALKABLE_ROOM_CANDIDATE_2026-12-08.md).
 
 ### Owner native package attempts — 2026-12-08
 
@@ -37,11 +37,11 @@ Three distinct runs are preserved in `agent-capabilities.json`; do not collapse 
 
 ### What changed after the latest supplied run
 
-The capability self-check was hardened in source/test checkpoint **`e7b138bd871f67f196bc9862356c53f40cd12d06`**. It no longer asserts historical QA prose such as `custom camera restore`, `385/385 passed`, or exact descriptive sentences. It verifies structured evidence/status codes, typed Owner receipts, stable file paths, link contracts and HTTP response contracts instead.
+The capability self-check was hardened in source/test checkpoint **`5f461ec8e668aaaffa12570d7553d68e0726b439`**. It no longer asserts historical QA prose such as `custom camera restore`, `385/385 passed`, or exact descriptive sentences. It verifies structured evidence/status codes, typed Owner receipts, stable file paths, link contracts and HTTP response contracts instead.
 
 The map and `pml-build.json` agree on:
 - source checkpoint: `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`;
-- test checkpoint: `e7b138bd871f67f196bc9862356c53f40cd12d06`.
+- test checkpoint: `5f461ec8e668aaaffa12570d7553d68e0726b439`.
 
 This refactor has **not yet been executed by the Owner** on an exact package. No 391/391 result is claimed. The latest supplied excerpt confirms the product regressions are gone from its visible test matrix, but the self-check itself still failed on historical prose before this refactor. The exact corrected package needs one fresh native run.
 
