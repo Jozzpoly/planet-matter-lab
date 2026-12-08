@@ -11,11 +11,11 @@ The radial CAVE-001 profile remains the default reference fixture. A separate, e
 - shareable route: `planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=entrance&mode=mesh`;
 - profile selection is explicit; switching back returns to the unchanged radial reference profile.
 
-Current source correction checkpoint: **`50d3c05a08c01d7c1f0086fe359e43b643c15bb6`**. Current source/test checkpoint: **`de58666cab87593babc10db93eddd9f6ca2e2e7f`** on `revival/boot-to-planet-v0`. The current profile build ID is `PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL`. Read [Walkable Room Inspect Candidate](docs/CAVE_WALKABLE_ROOM_CANDIDATE_2026-12-08.md).
+Current source correction checkpoint: **`50d3c05a08c01d7c1f0086fe359e43b643c15bb6`**. Current source/test checkpoint: **`e7b138bd871f67f196bc9862356c53f40cd12d06`** on `revival/boot-to-planet-v0`. The current profile build ID is `PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL`. Read [Walkable Room Inspect Candidate](docs/CAVE_WALKABLE_ROOM_CANDIDATE_2026-12-08.md).
 
 ### Latest Owner package attempt — 2026-12-08 evening
 
-The Owner ran the exact branch ZIP at pre-metadata-repair HEAD `b5faa6bdff5b9d14d2b081da426ec262c644e16d` on Node v24.16.0:
+The Owner ran the exact branch ZIP at pre-self-check-refactor HEAD `b80b554fa138ec4ad2eee24d781a5ab36aa6ac21` on Node v24.16.0:
 - `npm test`: **390/391 PASS; 1 FAIL**;
 - `npm run check`: **235 JavaScript modules**, PASS;
 - `npm run build`: PASS;
@@ -23,11 +23,11 @@ The Owner ran the exact branch ZIP at pre-metadata-repair HEAD `b5faa6bdff5b9d14
 
 All five previous failures were gone. The only remaining failure was a capability-map self-check asserting the exact prose order `385/385 passed`, while the evidence sentence used the equivalent wording `passed 385/385`. It is a metadata/test-contract mismatch, not a CAVE, camera, field, projection or renderer failure.
 
-The 390/391 receipt is preserved as `latestOwnerNativeRun` in `agent-capabilities.json`. The previous 386/391 receipt remains under `previousOwnerNativeRun`; neither is presented as validation of a later HEAD.
+The latest supplied 390/391 attempt on b80b554 is preserved as `latestOwnerNativeRun`; the earlier 390/391 attempt on b5faa6b is under `previousOwnerNativeRun`, and the 386/391 attempt on e2b257f is under `priorRegressionOwnerRun`. The latest excerpt does not include its terminal summary or build result.
 
-The capability self-check was hardened in source/test checkpoint **`de58666cab87593babc10db93eddd9f6ca2e2e7f`**: it now validates structured historical/current Owner receipts and semantic provenance fields rather than depending on exact natural-language wording. The map and `pml-build.json` now agree on:
+The capability self-check was hardened in source/test checkpoint **`e7b138bd871f67f196bc9862356c53f40cd12d06`**: it now validates structured historical/current Owner receipts and semantic provenance fields rather than depending on exact natural-language wording. The map and `pml-build.json` now agree on:
 - source checkpoint: `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`;
-- test checkpoint: `de58666cab87593babc10db93eddd9f6ca2e2e7f`.
+- test checkpoint: `e7b138bd871f67f196bc9862356c53f40cd12d06`.
 
 The exact corrected package has **not yet been rerun**. The 391/391 result is not claimed. Current branch docs now preserve the Owner's real run, but a fresh exact-HEAD native test/check/build gate is still required.
 
