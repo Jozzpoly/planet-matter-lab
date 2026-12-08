@@ -10,7 +10,8 @@
     "defaultBranchPolicy": "read-only",
     "releaseStatus": "research-branch; not a promoted or Owner-accepted build",
     "snapshotPolicy": "This is a committed capability snapshot, not an execution-time probe. Resolve the current HEAD of workingRef and revalidate the referenced source/tests before acting; never infer execution, permission, or effect from source presence alone.",
-    "mainWritePolicy": "Never write to main."
+    "mainWritePolicy": "Never write to main.",
+    "snapshotPolicyKind": "committed-snapshot-requires-current-head-resolution"
   },
   "runtime": {
     "node": ">=22.12.0",
@@ -20,7 +21,9 @@
     "dependencies": "No package installation required for the local static server.",
     "serverContract": "Loopback-only CLI listener; GET and HEAD; JSON served as application/json; no write API.",
     "addressScope": "127.0.0.1 is reachable only from the machine hosting the server and browser contexts attached to that machine; remote/cloud agents do not inherit this address automatically.",
-    "remoteAccess": "not provided by the local static server; a remote agent needs an explicitly shared browser session or separately authorized reachable endpoint."
+    "remoteAccess": "not provided by the local static server; a remote agent needs an explicitly shared browser session or separately authorized reachable endpoint.",
+    "addressScopeKind": "host-loopback-only",
+    "remoteAccessKind": "not-provided-by-local-static-server"
   },
   "entrypoints": [
     {
@@ -159,7 +162,8 @@
           "PATH_COMPLETE": "pass",
           "EXECUTION_PASS": "pass",
           "EFFECT_PASS": "manifest, evidence layers, section and report restored in Opera",
-          "OWNER_PRODUCT_PASS": "not-assessed"
+          "OWNER_PRODUCT_PASS": "not-assessed",
+          "effectStatus": "report-produced"
         },
         "staticSourceAssertions": "24/24 passed",
         "focusedUnitTests": {
@@ -237,7 +241,8 @@
           "PATH_COMPLETE": "pass",
           "EXECUTION_PASS": "pass",
           "EFFECT_PASS": "presentation and read-only probe state restored in Opera",
-          "OWNER_PRODUCT_PASS": "not-assessed"
+          "OWNER_PRODUCT_PASS": "not-assessed",
+          "effectStatus": "restored-state-observed"
         },
         "focusedUnitTests": {
           "file": "tests/planet-viewer-link-state.test.js",
@@ -296,7 +301,8 @@
           "webgl2": "ready",
           "screenshotCaptured": true,
           "readOnly": "no matter mutation",
-          "scope": "Historical pml=1 restoration observation on LINK-CONTROL-V1; it does not verify Presence v0."
+          "scope": "Historical pml=1 restoration observation on LINK-CONTROL-V1; it does not verify Presence v0.",
+          "scopeKind": "historical-link-control-v1-observation"
         }
       },
       "boundaries": [
@@ -339,7 +345,8 @@
           "PATH_COMPLETE": "pass",
           "EXECUTION_PASS": "partial",
           "EFFECT_PASS": "The six named Exterior/Entrance/Chamber × Field/Mesh states were opened and visually inspected through direct Opera URLs on exact archive dd72; the oblique Entrance preset change is newer and awaits its own package/browser gate.",
-          "OWNER_PRODUCT_PASS": "not-assessed"
+          "OWNER_PRODUCT_PASS": "not-assessed",
+          "effectStatus": "partial-historical-browser-observation"
         },
         "focusedUnitTests": {
           "file": "tests/cave-planet-inspect-contract.test.js",
@@ -416,12 +423,16 @@
             "glErrors": [],
             "hardwareRenderer": true
           },
-          "ownerProductAcceptance": "not-assessed"
+          "ownerProductAcceptance": "not-assessed",
+          "scopeKind": "historical-radial-profile-only",
+          "statesInspected": 6
         },
         "cameraPresetTests": {
           "file": "tests/cave-camera-presets.test.js",
           "authoredCases": 9,
-          "status": "9 focused camera/link tests are committed; the previous 8 cases were included in the dd72 385/385 Owner gate. The oblique entrance patch and walkable-room camera changes still await the next exact-package gate."
+          "status": "committed-awaiting-exact-package-gate",
+          "historicalCasesInLastFullGate": 8,
+          "requiresFreshExactPackageGate": true
         }
       },
       "boundaries": [
@@ -432,7 +443,9 @@
         "Gravity, material composition, feature ownership, persistence and save/load are not provided by this route.",
         "Do not infer browser rendering of a new preset, path completion, effect or Owner acceptance from source presence or authored tests."
       ],
-      "buildId": "PML-CAVE-001-INSPECT-V0"
+      "buildId": "PML-CAVE-001-INSPECT-V0",
+      "productMode": "inspect-only",
+      "collisionAuthority": false
     },
     {
       "id": "cave-walkable-room-v1-inspect",
@@ -466,7 +479,8 @@
           "PATH_COMPLETE": "pass",
           "EXECUTION_PASS": "partial",
           "EFFECT_PASS": "The profile route, selector, actual entrance camera direction and profile-specific sample probes are implemented in source. Product browser execution is pending.",
-          "OWNER_PRODUCT_PASS": "not-assessed"
+          "OWNER_PRODUCT_PASS": "not-assessed",
+          "effectStatus": "source-path-present-browser-not-run"
         },
         "focusedUnitTests": {
           "file": "tests/cave-walkable-room-inspect.test.js",
@@ -496,7 +510,9 @@
         "Stored trilinear samples are the reference query backend; the six-tetrahedron mesh is a disposable display projection.",
         "No continuous swept-volume clearance, character controller, collision authority, gravity, material ownership, destructive editing or persistence is supplied.",
         "Do not import the adaptive PL experiment or choose a production resolution based on its isolated numerical screens."
-      ]
+      ],
+      "productMode": "inspect-only",
+      "collisionAuthority": false
     }
   ],
   "lastObservedBrowserBuild": {
@@ -514,7 +530,8 @@
     "newPlanetLinkControlLoaded": true,
     "newWorkbenchPmlwLoaded": true,
     "secondaryContextObservation": "The same build was present, but that browser context reported: WebGL2 is unavailable. It is not counted as a cross-browser render pass.",
-    "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0."
+    "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0.",
+    "observationScopeKind": "historical-link-control-v1-observation"
   },
   "releaseGates": {
     "nativeTests": "Historical Owner gate dd72: 385/385, on the exact archived snapshot only. Subsequent Owner attempts on e2b257f and b5faa6b are recorded as structured receipts: first 386/391 with five product/source-contract regressions, then 390/391 after those repairs with one capability-map prose assertion failure. The prose assertion has now been replaced by structured receipt validation. This latest test/source change has not yet been rerun on an exact package; do not claim a green gate until that run completes.",
@@ -522,7 +539,15 @@
     "staticBuild": "Historical Owner build on exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: PASS. Owner's branch run on HEAD b5faa6bdff5b9d14d2b081da426ec262c644e16d: PASS. The capability-map test correction requires a fresh exact-branch package gate.",
     "fullBrowserVerification": "partial: on exact dd72 in Owner-connected Opera, all six Exterior/Entrance/Chamber × Field/Mesh routes rendered and screenshots were inspected. Chamber+Mesh produced visible surface pixels and a clean diagnostic readback, resolving the former black canvas. Entrance+Mesh remains strongly faceted in the straight-on preset; Chamber+Field and Chamber+Mesh still do not communicate the chamber as a room. A custom oblique Entrance camera URL showed more shell context and a centred mouth; this has now been promoted into a source preset and awaits the next exact-package browser gate. Owner product acceptance remains not-assessed. The new walkable-room profile has not been opened in the product browser; its six named view/representation states require inspection after the exact package gate.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
-    "githubActions": "not-triggered; manual-only"
+    "githubActions": "not-triggered; manual-only",
+    "statuses": {
+      "nativeTests": "pending-exact-rerun-after-self-check-hardening",
+      "syntaxCheck": "passed-on-preceding-head",
+      "staticBuild": "passed-on-preceding-head",
+      "browser": "partial-historical-radial-profile-only",
+      "walkableRoomBrowser": "not-run",
+      "ownerProductAcceptance": "not-assessed"
+    }
   },
   "knownGaps": [
     "Workbench links still need additive source/build and measurement-implementation identity before cross-revision scientific reproduction can be claimed.",
@@ -546,8 +571,9 @@
   "selfValidation": {
     "testFile": "tests/agent-capabilities.test.js",
     "authoredCases": 2,
-    "nativeExecution": "walkable-room-v1 Inspect profile is committed; latest exact source/test package gate is pending",
-    "purpose": "Checks that this map, entrypoints, link contracts, evidence labels, and its own advertised test count still match the source tree; also verifies the local server route."
+    "nativeExecution": "pending-exact-package-rerun",
+    "purpose": "Checks that this map, entrypoints, link contracts, evidence labels, and its own advertised test count still match the source tree; also verifies the local server route.",
+    "nativeExecutionNote": "The most recent exact package attempt had one failure in this self-check. Its brittle prose assertions were replaced with structured status assertions; this checkpoint still needs a fresh native run."
   },
   "latestOwnerObservation": {
     "date": "2026-12-06",
@@ -603,7 +629,8 @@
         "cause": "A pmlw=1 URL with valid layers and section parameters was incorrectly included among invalid negative fixtures."
       }
     ],
-    "ownerProductAcceptance": "Presence v0 is an Owner-observed first step; its mechanics quality is explicitly not accepted as playable."
+    "ownerProductAcceptance": "not-accepted",
+    "ownerProductAcceptanceNote": "Presence v0 was observed as a first step; its mechanics quality was explicitly not accepted as playable."
   },
   "historicalGate0Repairs": [
     {
@@ -628,7 +655,8 @@
     "sourceTestCheckpoint": "52e71bd05e452b31299cfec9a83c47667963ff2c",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Walkable-room-v1 source and five focused tests are committed. The latest Owner package receipt is 390/391 with one failure caused by the old prose self-check; the self-check now validates structured Owner receipts and semantic provenance fields. The corrected exact package still requires a fresh native run. Browser inspection and Owner product acceptance remain separate."
+    "validation": "Walkable-room-v1 source and five focused tests are committed. The latest Owner package receipt is 390/391 with one failure caused by the old prose self-check; the self-check now validates structured Owner receipts and semantic provenance fields. The corrected exact package still requires a fresh native run. Browser inspection and Owner product acceptance remain separate.",
+    "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
     "date": "2026-12-07",
@@ -887,7 +915,8 @@
       "status": "started",
       "address": "http://127.0.0.1:8123/"
     },
-    "status": "one remaining capability-map prose self-check failure; no other failing tests in this run"
+    "status": "single-metadata-self-check-failure",
+    "statusNote": "390/391 tests passed. The one failure was an exact-phrase assertion on historical browser-observation prose, not a product behavior failure."
   },
   "previousOwnerNativeRun": {
     "observedAt": "2026-12-08T05:59:49Z",
@@ -948,6 +977,8 @@
       "passed": 385,
       "failed": 0
     },
-    "scope": "Exact historical Owner ZIP gate for the radial CAVE Inspect snapshot. This PASS does not validate later source commits or walkable-room-v1."
+    "scope": "Exact historical Owner ZIP gate for the radial CAVE Inspect snapshot. This PASS does not validate later source commits or walkable-room-v1.",
+    "appliesOnlyToRecordedArchive": true,
+    "scopeKind": "exact-historical-archive-only"
   }
 }
