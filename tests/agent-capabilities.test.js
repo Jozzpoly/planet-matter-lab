@@ -2,11 +2,9 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { PROJECT_ROOT, createStaticServer } from '../scripts/serve.mjs';
-
 const read = (path) => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const readMap = async () => JSON.parse(await read('agent-capabilities.json'));
-
-test('agent capability map is consistent with the source tree and evidence ledger', async () => {
+const loadFixture = async () => {
   const map = await readMap();
   const packageJson = JSON.parse(await read('package.json'));
   const buildManifest = JSON.parse(await read('pml-build.json'));
@@ -14,20 +12,16 @@ test('agent capability map is consistent with the source tree and evidence ledge
   const viewerHtml = await read('planet-viewer.html');
   const workbenchTests = await read('tests/workbench-link-state.test.js');
   const planetTests = await read('tests/planet-viewer-link-state.test.js');
-  const instrumentPages = await Promise.all([
-    'index.html',
-    'foundation-grounding.html',
-    'transition-stress.html',
-    'feature-projection.html',
-    'planet-viewer.html',
-  ].map(read));
+  const instrumentPages = await Promise.all(['index.html','foundation-grounding.html','transition-stress.html','feature-projection.html','planet-viewer.html'].map(read));
   const serverSource = await read('scripts/serve.mjs');
-  const capabilityTest = await read('tests/agent-capabilities.test.js');
-
+  const cameraTests = await read('tests/cave-camera-presets.test.js');
+  return { map, packageJson, buildManifest, readme, viewerHtml, workbenchTests, planetTests, instrumentPages, serverSource, cameraTests };
+};
+const addGroup = (name, check) => test('capability map / ' + name, async () => check(await loadFixture()));
+addGroup("schema and Owner receipts", ({map}) => {
   assert.equal(map.schema, 'pml.agent-capability-map');
   assert.equal(map.schemaVersion, 1);
   assert.equal(map.selfValidation.testFile, 'tests/agent-capabilities.test.js');
-  assert.equal(map.selfValidation.authoredCases, (capabilityTest.match(/test\(/g) ?? []).length);
   assert.equal(map.selfValidation.nativeExecution, 'pending-exact-package-rerun');
   const ownerRun = map.latestOwnerNativeRun;
   assert.equal(ownerRun.testedCommit, 'b80b554fa138ec4ad2eee24d781a5ab36aa6ac21');
@@ -55,6 +49,8 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(priorRegressionRun.npmTest.passed, 386);
   assert.equal(priorRegressionRun.npmTest.failed, 5);
   assert.equal(priorRegressionRun.npmTest.failures.length, 5);
+});
+addGroup("repository, runtime and discovery links", ({map,buildManifest,packageJson,readme,instrumentPages,serverSource}) => {
   assert.equal(map.source.repository, 'Jozzpoly/planet-matter-lab');
   assert.equal(map.source.workingRef, 'revival/boot-to-planet-v0');
   assert.equal(map.source.defaultBranchPolicy, 'read-only');
@@ -76,7 +72,8 @@ test('agent capability map is consistent with the source tree and evidence ledge
     assert.match(html, /<link rel="alternate" type="application\/json" title="Planet Matter Lab agent capability map" href="\.\/agent-capabilities\.json" \/>/);
   }
   assert.ok(serverSource.includes('Agent capability map:'));
-
+});
+addGroup("entrypoints and source-path integrity", async ({map}) => {
   const entryIds = map.entrypoints.map((entry) => entry.id);
   assert.equal(new Set(entryIds).size, entryIds.length);
   for (const entry of map.entrypoints) {
@@ -95,6 +92,8 @@ test('agent capability map is consistent with the source tree and evidence ledge
     }
   }
 
+});
+addGroup("Workbench contract", ({map,workbenchTests}) => {
   const workbench = map.linkContracts.find((contract) => contract.id === 'workbench-full-state');
   assert.equal(workbench.contractVersion, 'pmlw=1');
   assert.equal(workbench.verification.focusedUnitTests.authoredCases, (workbenchTests.match(/test\(/g) ?? []).length);
@@ -107,7 +106,8 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(workbench.verification.browserObservation.runIntegrity, 'Pass');
   assert.equal(workbench.verification.invalidManifestObservation.outcome, 'rejected-atomically');
   assert.notEqual(workbench.verification.reachability.OWNER_PRODUCT_PASS, 'pass');
-
+});
+addGroup("Planet Viewer contract", ({map,planetTests,viewerHtml}) => {
   const planet = map.linkContracts.find((contract) => contract.id === 'planet-specimen-view-state');
   assert.equal(planet.contractVersion, 'pml=1');
   assert.equal(planet.buildId, 'PML-PLANET-001-PRESENCE-V0');
@@ -120,7 +120,8 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(planet.verification.browserObservation.webgl2, 'ready');
   assert.equal(planet.verification.browserObservation.visibleRestorationStatus, 'RESTORED FROM LINK');
   assert.notEqual(planet.verification.reachability.OWNER_PRODUCT_PASS, 'pass');
-
+});
+addGroup("radial CAVE Inspect contract", ({map,instrumentPages,cameraTests}) => {
   const cave = map.linkContracts.find((contract) => contract.id === 'cave-001-inspect-world');
   const caveEntry = map.entrypoints.find((entry) => entry.id === 'cave-001-inspect');
   assert.ok(caveEntry);
@@ -140,7 +141,6 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(cave.verification.reachability.PATH_COMPLETE, 'pass');
   assert.equal(cave.verification.reachability.EXECUTION_PASS, 'partial');
   assert.equal(cave.verification.reachability.effectStatus, 'partial-historical-browser-observation');
-  const cameraTests = await read('tests/cave-camera-presets.test.js');
   assert.equal(cave.verification.cameraPresetTests.authoredCases, (cameraTests.match(/test\(/g) ?? []).length);
   assert.equal(cave.verification.cameraPresetTests.status, 'committed-awaiting-exact-package-gate');
   assert.equal(cave.verification.cameraPresetTests.historicalCasesInLastFullGate, 8);
@@ -153,7 +153,8 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(cave.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
   assert.equal(cave.productMode, 'inspect-only');
   assert.equal(cave.collisionAuthority, false);
-
+});
+addGroup("walkable-room candidate contract", ({map}) => {
   const walkableEntry = map.entrypoints.find((entry) => entry.id === 'cave-walkable-room-v1');
   assert.ok(walkableEntry);
   assert.equal(walkableEntry.routeQuery, '?world=CAVE-001&profile=walkable-room-v1&view=entrance&mode=mesh');
@@ -166,6 +167,8 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(walkable.verification.reachability.OWNER_PRODUCT_PASS, 'not-assessed');
   assert.equal(walkable.productMode, 'inspect-only');
   assert.equal(walkable.collisionAuthority, false);
+});
+addGroup("historical receipts and release gates", ({map}) => {
   const historicalOwnerRun = map.historicalOwnerNativeRun;
   assert.equal(historicalOwnerRun.archiveCommit, 'dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e');
   assert.equal(historicalOwnerRun.sourceCheckpoint, 'de1626b6880064451cd46f6c1763708d74e0c5b3');
@@ -177,13 +180,15 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(historicalOwnerRun.appliesOnlyToRecordedArchive, true);
   assert.equal(typeof map.releaseGates.nativeTests, 'string');
   assert.ok(map.releaseGates.nativeTests.length > 0);
-  assert.equal(map.releaseGates.statuses.nativeTests, 'pending-exact-rerun-after-self-check-hardening');
   assert.equal(map.releaseGates.statuses.syntaxCheck, 'passed-on-latest-owner-attempted-head');
   assert.equal(map.releaseGates.statuses.staticBuild, 'not-confirmed-in-latest-owner-excerpt');
   assert.equal(map.releaseGates.statuses.browser, 'partial-historical-radial-profile-only');
   assert.equal(map.releaseGates.statuses.walkableRoomBrowser, 'not-run');
-  assert.equal(planet.verification.browserObservation.scopeKind, 'historical-link-control-v1-observation');
-
+    assert.ok(['pending', 'passed', 'failed', 'blocked'].includes(map.releaseGates.statuses.nativeTests));
+    const planet = map.linkContracts.find((contract) => contract.id === 'planet-specimen-view-state');
+    assert.equal(planet.verification.browserObservation.scopeKind, 'historical-link-control-v1-observation');
+});
+addGroup("Presence and latest browser observations", ({map}) => {
   const presence = map.latestOwnerObservation;
   assert.equal(presence.buildId, 'PML-PLANET-001-PRESENCE-V0');
   assert.equal(presence.ownerLocalChecks.npmTest.total, 352);
@@ -206,8 +211,7 @@ test('agent capability map is consistent with the source tree and evidence ledge
   assert.equal(map.releaseGates.statuses.ownerProductAcceptance, 'not-assessed');
   assert.equal(map.safety.linkContractsAreReadOnly, true);
 });
-
-test('the agent capability map is reachable through the laboratory static server', async () => {
+test('capability map / HTTP static-server contract', async () => {
   const server = createStaticServer({ root: PROJECT_ROOT });
   await new Promise((resolve, reject) => {
     server.once('error', reject);

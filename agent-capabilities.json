@@ -534,14 +534,14 @@
     "observationScopeKind": "historical-link-control-v1-observation"
   },
   "releaseGates": {
-    "nativeTests": "Three distinct Owner package attempts are preserved: e2b257f (386/391 with five regressions), b5faa6b (390/391 with a historical-count prose assertion), and b80b554 (one reported failure on the phrase 'custom camera restore'; the supplied excerpt does not include the full summary). The self-check now validates structured evidence/status codes and typed receipts, not prose wording. The corrected exact package has not been rerun; do not claim a green gate.",
+    "nativeTests": "Three distinct Owner package receipts are preserved. The self-check is split into independently reported contract groups and validates typed evidence rather than human-readable prose. The corrected exact package still requires a fresh native run.",
     "nativeSyntaxCheck": "The Owner's latest supplied attempt on b80b554 reports npm run check PASS, 235 JavaScript modules. The corrected self-check change has not yet been rerun.",
     "staticBuild": "The Owner's b5faa6b attempt reported npm run build PASS. The latest b80b554 excerpt ends at the npm run build command without its result, so the latest build is unconfirmed.",
     "fullBrowserVerification": "partial: on exact dd72 in Owner-connected Opera, all six Exterior/Entrance/Chamber × Field/Mesh routes rendered and screenshots were inspected. Chamber+Mesh produced visible surface pixels and a clean diagnostic readback, resolving the former black canvas. Entrance+Mesh remains strongly faceted in the straight-on preset; Chamber+Field and Chamber+Mesh still do not communicate the chamber as a room. A custom oblique Entrance camera URL showed more shell context and a centred mouth; this has now been promoted into a source preset and awaits the next exact-package browser gate. Owner product acceptance remains not-assessed. The new walkable-room profile has not been opened in the product browser; its six named view/representation states require inspection after the exact package gate.",
     "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
     "githubActions": "not-triggered; manual-only",
     "statuses": {
-      "nativeTests": "pending-exact-rerun-after-structured-self-check",
+      "nativeTests": "pending",
       "syntaxCheck": "passed-on-latest-owner-attempted-head",
       "staticBuild": "not-confirmed-in-latest-owner-excerpt",
       "browser": "partial-historical-radial-profile-only",
@@ -570,10 +570,11 @@
   },
   "selfValidation": {
     "testFile": "tests/agent-capabilities.test.js",
-    "authoredCases": 2,
     "nativeExecution": "pending-exact-package-rerun",
-    "purpose": "Checks that this map, entrypoints, link contracts, evidence labels, and its own advertised test count still match the source tree; also verifies the local server route.",
-    "nativeExecutionNote": "The most recent exact package attempt had one failure in this self-check. Its brittle prose assertions were replaced with structured status assertions; this checkpoint still needs a fresh native run."
+    "purpose": "Checks independent capability-map contracts, source-path integrity, evidence receipts, and the local static-server route.",
+    "nativeExecutionNote": "The metadata checks are split into named independent test groups so one failure does not hide later contract failures. The current source/test checkpoint still requires an exact native package rerun.",
+    "authoredGroups": 10,
+    "testCheckpoint": "fbfa391afe36b46dcc2f2b4981f3c8fe285bfeee"
   },
   "latestOwnerObservation": {
     "date": "2026-12-06",
@@ -652,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "5f461ec8e668aaaffa12570d7553d68e0726b439",
+    "sourceTestCheckpoint": "fbfa391afe36b46dcc2f2b4981f3c8fe285bfeee",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Walkable-room-v1 source and five focused tests are committed. Three distinct Owner package receipts are preserved. The most recent attempt has one reported failure in the capability-map self-check, caused by a free-text historical QA phrase. The self-check now verifies structured evidence/status codes and typed receipts. The corrected exact package still requires a fresh native run. Browser inspection and Owner product acceptance remain separate.",
+    "validation": "Walkable-room-v1 source and five focused tests are committed. Three distinct Owner package receipts are preserved. The self-check is split into independently reported contract groups and validates typed evidence rather than human-readable prose. The corrected exact package still requires a fresh native run. Browser inspection and Owner product acceptance remain separate.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
