@@ -539,3 +539,88 @@ An independent agent/reviewer should attempt to reject the fixture, oracle and t
 3. If the design survives, implement the reference oracle as a standalone test-only module and verify it against independently derived invariants before implementing any candidate representation.
 4. Run the existing current representation + ledger as a negative control.
 5. Only then add the first candidate path.
+
+
+## 12. Preliminary exact arithmetic cross-check — 2026-12-11
+
+**Status: offline mathematical cross-check only.** This section records a separate exact-rational reconstruction of the fixture. The calculation did not call production PML code or a candidate extractor. Its script is not yet committed, has not been run as part of the repository package, and has not received an independent agent review. These values are useful reference data, not an MCC-001A PASS and not an architecture decision.
+
+### 12.1 Calculation method and cross-check
+
+The scratch calculation used reduced rational values throughout:
+
+1. Enumerate every triple of half-space boundary planes and solve each non-singular 3×3 system with exact rational determinants.
+2. Keep only vertices satisfying all inequalities exactly and deduplicate them by canonical rational coordinates.
+3. Reconstruct each supporting face with an exact 2D monotone-chain hull after dropping a non-zero normal coordinate.
+4. Orient each face outward, triangulate it, and integrate tetrahedra formed with the arithmetic mean of the polyhedron vertices.
+5. Integrate volume, first spatial moment and second spatial moment using the formulas in §4.2; derive mass, centre of mass and inertia from the two material densities.
+
+A separate floating-point check used SciPy `ConvexHull` triangulations over the same vertex sets. For `D_A`, `D_B`, `E_A` and `E_B`, volume, first-moment and second-moment differences were at most approximately `1.14e-13` in the corresponding units. This is a useful independent triangulation check, but it is not a second exact oracle and not an independent review of the implementation.
+
+### 12.2 Exact spatial and mass results
+
+| Quantity | Material A | Material B | Total |
+|---|---:|---:|---:|
+| Source volume (wu³) | `38811/256` = 151.605468750000 | `10341/256` = 40.394531250000 | 192 |
+| Source mass | `194055/512` = 379.013671875000 | `72387/512` = 141.380859375000 | `133221/256` = 520.394531250000 |
+| Extracted volume (wu³) | `2338319/821100` = 2.847788332724 | `1470029497/472953600` = 3.108189676535 | `1029193/172800` = 5.955978009259 |
+| Extracted mass | `2338319/328440` = 7.119470831811 | `1470029497/135129600` = 10.878663867872 | `17024565199/945907200` = 17.998134699683 |
+| Remaining volume (wu³) | `7817275609/52550400` = 148.757680417276 | `8817354739/236476800` = 37.286341573465 | exact source-minus-extraction |
+
+The extracted constituent masses are:
+
+| Constituent | Exact mass | Decimal mass |
+|---|---:|---:|
+| Silicate | `35544051679/4729536000` | 7.515335897433 |
+| Iron | `12394693579/1182384000` | 10.482798802250 |
+
+The extracted fragment is therefore approximately **41.7561931991% silicate and 58.2438068009% iron by mass**. The whole source body is approximately **60.0575922715% silicate and 39.9424077285% iron by mass**.
+
+### 12.3 Quantified aggregate-ledger negative control
+
+If the whole source were represented as one aggregate batch and the extracted mass were assigned the source's average composition, the result would be:
+
+| Constituent | Aggregate-ratio assignment | Spatial reference | Error |
+|---|---:|---:|---:|
+| Silicate | 10.809246354409 | 7.515335897433 | +3.293910456976 |
+| Iron | 7.188888345274 | 10.482798802250 | −3.293910456976 |
+
+Total mass is conserved in this incorrect assignment, but approximately 3.294 mass units are attributed to the wrong constituent in each direction. This is the numerical reason an aggregate composition ledger cannot, by itself, describe a spatially selected heterogeneous fragment.
+
+### 12.4 Exact remainder and partition invariants
+
+For each material independently, the six first-failed-halfspace remainder pieces sum exactly to the source region minus the extracted region for:
+
+- volume;
+- all three first spatial moments;
+- all nine second spatial-moment components.
+
+Splitting the source and extracted domains by each of `x=0`, `x=1/4`, `x=-1/2` and `x=1`, then recombining the resulting pieces, preserved exact volume, first moments and second moments for both materials. These are arithmetic invariants of the reference reconstruction; a production candidate must still demonstrate the same partition independence.
+
+### 12.5 Extracted rigid-body mass properties
+
+The extracted body's reference centre of mass in source coordinates is:
+
+`(0.252723653572, 1.857084850422, -0.008194325136)` wu.
+
+The inertia tensor about that centre of mass, in mass·wu², is:
+
+```text
+[ 12.575335013562    1.378240349182   -0.126464842308 ]
+[  1.378240349182    8.650409115806   -1.369843903365 ]
+[ -0.126464842308   -1.369843903365   10.877149354756 ]
+```
+
+Its principal moments are approximately `7.70001404`, `11.24630829` and `13.15657116` mass·wu². The tensor is symmetric and positive definite in this calculation.
+
+### 12.6 What this does not establish
+
+This cross-check does **not** establish:
+
+- a committed, reproducible test-only oracle;
+- correctness of a production extractor or candidate data representation;
+- connectedness of the remaining source or detached-fragment topology by a general topology algorithm;
+- durable transaction recovery, browser persistence, Play/Inspect convergence or Owner-observed product behavior;
+- suitability of polyhedra, voxels, SDFs or CSG as the planet's universal matter representation.
+
+The next exact implementation must preserve these values as reference expectations, add direct topology/connectivity checks, cover degenerate and redundant half-space cases, and be independently reviewed before any production candidate is selected.
