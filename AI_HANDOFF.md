@@ -1,4 +1,4 @@
-## CURRENT OVERRIDE — 2026-12-10 · CAMPAIGN WAVE 001
+## CURRENT OVERRIDE — 2026-12-11 · CAMPAIGN WAVE 001
 
 **Read this block first.** It is the newest operational direction and supersedes older immediate next-action lists where they conflict. It does not erase the Vision Contract, Owner requirements, historical evidence or negative controls.
 
@@ -12,6 +12,7 @@ The first major falsifier is MCC-001 — Cut, Lift, Place. Its exact reference d
 
 ### Exact repository baseline and provenance
 - Working ref: revival/boot-to-planet-v0.
+- Last verified branch HEAD before this handoff refresh: `eae91bb2010f94a0d505424c4a75e31093bf2833`.
 - Latest implementation baseline before this design commit: 9c7722cf4b4088eb51fb8eb170611dd4a38b7e90.
 - main remains read-only. No branch creation, merge, force-push or manual Actions dispatch.
 - Source-code checkpoint: 50d3c05a08c01d7c1f0086fe359e43b643c15bb6.
