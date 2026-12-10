@@ -8,35 +8,40 @@ Build one persistent globally curved planetary world that can be inhabited and p
 ### Current campaign
 Read **[Campaign Wave 001 — World Truth and Material Continuity](docs/CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md)** before implementing the next feature.
 
-The first major falsifier is MCC-001 — Cut, Lift, Place. Its exact first reference design is now recorded in **[MCC-001 Reference Design v1](docs/MCC_001_REFERENCE_DESIGN_2026-12-10.md)**. The source-grounded finding is that the current ledger handles abstract aggregate batches, not spatially selected heterogeneous matter. The next implementation should be a test-only independent rational oracle, after an independent design review and fresh exact native baseline gate. Do not start a universal Matter framework or rewrite the world before the oracle has challenged the candidate.
+The first major falsifier is MCC-001 — Cut, Lift, Place. Its exact reference design and first test-only BigInt-rational oracle are recorded in **[MCC-001 Reference Design v1](docs/MCC_001_REFERENCE_DESIGN_2026-12-10.md)** and `tests/mcc-001-reference-oracle.test.js`. The oracle is a separate reference path, not production matter architecture. Six exact cases passed in a V8 tool-isolate harness against the committed file; native Node/package execution and independent review remain open. Do not start a universal Matter framework or rewrite the world before this reference has been challenged and the current representation has been measured against it.
 
 ### Exact repository baseline and provenance
 - Working ref: revival/boot-to-planet-v0.
 - Latest implementation baseline before this design commit: 9c7722cf4b4088eb51fb8eb170611dd4a38b7e90.
 - main remains read-only. No branch creation, merge, force-push or manual Actions dispatch.
 - Source-code checkpoint: 50d3c05a08c01d7c1f0086fe359e43b643c15bb6.
-- Current test-source commit: 32aeaea13c942a7e7db247666b640830f601882f. The previous checkpoint was the test-file blob SHA, not a Git commit. The correction is recorded in commit 9c7722c.
-- This design commit contains no product/runtime implementation and is not a test execution receipt.
+- Current test-source commit: `1de226473ffcce21b863fc712f398b60e7c625ed`, containing `tests/mcc-001-reference-oracle.test.js`. `sourceCodeCheckpoint` remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`; no product/runtime source was changed.
+- The oracle's V8 harness receipt is recorded in `agent-capabilities.json`. It is not a native Node or full-package test receipt.
 
 ### Verification boundary
 The latest recorded Owner attempt before the capability self-check refactor was 390/391 tests on b80b554, with npm run check passing for 235 modules and no build result in the supplied excerpt. The exact current baseline has not received a fresh full native package gate. The older 385/385 PASS and six-state Opera inspection belong to the exact historical dd72 radial-profile archive only.
 
 walkable-room-v1 remains an experimental Inspect candidate. It is not Play, collision authority, editable matter or Owner-accepted. Presence v0 remains a rough comparator, not a foundation. Do not inherit any historical PASS or browser observation into the current profile.
 
-### MCC-001 preliminary exact reference check — 2026-12-11
+### MCC-001 exact reference and executable oracle — 2026-12-11
 
-The MCC-001 reference design records an **offline mathematical cross-check** (section 12 of the linked design). A separate exact-rational half-space reconstruction produced exact extracted volumes, per-material mass, constituent mass, centre of mass and inertia. A separate floating-point SciPy ConvexHull triangulation over the same vertex sets agreed for volume and first/second moments within approximately 1.14e-13.
+The reference design includes exact-rational source reconstruction and a second executable BigInt-rational implementation in `tests/mcc-001-reference-oracle.test.js`. The expected fixture values include extracted A/B masses `7.119470831811` and `10.878663867872`, total extracted mass `17.998134699683`, and extracted composition `41.7562%` silicate / `58.2438%` iron by mass. The whole-source composition is approximately `60.0576%` / `39.9424%`.
 
-Key quantitative negative control: assigning the extracted mass the whole-source average composition preserves total mass but misattributes approximately 3.293910456976 mass units of silicate and the same amount of iron in opposite directions. The spatial reference says the extracted fragment is about 41.7562% silicate / 58.2438% iron by mass, versus about 60.0576% / 39.9424% for the whole source.
+**Aggregate-ledger negative control:** assigning extracted mass the whole-source average composition conserves total mass but misattributes approximately `3.293910456976` mass units of silicate and the same amount of iron in the opposite direction.
 
-Exact arithmetic confirms the source-remainder decomposition balances volume and first/second moments per material, and that partition planes x=0, x=1/4, x=-1/2 and x=1 do not change the recombined source or extracted moments.
+The first-failed-halfspace remainder decomposition balances volume and first/second spatial moments per material. Artificial partitions at x=0, x=1/4, x=-1/2 and x=1 preserve those measures. The exact six-piece source remainder is connected through positive-area faces; the extracted A/B domains share a non-zero-area material interface under the fixture's perfect-bond assumption. A first adjacency attempt was rejected after detecting sign-insensitive plane normalization; orientation-preserving normalization leaves the exact mass and moment results unchanged.
 
-An exact six-piece face-adjacency check now establishes connectedness for **this fixture only**: the source remainder pieces form a connected graph through positive-area shared faces, and E_A/E_B share a non-zero-area material interface. The first adjacency attempt was discarded after detecting sign-insensitive half-space normalization; orientation-preserving normalization leaves all exact mass and moment outputs unchanged.
+The committed oracle currently has six cases covering exact source/extraction values, local composition error, material balance and partition invariance, fixture topology, rigid transform/mass properties, and invalid/unbounded/zero-volume half-spaces. The exact committed file was re-fetched and executed in a V8 tool-isolate harness: **6/6 PASS**. A zero-normal pseudo-plane is rejected explicitly.
 
-**Evidence boundary:** the scratch calculation is not yet a committed script, test-suite oracle, native package run or independent-agent review. It does not provide a reusable topology implementation or prove candidate correctness, persistence or Owner-observed product behavior. Do not mark MCC-001A PASS. The branch's source/test checkpoints remain unchanged; this iteration changed documentation only. The reference design's latest update before this handoff update is f4fbb824233e4e6ac94bef0049faad1c473d87ae.
+**Evidence boundary:** this is a V8 harness execution, not native `node --test`, `npm test`, `npm run check` or `npm run build`. No independent external design review has been performed. The oracle establishes fixture reference behavior only; it does not prove a candidate backend, durable persistence, browser convergence or Owner-observed product behavior. MCC-001A remains unaccepted.
 
 ### Immediate operation
-Fresh exact native baseline gate when the local project runtime is accessible; independent review of MCC-001's exact fixture and oracle; then implement and execute the test-only reference oracle. The current Opera connection did not return a response in the latest attempt, and no local repository checkout is available in this session. Do not fabricate these gates.
+1. Obtain a fresh exact native package gate for the current HEAD: `npm test`, `npm run check`, and `npm run build`, with Node version and HEAD recorded.
+2. Obtain an independent adversarial review of the reference design and test-only oracle, especially oriented half-space normalization, boundedness proof, face hull construction, moment formulas, adjacency and perfect bonding.
+3. Apply any review corrections, then run the native Node test runner and preserve exact output.
+4. Exercise the current binary occupancy + aggregate ledger as the explicit negative control; only then compare a bounded candidate.
+
+The execution container could not clone the repository because direct GitHub network access is unavailable, and the archive endpoints were not accessible through the web path. Do not fabricate native package or browser results. The latest stored Opera connection attempt also returned no response.
 
 ### Agent continuity
 At every substantial iteration: resolve HEAD; separate facts from hypotheses; preserve failed cases; bind evidence to exact source and environment; update the handoff and campaign record; leave the repository more inspectable than before. Owner-observed product behavior outranks machine PASS. Never claim a browser, native run or Owner acceptance that did not occur.
