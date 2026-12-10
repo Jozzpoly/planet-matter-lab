@@ -610,11 +610,34 @@ This cross-check does **not** establish:
 
 - a committed, reproducible test-only oracle;
 - correctness of a production extractor or candidate data representation;
-- connectedness of the remaining source or detached-fragment topology by a general topology algorithm;
+- a reusable topology engine or connectivity guarantees for arbitrary candidate representations; the exact adjacency check in §12.7 applies only to this fixture;
 - durable transaction recovery, browser persistence, Play/Inspect convergence or Owner-observed product behavior;
 - suitability of polyhedra, voxels, SDFs or CSG as the planet's universal matter representation.
 
 The next exact implementation must preserve these values as reference expectations, add direct topology/connectivity checks, cover degenerate and redundant half-space cases, and be independently reviewed before any production candidate is selected.
+
+### 12.7 Corrected half-space orientation and fixture connectivity
+
+An adversarial check found a defect in the scratch utility's first half-space key: it normalized a supporting plane without preserving inequality orientation. When intersecting two pieces that carried opposite inequalities for the same plane, that key could collapse both constraints into one. The first adjacency attempt was therefore discarded.
+
+The key was corrected to normalize only by a **positive** scale, so opposite half-spaces remain distinct. The exact source regions `D_A`, `D_B`, extracted regions `E_A`, `E_B`, and all six remainder pieces were recalculated. All previously recorded exact volumes and moments remained unchanged.
+
+With the corrected key, the six first-failed-halfspace pieces of the complete source remainder have this positive-area face-adjacency graph:
+
+```text
+P0: P2, P3, P4, P5
+P1: P2, P3, P4, P5
+P2: P0, P1, P4, P5
+P3: P0, P1, P4, P5
+P4: P0, P1, P2, P3
+P5: P0, P1, P2, P3
+```
+
+Every listed adjacency has at least three non-collinear exact shared vertices, so it represents a two-dimensional shared face rather than only an edge or point. The graph is connected. Separately, `E_A ∩ E_B` has six exact vertices of affine dimension two: the two material domains share a non-zero-area interface. Since `E = D ∩ C` is convex and non-empty, the detached composite is connected under the fixture's perfect-bond assumption.
+
+This establishes connectedness for **this exact reference fixture and its stated bond assumption**. It is not a reusable topology algorithm and does not prove that a sampled field, mesh, voxel candidate or future production backend preserves the same topology.
+
+The correction also exposes a required oracle rule: canonicalize oriented half-spaces only by positive scaling; explicitly test affine dimension and reject zero-volume regions; distinguish duplicate same-direction constraints from opposing constraints; and verify boundedness rather than assuming that a finite set of enumerated vertices proves it.
 
 ## 13. Next step
 
