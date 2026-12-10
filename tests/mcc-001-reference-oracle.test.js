@@ -1,0 +1,414 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+const gcd = (a, b) => {
+  a = a < 0n ? -a : a;
+  b = b < 0n ? -b : b;
+  while (b !== 0n) [a, b] = [b, a % b];
+  return a;
+};
+const Q = (numerator, denominator = 1n) => {
+  let n = BigInt(numerator), d = BigInt(denominator);
+  if (d === 0n) throw new Error('Rational denominator must be non-zero.');
+  if (d < 0n) { n = -n; d = -d; }
+  const divisor = gcd(n, d);
+  return { n: n / divisor, d: d / divisor };
+};
+const qAdd = (a, b) => Q(a.n * b.d + b.n * a.d, a.d * b.d);
+const qSub = (a, b) => Q(a.n * b.d - b.n * a.d, a.d * b.d);
+const qMul = (a, b) => Q(a.n * b.n, a.d * b.d);
+const qDiv = (a, b) => {
+  if (b.n === 0n) throw new Error('Division by zero.');
+  return Q(a.n * b.d, a.d * b.n);
+};
+const qAbs = (a) => Q(a.n < 0n ? -a.n : a.n, a.d);
+const qNeg = (a) => Q(-a.n, a.d);
+const qCmp = (a, b) => {
+  const delta = a.n * b.d - b.n * a.d;
+  return delta < 0n ? -1 : delta > 0n ? 1 : 0;
+};
+const qEq = (a, b) => qCmp(a, b) === 0;
+const qString = (a) => a.d === 1n ? String(a.n) : String(a.n) + '/' + String(a.d);
+const qNumber = (a) => Number(a.n) / Number(a.d);
+const qFixed = (a, digits = 12) => qNumber(a).toFixed(digits);
+const ZERO = Q(0n);
+const ONE = Q(1n);
+
+const vAdd = (a, b) => a.map((v, i) => qAdd(v, b[i]));
+const vSub = (a, b) => a.map((v, i) => qSub(v, b[i]));
+const vScale = (v, s) => v.map((x) => qMul(x, s));
+const vDot = (a, b) => a.reduce((sum, x, i) => qAdd(sum, qMul(x, b[i])), ZERO);
+const vCross = (a, b) => [
+  qSub(qMul(a[1], b[2]), qMul(a[2], b[1])),
+  qSub(qMul(a[2], b[0]), qMul(a[0], b[2])),
+  qSub(qMul(a[0], b[1]), qMul(a[1], b[0])),
+];
+const vZero = (v) => v.every((x) => x.n === 0n);
+const vEqual = (a, b) => a.every((x, i) => qEq(x, b[i]));
+const vSum = (vectors) => vectors.reduce(vAdd, [ZERO, ZERO, ZERO]);
+const outer = (a, b) => a.map((x) => b.map((y) => qMul(x, y)));
+const mAdd = (a, b) => a.map((row, i) => row.map((x, j) => qAdd(x, b[i][j])));
+const mScale = (a, s) => a.map((row) => row.map((x) => qMul(x, s)));
+const mTranspose = (a) => a[0].map((_, j) => a.map((row) => row[j]));
+const mMultiply = (a, b) => a.map((row) => b[0].map((_, j) =>
+  row.reduce((sum, x, k) => qAdd(sum, qMul(x, b[k][j])), ZERO)));
+const det3 = (a, b, c) => vDot(a, vCross(b, c));
+const vectorKey = (v) => v.map(qString).join('|');
+
+const makePlane = (a, b) => ({ a, b });
+const planeValues = (plane) => [...plane.a, plane.b];
+const planeKey = (plane) => {
+  const values = planeValues(plane);
+  const pivot = values.find((x) => x.n !== 0n);
+  if (!pivot) throw new Error('A half-space plane cannot have all-zero coefficients.');
+  const positiveScale = qAbs(pivot);
+  return values.map((x) => qString(qDiv(x, positiveScale))).join('|');
+};
+const uniquePlanes = (planes) => {
+  const map = new Map();
+  for (const plane of planes) map.set(planeKey(plane), plane);
+  return [...map.values()];
+};
+const complement = (plane) => makePlane(plane.a.map(qNeg), qNeg(plane.b));
+
+const sourcePlanes = [
+  makePlane([ONE, ZERO, ZERO], Q(4)),
+  makePlane([Q(-1), ZERO, ZERO], Q(4)),
+  makePlane([ZERO, ONE, ZERO], Q(3)),
+  makePlane([ZERO, Q(-1), ZERO], Q(3)),
+  makePlane([ZERO, ZERO, ONE], Q(2)),
+  makePlane([ZERO, ZERO, Q(-1)], Q(2)),
+];
+const materialAPlane = makePlane([ONE, Q(2), Q(-1)], Q(15, 4));
+const materialBPlane = complement(materialAPlane);
+const cutterCenter = [Q(1, 4), Q(9, 5), ZERO];
+const cutterAxes = [
+  [Q(-3, 13), Q(12, 13), Q(4, 13)],
+  [Q(4, 13), Q(-3, 13), Q(12, 13)],
+  [Q(12, 13), Q(4, 13), Q(-3, 13)],
+];
+const cutterHalfExtents = [Q(6, 5), Q(9, 10), Q(7, 10)];
+const cutterPlanes = cutterAxes.flatMap((axis, i) => [
+  makePlane(axis, qAdd(cutterHalfExtents[i], vDot(axis, cutterCenter))),
+  makePlane(axis.map(qNeg), qSub(cutterHalfExtents[i], vDot(axis, cutterCenter))),
+]);
+
+const determinantSolve = (p, q, r) => {
+  const matrix = [p.a, q.a, r.a], rhs = [p.b, q.b, r.b];
+  const determinant = det3(...matrix);
+  if (determinant.n === 0n) return null;
+  const coordinate = (column) => {
+    const replaced = matrix.map((row, i) => row.map((value, j) => j === column ? rhs[i] : value));
+    return qDiv(det3(...replaced), determinant);
+  };
+  return [coordinate(0), coordinate(1), coordinate(2)];
+};
+const enumerateVertices = (inputPlanes) => {
+  const planes = uniquePlanes(inputPlanes), vertices = new Map();
+  for (let i = 0; i < planes.length - 2; i += 1) {
+    for (let j = i + 1; j < planes.length - 1; j += 1) {
+      for (let k = j + 1; k < planes.length; k += 1) {
+        const point = determinantSolve(planes[i], planes[j], planes[k]);
+        if (!point) continue;
+        if (!planes.every((plane) => qCmp(vDot(plane.a, point), plane.b) <= 0)) continue;
+        vertices.set(vectorKey(point), point);
+      }
+    }
+  }
+  return [...vertices.values()];
+};
+const affineDimension = (points) => {
+  if (points.length === 0) return -1;
+  const origin = points[0];
+  const first = points.find((point) => !vEqual(point, origin));
+  if (!first) return 0;
+  let normal = null;
+  for (const point of points) {
+    const candidate = vCross(vSub(first, origin), vSub(point, origin));
+    if (!vZero(candidate)) { normal = candidate; break; }
+  }
+  if (!normal) return 1;
+  return points.some((point) => vDot(normal, vSub(point, origin)).n !== 0n) ? 3 : 2;
+};
+const isBounded = (inputPlanes) => {
+  const normals = uniquePlanes(inputPlanes).map((plane) => plane.a);
+  let rankThree = false;
+  for (let i = 0; i < normals.length - 2 && !rankThree; i += 1) {
+    for (let j = i + 1; j < normals.length - 1 && !rankThree; j += 1) {
+      for (let k = j + 1; k < normals.length; k += 1) {
+        if (det3(normals[i], normals[j], normals[k]).n !== 0n) { rankThree = true; break; }
+      }
+    }
+  }
+  if (!rankThree) return false;
+  for (let i = 0; i < normals.length - 1; i += 1) {
+    for (let j = i + 1; j < normals.length; j += 1) {
+      const direction = vCross(normals[i], normals[j]);
+      if (vZero(direction)) continue;
+      if (normals.every((normal) => qCmp(vDot(normal, direction), ZERO) <= 0)) return false;
+      if (normals.every((normal) => qCmp(vDot(normal, direction), ZERO) >= 0)) return false;
+    }
+  }
+  return true;
+};
+
+const orient2 = (o, a, b) => qSub(
+  qMul(qSub(a.u, o.u), qSub(b.v, o.v)),
+  qMul(qSub(a.v, o.v), qSub(b.u, o.u)),
+);
+const convexHull2 = (points) => {
+  const map = new Map();
+  for (const point of points) map.set(vectorKey(point.p), point);
+  const sorted = [...map.values()].sort((a, b) => qCmp(a.u, b.u) || qCmp(a.v, b.v));
+  if (sorted.length <= 1) return sorted;
+  const lower = [];
+  for (const point of sorted) {
+    while (lower.length >= 2 && qCmp(orient2(lower[lower.length - 2], lower[lower.length - 1], point), ZERO) <= 0) lower.pop();
+    lower.push(point);
+  }
+  const upper = [];
+  for (let i = sorted.length - 1; i >= 0; i -= 1) {
+    const point = sorted[i];
+    while (upper.length >= 2 && qCmp(orient2(upper[upper.length - 2], upper[upper.length - 1], point), ZERO) <= 0) upper.pop();
+    upper.push(point);
+  }
+  return lower.slice(0, -1).concat(upper.slice(0, -1));
+};
+
+const ZERO_MEASURE = {
+  volume: ZERO,
+  firstMoment: [ZERO, ZERO, ZERO],
+  secondMoment: [[ZERO, ZERO, ZERO], [ZERO, ZERO, ZERO], [ZERO, ZERO, ZERO]],
+  vertices: [],
+};
+const addMeasures = (a, b) => ({
+  volume: qAdd(a.volume, b.volume),
+  firstMoment: vAdd(a.firstMoment, b.firstMoment),
+  secondMoment: mAdd(a.secondMoment, b.secondMoment),
+  vertices: [],
+});
+const scaleMeasure = (measure, scale) => ({
+  volume: qMul(measure.volume, scale),
+  firstMoment: vScale(measure.firstMoment, scale),
+  secondMoment: mScale(measure.secondMoment, scale),
+  vertices: measure.vertices,
+});
+const sumMeasures = (measures) => measures.reduce(addMeasures, ZERO_MEASURE);
+const tetraMeasure = (vertices) => {
+  const determinant = qAbs(det3(
+    vSub(vertices[1], vertices[0]),
+    vSub(vertices[2], vertices[0]),
+    vSub(vertices[3], vertices[0]),
+  ));
+  const volume = qDiv(determinant, Q(6));
+  if (volume.n === 0n) return ZERO_MEASURE;
+  const sum = vSum(vertices);
+  const firstMoment = vScale(sum, qDiv(volume, Q(4)));
+  let second = outer(sum, sum);
+  for (const vertex of vertices) second = mAdd(second, outer(vertex, vertex));
+  return { volume, firstMoment, secondMoment: mScale(second, qDiv(volume, Q(20))), vertices: [] };
+};
+const polyhedronMeasure = (inputPlanes) => {
+  const planes = uniquePlanes(inputPlanes), vertices = enumerateVertices(planes);
+  if (vertices.length === 0) return { ...ZERO_MEASURE, vertices: [] };
+  if (!isBounded(planes)) throw new Error('Reference oracle encountered an unbounded non-empty region.');
+  if (affineDimension(vertices) !== 3) return { ...ZERO_MEASURE, vertices };
+  const center = vScale(vSum(vertices), qDiv(ONE, Q(vertices.length)));
+  let result = ZERO_MEASURE;
+  for (const plane of planes) {
+    const faceVertices = vertices.filter((point) => qEq(vDot(plane.a, point), plane.b));
+    if (faceVertices.length < 3) continue;
+    let dropAxis = 0;
+    for (let axis = 1; axis < 3; axis += 1) {
+      if (qCmp(qAbs(plane.a[axis]), qAbs(plane.a[dropAxis])) > 0) dropAxis = axis;
+    }
+    const keptAxes = [0, 1, 2].filter((axis) => axis !== dropAxis);
+    const hull = convexHull2(faceVertices.map((point) => ({
+      p: point, u: point[keptAxes[0]], v: point[keptAxes[1]],
+    })));
+    if (hull.length < 3) continue;
+    for (let i = 1; i < hull.length - 1; i += 1) {
+      result = addMeasures(result, tetraMeasure([center, hull[0].p, hull[i].p, hull[i + 1].p]));
+    }
+  }
+  return { ...result, vertices };
+};
+const assertMeasureEqual = (actual, expected, label) => {
+  assert.equal(qString(actual.volume), qString(expected.volume), label + ' volume');
+  for (let i = 0; i < 3; i += 1) {
+    assert.equal(qString(actual.firstMoment[i]), qString(expected.firstMoment[i]), label + ' first moment ' + i);
+    for (let j = 0; j < 3; j += 1) {
+      assert.equal(qString(actual.secondMoment[i][j]), qString(expected.secondMoment[i][j]), label + ' second moment ' + i + ',' + j);
+    }
+  }
+};
+const massProperties = (materialGeometries) => {
+  const totals = sumMeasures(materialGeometries.map(({ geometry, density }) => scaleMeasure(geometry, density)));
+  const mass = totals.volume;
+  const center = vScale(totals.firstMoment, qDiv(ONE, mass));
+  const trace = qAdd(qAdd(totals.secondMoment[0][0], totals.secondMoment[1][1]), totals.secondMoment[2][2]);
+  const inertiaOrigin = totals.secondMoment.map((row, i) =>
+    row.map((value, j) => qSub(i === j ? trace : ZERO, value)));
+  const centerSquared = vDot(center, center);
+  const shift = center.map((x, i) => center.map((y, j) =>
+    qMul(mass, qSub(i === j ? centerSquared : ZERO, qMul(x, y)))));
+  const inertiaCenter = inertiaOrigin.map((row, i) => row.map((value, j) => qSub(value, shift[i][j])));
+  return { mass, center, inertiaCenter };
+};
+const transformPlane = (plane, rotation, translation) => {
+  const normal = rotation.map((row) => vDot(row, plane.a));
+  return makePlane(normal, qAdd(plane.b, vDot(normal, translation)));
+};
+const transformPlanes = (planes, rotation, translation) =>
+  planes.map((plane) => transformPlane(plane, rotation, translation));
+const remainderPieces = (materialPlane) => cutterPlanes.map((cutter, index) => {
+  const planes = [...sourcePlanes, ...cutterPlanes.slice(0, index), complement(cutter), materialPlane];
+  return { planes, measure: polyhedronMeasure(planes) };
+});
+const partitionedMeasure = (regions, xCoordinate) => {
+  const left = makePlane([ONE, ZERO, ZERO], xCoordinate);
+  const right = makePlane([Q(-1), ZERO, ZERO], qNeg(xCoordinate));
+  return sumMeasures(regions.flatMap((region) => [
+    polyhedronMeasure([...region.planes, left]),
+    polyhedronMeasure([...region.planes, right]),
+  ]));
+};
+
+const sourceA = polyhedronMeasure([...sourcePlanes, materialAPlane]);
+const sourceB = polyhedronMeasure([...sourcePlanes, materialBPlane]);
+const extractedPlanesA = [...sourcePlanes, ...cutterPlanes, materialAPlane];
+const extractedPlanesB = [...sourcePlanes, ...cutterPlanes, materialBPlane];
+const extractedA = polyhedronMeasure(extractedPlanesA);
+const extractedB = polyhedronMeasure(extractedPlanesB);
+const remainderA = remainderPieces(materialAPlane);
+const remainderB = remainderPieces(materialBPlane);
+const remainderMeasureA = sumMeasures(remainderA.map((piece) => piece.measure));
+const remainderMeasureB = sumMeasures(remainderB.map((piece) => piece.measure));
+const sourceMassA = scaleMeasure(sourceA, Q(5, 2));
+const sourceMassB = scaleMeasure(sourceB, Q(7, 2));
+const extractedMassA = scaleMeasure(extractedA, Q(5, 2));
+const extractedMassB = scaleMeasure(extractedB, Q(7, 2));
+
+test('MCC-001 reference oracle reproduces exact source and extracted material volumes', () => {
+  assert.equal(qString(sourceA.volume), '38811/256');
+  assert.equal(qString(sourceB.volume), '10341/256');
+  assert.equal(qString(qAdd(sourceA.volume, sourceB.volume)), '192');
+  assert.equal(qString(extractedA.volume), '2338319/821100');
+  assert.equal(qString(extractedB.volume), '1470029497/472953600');
+  assert.equal(qString(qAdd(extractedA.volume, extractedB.volume)), '1029193/172800');
+  assert.equal(qString(extractedMassA.volume), '2338319/328440');
+  assert.equal(qString(extractedMassB.volume), '1470029497/135129600');
+  assert.equal(qString(qAdd(extractedMassA.volume, extractedMassB.volume)), '17024565199/945907200');
+});
+
+test('MCC-001 material composition exposes the aggregate-ledger negative control', () => {
+  const extractedSilicate = qAdd(qMul(extractedMassA.volume, Q(3, 4)), qMul(extractedMassB.volume, Q(1, 5)));
+  const extractedIron = qAdd(qMul(extractedMassA.volume, Q(1, 4)), qMul(extractedMassB.volume, Q(4, 5)));
+  const sourceSilicate = qAdd(qMul(sourceMassA.volume, Q(3, 4)), qMul(sourceMassB.volume, Q(1, 5)));
+  const sourceIron = qAdd(qMul(sourceMassA.volume, Q(1, 4)), qMul(sourceMassB.volume, Q(4, 5)));
+  const extractedTotal = qAdd(extractedMassA.volume, extractedMassB.volume);
+  const sourceTotal = qAdd(sourceMassA.volume, sourceMassB.volume);
+  const aggregateSilicate = qDiv(qMul(extractedTotal, sourceSilicate), sourceTotal);
+  const aggregateIron = qDiv(qMul(extractedTotal, sourceIron), sourceTotal);
+  assert.equal(qFixed(extractedSilicate), '7.515335897433');
+  assert.equal(qFixed(extractedIron), '10.482798802250');
+  assert.equal(qFixed(qSub(aggregateSilicate, extractedSilicate)), '3.293910456976');
+  assert.equal(qFixed(qSub(aggregateIron, extractedIron)), '-3.293910456976');
+});
+
+test('MCC-001 remainder and artificial partitions preserve exact spatial moments', () => {
+  assertMeasureEqual(addMeasures(remainderMeasureA, extractedA), sourceA, 'material A conservation');
+  assertMeasureEqual(addMeasures(remainderMeasureB, extractedB), sourceB, 'material B conservation');
+  const partitionPositions = [Q(0), Q(1, 4), Q(-1, 2), Q(1)];
+  for (const position of partitionPositions) {
+    assertMeasureEqual(partitionedMeasure([{ planes: [...sourcePlanes, materialAPlane] }], position), sourceA, 'source A partition ' + qString(position));
+    assertMeasureEqual(partitionedMeasure([{ planes: [...sourcePlanes, materialBPlane] }], position), sourceB, 'source B partition ' + qString(position));
+    assertMeasureEqual(partitionedMeasure([{ planes: extractedPlanesA }], position), extractedA, 'extract A partition ' + qString(position));
+    assertMeasureEqual(partitionedMeasure([{ planes: extractedPlanesB }], position), extractedB, 'extract B partition ' + qString(position));
+    assertMeasureEqual(partitionedMeasure(remainderA, position), remainderMeasureA, 'remainder A partition ' + qString(position));
+    assertMeasureEqual(partitionedMeasure(remainderB, position), remainderMeasureB, 'remainder B partition ' + qString(position));
+  }
+});
+
+test('MCC-001 exact fixture has connected remainder and a bonded material interface', () => {
+  const solidPieces = cutterPlanes.map((cutter, index) => [
+    ...sourcePlanes, ...cutterPlanes.slice(0, index), complement(cutter),
+  ]);
+  const edges = [];
+  for (let i = 0; i < solidPieces.length - 1; i += 1) {
+    for (let j = i + 1; j < solidPieces.length; j += 1) {
+      const sharedVertices = enumerateVertices([...solidPieces[i], ...solidPieces[j]]);
+      if (affineDimension(sharedVertices) === 2) edges.push([i, j]);
+    }
+  }
+  assert.deepEqual(edges, [
+    [0, 2], [0, 3], [0, 4], [0, 5],
+    [1, 2], [1, 3], [1, 4], [1, 5],
+    [2, 4], [2, 5], [3, 4], [3, 5],
+  ]);
+  const materialInterface = enumerateVertices([
+    ...sourcePlanes, ...cutterPlanes, materialAPlane, materialBPlane,
+  ]);
+  assert.equal(affineDimension(materialInterface), 2);
+  assert.equal(materialInterface.length, 6);
+});
+
+test('MCC-001 oracle preserves mass properties under rigid destination placement', () => {
+  const props = massProperties([
+    { geometry: extractedA, density: Q(5, 2) },
+    { geometry: extractedB, density: Q(7, 2) },
+  ]);
+  assert.equal(qFixed(props.center[0]), '0.252723653572');
+  assert.equal(qFixed(props.center[1]), '1.857084850422');
+  assert.equal(qFixed(props.center[2]), '-0.008194325136');
+  const expectedInertia = [
+    ['12.575335013562', '1.378240349182', '-0.126464842308'],
+    ['1.378240349182', '8.650409115806', '-1.369843903365'],
+    ['-0.126464842308', '-1.369843903365', '10.877149354756'],
+  ];
+  for (let i = 0; i < 3; i += 1) {
+    for (let j = 0; j < 3; j += 1) {
+      assert.ok(Math.abs(qNumber(props.inertiaCenter[i][j]) - Number(expectedInertia[i][j])) < 1e-11);
+    }
+  }
+  const rotation = [
+    [ZERO, Q(-1), ZERO],
+    [ONE, ZERO, ZERO],
+    [ZERO, ZERO, ONE],
+  ];
+  const destination = [Q(8), ZERO, ZERO];
+  const translation = vSub(destination, rotation.map((row) => vDot(row, props.center)));
+  const movedSource = transformPlanes(sourcePlanes, rotation, translation);
+  const movedCutter = transformPlanes(cutterPlanes, rotation, translation);
+  const movedMaterialA = transformPlane(materialAPlane, rotation, translation);
+  const movedMaterialB = transformPlane(materialBPlane, rotation, translation);
+  const movedA = polyhedronMeasure([...movedSource, ...movedCutter, movedMaterialA]);
+  const movedB = polyhedronMeasure([...movedSource, ...movedCutter, movedMaterialB]);
+  assert.equal(qString(movedA.volume), qString(extractedA.volume));
+  assert.equal(qString(movedB.volume), qString(extractedB.volume));
+  const movedProps = massProperties([
+    { geometry: movedA, density: Q(5, 2) },
+    { geometry: movedB, density: Q(7, 2) },
+  ]);
+  assert.ok(vEqual(movedProps.center, destination));
+  const expectedMovedInertia = mMultiply(mMultiply(rotation, props.inertiaCenter), mTranspose(rotation));
+  for (let i = 0; i < 3; i += 1) {
+    for (let j = 0; j < 3; j += 1) {
+      assert.equal(qString(movedProps.inertiaCenter[i][j]), qString(expectedMovedInertia[i][j]));
+    }
+  }
+  assert.ok([...movedA.vertices, ...movedB.vertices].every((point) => qCmp(point[0], Q(4)) > 0),
+    'destination fragment must not overlap source x <= 4');
+});
+
+test('MCC-001 half-space oracle preserves orientation and rejects degenerate/unbounded regions', () => {
+  const xLessEqualZero = makePlane([ONE, ZERO, ZERO], ZERO);
+  const xGreaterEqualZero = makePlane([Q(-1), ZERO, ZERO], ZERO);
+  const duplicateXLessEqualZero = makePlane([Q(2), ZERO, ZERO], ZERO);
+  assert.notEqual(planeKey(xLessEqualZero), planeKey(xGreaterEqualZero));
+  assert.equal(planeKey(xLessEqualZero), planeKey(duplicateXLessEqualZero));
+  assert.equal(isBounded(sourcePlanes), true);
+  assert.equal(isBounded(sourcePlanes.slice(1)), false);
+  const zeroThickness = polyhedronMeasure([...sourcePlanes, xLessEqualZero, xGreaterEqualZero]);
+  assert.equal(qString(zeroThickness.volume), '0');
+});
