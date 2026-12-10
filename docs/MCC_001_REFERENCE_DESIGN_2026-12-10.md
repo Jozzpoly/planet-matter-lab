@@ -639,10 +639,40 @@ This establishes connectedness for **this exact reference fixture and its stated
 
 The correction also exposes a required oracle rule: canonicalize oriented half-spaces only by positive scaling; explicitly test affine dimension and reject zero-volume regions; distinguish duplicate same-direction constraints from opposing constraints; and verify boundedness rather than assuming that a finite set of enumerated vertices proves it.
 
+## 12.8 Test-only exact oracle implementation — 2026-12-11
+
+The first executable reference implementation is now committed at:
+
+`tests/mcc-001-reference-oracle.test.js`
+
+It is deliberately test-only. It does not import production geometry, field, ownership or meshing code. Its numeric core uses reduced `BigInt` rationals and exact half-space operations. It:
+
+- enumerates feasible vertices from exact triple-plane intersections;
+- preserves half-space orientation when deduplicating positively scaled constraints;
+- checks boundedness through the recession cone of the oriented normal set;
+- reconstructs planar convex faces with exact 2D orientation predicates;
+- integrates volume, first moments and second moments through an exact tetrahedral fan;
+- derives material mass, centre of mass and inertia;
+- computes the six-piece first-failed-halfspace source remainder;
+- tests fixture-specific face connectivity, artificial partition invariance and rigid placement.
+
+The module currently contains six `node:test` cases. The exact committed file was fetched from the branch and its six test callbacks were executed in a V8 tool-isolate harness. Only the `node:test` registration and `node:assert/strict` imports were adapted to the harness; the oracle algorithms and assertions were unchanged.
+
+<badge color="warning">6/6 V8 harness pass — native package gate pending</badge>
+
+**Execution boundary:** this is not a native `node --test` or `npm test` run. Neither `npm run check` nor `npm run build` has been run for this branch in the current environment. The full local repository archive could not be obtained here, and direct network access from the execution container is unavailable.
+
+**Review boundary:** no independent external agent has reviewed this fixture or oracle yet. The code is therefore a first executable reference candidate, not an accepted oracle and not an architecture selection. The design sequence was advanced to make a concrete object available for review; the outstanding review and native package gate remain mandatory before the reference is used to qualify any production candidate.
+
+The exact test-source checkpoint containing this file is `1de226473ffcce21b863fc712f398b60e7c625ed`. The current `sourceCodeCheckpoint` remains unchanged because no product/runtime source was modified.
+
+---
+
 ## 13. Next step
 
-1. Obtain a fresh exact native baseline gate on the current branch/package when the local project runtime is accessible.
-2. Ask one independent agent to review this design against the source, particularly the half-space oracle, mass moments, material custody and the boundary between semantic serialization and durability.
-3. If the design survives, implement the reference oracle as a standalone test-only module and verify it against independently derived invariants before implementing any candidate representation.
-4. Run the existing current representation + ledger as a negative control.
-5. Only then add the first candidate path.
+1. Resolve the exact current branch HEAD on the Owner's local checkout and run the complete native package gate: `npm test`, `npm run check`, and `npm run build`. Bind every result to that exact HEAD and Node version.
+2. Obtain an independent adversarial review of this reference design and `tests/mcc-001-reference-oracle.test.js`. In particular, challenge half-space boundedness, degeneracy handling, face reconstruction, moment integration, the adjacency test and the material-bond assumption.
+3. Correct any review findings, then run the oracle under the native Node test runner and preserve exact output and source/build identity.
+4. Exercise the current binary occupancy plus aggregate ledger as the explicit negative control. Quantify its local composition error against the spatial oracle; do not disguise total-mass conservation as material correctness.
+5. Compare a bounded first candidate only after those gates. Do not select a global matter representation from this one fixture.
+
