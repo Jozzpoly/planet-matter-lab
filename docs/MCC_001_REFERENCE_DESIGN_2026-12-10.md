@@ -532,15 +532,6 @@ An independent agent/reviewer should attempt to reject the fixture, oracle and t
 
 ---
 
-## 12. Next step
-
-1. Obtain a fresh exact native baseline gate on the current branch/package when the local project runtime is accessible.
-2. Ask one independent agent to review this design against the source, particularly the half-space oracle, mass moments, material custody and the boundary between semantic serialization and durability.
-3. If the design survives, implement the reference oracle as a standalone test-only module and verify it against independently derived invariants before implementing any candidate representation.
-4. Run the existing current representation + ledger as a negative control.
-5. Only then add the first candidate path.
-
-
 ## 12. Preliminary exact arithmetic cross-check — 2026-12-11
 
 **Status: offline mathematical cross-check only.** This section records a separate exact-rational reconstruction of the fixture. The calculation did not call production PML code or a candidate extractor. Its script is not yet committed, has not been run as part of the repository package, and has not received an independent agent review. These values are useful reference data, not an MCC-001A PASS and not an architecture decision.
@@ -624,3 +615,11 @@ This cross-check does **not** establish:
 - suitability of polyhedra, voxels, SDFs or CSG as the planet's universal matter representation.
 
 The next exact implementation must preserve these values as reference expectations, add direct topology/connectivity checks, cover degenerate and redundant half-space cases, and be independently reviewed before any production candidate is selected.
+
+## 13. Next step
+
+1. Obtain a fresh exact native baseline gate on the current branch/package when the local project runtime is accessible.
+2. Ask one independent agent to review this design against the source, particularly the half-space oracle, mass moments, material custody and the boundary between semantic serialization and durability.
+3. If the design survives, implement the reference oracle as a standalone test-only module and verify it against independently derived invariants before implementing any candidate representation.
+4. Run the existing current representation + ledger as a negative control.
+5. Only then add the first candidate path.
