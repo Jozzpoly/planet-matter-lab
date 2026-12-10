@@ -392,3 +392,38 @@ Do not start a universal rewrite. Do not promote CAVE-001, Presence v0, the curr
 - First technical target: W0 + independent MCC-001 reference-design review.
 
 This is a campaign bootstrap, not a product milestone or a claim that the current package passes.
+
+
+## 13. MCC-001 reference-design checkpoint — 2026-12-10
+
+Design record: [MCC-001 Reference Design v1](MCC_001_REFERENCE_DESIGN_2026-12-10.md).
+
+### New source-level findings
+
+Direct inspection of the exact implementation and tests confirms that the current MAT line is an aggregate ledger experiment, not spatial extraction:
+
+- `OwnershipLedger` stores scalar mass, one aggregate composition map, owner, provenance and a revision counter. A partial transfer subtracts scalar mass and copies the source's aggregate composition to the child. It cannot derive the local composition of a spatially selected fragment.
+- `MAT-001` transfers synthetic masses between synthetic batches. It does not bind mass to any geometric region.
+- `MAT-002` injects failpoints around in-memory journal/after-state handling and reconstructs from `exportState()`. It does not test a real process crash or durable browser storage.
+- `UniformCartesianField` is binary centre-sampled occupancy; it carries no per-material or partial-volume state.
+- `PlanetWorldQuery` explicitly returns material identity as unavailable and requires a specimen-reference field, not persistent matter authority.
+
+These are scoped implementations, not necessarily defects in their original experiments. They do prove that MCC-001 cannot be built by simply calling the current ledger after changing a mesh.
+
+### Reference fixture decisions
+
+- Source body: `[-4,4] × [-3,3] × [-2,2]`.
+- Two bonded material regions separated by `x + 2y - z = 15/4`.
+- Exposed source face at `y=3`.
+- Asymmetric rationally rotated parallelepiped cutter, intersecting both the material interface and artificial partition `x=0`.
+- Cutter and source intersection produce one composite detached body and an exterior-connected notch.
+- Exact rational half-space oracle computes volume, per-material mass/composition, centre of mass and inertia independently.
+- Candidate representation remains open; current occupancy+ledger path is a required negative control.
+
+### Review status
+
+This is a source-grounded reference design with an internal adversarial review. It has **not** yet received an independent agent review, and its oracle has not been implemented or executed. No production architecture has been selected.
+
+### Next operation
+
+Fresh exact native baseline gate when the local runtime is reachable; independent review of the MCC-001 fixture and oracle; then test-only oracle implementation before any production candidate.
