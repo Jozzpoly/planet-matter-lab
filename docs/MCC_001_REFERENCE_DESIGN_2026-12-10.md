@@ -649,6 +649,7 @@ It is deliberately test-only. It does not import production geometry, field, own
 
 - enumerates feasible vertices from exact triple-plane intersections;
 - preserves half-space orientation when deduplicating positively scaled constraints;
+- decides exact feasibility with Fourier–Motzkin elimination before classifying a region;
 - checks boundedness through the recession cone of the oriented normal set;
 - reconstructs planar convex faces with exact 2D orientation predicates;
 - integrates volume, first moments and second moments through an exact tetrahedral fan;
@@ -659,13 +660,15 @@ It is deliberately test-only. It does not import production geometry, field, own
 
 The module currently contains six `node:test` cases. The exact committed file was fetched from the branch and its six test callbacks were executed in a V8 tool-isolate harness. Only the `node:test` registration and `node:assert/strict` imports were adapted to the harness; the oracle algorithms and assertions were unchanged.
 
+An adversarial pass found that the earlier implementation returned an empty zero-measure region whenever vertex enumeration returned no points, before checking feasibility or boundedness. That conflated an empty intersection with a feasible unbounded half-space. The oracle now performs exact Fourier–Motzkin elimination first, then checks the recession cone, then enumerates vertices. It distinguishes an infeasible empty system, a non-empty unbounded region with no vertices, an unbounded octant that has a vertex, a bounded lower-dimensional zero-volume region, and a full-dimensional bounded region. The rotated cutter's own six half-spaces are also checked as a bounded feasible polyhedron. Constituent mass is now explicitly checked across extracted plus remaining material.
+
 **Current harness result: 6/6 PASS; native package gate pending.**
 
 **Execution boundary:** this is not a native `node --test` or `npm test` run. Neither `npm run check` nor `npm run build` has been run for this branch in the current environment. The full local repository archive could not be obtained here, and direct network access from the execution container is unavailable.
 
 **Review boundary:** no independent external agent has reviewed this fixture or oracle yet. The code is therefore a first executable reference candidate, not an accepted oracle and not an architecture selection. The design sequence was advanced to make a concrete object available for review; the outstanding review and native package gate remain mandatory before the reference is used to qualify any production candidate.
 
-The exact test-source checkpoint containing the current version of this file is `8a70f5d6456d536ec6e6c03bfab9d3cc385e6438`. The current `sourceCodeCheckpoint` remains unchanged because no product/runtime source was modified.
+The exact test-source checkpoint containing the current version of this file is `92e78402a8f5d829ceb55620dde8d2078f2f419b`. The current `sourceCodeCheckpoint` remains unchanged because no product/runtime source was modified.
 
 ---
 
