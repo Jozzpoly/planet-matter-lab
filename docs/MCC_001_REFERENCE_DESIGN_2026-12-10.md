@@ -654,6 +654,7 @@ It is deliberately test-only. It does not import production geometry, field, own
 - integrates volume, first moments and second moments through an exact tetrahedral fan;
 - derives material mass, centre of mass and inertia;
 - computes the six-piece first-failed-halfspace source remainder;
+- checks that the cutter basis is orthonormal with positive determinant, that only the exposed `y=3` source face is intersected, and that all material remainder pieces have positive volume;
 - tests fixture-specific face connectivity, artificial partition invariance and rigid placement.
 
 The module currently contains six `node:test` cases. The exact committed file was fetched from the branch and its six test callbacks were executed in a V8 tool-isolate harness. Only the `node:test` registration and `node:assert/strict` imports were adapted to the harness; the oracle algorithms and assertions were unchanged.
@@ -664,7 +665,7 @@ The module currently contains six `node:test` cases. The exact committed file wa
 
 **Review boundary:** no independent external agent has reviewed this fixture or oracle yet. The code is therefore a first executable reference candidate, not an accepted oracle and not an architecture selection. The design sequence was advanced to make a concrete object available for review; the outstanding review and native package gate remain mandatory before the reference is used to qualify any production candidate.
 
-The exact test-source checkpoint containing this file is `1de226473ffcce21b863fc712f398b60e7c625ed`. The current `sourceCodeCheckpoint` remains unchanged because no product/runtime source was modified.
+The exact test-source checkpoint containing the current version of this file is `8a70f5d6456d536ec6e6c03bfab9d3cc385e6438`. The current `sourceCodeCheckpoint` remains unchanged because no product/runtime source was modified.
 
 ---
 
