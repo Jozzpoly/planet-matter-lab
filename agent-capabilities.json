@@ -1,7 +1,7 @@
 {
   "schema": "pml.agent-capability-map",
   "schemaVersion": 1,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "purpose": "Machine-readable entry map for agents inspecting or operating this laboratory. Verification fields distinguish source presence, browser reachability, actual execution, observed effect, and Owner acceptance.",
   "source": {
     "repository": "Jozzpoly/planet-matter-lab",
@@ -574,7 +574,7 @@
     "purpose": "Checks independent capability-map contracts, source-path integrity, evidence receipts, and the local static-server route.",
     "nativeExecutionNote": "The metadata checks are split into named independent test groups so one failure does not hide later contract failures. The current source/test checkpoint still requires an exact native package rerun.",
     "authoredGroups": 10,
-    "testCheckpoint": "fbfa391afe36b46dcc2f2b4981f3c8fe285bfeee"
+    "testCheckpoint": "32aeaea13c942a7e7db247666b640830f601882f"
   },
   "latestOwnerObservation": {
     "date": "2026-12-06",
@@ -653,7 +653,7 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "fbfa391afe36b46dcc2f2b4981f3c8fe285bfeee",
+    "sourceTestCheckpoint": "32aeaea13c942a7e7db247666b640830f601882f",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "Walkable-room-v1 source and five focused tests are committed. Three distinct Owner package receipts are preserved. The self-check is split into independently reported contract groups and validates typed evidence rather than human-readable prose. The corrected exact package still requires a fresh native run. Browser inspection and Owner product acceptance remain separate.",

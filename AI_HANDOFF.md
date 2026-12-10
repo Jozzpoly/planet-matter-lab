@@ -1,3 +1,35 @@
+## CURRENT OVERRIDE — 2026-12-10 · CAMPAIGN WAVE 001
+
+**Read this block first.** It is the newest operational direction and supersedes older immediate next-action lists where they conflict. It does not erase the Vision Contract, Owner requirements, historical evidence or negative controls.
+
+### Current destination
+Build one persistent globally curved planetary world that can be inhabited and physically changed. Planetary presence and material continuity are connected workstreams and must converge in the same Play/Inspect world state. The goal is not another research instrument or a chosen universal storage format.
+
+### Current campaign
+Read **[Campaign Wave 001 — World Truth and Material Continuity](docs/CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md)** before implementing the next feature.
+
+The first major falsifier is MCC-001 — Cut, Lift, Place. It must prove bounded material extraction, movement, placement, material accounting, topology intent, idempotent recovery and semantic persistence against an independent reference. It is not permission to introduce a universal Matter framework or rewrite the world before the test design is reviewed.
+
+### Exact repository baseline and provenance
+- Working ref: revival/boot-to-planet-v0.
+- Implementation baseline before this documentation commit: 32aeaea13c942a7e7db247666b640830f601882f.
+- main remains read-only. No branch creation, merge, force-push or manual Actions dispatch.
+- Source-code checkpoint: 50d3c05a08c01d7c1f0086fe359e43b643c15bb6.
+- Current test-source commit: 32aeaea13c942a7e7db247666b640830f601882f. The previous pml-build.json / agent-capabilities.json test checkpoint was the test-file blob SHA, not a Git commit. This bootstrap repairs that provenance. This metadata correction is not a test execution receipt.
+
+### Verification boundary
+The latest recorded Owner attempt before the self-check refactor was 390/391 tests on b80b554, with npm run check passing for 235 modules and no build result in the supplied excerpt. The exact current baseline has not received a fresh full native package gate. The older 385/385 PASS and six-state Opera inspection belong to the exact historical dd72 radial-profile archive only.
+
+walkable-room-v1 remains an experimental Inspect candidate. It is not Play, collision authority, editable matter or Owner-accepted. Presence v0 remains a rough comparator, not a foundation. Do not inherit any historical PASS or browser observation into the current profile.
+
+### Immediate operation
+W0 exact baseline recovery plus independent MCC-001 reference design. Run the exact native package gate before preparing an Owner package. In parallel, design the smallest analytic/polyhedral fixture and independent per-material mass/topology oracle. Do not implement the production path until the oracle, invariants, alternatives and failure conditions survive adversarial review.
+
+### Agent continuity
+At every substantial iteration: resolve HEAD; separate facts from hypotheses; preserve failed cases; bind evidence to exact source and environment; update the handoff and campaign record; leave the repository more inspectable than before. Owner-observed product behavior outranks machine PASS. Never claim a browser, native run or Owner acceptance that did not occur.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-08 · WALKABLE ROOM INSPECT CANDIDATE
 
 **This block supersedes older next-step instructions where they conflict.**
