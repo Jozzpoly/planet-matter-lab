@@ -500,6 +500,8 @@ test('MCC-001 half-space oracle preserves orientation and rejects degenerate/unb
   assert.notEqual(planeKey(xLessEqualZero), planeKey(xGreaterEqualZero));
   assert.equal(planeKey(xLessEqualZero), planeKey(duplicateXLessEqualZero));
   assert.equal(isBounded(sourcePlanes), true);
+  assert.equal(isBounded(cutterPlanes), true);
+  assert.equal(isFeasible(cutterPlanes), true);
   assert.equal(isBounded(sourcePlanes.slice(1)), false);
   assert.throws(() => polyhedronMeasure([...sourcePlanes, makePlane([ZERO, ZERO, ZERO], ONE)]), /non-zero/);
   assert.equal(isFeasible(sourcePlanes), true);
