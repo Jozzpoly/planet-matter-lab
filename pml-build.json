@@ -4,7 +4,7 @@
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
   "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-  "sourceTestCheckpoint": "1de226473ffcce21b863fc712f398b60e7c625ed",
+  "sourceTestCheckpoint": "8a70f5d6456d536ec6e6c03bfab9d3cc385e6438",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
@@ -12,7 +12,7 @@
   },
   "semantics": {
     "sourceCodeCheckpoint": "Exact source commit containing the explicit walkable-room-v1 CAVE geometry profile, profile-aware stored-sample specimen, true entrance-direction camera, and the radial-reference camera compatibility correction. This identifies source presence only; validation remains a separate gate.",
-    "sourceTestCheckpoint": "Exact source/test commit containing five walkable-room product-contract tests, the cached-route source contract, capability-map self-validation split into named independently reported contract groups, and the standalone exact-rational MCC-001 reference oracle with six cases for spatial measure, composition, conservation, partition invariance, fixture topology, rigid transform and half-space degeneracy including zero-normal rejection. This identifies test source only; V8 harness execution is not a native Node package run.",
+    "sourceTestCheckpoint": "Exact source/test commit containing five walkable-room product-contract tests, the cached-route source contract, capability-map self-validation split into named independently reported contract groups, and the standalone exact-rational MCC-001 reference oracle with six cases for spatial measure, composition, conservation, partition invariance, fixture topology, cutter-frame orthonormality, exposed-face placement, rigid transform and half-space degeneracy including zero-normal rejection. This identifies test source only; V8 harness execution is not a native Node package run.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
   "note": "Source and test checkpoints identify the exact repository commit containing this candidate. They do not claim that the current code passed execution. Native validation and browser inspection remain separate gates. The radial-chamber-v0 profile remains the default; walkable-room-v1 is an explicit experimental Inspect candidate only."
