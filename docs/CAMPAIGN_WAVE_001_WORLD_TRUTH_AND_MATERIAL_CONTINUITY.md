@@ -437,11 +437,12 @@ This section supersedes the earlier next-operation wording in the 2026-12-10 che
 ### Test-only reference implementation
 
 - Committed file: `tests/mcc-001-reference-oracle.test.js`.
-- Exact test-source commit: `1de226473ffcce21b863fc712f398b60e7c625ed`.
+- Exact test-source commit: `8a70f5d6456d536ec6e6c03bfab9d3cc385e6438`.
 - `pml-build.json` and `agent-capabilities.json` now point `sourceTestCheckpoint` at that exact commit.
 - No product/runtime source was modified. The source-code checkpoint remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`.
 - The oracle uses reduced `BigInt` rationals, oriented half-space constraints, exact triple-plane intersections, exact face hulls and tetrahedral moment integration. It is separate from the current field, ownership ledger and production geometry.
 - Zero-normal pseudo-planes are rejected. Opposing half-spaces remain distinct; boundedness is checked via the recession cone; lower-dimensional regions have zero volume.
+- The cutter basis is asserted orthonormal with positive determinant; the cut intersects only the exposed `y=3` source face; all six remainder pieces for both materials have positive volume.
 
 ### Executed reference cases
 
