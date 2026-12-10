@@ -658,7 +658,7 @@ It is deliberately test-only. It does not import production geometry, field, own
 
 The module currently contains six `node:test` cases. The exact committed file was fetched from the branch and its six test callbacks were executed in a V8 tool-isolate harness. Only the `node:test` registration and `node:assert/strict` imports were adapted to the harness; the oracle algorithms and assertions were unchanged.
 
-<badge color="warning">6/6 V8 harness pass — native package gate pending</badge>
+**Current harness result: 6/6 PASS; native package gate pending.**
 
 **Execution boundary:** this is not a native `node --test` or `npm test` run. Neither `npm run check` nor `npm run build` has been run for this branch in the current environment. The full local repository archive could not be obtained here, and direct network access from the execution container is unavailable.
 
