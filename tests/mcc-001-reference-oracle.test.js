@@ -376,8 +376,14 @@ test('MCC-001 material composition exposes the aggregate-ledger negative control
   const sourceTotal = qAdd(sourceMassA.volume, sourceMassB.volume);
   const aggregateSilicate = qDiv(qMul(extractedTotal, sourceSilicate), sourceTotal);
   const aggregateIron = qDiv(qMul(extractedTotal, sourceIron), sourceTotal);
+  const remainingMassA = qSub(sourceMassA.volume, extractedMassA.volume);
+  const remainingMassB = qSub(sourceMassB.volume, extractedMassB.volume);
+  const remainingSilicate = qAdd(qMul(remainingMassA, Q(3, 4)), qMul(remainingMassB, Q(1, 5)));
+  const remainingIron = qAdd(qMul(remainingMassA, Q(1, 4)), qMul(remainingMassB, Q(4, 5)));
   assert.equal(qFixed(extractedSilicate), '7.515335897433');
   assert.equal(qFixed(extractedIron), '10.482798802250');
+  assert.equal(qString(qAdd(extractedSilicate, remainingSilicate)), qString(sourceSilicate));
+  assert.equal(qString(qAdd(extractedIron, remainingIron)), qString(sourceIron));
   assert.equal(qFixed(qSub(aggregateSilicate, extractedSilicate)), '3.293910456976');
   assert.equal(qFixed(qSub(aggregateIron, extractedIron)), '-3.293910456976');
 });
@@ -506,6 +512,13 @@ test('MCC-001 half-space oracle preserves orientation and rejects degenerate/unb
     () => polyhedronMeasure([makePlane([ONE, ZERO, ZERO], ZERO)]),
     /unbounded non-empty region/,
   );
+  const positiveOctant = [
+    makePlane([Q(-1), ZERO, ZERO], ZERO),
+    makePlane([ZERO, Q(-1), ZERO], ZERO),
+    makePlane([ZERO, ZERO, Q(-1)], ZERO),
+  ];
+  assert.equal(enumerateVertices(positiveOctant).length, 1);
+  assert.throws(() => polyhedronMeasure(positiveOctant), /unbounded non-empty region/);
   const impossibleBounded = polyhedronMeasure([
     ...sourcePlanes,
     makePlane([ONE, ZERO, ZERO], Q(-5)),
