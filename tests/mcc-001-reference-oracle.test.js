@@ -133,6 +133,64 @@ const affineDimension = (points) => {
   if (!normal) return 1;
   return points.some((point) => vDot(normal, vSub(point, origin)).n !== 0n) ? 3 : 2;
 };
+const normalizeFeasibilityConstraints = (constraints) => {
+  const unique = new Map();
+  for (const constraint of constraints) {
+    const pivot = constraint.a.find((value) => value.n !== 0n);
+    if (!pivot) {
+      if (qCmp(constraint.b, ZERO) < 0) return null;
+      continue;
+    }
+    const positiveScale = qAbs(pivot);
+    const canonical = {
+      a: constraint.a.map((value) => qDiv(value, positiveScale)),
+      b: qDiv(constraint.b, positiveScale),
+    };
+    const key = [...canonical.a, canonical.b].map(qString).join('|');
+    unique.set(key, canonical);
+  }
+  return [...unique.values()];
+};
+
+// Exact Fourier–Motzkin elimination decides feasibility without requiring a
+// vertex. This matters because a non-empty unbounded half-space may have none.
+const isFeasible = (inputPlanes) => {
+  let constraints = normalizeFeasibilityConstraints(
+    uniquePlanes(inputPlanes).map((plane) => ({ a: plane.a, b: plane.b })),
+  );
+  if (!constraints) return false;
+
+  for (let dimension = 0; dimension < 3; dimension += 1) {
+    const positive = [], negative = [], independent = [];
+    for (const constraint of constraints) {
+      const sign = qCmp(constraint.a[0], ZERO);
+      if (sign > 0) positive.push(constraint);
+      else if (sign < 0) negative.push(constraint);
+      else independent.push({ a: constraint.a.slice(1), b: constraint.b });
+    }
+
+    const projected = [...independent];
+    for (const upper of positive) {
+      for (const lower of negative) {
+        const upperWeight = qNeg(lower.a[0]);
+        const lowerWeight = upper.a[0];
+        const coefficients = upper.a.slice(1).map((value, index) =>
+          qAdd(qMul(upperWeight, value), qMul(lowerWeight, lower.a[index + 1])));
+        const bound = qAdd(
+          qMul(upperWeight, upper.b),
+          qMul(lowerWeight, lower.b),
+        );
+        projected.push({ a: coefficients, b: bound });
+      }
+    }
+
+    constraints = normalizeFeasibilityConstraints(projected);
+    if (!constraints) return false;
+  }
+
+  return true;
+};
+
 const isBounded = (inputPlanes) => {
   const normals = uniquePlanes(inputPlanes).map((plane) => plane.a);
   let rankThree = false;
@@ -212,9 +270,14 @@ const tetraMeasure = (vertices) => {
   return { volume, firstMoment, secondMoment: mScale(second, qDiv(volume, Q(20))), vertices: [] };
 };
 const polyhedronMeasure = (inputPlanes) => {
-  const planes = uniquePlanes(inputPlanes), vertices = enumerateVertices(planes);
-  if (vertices.length === 0) return { ...ZERO_MEASURE, vertices: [] };
+  const planes = uniquePlanes(inputPlanes);
+  if (!isFeasible(planes)) return { ...ZERO_MEASURE, vertices: [] };
   if (!isBounded(planes)) throw new Error('Reference oracle encountered an unbounded non-empty region.');
+  const vertices = enumerateVertices(planes);
+  if (vertices.length === 0) {
+    throw new Error('Reference oracle found a bounded feasible region without a vertex.');
+  }
+  if (affineDimension(vertices) !== 3) return { ...ZERO_MEASURE, vertices };
   if (affineDimension(vertices) !== 3) return { ...ZERO_MEASURE, vertices };
   const center = vScale(vSum(vertices), qDiv(ONE, Q(vertices.length)));
   let result = ZERO_MEASURE;
@@ -433,6 +496,21 @@ test('MCC-001 half-space oracle preserves orientation and rejects degenerate/unb
   assert.equal(isBounded(sourcePlanes), true);
   assert.equal(isBounded(sourcePlanes.slice(1)), false);
   assert.throws(() => polyhedronMeasure([...sourcePlanes, makePlane([ZERO, ZERO, ZERO], ONE)]), /non-zero/);
+  assert.equal(isFeasible(sourcePlanes), true);
+  assert.equal(isFeasible([makePlane([ONE, ZERO, ZERO], ZERO)]), true);
+  assert.equal(isFeasible([
+    makePlane([ONE, ZERO, ZERO], ZERO),
+    makePlane([Q(-1), ZERO, ZERO], Q(-1)),
+  ]), false);
+  assert.throws(
+    () => polyhedronMeasure([makePlane([ONE, ZERO, ZERO], ZERO)]),
+    /unbounded non-empty region/,
+  );
+  const impossibleBounded = polyhedronMeasure([
+    ...sourcePlanes,
+    makePlane([ONE, ZERO, ZERO], Q(-5)),
+  ]);
+  assert.equal(qString(impossibleBounded.volume), '0');
   const zeroThickness = polyhedronMeasure([...sourcePlanes, xLessEqualZero, xGreaterEqualZero]);
   assert.equal(qString(zeroThickness.volume), '0');
 });
