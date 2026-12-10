@@ -151,7 +151,52 @@ This intersection is intentional:
 
 The cutter is asymmetric in world orientation and is not aligned to the principal axes. All fixture coefficients are rational so the reference oracle can use exact rational arithmetic.
 
-### 3.5 Destination placement
+### 3.5 Exact placement and intersection sanity checks
+
+The cutter's world-axis half-widths follow directly from the absolute row sums of `R` weighted by `h`:
+
+```text
+halfWidthX = 6/5
+halfWidthY = 199/130
+halfWidthZ = 177/130
+```
+
+Therefore its world-axis bounds are:
+
+```text
+x: [-19/20, 29/20]       crosses x=0; remains inside [-4,4]
+y: [7/26, 433/130]       crosses y=3; remains inside [-3,3] otherwise
+z: [-177/130, 177/130]   remains inside [-2,2]
+```
+
+Thus the cutter intersects only the intended exposed source face `y=3`, not the source's side or bottom faces.
+
+For the material interface normal `n=(1,2,-1)`:
+
+```text
+Rᵀ n = (17, -14, 23) / 13
+n·c = 77/20
+range of n·p over C = [19/260, 1983/260]
+material interface = 15/4 = 975/260
+```
+
+The interface value lies strictly inside the cutter range, so both material regions are intersected with non-zero volume. The cutter centre is on the B side, but the extraction is not compositionally uniform.
+
+The destination 90° Z rotation maps the source cutter's y-span onto world X. With the destination centre of mass at `x=8`, the complete transformed fragment remains beyond the source block's `x=4` face even under the conservative full-span bound:
+`8 - (433/130 - 7/26) = 8 - 213/65 > 4`.
+This gives a clear non-overlap witness without relying on candidate collision code.
+
+### 3.6 Destination placement
+
+The extracted body's reference mass centroid and inertia tensor are computed from the exact per-material geometry. The body is then moved as one rigid composite:
+
+- desired destination centre of mass: `(8, 0, 0)`;
+- destination orientation: a 90° rotation about world Z;
+- pose is defined from the source body's own centre-of-mass frame, not by translating its original world-space origin.
+
+The destination is outside the original source block. There is no contact or settling solver in this fixture. “Place” means commit the same material domain at a new world-space transform as a stationary material body. It does not mean that the system has solved impact, friction, support, or terrain consolidation.
+
+
 
 The extracted body's reference mass centroid and inertia tensor are computed from the exact per-material geometry. The body is then moved as one rigid composite:
 
@@ -427,7 +472,7 @@ Do not collapse these into one PASS label.
 
 ### MCC-001A — spatial extraction correctness
 
-Pass only when the candidate's source remainder and extracted material domains match the independent reference within declared tolerances for geometry, per-material volume/mass, constituent masses, centre of mass and inertia. The exposed notch and detached fragment topology must match intent. Artificial partition and rigid transform changes must not change semantic results.
+Pass only when the candidate's source remainder and extracted material domains match the independent reference within declared tolerances for geometry, per-material volume/mass, constituent masses, centre of mass and inertia. The exposed notch must intersect only the declared exterior face, the source remainder must remain one connected body, and the detached fragment must be one connected component. Artificial partition and rigid transform changes must not change semantic results.
 
 ### MCC-001B — material custody and transactional correctness
 
