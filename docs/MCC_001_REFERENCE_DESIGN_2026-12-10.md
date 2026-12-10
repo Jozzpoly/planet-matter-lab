@@ -183,20 +183,10 @@ material interface = 15/4 = 975/260
 The interface value lies strictly inside the cutter range, so both material regions are intersected with non-zero volume. The cutter centre is on the B side, but the extraction is not compositionally uniform.
 
 The destination 90° Z rotation maps the source cutter's y-span onto world X. With the destination centre of mass at `x=8`, the complete transformed fragment remains beyond the source block's `x=4` face even under the conservative full-span bound:
-`8 - (433/130 - 7/26) = 8 - 213/65 > 4`.
+`8 - (433/130 - 7/26) = 8 - 199/65 = 321/65 > 4`.
 This gives a clear non-overlap witness without relying on candidate collision code.
 
 ### 3.6 Destination placement
-
-The extracted body's reference mass centroid and inertia tensor are computed from the exact per-material geometry. The body is then moved as one rigid composite:
-
-- desired destination centre of mass: `(8, 0, 0)`;
-- destination orientation: a 90° rotation about world Z;
-- pose is defined from the source body's own centre-of-mass frame, not by translating its original world-space origin.
-
-The destination is outside the original source block. There is no contact or settling solver in this fixture. “Place” means commit the same material domain at a new world-space transform as a stationary material body. It does not mean that the system has solved impact, friction, support, or terrain consolidation.
-
-
 
 The extracted body's reference mass centroid and inertia tensor are computed from the exact per-material geometry. The body is then moved as one rigid composite:
 
