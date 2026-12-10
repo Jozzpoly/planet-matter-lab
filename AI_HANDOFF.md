@@ -16,7 +16,7 @@ The first major falsifier is MCC-001 — Cut, Lift, Place. Its exact reference d
 - Latest implementation baseline before this design commit: 9c7722cf4b4088eb51fb8eb170611dd4a38b7e90.
 - main remains read-only. No branch creation, merge, force-push or manual Actions dispatch.
 - Source-code checkpoint: 50d3c05a08c01d7c1f0086fe359e43b643c15bb6.
-- Current test-source commit: `1de226473ffcce21b863fc712f398b60e7c625ed`, containing `tests/mcc-001-reference-oracle.test.js`. `sourceCodeCheckpoint` remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`; no product/runtime source was changed.
+- Current test-source commit: `8a70f5d6456d536ec6e6c03bfab9d3cc385e6438`, containing the current `tests/mcc-001-reference-oracle.test.js`. `sourceCodeCheckpoint` remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`; no product/runtime source was changed.
 - The oracle's V8 harness receipt is recorded in `agent-capabilities.json`. It is not a native Node or full-package test receipt.
 
 ### Verification boundary
@@ -32,7 +32,7 @@ The reference design includes exact-rational source reconstruction and a second 
 
 The first-failed-halfspace remainder decomposition balances volume and first/second spatial moments per material. Artificial partitions at x=0, x=1/4, x=-1/2 and x=1 preserve those measures. The exact six-piece source remainder is connected through positive-area faces; the extracted A/B domains share a non-zero-area material interface under the fixture's perfect-bond assumption. A first adjacency attempt was rejected after detecting sign-insensitive plane normalization; orientation-preserving normalization leaves the exact mass and moment results unchanged.
 
-The committed oracle currently has six cases covering exact source/extraction values, local composition error, material balance and partition invariance, fixture topology, rigid transform/mass properties, and invalid/unbounded/zero-volume half-spaces. The exact committed file was re-fetched and executed in a V8 tool-isolate harness: **6/6 PASS**. A zero-normal pseudo-plane is rejected explicitly.
+The committed oracle currently has six cases covering exact source/extraction values, local composition error, material balance and partition invariance, fixture topology, cutter-frame orthonormality and exposed-face placement, rigid transform/mass properties, and invalid/unbounded/zero-volume half-spaces. All six remainder material pieces must have positive volume. The exact committed file was re-fetched and executed in a V8 tool-isolate harness: **6/6 PASS**. A zero-normal pseudo-plane is rejected explicitly.
 
 **Evidence boundary:** this is a V8 harness execution, not native `node --test`, `npm test`, `npm run check` or `npm run build`. No independent external design review has been performed. The oracle establishes fixture reference behavior only; it does not prove a candidate backend, durable persistence, browser convergence or Owner-observed product behavior. MCC-001A remains unaccepted.
 
