@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "8a70f5d6456d536ec6e6c03bfab9d3cc385e6438",
+    "sourceTestCheckpoint": "92e78402a8f5d829ceb55620dde8d2078f2f419b",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Walkable-room-v1 source and five focused tests are committed. The capability self-check is split into independently reported contract groups and validates typed evidence rather than human-readable prose. The standalone exact-rational MCC-001 oracle is committed with six cases and passed in a V8 tool-isolate harness against the exact committed file. The harness adapted only node:test registration and node:assert imports; oracle algorithms and assertions were unchanged. It also checks the cutter frame, exposed-face placement and positive-volume remainder pieces. This is not a native Node package run. The exact branch still requires fresh npm test, npm run check and npm run build; browser inspection and Owner product acceptance remain separate.",
+    "validation": "Walkable-room-v1 source and five focused tests are committed. The capability self-check is split into independently reported contract groups and validates typed evidence rather than human-readable prose. The standalone exact-rational MCC-001 oracle is committed with six cases and passed in a V8 tool-isolate harness against the exact committed file. After adversarial review found that an unbounded non-empty region with no vertices could be misclassified as empty, the oracle gained exact Fourier-Motzkin feasibility classification before boundedness and vertex enumeration. It now distinguishes infeasible empty sets, lower-dimensional zero-volume sets, and feasible unbounded sets, including an unbounded octant that has a vertex and an unbounded half-space that has none. A rotated bounded cutter is also checked. The harness adapted only node:test registration and node:assert imports; oracle algorithms and assertions were unchanged. This is not a native Node package run. The exact branch still requires fresh npm test, npm run check and npm run build; browser inspection and Owner product acceptance remain separate.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1019,7 +1019,7 @@
   },
   "mcc001ReferenceOracle": {
     "file": "tests/mcc-001-reference-oracle.test.js",
-    "sourceCommit": "8a70f5d6456d536ec6e6c03bfab9d3cc385e6438",
+    "sourceCommit": "92e78402a8f5d829ceb55620dde8d2078f2f419b",
     "execution": {
       "runtime": "V8 tool isolate",
       "status": "passed-in-v8-harness-not-native-node",
@@ -1031,13 +1031,14 @@
     },
     "scope": [
       "Exact rational source and extracted material volumes and masses.",
-      "Spatial constituent composition versus the aggregate-ledger negative control.",
+      "Spatial constituent composition versus the aggregate-ledger negative control, including extracted + remaining constituent-mass conservation.",
       "Source-remainder conservation of volume, first moments and second moments.",
       "Artificial partition invariance at x=0, x=1/4, x=-1/2 and x=1.",
       "Fixture-specific connected remainder, bonded A/B interface and positive-volume decomposition pieces.",
       "Orthonormal, positive-determinant cutter frame and exclusive intersection with the exposed y=3 source face.",
       "Rigid destination transform invariance for mass, centre of mass and inertia.",
-      "Oriented half-space deduplication, boundedness, zero-normal rejection and zero-volume degeneracy."
+      "Oriented half-space deduplication and zero-normal rejection.",
+      "Exact Fourier-Motzkin feasibility classification, recession-cone boundedness, rotated bounded cutter, infeasible empty region, non-empty unbounded regions with and without vertices, and zero-volume degeneracy."
     ],
     "limitations": [
       "No native node --test or full npm test execution on this branch.",
