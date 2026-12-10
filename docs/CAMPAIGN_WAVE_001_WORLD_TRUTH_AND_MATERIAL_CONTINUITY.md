@@ -427,3 +427,47 @@ This is a source-grounded reference design with an internal adversarial review. 
 ### Next operation
 
 Fresh exact native baseline gate when the local runtime is reachable; independent review of the MCC-001 fixture and oracle; then test-only oracle implementation before any production candidate.
+
+
+
+## 14. MCC-001 executable oracle status — 2026-12-11
+
+This section supersedes the earlier next-operation wording in the 2026-12-10 checkpoint where it says the oracle is not yet implemented. It does not supersede the requirement for independent review or native package verification.
+
+### Test-only reference implementation
+
+- Committed file: `tests/mcc-001-reference-oracle.test.js`.
+- Exact test-source commit: `1de226473ffcce21b863fc712f398b60e7c625ed`.
+- `pml-build.json` and `agent-capabilities.json` now point `sourceTestCheckpoint` at that exact commit.
+- No product/runtime source was modified. The source-code checkpoint remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`.
+- The oracle uses reduced `BigInt` rationals, oriented half-space constraints, exact triple-plane intersections, exact face hulls and tetrahedral moment integration. It is separate from the current field, ownership ledger and production geometry.
+- Zero-normal pseudo-planes are rejected. Opposing half-spaces remain distinct; boundedness is checked via the recession cone; lower-dimensional regions have zero volume.
+
+### Executed reference cases
+
+The exact committed test file was fetched from the branch and executed in a V8 tool-isolate harness. Only the Node test registration and assert imports were adapted; oracle algorithms and assertions were unchanged.
+
+- Exact source/extracted per-material volumes and masses: PASS.
+- Extracted constituent masses and aggregate-ledger negative control: PASS.
+- Source-remainder volume, first and second moment conservation: PASS.
+- Artificial partition invariance at `x=0`, `x=1/4`, `x=-1/2`, and `x=1`: PASS.
+- Fixture-specific remainder connectivity and bonded A/B interface: PASS.
+- Rigid destination transform, centre of mass and inertia: PASS.
+- Oriented half-space deduplication, boundedness and zero-volume degeneracy: PASS.
+
+**Result: 6/6 harness cases passed.** The extracted mass is approximately 7.119470831811 for A and 10.878663867872 for B. Assigning the extract the whole-source average composition conserves scalar mass but misattributes approximately 3.293910456976 mass units of silicate and the same amount of iron in the opposite direction.
+
+### Evidence boundary and review debt
+
+This execution is **not** native `node --test`, `npm test`, `npm run check` or `npm run build`. The current repository archive could not be retrieved into the execution container; direct GitHub network access was unavailable. No independent external design review has been completed.
+
+The implementation is therefore an executable reference prototype, not an accepted oracle or production architecture. The exact fixture's connectivity result must not be generalized into a topology guarantee for candidate representations. The perfect-bond assumption remains part of the fixture, not a physical law for all materials.
+
+### Current next operation
+
+1. Obtain the exact current branch checkout and run native `npm test`, `npm run check` and `npm run build` with HEAD and Node version recorded.
+2. Have an independent reviewer attempt to falsify the fixture and oracle, especially boundedness, degeneracies, hull construction, moment formulas, adjacency and material assumptions.
+3. Apply corrections and repeat the native Node test.
+4. Only then run the existing binary occupancy + aggregate ledger as the explicit negative control and compare bounded candidate representations.
+
+Do not use the 6/6 V8 harness result as a substitute for any of these gates.
