@@ -437,11 +437,12 @@ This section supersedes the earlier next-operation wording in the 2026-12-10 che
 ### Test-only reference implementation
 
 - Committed file: `tests/mcc-001-reference-oracle.test.js`.
-- Exact test-source commit: `8a70f5d6456d536ec6e6c03bfab9d3cc385e6438`.
+- Exact test-source commit: `92e78402a8f5d829ceb55620dde8d2078f2f419b`.
 - `pml-build.json` and `agent-capabilities.json` now point `sourceTestCheckpoint` at that exact commit.
 - No product/runtime source was modified. The source-code checkpoint remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`.
-- The oracle uses reduced `BigInt` rationals, oriented half-space constraints, exact triple-plane intersections, exact face hulls and tetrahedral moment integration. It is separate from the current field, ownership ledger and production geometry.
-- Zero-normal pseudo-planes are rejected. Opposing half-spaces remain distinct; boundedness is checked via the recession cone; lower-dimensional regions have zero volume.
+- The oracle uses reduced `BigInt` rationals, oriented half-space constraints, exact Fourier–Motzkin feasibility elimination, exact triple-plane intersections, exact face hulls and tetrahedral moment integration. It is separate from the current field, ownership ledger and production geometry.
+- Zero-normal pseudo-planes are rejected. Opposing half-spaces remain distinct. Feasibility is decided before boundedness; the recession cone distinguishes unbounded regions whether or not they have vertices. Lower-dimensional bounded regions have zero volume, while infeasible systems return empty zero-measure regions.
+- The rotated cutter is separately checked as bounded and feasible. Extracted plus remaining silicate/iron mass is checked against the source totals.
 - The cutter basis is asserted orthonormal with positive determinant; the cut intersects only the exposed `y=3` source face; all six remainder pieces for both materials have positive volume.
 
 ### Executed reference cases
@@ -456,13 +457,13 @@ The exact committed test file was fetched from the branch and executed in a V8 t
 - Rigid destination transform, centre of mass and inertia: PASS.
 - Oriented half-space deduplication, boundedness and zero-volume degeneracy: PASS.
 
-**Result: 6/6 harness cases passed.** The extracted mass is approximately 7.119470831811 for A and 10.878663867872 for B. Assigning the extract the whole-source average composition conserves scalar mass but misattributes approximately 3.293910456976 mass units of silicate and the same amount of iron in the opposite direction.
+**Result: 6/6 harness cases passed.** After the feasibility-classification correction, the harness still passes all six cases against the exact committed file. The extracted mass is approximately 7.119470831811 for A and 10.878663867872 for B. Assigning the extract the whole-source average composition conserves scalar mass but misattributes approximately 3.293910456976 mass units of silicate and the same amount of iron in the opposite direction.
 
 ### Evidence boundary and review debt
 
 This execution is **not** native `node --test`, `npm test`, `npm run check` or `npm run build`. The current repository archive could not be retrieved into the execution container; direct GitHub network access was unavailable. No independent external design review has been completed.
 
-The implementation is therefore an executable reference prototype, not an accepted oracle or production architecture. The exact fixture's connectivity result must not be generalized into a topology guarantee for candidate representations. The perfect-bond assumption remains part of the fixture, not a physical law for all materials.
+The implementation is therefore an executable reference prototype, not an accepted oracle or production architecture. Its feasibility/boundedness logic has received an internal adversarial correction, but not an independent external review. The exact fixture's connectivity result must not be generalized into a topology guarantee for candidate representations. The perfect-bond assumption remains part of the fixture, not a physical law for all materials.
 
 ### Current next operation
 
