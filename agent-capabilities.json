@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "80b2bcd8ef3ae124c2003668a3f0c96be9c1d1ea",
+    "sourceTestCheckpoint": "1de226473ffcce21b863fc712f398b60e7c625ed",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Walkable-room-v1 source and five focused tests are committed. The capability self-check is split into independently reported contract groups and validates typed evidence rather than human-readable prose. The standalone exact-rational MCC-001 oracle is committed with six cases and passed in a V8 tool-isolate harness after fetching the exact committed file; imports for node:test and node:assert were adapted only to a synchronous harness. This is not a native Node package run. The exact branch still requires fresh npm test, npm run check and npm run build; browser inspection and Owner product acceptance remain separate.",
+    "validation": "Walkable-room-v1 source and five focused tests are committed. The capability self-check is split into independently reported contract groups and validates typed evidence rather than human-readable prose. The standalone exact-rational MCC-001 oracle is committed with six cases and passed in a V8 tool-isolate harness against the exact committed file. The harness adapted only node:test registration and node:assert imports; oracle algorithms and assertions were unchanged. This is not a native Node package run. The exact branch still requires fresh npm test, npm run check and npm run build; browser inspection and Owner product acceptance remain separate.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1019,14 +1019,14 @@
   },
   "mcc001ReferenceOracle": {
     "file": "tests/mcc-001-reference-oracle.test.js",
-    "sourceCommit": "80b2bcd8ef3ae124c2003668a3f0c96be9c1d1ea",
+    "sourceCommit": "1de226473ffcce21b863fc712f398b60e7c625ed",
     "execution": {
       "runtime": "V8 tool isolate",
       "status": "passed-in-v8-harness-not-native-node",
       "authoredCases": 6,
       "passed": 6,
       "failed": 0,
-      "method": "Executed the exact source fetched from the committed branch. Only the node:test and node:assert imports were removed and the synchronous test registrar/assert adapter was supplied by the harness; oracle algorithms and test callbacks were unchanged.",
+      "method": "Executed the exact source fetched from the committed branch. Only node:test registration and node:assert imports were adapted to a synchronous harness; oracle algorithms and test callbacks were unchanged.",
       "nativeNodePackageGate": "pending-exact-package-rerun"
     },
     "scope": [
