@@ -23,6 +23,16 @@ The latest recorded Owner attempt before the capability self-check refactor was 
 
 walkable-room-v1 remains an experimental Inspect candidate. It is not Play, collision authority, editable matter or Owner-accepted. Presence v0 remains a rough comparator, not a foundation. Do not inherit any historical PASS or browser observation into the current profile.
 
+### MCC-001 preliminary exact reference check — 2026-12-11
+
+The MCC-001 reference design now includes a clearly labelled **offline mathematical cross-check** (see section 12 of the linked reference design). A separate exact-rational half-space reconstruction produced exact extracted volumes, per-material mass, constituent mass, centre of mass and inertia. A separate floating-point SciPy ConvexHull triangulation over the same vertex sets agreed for volume and first/second moments within approximately 1.14e-13.
+
+Key quantitative negative control: assigning the extracted mass the whole-source average composition preserves total mass but misattributes approximately 3.293910456976 mass units of silicate and the same amount of iron in opposite directions. The spatial reference says the extracted fragment is about 41.7562% silicate / 58.2438% iron by mass, versus about 60.0576% / 39.9424% for the whole source.
+
+Exact arithmetic also confirms the source-remainder decomposition balances volume and first/second moments per material, and that partition planes x=0, x=1/4, x=-1/2 and x=1 do not change the recombined source or extracted moments.
+
+**Evidence boundary:** the scratch calculation is not yet a committed script, test-suite oracle, native package run or independent-agent review. It does not prove component connectedness, candidate correctness, persistence or Owner-observed product behavior. Do not mark MCC-001A PASS. The branch's source/test checkpoints remain unchanged; this iteration changed documentation only. The previous branch HEAD before this handoff update was c95c8932e99b4bf7e4e82f322ea230cf073dbb9a.
+
 ### Immediate operation
 Fresh exact native baseline gate when the local project runtime is accessible; independent review of MCC-001's exact fixture and oracle; then implement and execute the test-only reference oracle. The current Opera connection did not return a response in the latest attempt, and no local repository checkout is available in this session. Do not fabricate these gates.
 
