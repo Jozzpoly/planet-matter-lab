@@ -66,7 +66,10 @@ const planeKey = (plane) => {
 };
 const uniquePlanes = (planes) => {
   const map = new Map();
-  for (const plane of planes) map.set(planeKey(plane), plane);
+  for (const plane of planes) {
+    if (vZero(plane.a)) throw new Error('Half-space normal must be non-zero.');
+    map.set(planeKey(plane), plane);
+  }
   return [...map.values()];
 };
 const complement = (plane) => makePlane(plane.a.map(qNeg), qNeg(plane.b));
@@ -409,6 +412,7 @@ test('MCC-001 half-space oracle preserves orientation and rejects degenerate/unb
   assert.equal(planeKey(xLessEqualZero), planeKey(duplicateXLessEqualZero));
   assert.equal(isBounded(sourcePlanes), true);
   assert.equal(isBounded(sourcePlanes.slice(1)), false);
+  assert.throws(() => polyhedronMeasure([...sourcePlanes, makePlane([ZERO, ZERO, ZERO], ONE)]), /non-zero/);
   const zeroThickness = polyhedronMeasure([...sourcePlanes, xLessEqualZero, xGreaterEqualZero]);
   assert.equal(qString(zeroThickness.volume), '0');
 });
