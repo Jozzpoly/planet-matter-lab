@@ -334,6 +334,26 @@ test('MCC-001 remainder and artificial partitions preserve exact spatial moments
 });
 
 test('MCC-001 exact fixture has connected remainder and a bonded material interface', () => {
+  for (let i = 0; i < 3; i += 1) {
+    for (let j = 0; j < 3; j += 1) {
+      assert.equal(qString(vDot(cutterAxes[i], cutterAxes[j])), i === j ? '1' : '0');
+    }
+  }
+  assert.equal(qString(det3(...cutterAxes)), '1');
+  const wholeExtract = polyhedronMeasure([...sourcePlanes, ...cutterPlanes]);
+  const sourceFaceDimensions = sourcePlanes.map((boundary) =>
+    affineDimension(enumerateVertices([
+      ...sourcePlanes, ...cutterPlanes, boundary, complement(boundary),
+    ]))
+  );
+  assert.deepEqual(sourceFaceDimensions, [-1, -1, 2, -1, -1, -1]);
+  const minX = wholeExtract.vertices.reduce((minimum, point) => qCmp(point[0], minimum) < 0 ? point[0] : minimum, wholeExtract.vertices[0][0]);
+  const maxX = wholeExtract.vertices.reduce((maximum, point) => qCmp(point[0], maximum) > 0 ? point[0] : maximum, wholeExtract.vertices[0][0]);
+  assert.equal(qString(minX), '-19/20');
+  assert.equal(qString(maxX), '29/20');
+  assert.ok(remainderA.every((piece) => qCmp(piece.measure.volume, ZERO) > 0));
+  assert.ok(remainderB.every((piece) => qCmp(piece.measure.volume, ZERO) > 0));
+
   const solidPieces = cutterPlanes.map((cutter, index) => [
     ...sourcePlanes, ...cutterPlanes.slice(0, index), complement(cutter),
   ]);
