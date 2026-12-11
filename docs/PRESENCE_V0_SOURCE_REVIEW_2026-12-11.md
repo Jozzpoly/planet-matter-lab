@@ -180,3 +180,38 @@ Do not automatically enlarge every local field to cover arbitrary exterior space
 The guarded larger grid remains a useful control. The exterior fallback is a hypothesis requiring its own test, especially for entity overlays, stale revisions and boundaries crossing the host surface.
 
 The focused combined run now includes 11 existing Presence tests, 2 Presence v0 up-policy negative controls, the CAVE sphere probe and this capsule/domain negative control: **15/15 PASS** on Node.js `v22.16.0`, using exact Git-blob-matched production and test files. This is still a static sampled experiment, not a swept capsule or moving character. No product `src/` code changed.
+
+## 11. World Query boundary status — unresolved can also mean “not checked”
+
+The third case in `tests/presence-v0-up-policy-negative-control.test.js` (current Git blob `d2fdaf9a4d29fdb216705735b490edec7c849d4a`) supplies a globally linear scalar field:
+
+`F(x,y,z) = 2x - 3y + 4z + 0.5`
+
+At the grid boundary `x=0`, the shared World Query reports `unresolved-cell-boundary-gradient` and returns `gradient: null`. Yet direct samples at `x=-10⁻⁶` and `x=+10⁻⁶` both produce exactly the same one-sided gradient: `[2,-3,4]`.
+
+The earlier kinked-plane control remains the opposite case: the left gradient is `[1,1,0]`, the right is `[2,1,0]`, and the boundary really is derivative-discontinuous.
+
+**The distinction matters:** current World Query's status is conservative because it labels every cell boundary unresolved without comparing adjacent-cell derivatives. That is safe as a warning, but it does not mean every such point lacks a unique usable normal. If Presence v1 simply obeys `gradient: null` by refusing all boundary contact, it may become unnecessarily unstable or lose support on smooth surfaces. If it ignores the status, it repeats v0's one-sided-gradient bug.
+
+### Required next contact-query experiment
+
+- At a candidate boundary, sample the one-sided derivatives from every adjacent cell relevant to the point (two cells for a face, four for an edge, eight for a vertex).
+- If all valid gradients agree within an explicit scale-aware tolerance, return a resolved boundary gradient with provenance describing the multi-cell comparison.
+- If they disagree, preserve an unresolved state or expose a set/normal cone; do not silently select the cell chosen by floating-point floor/indexing.
+- At actual contact, combine that geometric result with the finite-body support query and gravity policy. A smooth scalar gradient at an arbitrary point is not itself proof of contact or support.
+
+This is a candidate contract, not an implemented production fix. The correct tolerance and the treatment of non-smooth feature junctions still need adversarial tests on real CAVE surfaces, not just linear/kinked synthetic fields.
+
+### Updated focused receipt
+
+The exact isolated Node.js `v22.16.0` run now executes:
+- 11 existing `tests/planetary-presence.test.js` cases;
+- 3 `tests/presence-v0-up-policy-negative-control.test.js` cases (two motor defects plus the smooth-boundary conservatism control);
+- 1 actual CAVE sphere-route clearance case;
+- 1 upright capsule/local-domain comparison.
+
+Command:
+
+`node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js tests/cave-walkable-room-character-capsule-domain-negative-control.test.js`
+
+**16/16 PASS**, zero failures, skipped or cancelled. The updated up-policy test blob is `d2fdaf9a4d29fdb216705735b490edec7c849d4a`. All production modules were exact Git-blob-matched. This remains a focused scratch run, not the full repository package gate, browser runtime, independent review or Owner acceptance.

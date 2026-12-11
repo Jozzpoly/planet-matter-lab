@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "4e60f5ee7da63bee1aaf252e9e64d938351f6c1f",
+    "sourceTestCheckpoint": "05f695493a9b68648149004d5a2814ea797d5f0b",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Twelve exact-rational MCC-001 oracle cases passed in a V8 tool-isolate harness against the exact oracle source. The current material representation negative control reads stored Uint8 occupancy after disabling the analytic sampler; a focused Node.js v22.16.0 reconstruction passed 2/2, but that material follow-up was not Git-blob-identity matched. A Presence focused Node.js v22.16.0 run executed exact Git-blob-matched production and test files: 11 existing Presence cases, 2 up-policy negative controls, 1 CAVE sphere-clearance test and 1 standing-capsule/local-domain comparison, 15/15 PASS. The negative controls reproduce the motor selecting a one-sided cell-boundary gradient marked unresolved by World Query and adopting a distant wall normal without contact/support. The sphere probe samples the actual CAVE route in nine orientation/grid-phase variants. The capsule probe samples a provisional 1.8-wu upright capsule; 14 default-grid misses were all outside the host planet, while a 12-wu/62-cell guarded candidate covered all samples at slightly finer cell size. Separate controls reproduce concurrent ownership recovery loss, non-atomic multi-origin revision updates, foreign full-publication chunk acceptance and an FNV-1a 32-bit collision. These are diagnostic results, not approval of the defective behaviour. The exact branch still requires full native npm test, npm run check and npm run build; no independent external PML review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
+    "validation": "Twelve exact-rational MCC-001 oracle cases passed in a V8 tool-isolate harness against the exact oracle source. The current material representation negative control reads stored Uint8 occupancy after disabling the analytic sampler; a focused Node.js v22.16.0 reconstruction passed 2/2, but that material follow-up was not Git-blob-identity matched. A Presence focused Node.js v22.16.0 run executed exact Git-blob-matched production and test files: 11 existing Presence cases, 3 up-policy/World Query boundary controls, 1 CAVE sphere-clearance test and 1 standing-capsule/local-domain comparison, 16/16 PASS. The motor controls reproduce the one-sided-gradient bypass and unsupported wall-normal up. A third control shows that World Query marks a smooth linear boundary unresolved even though both one-sided gradients are identical. The capsule probe samples a provisional 1.8-wu upright capsule; 14 default-grid misses were all outside the host planet, while a 12-wu/62-cell guarded candidate covered all samples at slightly finer cell size. Separate controls reproduce concurrent ownership recovery loss, non-atomic multi-origin revision updates, foreign full-publication chunk acceptance and an FNV-1a 32-bit collision. These are diagnostic results, not approval of the defective behaviour. The exact branch still requires full native npm test, npm run check and npm run build; no independent external PML review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1143,31 +1143,24 @@
   },
   "presenceV0UpPolicyNegativeControl": {
     "file": "tests/presence-v0-up-policy-negative-control.test.js",
-    "sourceCommit": "206c9dc6466d6b27c2375ab9f0077cbb2a49b5e2",
-    "testBlob": "e94629ea5d782f3057aba6d148f4684915b4499a",
+    "sourceCommit": "05f695493a9b68648149004d5a2814ea797d5f0b",
+    "testBlob": "d2fdaf9a4d29fdb216705735b490edec7c849d4a",
     "execution": {
       "runtime": "Node.js v22.16.0",
       "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
       "command": "node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js",
-      "authoredCases": 2,
+      "authoredCases": 3,
       "existingPresenceCases": 11,
-      "passed": 13,
+      "totalPresenceCases": 14,
+      "passed": 14,
       "failed": 0,
       "skipped": 0,
       "cancelled": 0,
-      "exactSourceBlobs": {
-        "src/core/geometry/planetaryPresence.js": "6fcf30d8c18a6a31171efb81326abb68ee8936dd",
-        "src/core/fields/trilinearScalarSampler.js": "0eb2682d4b5ff89389e2ce362c213a08843bdf18",
-        "src/core/surface/ScalarVertexGrid.js": "06d100a5540e5e9bc00680a669565c6aac1f18c5",
-        "src/core/world/createTrilinearWorldQuery.js": "0b90e94aca086d763ecf847b9d60028495124979",
-        "src/core/world/PlanetWorldQuery.js": "06090ae13bb3466974ecad1165bae71442de46a4",
-        "src/core/geometry/topologyTruth.js": "09007fb1aabfa941ceb8f8ffa25c7eb15edce3d0",
-        "tests/planetary-presence.test.js": "698ec693d53d2c7e3909f893aab7ed4d9c339953",
-        "tests/presence-v0-up-policy-negative-control.test.js": "e94629ea5d782f3057aba6d148f4684915b4499a"
-      },
+      "exactTestBlob": "d2fdaf9a4d29fdb216705735b490edec7c849d4a",
       "findings": [
         "At a derivative-discontinuous grid boundary, World Query reports unresolved-cell-boundary-gradient and returns no gradient, while Presence v0 samples directly and chooses the selected cell's one-sided gradient as character-up.",
-        "In a resolved cell, Presence v0 adopts a distant wall gradient as character-up while the body is not in contact and remains ungrounded."
+        "In a resolved cell, Presence v0 adopts a distant wall gradient as character-up while the body is not in contact and remains ungrounded.",
+        "At a grid boundary in a globally linear field, World Query still returns unresolved even though both one-sided gradients match [2,-3,4] exactly; its current boundary status is conservative rather than a proof of derivative discontinuity."
       ]
     },
     "limitations": [
@@ -1256,14 +1249,14 @@
   },
   "caveWalkableRoomCharacterCapsuleDomainNegativeControl": {
     "file": "tests/cave-walkable-room-character-capsule-domain-negative-control.test.js",
-    "sourceCommit": "4e60f5ee7da63bee1aaf252e9e64d938351f6c1f",
+    "sourceCommit": "05f695493a9b68648149004d5a2814ea797d5f0b",
     "testBlob": "a442e6f3889c46ba83b08f8bb745b7f6630df638",
     "execution": {
       "runtime": "Node.js v22.16.0",
       "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
       "combinedCommand": "node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js tests/cave-walkable-room-character-capsule-domain-negative-control.test.js",
-      "totalAuthoredCases": 15,
-      "passed": 15,
+      "totalAuthoredCases": 16,
+      "passed": 16,
       "failed": 0,
       "skipped": 0,
       "cancelled": 0,
@@ -1292,7 +1285,8 @@
       "measuredOutOfDomainInsidePlanetSamples": 0,
       "expandedCandidateOutOfDomainSamples": 0,
       "analyticNegativeSamples": 0,
-      "expandedStoredNegativeSamples": 0
+      "expandedStoredNegativeSamples": 0,
+      "upPolicyNegativeControls": 3
     },
     "limitations": [
       "The 1.8-wu capsule is a provisional test shape, not an Owner-approved scale or controller body.",
@@ -1301,5 +1295,12 @@
       "The 12-wu/62-cell field is a bounded comparison candidate, not a selected production configuration.",
       "The 15/15 result is a focused isolated Node run with exact Git-blob-matched files, not a full repository npm test, npm run check or npm run build."
     ]
+  },
+  "trilinearBoundaryGradientConservatism": {
+    "file": "tests/presence-v0-up-policy-negative-control.test.js",
+    "sourceCommit": "05f695493a9b68648149004d5a2814ea797d5f0b",
+    "testBlob": "d2fdaf9a4d29fdb216705735b490edec7c849d4a",
+    "result": "World Query returns unresolved-cell-boundary-gradient for a globally linear field even though one-sided gradients across the exact boundary are identical.",
+    "candidateRequirement": "Compare derivatives from all adjacent cells at face/edge/vertex boundaries. Resolve only when they agree within an explicit scale-aware tolerance; otherwise retain unresolved or expose a normal cone. This is a proposed contract, not a production implementation."
   }
 }
