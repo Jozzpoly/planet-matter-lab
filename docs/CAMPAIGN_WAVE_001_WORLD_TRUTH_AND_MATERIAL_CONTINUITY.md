@@ -448,7 +448,7 @@ This section supersedes the earlier next-operation wording in the 2026-12-10 che
 
 - Committed file: `tests/mcc-001-reference-oracle.test.js`.
 - Current oracle and complete test-set checkpoint: `a8b32bc3e8df30af67123e99cff2ad10a163f7ff`.
-- `pml-build.json` and `agent-capabilities.json` point `sourceTestCheckpoint` at the complete test-set checkpoint `6689bacb0658bca691005422b13c02119a2945cb`; the MCC-001 oracle itself is from `8c18df5b5683810c4e18b55c949ae03e58031365`.
+- `pml-build.json` and `agent-capabilities.json` point `sourceTestCheckpoint` at the complete test-set checkpoint `a8b32bc3e8df30af67123e99cff2ad10a163f7ff`; the twelve-case MCC-001 oracle is included in that commit.
 - No product/runtime source was modified. The source-code checkpoint remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`.
 - The oracle uses reduced `BigInt` rationals, oriented half-space constraints, exact Fourier–Motzkin feasibility elimination, exact triple-plane intersections, exact face hulls and tetrahedral moment integration. It is separate from the current field, ownership ledger and production geometry.
 - Zero-normal pseudo-planes are rejected. Opposing half-spaces remain distinct. Feasibility is decided before boundedness; the recession cone distinguishes unbounded regions whether or not they have vertices. Lower-dimensional bounded regions have zero volume, while infeasible systems return empty zero-measure regions.
