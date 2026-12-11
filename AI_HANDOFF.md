@@ -12,11 +12,11 @@ The first major falsifier is MCC-001 — Cut, Lift, Place. Its exact reference d
 
 ### Exact repository baseline and provenance
 - Working ref: revival/boot-to-planet-v0.
-- Last verified branch HEAD before this handoff refresh: `8e3cbb19e42bc5195964bf475ca518ce1b1dc73f`. Not final HEAD until this handoff commit is written.
+- Last verified branch HEAD immediately before this handoff refresh: `5ae3447ff83a7ae366e296531e7bc842e4698729`.
 - Latest implementation baseline before this design commit: 9c7722cf4b4088eb51fb8eb170611dd4a38b7e90.
 - main remains read-only. No branch creation, merge, force-push or manual Actions dispatch.
 - Source-code checkpoint: 50d3c05a08c01d7c1f0086fe359e43b643c15bb6.
-- Current test-source commit: `92e78402a8f5d829ceb55620dde8d2078f2f419b`, containing the current `tests/mcc-001-reference-oracle.test.js`. `sourceCodeCheckpoint` remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`; no product/runtime source was changed.
+- Current test-source commit: `5ae3447ff83a7ae366e296531e7bc842e4698729`, containing the current exact-rational oracle and the new `tests/mcc-001-current-baseline-negative-control.test.js`. The oracle's own last code commit remains `92e78402a8f5d829ceb55620dde8d2078f2f419b`. `sourceCodeCheckpoint` remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`; no product/runtime source was changed.
 - The oracle's V8 harness receipt is recorded in `agent-capabilities.json`. It is not a native Node or full-package test receipt.
 
 ### Verification boundary
@@ -28,11 +28,11 @@ walkable-room-v1 remains an experimental Inspect candidate. It is not Play, coll
 
 The reference design includes exact-rational source reconstruction and a second executable BigInt-rational implementation in `tests/mcc-001-reference-oracle.test.js`. The expected fixture values include extracted A/B masses `7.119470831811` and `10.878663867872`, total extracted mass `17.998134699683`, and extracted composition `41.7562%` silicate / `58.2438%` iron by mass. The whole-source composition is approximately `60.0576%` / `39.9424%`.
 
-**Aggregate-ledger negative control:** assigning extracted mass the whole-source average composition conserves total mass but misattributes approximately `3.293910456976` mass units of silicate and the same amount of iron in the opposite direction.
+**Aggregate-ledger negative control:** assigning extracted mass the whole-source average composition conserves total mass but misattributes approximately `3.293910456976` mass units of silicate and the same amount of iron in the opposite direction. The two-case production-baseline test now exercises the current `OwnershipLedger`, `UniformCartesianField` and `PlanetWorldQuery` sources. Exact source and test Git blob hashes were matched; Node.js v22.16.0 `node --test` in an isolated scratch project passed 2/2. This is not the full repository package gate.
 
 The first-failed-halfspace remainder decomposition balances volume and first/second spatial moments per material. Artificial partitions at x=0, x=1/4, x=-1/2 and x=1 preserve those measures. The exact six-piece source remainder is connected through positive-area faces; the extracted A/B domains share a non-zero-area material interface under the fixture's perfect-bond assumption. A first adjacency attempt was rejected after detecting sign-insensitive plane normalization; orientation-preserving normalization leaves the exact mass and moment results unchanged.
 
-The committed oracle currently has six cases covering exact source/extraction values, extracted-plus-remaining constituent conservation, aggregate-ledger composition error, exact spatial moment balance and partition invariance, fixture topology, cutter-frame orthonormality and exposed-face placement, rigid transform/mass properties, and half-space edge cases. Exact Fourier–Motzkin elimination now classifies feasibility before recession-cone boundedness and vertex enumeration. It distinguishes an infeasible empty system, a non-empty unbounded half-space with no vertices, an unbounded octant with a vertex, a bounded lower-dimensional zero-volume region, and a full-dimensional bounded region. It also checks the rotated cutter as a bounded feasible polyhedron. All six remainder material pieces must have positive volume. The exact committed file was re-fetched and executed in a V8 tool-isolate harness: **6/6 PASS**. A zero-normal pseudo-plane is rejected explicitly.
+The committed reference oracle currently has six cases covering exact source/extraction values, extracted-plus-remaining constituent conservation, aggregate-ledger composition error, exact spatial moment balance and partition invariance, fixture topology, cutter-frame orthonormality and exposed-face placement, rigid transform/mass properties, and half-space edge cases. A separate two-case negative-control test captures the current binary field/query material-identity gap and the actual scalar-ledger composition error. Exact Fourier–Motzkin elimination now classifies feasibility before recession-cone boundedness and vertex enumeration. It distinguishes an infeasible empty system, a non-empty unbounded half-space with no vertices, an unbounded octant with a vertex, a bounded lower-dimensional zero-volume region, and a full-dimensional bounded region. It also checks the rotated cutter as a bounded feasible polyhedron. All six remainder material pieces must have positive volume. The exact committed file was re-fetched and executed in a V8 tool-isolate harness: **6/6 PASS**. A zero-normal pseudo-plane is rejected explicitly.
 
 **Evidence boundary:** this is a V8 harness execution, not native `node --test`, `npm test`, `npm run check` or `npm run build`. No independent external design review has been performed. The oracle establishes fixture reference behavior only; it does not prove a candidate backend, durable persistence, browser convergence or Owner-observed product behavior. MCC-001A remains unaccepted.
 
@@ -40,7 +40,7 @@ The committed oracle currently has six cases covering exact source/extraction va
 1. Obtain a fresh exact native package gate for the current HEAD: `npm test`, `npm run check`, and `npm run build`, with Node version and HEAD recorded.
 2. Obtain an independent adversarial review of the reference design and test-only oracle, especially oriented half-space normalization, Fourier–Motzkin feasibility, recession-cone boundedness proof, face hull construction, moment formulas, adjacency and perfect bonding.
 3. Apply any review corrections, then run the native Node test runner and preserve exact output.
-4. Exercise the current binary occupancy + aggregate ledger as the explicit negative control; only then compare a bounded candidate.
+4. The current binary occupancy + aggregate ledger is now recorded as a measured negative control. After the exact native package gate and independent review, compare at least two bounded candidate representations against it and the exact oracle. Do not choose a universal representation yet.
 
 The execution container could not clone the repository because direct GitHub network access is unavailable, and the archive endpoints were not accessible through the web path. Do not fabricate native package or browser results. The latest stored Opera connection attempt also returned no response.
 
