@@ -59,8 +59,9 @@ const isOutsideGrid = (grid, point) => {
   return coordinates.some((value) => value < -1e-10 || value > grid.cellResolution + 1e-10);
 };
 
-test('negative control: default CAVE field misses a sampled tall capsule tip; a guarded candidate grid covers it', () => {
+test('negative control: only exterior capsule samples leave the default CAVE grid; a guarded grid covers them', () => {
   let defaultOutsideSamples = 0;
+  let defaultOutsideWithinPlanetSamples = 0;
   let expandedOutsideSamples = 0;
   let analyticNegativeSamples = 0;
   let expandedStoredNegativeSamples = 0;
@@ -108,6 +109,9 @@ test('negative control: default CAVE field misses a sampled tall capsule tip; a 
 
               if (isOutsideGrid(current.grid, point)) {
                 defaultOutsideSamples += 1;
+                if (length([point.x, point.y, point.z]) <= current.metadata.planetRadius) {
+                  defaultOutsideWithinPlanetSamples += 1;
+                }
               } else {
                 const stored = sampleTrilinearScalarField(current.grid, point);
                 assert.ok(stored.value > 0, 'in-domain default grid sample remains in stored air');
@@ -129,7 +133,8 @@ test('negative control: default CAVE field misses a sampled tall capsule tip; a 
 
   assert.ok(totalRouteCentres > 800);
   assert.ok(analyticNegativeSamples === 0);
-  assert.ok(defaultOutsideSamples > 0, 'the current default grid has at least one unresolved capsule-envelope sample');
+  assert.ok(defaultOutsideSamples > 0, 'the current default grid has at least one capsule-envelope sample outside its domain');
+  assert.equal(defaultOutsideWithinPlanetSamples, 0, 'all default-grid misses are in analytically empty exterior space, not inside the planet');
   assert.equal(expandedOutsideSamples, 0, 'the larger candidate domain covers all sampled capsule-envelope points');
   assert.equal(expandedStoredNegativeSamples, 0);
   assert.ok(expandedCellSize <= defaultCellSize, 'the larger candidate domain does not reduce the nominal grid resolution');
