@@ -447,7 +447,7 @@ This section supersedes the earlier next-operation wording in the 2026-12-10 che
 ### Test-only reference implementation
 
 - Committed file: `tests/mcc-001-reference-oracle.test.js`.
-- Exact test-source commit: `a665e377080b4ce3f12e6084c5c2ce9e434bc9ff`.
+- Exact test-source commit: `7fa9641923db43e82e55098eeffadcec83c7d3bc`.
 - `pml-build.json` and `agent-capabilities.json` now point `sourceTestCheckpoint` at that exact commit.
 - No product/runtime source was modified. The source-code checkpoint remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`.
 - The oracle uses reduced `BigInt` rationals, oriented half-space constraints, exact Fourier–Motzkin feasibility elimination, exact triple-plane intersections, exact face hulls and tetrahedral moment integration. It is separate from the current field, ownership ledger and production geometry.
@@ -467,7 +467,7 @@ The exact committed test file was fetched from the branch and executed in a V8 t
 - Rigid destination transform, centre of mass and inertia: PASS.
 - Oriented half-space deduplication, boundedness and zero-volume degeneracy: PASS.
 
-**Result: 7/7 harness cases passed.** After the feasibility-classification correction, all seven cases pass against the exact committed file. The added analytic cube/tetrahedron case checks exact volume, first/second moments, centre of mass and inertia against closed-form rational values. The extracted mass is approximately 7.119470831811 for A and 10.878663867872 for B. Assigning the extract the whole-source average composition conserves scalar mass but misattributes approximately 3.293910456976 mass units of silicate and the same amount of iron in the opposite direction.
+**Result: 8/8 harness cases passed.** The added analytic cube/tetrahedron case checks exact volume, first/second moments, centre of mass and inertia against closed-form rational values. A second surface-flux integrator matches the interior tetrahedral-fan integrator exactly across both source materials, both extracted materials and all twelve remainder pieces; it shares exact vertex and face reconstruction, so it independently checks integration rather than providing a second geometry kernel. The extracted mass is approximately 7.119470831811 for A and 10.878663867872 for B. Assigning the extract the whole-source average composition conserves scalar mass but misattributes approximately 3.293910456976 mass units of silicate and the same amount of iron in the opposite direction.
 
 ### Evidence boundary and review debt
 
