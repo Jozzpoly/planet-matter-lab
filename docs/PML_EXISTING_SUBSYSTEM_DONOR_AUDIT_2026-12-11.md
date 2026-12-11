@@ -134,7 +134,7 @@ These tests intentionally pass when the named current limitation is reproduced. 
 
 | Test file | Cases | Execution receipt | What it proves |
 |---|---:|---|---|
-| `tests/mcc-001-reference-oracle.test.js` | 8 | V8 tool-isolate harness, 8/8 PASS; not native Node package execution | Exact fixture, moment integration checks, material composition, topology, partitioning and half-space edge behavior. |
+| `tests/mcc-001-reference-oracle.test.js` | 11 | V8 tool-isolate harness, 11/11 PASS; not native Node package execution | Exact fixture, moment integration, non-simple polyhedron, affine transforms, material composition, topology, partitioning and half-space edge behavior. |
 | `tests/mcc-001-current-baseline-negative-control.test.js` | 2 | Node.js v22.16.0, isolated scratch `node --test`, 2/2 PASS; exact source/test blobs matched | Current aggregate ledger loses local composition; current field/query path cannot return material identity. |
 | `tests/ownership-recovery-concurrency-negative-control.test.js` | 1 | V8 tool-isolate harness against exact fetched test and production source | Two recovered intents can be marked committed while one detached body is lost. |
 | `tests/current-spatial-publication-negative-controls.test.js` | 3 | V8 tool-isolate harness against exact fetched test and production source | Partial revision mutation, foreign full-publication acceptance and an actual FNV-1a collision. |
