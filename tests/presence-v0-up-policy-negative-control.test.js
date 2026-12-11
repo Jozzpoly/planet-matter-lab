@@ -39,7 +39,7 @@ test('negative control: Presence v0 chooses one side of a discontinuous boundary
   assert.equal(queryResult.field.gradient, null);
 
   const pawn = createPlanetaryPawn({
-    position: [0, 0, 0],
+    position: [point.x, point.y, point.z],
     forward: [0, 0, 1],
     up: [0, 1, 0],
     radius: 0.22,
@@ -71,5 +71,5 @@ test('negative control: Presence v0 adopts a distant wall normal without contact
 
   assert.equal(next.grounded, false);
   assert.deepEqual(next.position, pawn.position);
-  assert.deepEqual(next.up, [1, 0, 0]);
+  assert.deepEqual(next.up, [2 / Math.sqrt(5), 1 / Math.sqrt(5), 0]);
 });
