@@ -672,7 +672,7 @@ An adversarial pass found that the earlier implementation returned an empty zero
 
 **Review boundary:** no independent external agent has reviewed this fixture or oracle yet. The code is therefore a first executable reference candidate, not an accepted oracle and not an architecture selection. The design sequence was advanced to make a concrete object available for review; the outstanding review and native package gate remain mandatory before the reference is used to qualify any production candidate.
 
-The exact oracle and complete test-set checkpoint is `a8b32bc3e8df30af67123e99cff2ad10a163f7ff`. The checkpoint includes the current eleven-case oracle plus all material, ownership-recovery, revision, publication and hash negative-control files. The current `sourceCodeCheckpoint` remains unchanged because no product/runtime source was modified.
+The exact oracle and complete test-set checkpoint is `a8b32bc3e8df30af67123e99cff2ad10a163f7ff`. The checkpoint includes the current twelve-case oracle plus all material, ownership-recovery, revision, publication and hash negative-control files. The current `sourceCodeCheckpoint` remains unchanged because no product/runtime source was modified.
 
 ---
 
@@ -729,7 +729,7 @@ Three additional committed tests make the revision/publication risks executable:
 - `tests/current-spatial-publication-negative-controls.test.js`: three cases reproduce partial revision mutation after a rejected multi-origin commit, foreign chunk acceptance in full publication, and a real FNV-1a 32-bit collision. All 3/3 passed in a V8 tool-isolate harness against exact current source files.
 - These tests pass because they assert the current negative-control behavior. They are not acceptance of that behavior and do not replace the required native full-package gate.
 
-The test-source checkpoint containing these controls is `6689bacb0658bca691005422b13c02119a2945cb`. The current eight-case MCC-001 oracle source is `8c18df5b5683810c4e18b55c949ae03e58031365`. No `src/` product code changed. The audit is a reuse boundary, not a global architecture choice.
+The complete test-source checkpoint containing these controls and the twelve-case MCC-001 oracle is `a8b32bc3e8df30af67123e99cff2ad10a163f7ff`. No `src/` product code changed. The audit is a reuse boundary, not a global architecture choice.
 
 ---
 
