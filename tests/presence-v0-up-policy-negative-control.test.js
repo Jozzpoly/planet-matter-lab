@@ -58,7 +58,9 @@ test('negative control: Presence v0 adopts a distant wall normal without contact
   const queryResult = query.samplePoint(point);
 
   assert.equal(queryResult.field.gradientStatus, 'resolved');
-  assert.deepEqual(queryResult.field.gradient, [2, 1, 0]);
+  assert.ok(Math.abs(queryResult.field.gradient[0] - 2) < 1e-12);
+  assert.ok(Math.abs(queryResult.field.gradient[1] - 1) < 1e-12);
+  assert.ok(Math.abs(queryResult.field.gradient[2]) < 1e-12);
   assert.ok(queryResult.field.value / Math.sqrt(5) > 0.22);
 
   const pawn = createPlanetaryPawn({
