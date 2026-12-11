@@ -299,6 +299,81 @@ const polyhedronMeasure = (inputPlanes) => {
   }
   return { ...result, vertices };
 };
+// Independent surface-flux integration. Unlike polyhedronMeasure(), this path
+// never forms tetrahedra from an interior point. For each outward face triangle
+// with vector area A and plane a·x=b, the divergence theorem reduces volume and
+// first/second volume moments to exact surface integrals.
+const polyhedronSurfaceMeasure = (inputPlanes) => {
+  const planes = uniquePlanes(inputPlanes);
+  if (!isFeasible(planes)) return { ...ZERO_MEASURE, vertices: [] };
+  if (!isBounded(planes)) throw new Error('Surface oracle encountered an unbounded non-empty region.');
+  const vertices = enumerateVertices(planes);
+  if (affineDimension(vertices) !== 3) return { ...ZERO_MEASURE, vertices };
+
+  let volume = ZERO;
+  let firstMoment = [ZERO, ZERO, ZERO];
+  let secondMoment = [[ZERO, ZERO, ZERO], [ZERO, ZERO, ZERO], [ZERO, ZERO, ZERO]];
+
+  for (const plane of planes) {
+    const faceVertices = vertices.filter((point) => qEq(vDot(plane.a, point), plane.b));
+    if (faceVertices.length < 3) continue;
+    let dropAxis = 0;
+    for (let axis = 1; axis < 3; axis += 1) {
+      if (qCmp(qAbs(plane.a[axis]), qAbs(plane.a[dropAxis])) > 0) dropAxis = axis;
+    }
+    const keptAxes = [0, 1, 2].filter((axis) => axis !== dropAxis);
+    const hull = convexHull2(faceVertices.map((point) => ({
+      p: point, u: point[keptAxes[0]], v: point[keptAxes[1]],
+    })));
+    if (hull.length < 3) continue;
+
+    const normalSquared = vDot(plane.a, plane.a);
+    for (let index = 1; index < hull.length - 1; index += 1) {
+      const triangle = [hull[0].p, hull[index].p, hull[index + 1].p];
+      let areaVector = vScale(
+        vCross(vSub(triangle[1], triangle[0]), vSub(triangle[2], triangle[0])),
+        Q(1, 2),
+      );
+      const orientation = qCmp(vDot(plane.a, areaVector), ZERO);
+      if (orientation < 0) {
+        [triangle[1], triangle[2]] = [triangle[2], triangle[1]];
+        areaVector = vScale(
+          vCross(vSub(triangle[1], triangle[0]), vSub(triangle[2], triangle[0])),
+          Q(1, 2),
+        );
+      }
+      const projectedArea = vDot(plane.a, areaVector);
+      if (qCmp(projectedArea, ZERO) <= 0) continue;
+
+      // (a·A) / |a|² is the oriented scalar area divided by |a|.
+      const fluxScale = qDiv(qMul(plane.b, projectedArea), normalSquared);
+      volume = qAdd(volume, qDiv(fluxScale, Q(3)));
+
+      const vertexSum = vSum(triangle);
+      const centroid = vScale(vertexSum, Q(1, 3));
+      for (let row = 0; row < 3; row += 1) {
+        firstMoment[row] = qAdd(firstMoment[row], qDiv(qMul(fluxScale, centroid[row]), Q(4)));
+        for (let column = 0; column < 3; column += 1) {
+          let vertexProducts = ZERO;
+          for (const point of triangle) {
+            vertexProducts = qAdd(vertexProducts, qMul(point[row], point[column]));
+          }
+          const triangleAverage = qDiv(
+            qAdd(qMul(vertexSum[row], vertexSum[column]), vertexProducts),
+            Q(12),
+          );
+          secondMoment[row][column] = qAdd(
+            secondMoment[row][column],
+            qDiv(qMul(fluxScale, triangleAverage), Q(5)),
+          );
+        }
+      }
+    }
+  }
+
+  return { volume, firstMoment, secondMoment, vertices };
+};
+
 const assertMeasureEqual = (actual, expected, label) => {
   assert.equal(qString(actual.volume), qString(expected.volume), label + ' volume');
   for (let i = 0; i < 3; i += 1) {
@@ -443,6 +518,26 @@ test('MCC-001 exact fixture has connected remainder and a bonded material interf
   ]);
   assert.equal(affineDimension(materialInterface), 2);
   assert.equal(materialInterface.length, 6);
+});
+
+test('MCC-001 surface-flux moments independently match the tetrahedral-fan oracle', () => {
+  const regions = [
+    { name: 'source A', planes: [...sourcePlanes, materialAPlane], tetra: sourceA },
+    { name: 'source B', planes: [...sourcePlanes, materialBPlane], tetra: sourceB },
+    { name: 'extract A', planes: extractedPlanesA, tetra: extractedA },
+    { name: 'extract B', planes: extractedPlanesB, tetra: extractedB },
+    ...remainderA.map((piece, index) => ({ name: 'remainder A ' + index, planes: piece.planes, tetra: piece.measure })),
+    ...remainderB.map((piece, index) => ({ name: 'remainder B ' + index, planes: piece.planes, tetra: piece.measure })),
+  ];
+  for (const region of regions) {
+    const surface = polyhedronSurfaceMeasure(region.planes);
+    assertMeasureEqual(surface, region.tetra, 'surface-flux versus tetrahedral-fan: ' + region.name);
+  }
+  const combinedSurface = addMeasures(
+    polyhedronSurfaceMeasure(extractedPlanesA),
+    polyhedronSurfaceMeasure(extractedPlanesB),
+  );
+  assertMeasureEqual(combinedSurface, addMeasures(extractedA, extractedB), 'combined extracted composite');
 });
 
 test('MCC-001 oracle preserves mass properties under rigid destination placement', () => {
