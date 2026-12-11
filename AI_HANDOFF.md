@@ -12,11 +12,11 @@ The first major falsifier is MCC-001 — Cut, Lift, Place. Its exact reference d
 
 ### Exact repository baseline and provenance
 - Working ref: revival/boot-to-planet-v0.
-- Last verified branch HEAD immediately before this handoff refresh: `888a71d4d7a51a9ee7aa08ef09243b2d2e71970a`.
+- Last verified branch HEAD immediately before this handoff refresh: `50b300d3b964eeaa484981d433e5b262539d4b85`.
 - Latest implementation baseline before this design commit: 9c7722cf4b4088eb51fb8eb170611dd4a38b7e90.
 - main remains read-only. No branch creation, merge, force-push or manual Actions dispatch.
 - Source-code checkpoint: 50d3c05a08c01d7c1f0086fe359e43b643c15bb6.
-- Current test-source commit: `7fa9641923db43e82e55098eeffadcec83c7d3bc`, containing the eight-case exact-rational oracle and the current `tests/mcc-001-current-baseline-negative-control.test.js`. The separate negative-control test was added in commit `5ae3447ff83a7ae366e296531e7bc842e4698729`. `sourceCodeCheckpoint` remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`; no product/runtime source was changed.
+- Current test-source commit: `a83ce8e3dbceb2f88706789284f23376c1b73da4`, containing the eight-case exact-rational oracle and the current `tests/mcc-001-current-baseline-negative-control.test.js`. The separate negative-control test was added in commit `5ae3447ff83a7ae366e296531e7bc842e4698729`. `sourceCodeCheckpoint` remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`; no product/runtime source was changed.
 - The oracle's V8 harness receipt is recorded in `agent-capabilities.json`. It is not a native Node or full-package test receipt.
 - The current implementation negative control is committed at `tests/mcc-001-current-baseline-negative-control.test.js`. Its two tests passed under Node.js v22.16.0 in an isolated `node --test` project built from exact branch files verified by Git blob SHA. This is a targeted negative-control receipt, not the full repository package gate.
 
