@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "92e78402a8f5d829ceb55620dde8d2078f2f419b",
+    "sourceTestCheckpoint": "5ae3447ff83a7ae366e296531e7bc842e4698729",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Walkable-room-v1 source and five focused tests are committed. The capability self-check is split into independently reported contract groups and validates typed evidence rather than human-readable prose. The standalone exact-rational MCC-001 oracle is committed with six cases and passed in a V8 tool-isolate harness against the exact committed file. After adversarial review found that an unbounded non-empty region with no vertices could be misclassified as empty, the oracle gained exact Fourier-Motzkin feasibility classification before boundedness and vertex enumeration. It now distinguishes infeasible empty sets, lower-dimensional zero-volume sets, and feasible unbounded sets, including an unbounded octant that has a vertex and an unbounded half-space that has none. A rotated bounded cutter is also checked. The harness adapted only node:test registration and node:assert imports; oracle algorithms and assertions were unchanged. This is not a native Node package run. The exact branch still requires fresh npm test, npm run check and npm run build; browser inspection and Owner product acceptance remain separate.",
+    "validation": "Walkable-room-v1 source and five focused tests are committed. The capability self-check is split into independently reported contract groups and validates typed evidence rather than human-readable prose. The standalone exact-rational MCC-001 oracle is committed with six cases and passed in a V8 tool-isolate harness against the exact committed file. After adversarial review found that an unbounded non-empty region with no vertices could be misclassified as empty, the oracle gained exact Fourier-Motzkin feasibility classification before boundedness and vertex enumeration. It now distinguishes infeasible empty sets, lower-dimensional zero-volume sets, and feasible unbounded sets, including an unbounded octant that has a vertex and an unbounded half-space that has none. A rotated bounded cutter is also checked. The current representation negative control adds two tests against the exact production OwnershipLedger, UniformCartesianField and PlanetWorldQuery sources. In Node v22.16.0 scratch execution, the exact committed test and source files were verified by Git blob SHA and passed 2/2; this is a targeted isolated test, not the full repository package gate. Current aggregate-ledger local-composition error is 3.293910456976 mass units of silicate and the same amount of iron in the opposite direction while total mass remains conserved. The exact branch still requires fresh npm test, npm run check and npm run build; browser inspection and Owner product acceptance remain separate.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1044,7 +1044,44 @@
       "No native node --test or full npm test execution on this branch.",
       "No npm run check or npm run build on this branch.",
       "No independent external design review of the oracle.",
-      "No production candidate comparison, durable persistence, browser convergence or Owner product acceptance."
+      "No production candidate comparison, durable persistence, browser convergence or Owner product acceptance.",
+      "The current implementation negative control is a separate test artifact; it demonstrates why the scalar ledger and binary field cannot qualify as an authoritative spatial-material backend."
+    ]
+  },
+  "mcc001CurrentRepresentationNegativeControl": {
+    "file": "tests/mcc-001-current-baseline-negative-control.test.js",
+    "sourceCommit": "5ae3447ff83a7ae366e296531e7bc842e4698729",
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-in-isolated-node-test-harness-not-full-repository-package",
+      "authoredCases": 2,
+      "passed": 2,
+      "failed": 0,
+      "method": "The exact committed test file and exact production modules OwnershipLedger.js, UniformCartesianField.js and PlanetWorldQuery.js were copied into an isolated scratch project. Git blob hashes for all four files matched the current branch; node --test executed the two committed cases there. No full repository npm test/check/build was run."
+    },
+    "measuredNegativeControl": {
+      "sourceMass": 520.39453125,
+      "sourceSilicateMass": 312.53642578125,
+      "sourceIronMass": 207.85810546875,
+      "extractedMass": 17.998134699683014,
+      "referenceExtractedSilicateMass": 7.515335897432646,
+      "referenceExtractedIronMass": 10.48279880225037,
+      "ledgerAssignedSilicateMass": 10.809246354408955,
+      "ledgerAssignedIronMass": 7.188888345274058,
+      "silicateErrorMass": 3.2939104569763096,
+      "ironErrorMass": -3.2939104569763122,
+      "totalMassConserved": true
+    },
+    "currentSourceFindings": [
+      "OwnershipLedger stores scalar batch mass and whole-batch aggregate composition; a partial transfer copies the source composition to the detached batch.",
+      "UniformCartesianField stores Uint8 occupancy populated from the sign of a sampled scalar field; it has no per-cell material IDs or material fractions.",
+      "PlanetWorldQuery is explicitly specimen-reference and returns materialIdentity and featureIdentity as unavailable."
+    ],
+    "limitations": [
+      "This negative control exercises the current scalar ledger using the exact MCC-001 reference masses; it does not execute a production spatial cut because the current production path has no such material-aware cut operation.",
+      "The query/field test demonstrates the current missing material identity boundary, not a persistent world material system.",
+      "Passing these tests means the known limitation was reproduced, not that the current product passes MCC-001.",
+      "No native full-repository npm test, npm run check or npm run build was run."
     ]
   }
 }
