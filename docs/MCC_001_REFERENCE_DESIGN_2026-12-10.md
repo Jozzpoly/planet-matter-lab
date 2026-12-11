@@ -657,7 +657,8 @@ It is deliberately test-only. It does not import production geometry, field, own
 - independently cross-checks volume and spatial moments with a surface-flux integration path that does not use the tetrahedral fan around an interior point;
 - computes the six-piece first-failed-halfspace source remainder;
 - checks that the cutter basis is orthonormal with positive determinant, that only the exposed `y=3` source face is intersected, and that all material remainder pieces have positive volume;
-- tests fixture-specific face connectivity, artificial partition invariance and rigid placement.
+- tests fixture-specific face connectivity, artificial partition invariance and rigid placement;
+- verifies analytic unit-cube and standard-tetrahedron measures, plus a sheared and translated tetrahedron against analytically transformed moments.
 
 The module currently contains eight `node:test` cases. The exact committed file was fetched from the branch and its eight test callbacks were executed in a V8 tool-isolate harness. Only the `node:test` registration and `node:assert/strict` imports were adapted to the harness; the oracle algorithms and assertions were unchanged.
 
@@ -669,7 +670,7 @@ An adversarial pass found that the earlier implementation returned an empty zero
 
 **Review boundary:** no independent external agent has reviewed this fixture or oracle yet. The code is therefore a first executable reference candidate, not an accepted oracle and not an architecture selection. The design sequence was advanced to make a concrete object available for review; the outstanding review and native package gate remain mandatory before the reference is used to qualify any production candidate.
 
-The exact test-source checkpoint containing the current version of this file is `7a6a5ce1995ea9546ce1653998d3f074c07d112c`. The current `sourceCodeCheckpoint` remains unchanged because no product/runtime source was modified.
+The exact oracle source commit containing the current version of this file is `8c18df5b5683810c4e18b55c949ae03e58031365`. The full test-set checkpoint, including the additional negative-control files, is `6689bacb0658bca691005422b13c02119a2945cb`. The current `sourceCodeCheckpoint` remains unchanged because no product/runtime source was modified.
 
 ---
 
