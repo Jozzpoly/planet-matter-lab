@@ -215,3 +215,41 @@ Command:
 `node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js tests/cave-walkable-room-character-capsule-domain-negative-control.test.js`
 
 **16/16 PASS**, zero failures, skipped or cancelled. The updated up-policy test blob is `d2fdaf9a4d29fdb216705735b490edec7c849d4a`. All production modules were exact Git-blob-matched. This remains a focused scratch run, not the full repository package gate, browser runtime, independent review or Owner acceptance.
+
+## 12. Actual CAVE floor boundary — the adapter rejects a usable normal
+
+The new committed test `tests/cave-walkable-room-boundary-gradient-conservatism.test.js` has Git blob `850b42793defc29fdabdbc2fa63c6209a4fd31b6`.
+
+It constructs the actual `walkable-room-v1` specimen and places query points on the **flat analytic chamber floor**, choosing exact world-axis grid planes independently for x, y and z. It repeats this across:
+- radial orientations `[3,2,6]`, `[1,3,2]`, `[6,1,2]`;
+- grid phases `[0,0,0]`, `[0.25,-0.2,0.15]`, `[-0.31,0.27,-0.18]`;
+- all three Cartesian grid-plane orientations.
+
+That gives **27 boundary points**. At every point:
+- analytic CAVE truth reports a resolved floor gradient aligned with the radial direction;
+- the point is classified as the field boundary;
+- World Query reports `unresolved-cell-boundary-gradient` and `gradient: null`;
+- stored trilinear gradients sampled from either side of the boundary agree within `1e-8` relative error.
+
+The independently inspected scratch measurements show maximum relative one-sided gradient jump below approximately `4.3 × 10⁻¹⁵` (floating-point noise only). The discrepancy is therefore not a kink in the sampled CAVE floor; it is the adapter's unconditional cell-boundary policy.
+
+### Combined exact-blob focused receipt
+
+Command:
+
+`node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js tests/cave-walkable-room-character-capsule-domain-negative-control.test.js tests/cave-walkable-room-boundary-gradient-conservatism.test.js`
+
+**17/17 PASS**, zero failures, skipped or cancelled, Node.js `v22.16.0`, isolated project layout. The new floor test Git blob is `850b42793defc29fdabdbc2fa63c6209a4fd31b6`; the preceding exact source/test identities are recorded in the sections above. The new test exercises actual CAVE geometry, actual specimen construction, World Query and stored trilinear values.
+
+### Consequence for Presence v1
+
+The current adapter's `unresolved` means “the sampler did not inspect neighbouring cell derivatives”, not necessarily “the boundary has no unique normal”. The v0 motor's behaviour is still wrong: it chooses one side without checking. The adapter's behaviour is also incomplete: it rejects a normal at a genuinely smooth floor.
+
+The next implementation candidate should add a local boundary-continuity query that examines the adjacent cells relevant to the sample:
+- 2 one-sided gradients at a face;
+- 4 at an edge;
+- 8 at a vertex.
+
+If they agree within a scale-aware tolerance, return a resolved normal with explicit multi-cell provenance. If they disagree, preserve the discontinuity as unresolved or expose a set/normal cone. The tolerance must be tested against scale, interpolation error, and actual CAVE surfaces. Edge/vertex cases and CSG feature ties remain untested; no production resolver has been implemented.
+
+This does not make the gradient the character's `up`: gravity policy, contact normal, support classification and character orientation remain independent. It only makes the geometric query capable of returning a useful normal where one exists.

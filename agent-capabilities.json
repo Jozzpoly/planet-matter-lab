@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "05f695493a9b68648149004d5a2814ea797d5f0b",
+    "sourceTestCheckpoint": "68b14ac00face91fb0e0501a24c0297207c50604",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Twelve exact-rational MCC-001 oracle cases passed in a V8 tool-isolate harness against the exact oracle source. The current material representation negative control reads stored Uint8 occupancy after disabling the analytic sampler; a focused Node.js v22.16.0 reconstruction passed 2/2, but that material follow-up was not Git-blob-identity matched. A Presence focused Node.js v22.16.0 run executed exact Git-blob-matched production and test files: 11 existing Presence cases, 3 up-policy/World Query boundary controls, 1 CAVE sphere-clearance test and 1 standing-capsule/local-domain comparison, 16/16 PASS. The motor controls reproduce the one-sided-gradient bypass and unsupported wall-normal up. A third control shows that World Query marks a smooth linear boundary unresolved even though both one-sided gradients are identical. The capsule probe samples a provisional 1.8-wu upright capsule; 14 default-grid misses were all outside the host planet, while a 12-wu/62-cell guarded candidate covered all samples at slightly finer cell size. Separate controls reproduce concurrent ownership recovery loss, non-atomic multi-origin revision updates, foreign full-publication chunk acceptance and an FNV-1a 32-bit collision. These are diagnostic results, not approval of the defective behaviour. The exact branch still requires full native npm test, npm run check and npm run build; no independent external PML review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
+    "validation": "MCC-001 exact-rational oracle: 12 cases passed in a V8 tool-isolate harness against exact oracle source. Material negative control: focused Node.js v22.16.0 reconstruction passed 2/2 but follow-up was not Git-blob matched. Focused Presence/CAVE run: Node.js v22.16.0, isolated layout, exact Git-blob-matched files, 17/17 PASS (11 existing Presence tests, 3 boundary/up-policy controls, 1 sampled CAVE sphere route test, 1 sampled capsule/domain comparison, 1 actual CAVE floor boundary-gradient test). The CAVE floor test checks 27 boundary points (3 orientations × 3 phases × 3 axes): analytic normals are resolved and one-sided stored gradients agree within 1e-8, while World Query returns unresolved at every point. The motor's one-sided-gradient bypass and unsupported wall-up are also reproduced. The capsule probe finds 14 default-grid domain misses, all in exterior air beyond the planet; a 12-wu/62-cell candidate covers them. Other negative controls reproduce ownership recovery loss, non-atomic revision updates, foreign chunk publication acceptance and FNV-1a collision. These are diagnostic results, not product acceptance. Full native npm test/check/build, independent external review, browser runtime, Owner acceptance, durable persistence and Play/Inspect convergence remain open.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1143,24 +1143,24 @@
   },
   "presenceV0UpPolicyNegativeControl": {
     "file": "tests/presence-v0-up-policy-negative-control.test.js",
-    "sourceCommit": "05f695493a9b68648149004d5a2814ea797d5f0b",
+    "sourceCommit": "68b14ac00face91fb0e0501a24c0297207c50604",
     "testBlob": "d2fdaf9a4d29fdb216705735b490edec7c849d4a",
     "execution": {
       "runtime": "Node.js v22.16.0",
       "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
-      "command": "node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js",
+      "command": "node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js tests/cave-walkable-room-character-capsule-domain-negative-control.test.js tests/cave-walkable-room-boundary-gradient-conservatism.test.js",
       "authoredCases": 3,
       "existingPresenceCases": 11,
-      "totalPresenceCases": 14,
-      "passed": 14,
+      "totalCombinedCases": 17,
+      "passed": 17,
       "failed": 0,
       "skipped": 0,
       "cancelled": 0,
       "exactTestBlob": "d2fdaf9a4d29fdb216705735b490edec7c849d4a",
       "findings": [
-        "At a derivative-discontinuous grid boundary, World Query reports unresolved-cell-boundary-gradient and returns no gradient, while Presence v0 samples directly and chooses the selected cell's one-sided gradient as character-up.",
-        "In a resolved cell, Presence v0 adopts a distant wall gradient as character-up while the body is not in contact and remains ungrounded.",
-        "At a grid boundary in a globally linear field, World Query still returns unresolved even though both one-sided gradients match [2,-3,4] exactly; its current boundary status is conservative rather than a proof of derivative discontinuity."
+        "At a derivative-discontinuous grid boundary, Presence v0 chooses the selected cell's one-sided gradient as character-up despite World Query reporting unresolved.",
+        "In a resolved cell, Presence v0 adopts a distant wall gradient as character-up while the body has no contact or support.",
+        "World Query marks a smooth linear boundary unresolved even though the one-sided gradients match [2,-3,4]."
       ]
     },
     "limitations": [
@@ -1302,5 +1302,66 @@
     "testBlob": "d2fdaf9a4d29fdb216705735b490edec7c849d4a",
     "result": "World Query returns unresolved-cell-boundary-gradient for a globally linear field even though one-sided gradients across the exact boundary are identical.",
     "candidateRequirement": "Compare derivatives from all adjacent cells at face/edge/vertex boundaries. Resolve only when they agree within an explicit scale-aware tolerance; otherwise retain unresolved or expose a normal cone. This is a proposed contract, not a production implementation."
+  },
+  "caveWalkableRoomBoundaryGradientConservatism": {
+    "file": "tests/cave-walkable-room-boundary-gradient-conservatism.test.js",
+    "sourceCommit": "68b14ac00face91fb0e0501a24c0297207c50604",
+    "testBlob": "850b42793defc29fdabdbc2fa63c6209a4fd31b6",
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "totalCombinedCases": 17,
+      "passed": 17,
+      "checkedBoundaries": 27,
+      "orientations": [
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          6,
+          1,
+          2
+        ]
+      ],
+      "gridPhases": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.25,
+          -0.2,
+          0.15
+        ],
+        [
+          -0.31,
+          0.27,
+          -0.18
+        ]
+      ],
+      "worldAxes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "maxRelativeOneSidedGradientJump": "< 1e-8 (observed below ~4.3e-15)",
+      "analyticFloorGradient": "resolved-and-radial",
+      "worldQueryGradient": "unresolved-cell-boundary-gradient-at-all-27-points",
+      "exactTestBlob": "850b42793defc29fdabdbc2fa63c6209a4fd31b6"
+    },
+    "limitations": [
+      "The 27 points test flat floor faces and single world-axis cell planes, not grid edges/vertices or non-smooth CSG junctions.",
+      "One-sided gradient equality does not prove a robust normal around a corner or feature tie.",
+      "The test is a focused isolated Node run with exact Git-blob-matched files, not a full repository package gate."
+    ],
+    "candidateRequirement": "Compare the one-sided gradients from all adjacent cells (2 at a face, 4 at an edge, 8 at a vertex). Resolve only when they agree within an explicit scale-aware tolerance; otherwise preserve an unresolved or set-valued normal result. This is a proposed contract, not production implementation."
   }
 }
