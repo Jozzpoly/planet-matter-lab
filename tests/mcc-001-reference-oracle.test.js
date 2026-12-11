@@ -493,6 +493,45 @@ test('MCC-001 oracle preserves mass properties under rigid destination placement
     'destination fragment must not overlap source x <= 4');
 });
 
+test('MCC-001 oracle reproduces analytic cube and tetrahedron moments', () => {
+  const cube = polyhedronMeasure([
+    makePlane([ONE, ZERO, ZERO], ONE),
+    makePlane([Q(-1), ZERO, ZERO], ZERO),
+    makePlane([ZERO, ONE, ZERO], ONE),
+    makePlane([ZERO, Q(-1), ZERO], ZERO),
+    makePlane([ZERO, ZERO, ONE], ONE),
+    makePlane([ZERO, ZERO, Q(-1)], ZERO),
+  ]);
+  assert.equal(qString(cube.volume), '1');
+  for (let axis = 0; axis < 3; axis += 1) {
+    assert.equal(qString(cube.firstMoment[axis]), '1/2');
+    for (let other = 0; other < 3; other += 1) {
+      assert.equal(qString(cube.secondMoment[axis][other]), axis === other ? '1/3' : '1/4');
+    }
+  }
+  const cubeProps = massProperties([{ geometry: cube, density: ONE }]);
+  assert.deepEqual(cubeProps.center.map(qString), ['1/2', '1/2', '1/2']);
+  for (let i = 0; i < 3; i += 1) {
+    for (let j = 0; j < 3; j += 1) {
+      assert.equal(qString(cubeProps.inertiaCenter[i][j]), i === j ? '1/6' : '0');
+    }
+  }
+
+  const tetrahedron = polyhedronMeasure([
+    makePlane([Q(-1), ZERO, ZERO], ZERO),
+    makePlane([ZERO, Q(-1), ZERO], ZERO),
+    makePlane([ZERO, ZERO, Q(-1)], ZERO),
+    makePlane([ONE, ONE, ONE], ONE),
+  ]);
+  assert.equal(qString(tetrahedron.volume), '1/6');
+  for (let axis = 0; axis < 3; axis += 1) {
+    assert.equal(qString(tetrahedron.firstMoment[axis]), '1/24');
+    for (let other = 0; other < 3; other += 1) {
+      assert.equal(qString(tetrahedron.secondMoment[axis][other]), axis === other ? '1/60' : '1/120');
+    }
+  }
+});
+
 test('MCC-001 half-space oracle preserves orientation and rejects degenerate/unbounded regions', () => {
   const xLessEqualZero = makePlane([ONE, ZERO, ZERO], ZERO);
   const xGreaterEqualZero = makePlane([Q(-1), ZERO, ZERO], ZERO);
