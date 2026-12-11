@@ -705,6 +705,55 @@ test('MCC-001 oracle reproduces analytic cube and tetrahedron moments', () => {
   }
 });
 
+test('MCC-001 oracle handles a non-simple octahedron and redundant supporting constraints', () => {
+  // |x| + |y| + |z| <= 1, represented by all eight signed support planes.
+  // Each axial vertex is incident to four facets, so this is deliberately
+  // non-simple; redundant constraints touch a vertex or edge without cutting it.
+  const octahedronPlanes = [];
+  for (const sx of [-1, 1]) {
+    for (const sy of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        octahedronPlanes.push(makePlane(
+          [Q(sx), Q(sy), Q(sz)],
+          ONE,
+        ));
+      }
+    }
+  }
+  const exact = polyhedronMeasure(octahedronPlanes);
+  const surface = polyhedronSurfaceMeasure(octahedronPlanes);
+  assert.equal(qString(exact.volume), '4/3');
+  assertMeasureEqual(surface, exact, 'non-simple octahedron surface-flux cross-check');
+  assert.deepEqual(exact.firstMoment.map(qString), ['0', '0', '0']);
+  for (let row = 0; row < 3; row += 1) {
+    for (let column = 0; column < 3; column += 1) {
+      assert.equal(
+        qString(exact.secondMoment[row][column]),
+        row === column ? '2/15' : '0',
+      );
+    }
+  }
+
+  const redundant = [
+    makePlane([ONE, ZERO, ZERO], ONE),
+    makePlane([Q(-1), ZERO, ZERO], ONE),
+    makePlane([ONE, ONE, ZERO], ONE),
+    makePlane([ZERO, ONE, ONE], ONE),
+    makePlane([Q(2), Q(2), Q(2)], Q(2)),
+  ];
+  const extended = [...octahedronPlanes, ...redundant];
+  assertMeasureEqual(
+    polyhedronMeasure(extended),
+    exact,
+    'non-simple octahedron with redundant supporting constraints, tetrahedral-fan path',
+  );
+  assertMeasureEqual(
+    polyhedronSurfaceMeasure(extended),
+    exact,
+    'non-simple octahedron with redundant supporting constraints, surface-flux path',
+  );
+});
+
 test('MCC-001 half-space oracle preserves orientation and rejects degenerate/unbounded regions', () => {
   const xLessEqualZero = makePlane([ONE, ZERO, ZERO], ZERO);
   const xGreaterEqualZero = makePlane([Q(-1), ZERO, ZERO], ZERO);
