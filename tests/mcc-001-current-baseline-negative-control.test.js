@@ -50,36 +50,58 @@ test('current scalar ownership ledger is a negative control: it conserves mass b
     'partial transfer copies the aggregate source composition into the fragment');
 });
 
-test('current Cartesian field and planetary query expose no spatial material identity', () => {
+test('binary occupancy-backed query exposes no spatial material identity', () => {
   const field = new UniformCartesianField({
     resolution: 8,
     cellSize: 1,
     sampler: (point) => Math.hypot(point.x, point.y, point.z) - 2,
   });
   assert.ok([...field.occupancy].every((value) => value === 0 || value === 1));
+  assert.ok(field.occupiedCount() > 0, 'fixture contains stored solid cells');
   assert.equal(field.materials, undefined);
   assert.equal(field.materialIds, undefined);
+
+  // Disable the construction-time analytic sampler: every later query must
+  // read only the already stored occupancy bytes.
+  field.sample = () => {
+    throw new Error('query must not call the analytic sampler after population');
+  };
+
+  const sampleStoredOccupancy = (point) => {
+    const coordinates = ['x', 'y', 'z'].map((axis, index) =>
+      (point[axis] + field.halfExtent) / field.cellSize - field.offsetFractions[index]);
+    const cell = coordinates.map(Math.floor);
+    if (cell.some((value) => value < 0 || value >= field.resolution)) {
+      return { status: 'outside-domain' };
+    }
+    return {
+      status: 'resolved',
+      value: field.get(...cell) === 1 ? -1 : 1,
+    };
+  };
 
   const query = createPlanetWorldQuery({
     worldId: 'MCC-001-negative-control',
     worldRevision: 0,
     fieldContract: {
-      backendId: 'uniform-cartesian-field',
-      valueSemantics: 'signed distance sample',
+      backendId: 'uniform-cartesian-binary-occupancy',
+      valueSemantics: 'dimensionless binary occupancy sign proxy; not a distance',
       signConvention: 'positive-air-negative-solid',
-      units: 'world units',
-      interpolation: 'not supplied by this fixture',
-      derivativeContinuity: 'not supplied by this fixture',
+      units: 'dimensionless',
+      interpolation: 'piecewise-constant cell lookup',
+      derivativeContinuity: 'discontinuous at cell boundaries; no gradient supplied',
       quality: 'approximate',
       authority: 'specimen-reference',
     },
-    sampleField: (point) => ({
-      status: 'resolved',
-      value: field.sample(point),
-    }),
+    sampleField: sampleStoredOccupancy,
   });
-  const sample = query.samplePoint({ x: 0, y: 0, z: 0 });
-  assert.equal(sample.classification, 'solid');
-  assert.deepEqual(sample.materialIdentity, { status: 'unavailable' });
-  assert.deepEqual(sample.featureIdentity, { status: 'unavailable' });
+
+  const solidSample = query.samplePoint({ x: 0, y: 0, z: 0 });
+  assert.equal(solidSample.classification, 'solid');
+  assert.deepEqual(solidSample.materialIdentity, { status: 'unavailable' });
+  assert.deepEqual(solidSample.featureIdentity, { status: 'unavailable' });
+
+  const airSample = query.samplePoint({ x: 3.5, y: 3.5, z: 3.5 });
+  assert.equal(airSample.classification, 'air');
+  assert.equal(query.samplePoint({ x: 4, y: 0, z: 0 }).status, 'outside-domain');
 });
