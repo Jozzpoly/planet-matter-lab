@@ -447,7 +447,7 @@ This section supersedes the earlier next-operation wording in the 2026-12-10 che
 ### Test-only reference implementation
 
 - Committed file: `tests/mcc-001-reference-oracle.test.js`.
-- Exact test-source commit: `a83ce8e3dbceb2f88706789284f23376c1b73da4`.
+- Exact test-source commit: `7a6a5ce1995ea9546ce1653998d3f074c07d112c`.
 - `pml-build.json` and `agent-capabilities.json` now point `sourceTestCheckpoint` at that exact commit.
 - No product/runtime source was modified. The source-code checkpoint remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`.
 - The oracle uses reduced `BigInt` rationals, oriented half-space constraints, exact Fourier–Motzkin feasibility elimination, exact triple-plane intersections, exact face hulls and tetrahedral moment integration. It is separate from the current field, ownership ledger and production geometry.
@@ -467,7 +467,7 @@ The exact committed test file was fetched from the branch and executed in a V8 t
 - Rigid destination transform, centre of mass and inertia: PASS.
 - Oriented half-space deduplication, boundedness and zero-volume degeneracy: PASS.
 
-**Result: 8/8 harness cases passed.** The added analytic cube/tetrahedron case checks exact volume, first/second moments, centre of mass and inertia against closed-form rational values. A second surface-flux integrator matches the interior tetrahedral-fan integrator exactly across both source materials, both extracted materials and all twelve remainder pieces. It also matches the analytic cube and tetrahedron and preserves moments under artificial x partitions at 0, 1/4, -1/2 and 1. The paths share exact vertex and face reconstruction, so this independently checks integration rather than providing a second geometry kernel. The extracted mass is approximately 7.119470831811 for A and 10.878663867872 for B. Assigning the extract the whole-source average composition conserves scalar mass but misattributes approximately 3.293910456976 mass units of silicate and the same amount of iron in the opposite direction.
+**Result: 8/8 harness cases passed.** The added analytic cube/tetrahedron case checks exact volume, first/second moments, centre of mass and inertia against closed-form rational values. A second surface-flux integrator matches the interior tetrahedral-fan integrator exactly across both source materials, both extracted materials and all twelve remainder pieces. It also matches the analytic cube and tetrahedron and preserves moments under artificial x partitions at 0, 1/4, -1/2 and 1. The paths share exact vertex and face reconstruction, so this independently checks integration rather than providing a second geometry kernel. Positive nonuniform constraint scaling and reversed half-space ordering also leave both exact integration paths unchanged. The extracted mass is approximately 7.119470831811 for A and 10.878663867872 for B. Assigning the extract the whole-source average composition conserves scalar mass but misattributes approximately 3.293910456976 mass units of silicate and the same amount of iron in the opposite direction.
 
 ### Evidence boundary and review debt
 
