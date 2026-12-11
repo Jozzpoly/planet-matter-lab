@@ -148,3 +148,35 @@ This is positive evidence that the present analytic fixture and its 56-cells-per
 The body boundary is sampled at 1,024 directions, not exhaustively. Route centres are sampled at 0.025-wu spacing, not continuously swept. The test does not run a character motor, resolve stable contact over time, test braking, or prove support on the floor during movement. The field value is explicitly a signed implicit quantity, not a globally exact distance. The chosen floor offset is a test parameter, not a physical support tolerance. The radial gravity value is only a reference direction at that floor, not a mass-distribution solution for the carved planet.
 
 **Decision:** do not redesign the cave geometry or increase its resolution on the basis of Presence v0's poor behaviour. The first bounded Presence v1 experiment should consume this exact specimen, add a finite-body movement/sweep and support policy, and compare explicit gravity-aligned versus surface-aligned character orientation. No product `src/` code changed in this iteration.
+
+## 10. Provisional standing capsule — local-domain coverage versus exterior fallback
+
+The sphere probe is deliberately forgiving. A second static geometry probe therefore uses a provisional upright character capsule: radius `0.22` wu, total height `1.8` wu, with its axis aligned to a uniform-sphere gravity-up reference `normalize(position)`. This is a test scale, not a final game-unit or character-size decision.
+
+The committed negative control is `tests/cave-walkable-room-character-capsule-domain-negative-control.test.js` (Git blob `a442e6f3889c46ba83b08f8bb745b7f6630df638`). It samples the actual exterior → bent passage → room → floor route in the same nine orientation/grid-phase variants:
+- maximum route-centre spacing `0.05` wu; 99 route centres per variant;
+- 15 axial sphere-centre slices along the 1.36-wu capsule segment, including both endpoints;
+- 256 Fibonacci-distributed directions on each 0.22-wu sphere ring;
+- every sampled point is checked against analytic CAVE truth and, when in range, the stored trilinear field.
+
+### Finding
+
+The analytic shape remains air at every sampled capsule-envelope point. No sampled point intersects the analytic solid.
+
+The current default local grid (half-extent 11, 56 cells per axis) leaves **14 sampled capsule points outside its query domain** in the nine-variant matrix. All 14 are in exterior space with radius greater than the 10-wu host planet; **zero** of the out-of-domain samples lie inside the planet. This is an honest `outside-domain` result, not evidence of collision or missing matter inside the cave.
+
+A guarded local-grid candidate using half-extent 12 and 62 cells per axis covers every sampled point and preserves a slightly smaller cell size:
+- default: `22/56 ≈ 0.392857` wu;
+- guarded candidate: `24/62 ≈ 0.387097` wu.
+The candidate therefore removes the tested exterior-domain misses, but increases the nominal cell count by approximately 35.7% (`62³` versus `56³`). This is a comparison result, not a chosen production configuration.
+
+### Architectural implication
+
+Do not automatically enlarge every local field to cover arbitrary exterior space. The more promising candidate for a sparse planetary world is a composed query:
+1. use the active local stored field inside its declared domain;
+2. resolve known exterior space outside the host surface from the planetary/exterior authority, while considering active detached bodies and structures;
+3. keep any out-of-domain point inside the planet unresolved unless a dormant/coarse bulk representation can answer it.
+
+The guarded larger grid remains a useful control. The exterior fallback is a hypothesis requiring its own test, especially for entity overlays, stale revisions and boundaries crossing the host surface.
+
+The focused combined run now includes 11 existing Presence tests, 2 Presence v0 up-policy negative controls, the CAVE sphere probe and this capsule/domain negative control: **15/15 PASS** on Node.js `v22.16.0`, using exact Git-blob-matched production and test files. This is still a static sampled experiment, not a swept capsule or moving character. No product `src/` code changed.

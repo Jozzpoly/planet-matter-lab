@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "089cc26fd0d77da403417251ff4d5c1b7244ef25",
+    "sourceTestCheckpoint": "4e60f5ee7da63bee1aaf252e9e64d938351f6c1f",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Twelve exact-rational MCC-001 oracle cases passed in a V8 tool-isolate harness against the exact oracle source. The current material representation negative control reads stored Uint8 occupancy after disabling the analytic sampler; a focused Node.js v22.16.0 reconstruction passed 2/2, but that material follow-up was not Git-blob-identity matched. A Presence focused Node.js v22.16.0 run executed the exact Git-blob-matched production and test files: the existing 11-case Presence suite, two up-policy negative controls and one actual walkable-room CAVE sampled-clearance test, 14/14 PASS. The negative controls reproduce the motor selecting a one-sided cell-boundary gradient marked unresolved by World Query and adopting a distant wall normal without contact/support. The CAVE clearance test samples the actual specimen route in nine orientation/grid-phase variants, using 223 route centres and 1,024 sphere-boundary directions per centre against analytic and stored trilinear fields; all sampled points remain positive-air. Separate controls reproduce concurrent ownership recovery loss, non-atomic multi-origin revision updates, foreign full-publication chunk acceptance and an FNV-1a 32-bit collision. These are diagnostic results, not approval of the defective behaviour. The exact branch still requires full native npm test, npm run check and npm run build; no independent external PML review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
+    "validation": "Twelve exact-rational MCC-001 oracle cases passed in a V8 tool-isolate harness against the exact oracle source. The current material representation negative control reads stored Uint8 occupancy after disabling the analytic sampler; a focused Node.js v22.16.0 reconstruction passed 2/2, but that material follow-up was not Git-blob-identity matched. A Presence focused Node.js v22.16.0 run executed exact Git-blob-matched production and test files: 11 existing Presence cases, 2 up-policy negative controls, 1 CAVE sphere-clearance test and 1 standing-capsule/local-domain comparison, 15/15 PASS. The negative controls reproduce the motor selecting a one-sided cell-boundary gradient marked unresolved by World Query and adopting a distant wall normal without contact/support. The sphere probe samples the actual CAVE route in nine orientation/grid-phase variants. The capsule probe samples a provisional 1.8-wu upright capsule; 14 default-grid misses were all outside the host planet, while a 12-wu/62-cell guarded candidate covered all samples at slightly finer cell size. Separate controls reproduce concurrent ownership recovery loss, non-atomic multi-origin revision updates, foreign full-publication chunk acceptance and an FNV-1a 32-bit collision. These are diagnostic results, not approval of the defective behaviour. The exact branch still requires full native npm test, npm run check and npm run build; no independent external PML review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1252,6 +1252,54 @@
       "No character motor, contact stability over time, braking, Play runtime, browser observation or Owner acceptance was exercised.",
       "The field is signed implicit, not globally exact distance; the floor offset is a test parameter and radial gravity is only a reference direction.",
       "The 14/14 result is a focused isolated Node test run with exact Git-blob-matched files, not a full repository npm test, npm run check or npm run build."
+    ]
+  },
+  "caveWalkableRoomCharacterCapsuleDomainNegativeControl": {
+    "file": "tests/cave-walkable-room-character-capsule-domain-negative-control.test.js",
+    "sourceCommit": "4e60f5ee7da63bee1aaf252e9e64d938351f6c1f",
+    "testBlob": "a442e6f3889c46ba83b08f8bb745b7f6630df638",
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "combinedCommand": "node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js tests/cave-walkable-room-character-capsule-domain-negative-control.test.js",
+      "totalAuthoredCases": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "matrixVariants": 9,
+      "provisionalBody": {
+        "radius": 0.22,
+        "totalHeight": 1.8,
+        "axis": "normalize(worldPosition) uniform-sphere gravity-up reference"
+      },
+      "routeCentreSpacingMax": 0.05,
+      "routeSamplesPerVariant": 99,
+      "axialSphereCentres": 15,
+      "axialSpacing": 0.1,
+      "ringDirections": 256,
+      "defaultField": {
+        "halfExtent": 11,
+        "cellsPerAxis": 56,
+        "cellSize": 0.39285714285714285
+      },
+      "guardedCandidate": {
+        "halfExtent": 12,
+        "cellsPerAxis": 62,
+        "cellSize": 0.3870967741935484
+      },
+      "measuredDefaultOutOfDomainSamples": 14,
+      "measuredOutOfDomainInsidePlanetSamples": 0,
+      "expandedCandidateOutOfDomainSamples": 0,
+      "analyticNegativeSamples": 0,
+      "expandedStoredNegativeSamples": 0
+    },
+    "limitations": [
+      "The 1.8-wu capsule is a provisional test shape, not an Owner-approved scale or controller body.",
+      "The body envelope is sampled as 15 sphere slices with 256 directions each; this is not an exact continuous capsule-volume test or swept query.",
+      "The local grid's outside-domain samples are only shown to lie beyond the host planet for this fixed CAVE fixture; future detached bodies/structures may occupy exterior space and require overlay queries.",
+      "The 12-wu/62-cell field is a bounded comparison candidate, not a selected production configuration.",
+      "The 15/15 result is a focused isolated Node run with exact Git-blob-matched files, not a full repository npm test, npm run check or npm run build."
     ]
   }
 }
