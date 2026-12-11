@@ -465,7 +465,10 @@ The exact committed test file was fetched from the branch and executed in a V8 t
 - Artificial partition invariance at `x=0`, `x=1/4`, `x=-1/2`, and `x=1`: PASS.
 - Fixture-specific remainder connectivity and bonded A/B interface: PASS.
 - Rigid destination transform, centre of mass and inertia: PASS.
-- Oriented half-space deduplication, boundedness and zero-volume degeneracy: PASS.
+- Analytic unit-cube and standard-tetrahedron volume/moments: PASS.
+- Affine-sheared and translated tetrahedron against analytically transformed moments: PASS.
+- Surface-flux versus tetrahedral-fan integration across source, extract and all remainder material regions: PASS.
+- Positive plane rescaling/order invariance and oriented half-space degeneracy/boundedness: PASS.
 
 **Result: 8/8 harness cases passed.** The added analytic cube/tetrahedron case checks exact volume, first/second moments, centre of mass and inertia against closed-form rational values. A second surface-flux integrator matches the interior tetrahedral-fan integrator exactly across both source materials, both extracted materials and all twelve remainder pieces. It also matches the analytic cube and tetrahedron and preserves moments under artificial x partitions at 0, 1/4, -1/2 and 1. The paths share exact vertex and face reconstruction, so this independently checks integration rather than providing a second geometry kernel. Positive nonuniform constraint scaling and reversed half-space ordering also leave both exact integration paths unchanged. The extracted mass is approximately 7.119470831811 for A and 10.878663867872 for B. Assigning the extract the whole-source average composition conserves scalar mass but misattributes approximately 3.293910456976 mass units of silicate and the same amount of iron in the opposite direction.
 
