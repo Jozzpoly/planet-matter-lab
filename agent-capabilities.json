@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "6689bacb0658bca691005422b13c02119a2945cb",
+    "sourceTestCheckpoint": "ddb1f0b34a9a98abbacb1788cf2feb4deae49dfd",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Eight exact-rational MCC-001 oracle cases are committed and passed in a V8 tool-isolate harness against the exact current oracle source. The oracle includes a Fourier-Motzkin feasibility correction, analytic unit-cube and standard-tetrahedron moments, an affine-sheared tetrahedron transformed analytically, surface-flux and tetrahedral-fan integration cross-checks, artificial partition invariance and positive half-space scaling/order invariance. The two-case current material representation negative control passed under Node.js v22.16.0 in an isolated scratch project using exact Git-blob-matched files. A separate ownership recovery negative control reproduced the loss of one of two concurrent transfer intents while the journal marked both committed. Three further V8 negative controls reproduced non-atomic multi-origin revision mutation, foreign full-publication chunk acceptance, and an actual FNV-1a 32-bit collision. These are diagnostic negative-control PASS results, not approval of the defective behavior. The exact branch still requires full native npm test, npm run check and npm run build; no independent external agent review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
+    "validation": "Eleven exact-rational MCC-001 oracle cases are committed and passed in a V8 tool-isolate harness against the exact current oracle source. Adversarial additions cover a non-simple octahedron (four active facets at every axial vertex), redundant support constraints, non-uniform affine scale/shear/translation with det=6, and an orientation-reversing affine transform with det=-2. The tetrahedral-fan and surface-flux integrators both match analytically transformed moments in the affine cases. Earlier checks cover analytic unit cube/tetrahedron, affine shear, surface-flux agreement, partition invariance, positive plane scaling/order and half-space edge conditions. The two-case current material representation negative control passed under Node.js v22.16.0 in an isolated scratch project using exact Git-blob-matched files. A separate ownership recovery negative control reproduced the loss of one of two concurrent transfer intents while the journal marked both committed. Three further V8 negative controls reproduced non-atomic multi-origin revision mutation, foreign full-publication chunk acceptance, and an actual FNV-1a 32-bit collision. These are diagnostic negative-control PASS results, not approval of the defective behavior. The exact branch still requires full native npm test, npm run check and npm run build; no independent external agent review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1019,14 +1019,14 @@
   },
   "mcc001ReferenceOracle": {
     "file": "tests/mcc-001-reference-oracle.test.js",
-    "sourceCommit": "8c18df5b5683810c4e18b55c949ae03e58031365",
+    "sourceCommit": "ddb1f0b34a9a98abbacb1788cf2feb4deae49dfd",
     "execution": {
       "runtime": "V8 tool isolate",
       "status": "passed-in-v8-harness-not-native-node",
-      "authoredCases": 8,
-      "passed": 8,
+      "authoredCases": 11,
+      "passed": 11,
       "failed": 0,
-      "method": "Executed the exact source fetched from commit 8c18df5b5683810c4e18b55c949ae03e58031365. Only node:test registration and node:assert/strict imports were adapted to a synchronous harness; oracle algorithms and assertions were unchanged. Includes exact affine shear plus translation of a standard tetrahedron, checked against analytically transformed first/second moments, in both tetrahedral-fan and surface-flux integration paths. The two integration methods also agree for the source, extracted material and all twelve remainder regions; analytic cube/tetrahedron checks, artificial x partition invariance and positive half-space scale/order invariance are included.",
+      "method": "Executed the exact source fetched from commit ddb1f0b34a9a98abbacb1788cf2feb4deae49dfd. Only node:test registration and node:assert/strict imports were adapted to a synchronous harness; oracle algorithms and assertions were unchanged. Added exact reference checks for a non-simple octahedron with four planes active at each axial vertex and redundant supporting constraints, a non-uniform affine transform with shear and translation (determinant 6), and an orientation-reversing affine transform (determinant -2). Both tetrahedral-fan and surface-flux moment integrations matched exact analytically transformed values.",
       "nativeNodePackageGate": "pending-exact-package-rerun"
     },
     "scope": [
@@ -1042,7 +1042,10 @@
       "Independent analytic unit-cube and standard-tetrahedron checks for exact volume, first and second spatial moments, centre of mass and inertia.",
       "Independent surface-flux integration of volume and first/second moments against the interior tetrahedral-fan method for both source material regions, both extracted material regions and all twelve first-failed-halfspace remainder pieces.",
       "Surface-flux versus tetrahedral-fan integration agreement for the unit cube, standard tetrahedron, source A/B, extracted A/B and all twelve remainder pieces, including partition invariance at x=0, x=1/4, x=-1/2 and x=1.",
-      "Positive, nonuniform scaling and reversed ordering of the oriented half-space constraints preserve exact volume and spatial moments in both integrators."
+      "Positive, nonuniform scaling and reversed ordering of the oriented half-space constraints preserve exact volume and spatial moments in both integrators.",
+      "Non-simple octahedron |x|+|y|+|z|<=1 with four facets incident to each axial vertex, analytic volume/first/second moments and redundant supporting constraints.",
+      "Exact moment transformation under non-uniform affine scale, shear and translation with determinant 6.",
+      "Exact positive-measure handling under an orientation-reversing affine transform with determinant -2."
     ],
     "limitations": [
       "No native node --test or full npm test execution on this branch.",
