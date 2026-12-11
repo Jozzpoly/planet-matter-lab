@@ -661,6 +661,42 @@ test('MCC-001 oracle reproduces analytic cube and tetrahedron moments', () => {
     makePlane([ONE, ONE, ONE], ONE),
   ]);
   assert.equal(qString(tetrahedron.volume), '1/6');
+
+  // A unimodular shear plus translation creates an oblique tetrahedron while
+  // preserving exact volume. Its expected moments are transformed analytically
+  // from the standard tetrahedron, not recomputed by either geometry integrator.
+  const shear = [
+    [ONE, ONE, ZERO],
+    [ZERO, ONE, ONE],
+    [ZERO, ZERO, ONE],
+  ];
+  const inverseTranspose = [
+    [ONE, ZERO, ZERO],
+    [Q(-1), ONE, ZERO],
+    [ONE, Q(-1), ONE],
+  ];
+  const shift = [Q(2), Q(-3), Q(1, 2)];
+  const shearedPlanes = transformPlanes(tetrahedronPlanes, inverseTranspose, shift);
+  const shearedTetrahedron = polyhedronMeasure(shearedPlanes);
+  const shearedSurfaceTetrahedron = polyhedronSurfaceMeasure(shearedPlanes);
+
+  const transformMoment = (measure) => {
+    const linearFirst = shear.map((row) => vDot(row, measure.firstMoment));
+    const first = vAdd(linearFirst, vScale(shift, measure.volume));
+    let second = mMultiply(mMultiply(shear, measure.secondMoment), mTranspose(shear));
+    second = mAdd(second, outer(linearFirst, shift));
+    second = mAdd(second, outer(shift, linearFirst));
+    second = mAdd(second, mScale(outer(shift, shift), measure.volume));
+    return { volume: measure.volume, firstMoment: first, secondMoment: second, vertices: [] };
+  };
+  const expectedSheared = transformMoment(tetrahedron);
+  assertMeasureEqual(shearedTetrahedron, expectedSheared, 'unimodular sheared tetrahedron');
+  assertMeasureEqual(shearedSurfaceTetrahedron, expectedSheared, 'surface-flux unimodular sheared tetrahedron');
+  assert.equal(qString(shearedTetrahedron.volume), '1/6');
+  const expectedShearedCenter = vScale(expectedSheared.firstMoment, Q(6));
+  const actualShearedCenter = massProperties([{ geometry: shearedTetrahedron, density: ONE }]).center;
+  assert.ok(vEqual(actualShearedCenter, expectedShearedCenter), 'sheared tetrahedron centre of mass');
+
   for (let axis = 0; axis < 3; axis += 1) {
     assert.equal(qString(tetrahedron.firstMoment[axis]), '1/24');
     for (let other = 0; other < 3; other += 1) {
