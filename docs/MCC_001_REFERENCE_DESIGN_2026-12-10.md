@@ -3,7 +3,7 @@
 **Date:** 2026-12-10 (Europe/Warsaw)  
 **Campaign:** Wave 001 — World Truth and Material Continuity  
 **Design baseline:** `9c7722cf4b4088eb51fb8eb170611dd4a38b7e90`  
-**Status:** reference fixture and falsification design; not implemented, not executed, and not an architecture selection.
+**Status:** exact reference fixture plus a test-only oracle; eight cases have passed in a V8 tool-isolate harness. Native package verification and independent review remain open; no production matter architecture has been selected.
 
 This document makes the first material-continuity experiment concrete enough to implement and attack. It deliberately defines an exact, small local specimen. It does not claim that a polyhedral representation is the future planet representation.
 
@@ -713,6 +713,20 @@ This is a targeted native Node test of the committed files, not a full repositor
 **Scope boundary:** the production baseline has no spatially material-aware cut operation, so this test does not claim that a real production geometry cut was executed. It feeds the oracle's exact extracted mass into the existing scalar transfer API and separately verifies that the field/query path cannot report material identity. It therefore establishes a strong negative control for the current baseline, not a complete MCC-001 implementation.
 
 **Decision:** the current binary-occupancy + aggregate-ledger path is not a viable authoritative material-custody backend for MCC-001. Preserve it as a bounded field/reference donor where useful, but do not harden its current semantics into the planet's material foundation.
+
+---
+
+## 12.10 Existing subsystem donor audit and further transaction/publication negative controls — 2026-12-11
+
+The source-grounded reuse audit is recorded in **[PML Existing Subsystem Donor Audit](PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md)**. It distinguishes reusable bounded donors—semantic feature identity, analytic primitives, global-lattice scalar chunking, Float64 sampling, revision tickets and neighbor dependency concepts—from current components that must not be promoted unchanged into authoritative matter or world-state services.
+
+Three additional committed tests make the revision/publication risks executable:
+
+- `tests/ownership-recovery-concurrency-negative-control.test.js`: two concurrent after-journal transfer intents can both be reported committed while the second full-ledger after-state overwrites the first fragment. One test passed in a V8 tool-isolate harness against the exact committed `OwnershipLedger.js`.
+- `tests/current-spatial-publication-negative-controls.test.js`: three cases reproduce partial revision mutation after a rejected multi-origin commit, foreign chunk acceptance in full publication, and a real FNV-1a 32-bit collision. All 3/3 passed in a V8 tool-isolate harness against exact current source files.
+- These tests pass because they assert the current negative-control behavior. They are not acceptance of that behavior and do not replace the required native full-package gate.
+
+The test-source checkpoint containing these controls is `6689bacb0658bca691005422b13c02119a2945cb`. The current eight-case MCC-001 oracle source is `8c18df5b5683810c4e18b55c949ae03e58031365`. No `src/` product code changed. The audit is a reuse boundary, not a global architecture choice.
 
 ---
 
