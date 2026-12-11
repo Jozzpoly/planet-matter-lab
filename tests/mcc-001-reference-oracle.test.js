@@ -675,6 +675,25 @@ test('MCC-001 half-space oracle preserves orientation and rejects degenerate/unb
   const duplicateXLessEqualZero = makePlane([Q(2), ZERO, ZERO], ZERO);
   assert.notEqual(planeKey(xLessEqualZero), planeKey(xGreaterEqualZero));
   assert.equal(planeKey(xLessEqualZero), planeKey(duplicateXLessEqualZero));
+  const scaledReorderedSourceA = [...sourcePlanes, materialAPlane]
+    .reverse()
+    .map((plane, index) => {
+      const positiveScale = Q(index + 2);
+      return makePlane(
+        plane.a.map((coefficient) => qMul(coefficient, positiveScale)),
+        qMul(plane.b, positiveScale),
+      );
+    });
+  assertMeasureEqual(
+    polyhedronMeasure(scaledReorderedSourceA),
+    sourceA,
+    'positive plane scaling and reversed plane order, tetrahedral-fan path',
+  );
+  assertMeasureEqual(
+    polyhedronSurfaceMeasure(scaledReorderedSourceA),
+    sourceA,
+    'positive plane scaling and reversed plane order, surface-flux path',
+  );
   assert.equal(isBounded(sourcePlanes), true);
   assert.equal(isBounded(cutterPlanes), true);
   assert.equal(isFeasible(cutterPlanes), true);
