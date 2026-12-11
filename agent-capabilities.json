@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "7a6a5ce1995ea9546ce1653998d3f074c07d112c",
+    "sourceTestCheckpoint": "6689bacb0658bca691005422b13c02119a2945cb",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Walkable-room-v1 source and five focused tests are committed. The capability self-check is split into independently reported contract groups and validates typed evidence rather than human-readable prose. The standalone exact-rational MCC-001 oracle is committed with eight cases, including exact unit-cube and standard-tetrahedron moments and an independent surface-flux integration cross-check against the tetrahedral-fan integrator and passed in a V8 tool-isolate harness against the exact committed file. After adversarial review found that an unbounded non-empty region with no vertices could be misclassified as empty, the oracle gained exact Fourier-Motzkin feasibility classification before boundedness and vertex enumeration. It now distinguishes infeasible empty sets, lower-dimensional zero-volume sets, and feasible unbounded sets, including an unbounded octant that has a vertex and an unbounded half-space that has none. A rotated bounded cutter is also checked. The current representation negative control adds two tests against the exact production OwnershipLedger, UniformCartesianField and PlanetWorldQuery sources. In Node v22.16.0 scratch execution, the exact committed test and source files were verified by Git blob SHA and passed 2/2; this is a targeted isolated test, not the full repository package gate. Current aggregate-ledger local-composition error is 3.293910456976 mass units of silicate and the same amount of iron in the opposite direction while total mass remains conserved. The surface-flux integration test also checks the analytic cube and standard tetrahedron and preserves exact moments under artificial partitions at x=0, x=1/4, x=-1/2 and x=1 for source, extracted and remainder material regions. The exact branch still requires fresh npm test, npm run check and npm run build; browser inspection and Owner product acceptance remain separate.",
+    "validation": "Eight exact-rational MCC-001 oracle cases are committed and passed in a V8 tool-isolate harness against the exact current oracle source. The oracle includes a Fourier-Motzkin feasibility correction, analytic unit-cube and standard-tetrahedron moments, an affine-sheared tetrahedron transformed analytically, surface-flux and tetrahedral-fan integration cross-checks, artificial partition invariance and positive half-space scaling/order invariance. The two-case current material representation negative control passed under Node.js v22.16.0 in an isolated scratch project using exact Git-blob-matched files. A separate ownership recovery negative control reproduced the loss of one of two concurrent transfer intents while the journal marked both committed. Three further V8 negative controls reproduced non-atomic multi-origin revision mutation, foreign full-publication chunk acceptance, and an actual FNV-1a 32-bit collision. These are diagnostic negative-control PASS results, not approval of the defective behavior. The exact branch still requires full native npm test, npm run check and npm run build; no independent external agent review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1019,14 +1019,14 @@
   },
   "mcc001ReferenceOracle": {
     "file": "tests/mcc-001-reference-oracle.test.js",
-    "sourceCommit": "7a6a5ce1995ea9546ce1653998d3f074c07d112c",
+    "sourceCommit": "8c18df5b5683810c4e18b55c949ae03e58031365",
     "execution": {
       "runtime": "V8 tool isolate",
       "status": "passed-in-v8-harness-not-native-node",
       "authoredCases": 8,
       "passed": 8,
       "failed": 0,
-      "method": "Executed the exact source fetched from the committed branch. Only node:test registration and node:assert/strict imports were adapted to a synchronous harness; oracle algorithms and assertions were unchanged. The additional surface-flux path does not form interior tetrahedra. It uses exact face-triangle surface integrals and matches volume and first/second moments against the tetrahedral-fan path for the source, extracted materials and all twelve remainder pieces; both paths also agree on analytic cube/tetrahedron fixtures, artificial x partitions at 0, 1/4, -1/2 and 1, and positive rescaling/reordering of the oriented half-space constraints.",
+      "method": "Executed the exact source fetched from commit 8c18df5b5683810c4e18b55c949ae03e58031365. Only node:test registration and node:assert/strict imports were adapted to a synchronous harness; oracle algorithms and assertions were unchanged. Includes exact affine shear plus translation of a standard tetrahedron, checked against analytically transformed first/second moments, in both tetrahedral-fan and surface-flux integration paths. The two integration methods also agree for the source, extracted material and all twelve remainder regions; analytic cube/tetrahedron checks, artificial x partition invariance and positive half-space scale/order invariance are included.",
       "nativeNodePackageGate": "pending-exact-package-rerun"
     },
     "scope": [
@@ -1088,5 +1088,53 @@
       "Passing these tests means the known limitation was reproduced, not that the current product passes MCC-001.",
       "No native full-repository npm test, npm run check or npm run build was run."
     ]
+  },
+  "ownershipRecoveryConcurrencyNegativeControl": {
+    "file": "tests/ownership-recovery-concurrency-negative-control.test.js",
+    "sourceCommit": "e2403619aa6a3df52a68d4f2bb86fc21980f011a",
+    "blob": "cb988309e62af0d48770a0ce45ce94cbdd562f94",
+    "productionSourceBlob": "c5bef9c31a57fc4405d598dcaefcb92794406c11",
+    "execution": {
+      "runtime": "V8 tool isolate",
+      "status": "passed-in-v8-harness-not-native-node",
+      "authoredCases": 1,
+      "passed": 1,
+      "failed": 0,
+      "method": "Executed exact committed negative-control test and exact OwnershipLedger.js source. Two after-journal transaction intents are recovered from full-ledger after-state snapshots; both journal entries become committed while the first fragment is absent and total scalar mass remains conserved."
+    },
+    "limitations": [
+      "This demonstrates the current in-memory export/import and recovery semantics; it is not an OS process crash or durable filesystem/database test.",
+      "The test intentionally passes by reproducing the current defect; it is not a desired transaction contract."
+    ]
+  },
+  "currentSpatialPublicationNegativeControls": {
+    "file": "tests/current-spatial-publication-negative-controls.test.js",
+    "sourceCommit": "6689bacb0658bca691005422b13c02119a2945cb",
+    "blob": "2fa69de3b553a5ed11e9b6fd45099479f2c63188",
+    "productionSourceBlobs": {
+      "independentScalarChunk": "c79b4b9f937bf6747d44c2e368afed37730de74c",
+      "chunkSnapshot": "cf77211ce050fd8595c582c05aeeeba32a6870bf",
+      "chunkPublicationCoordinator": "38c64e7c9caef7dc72afb180d4d1d07ae47530df",
+      "chunkSemanticAuthority": "7e123f99e28e85f7f49fc18b35776dee9b3c5970",
+      "stableHash": "598285e1df6cdaddeedf02b8d1e8ebb344f4fe0e"
+    },
+    "execution": {
+      "runtime": "V8 tool isolate",
+      "status": "passed-in-v8-harness-not-native-node",
+      "authoredCases": 3,
+      "passed": 3,
+      "failed": 0,
+      "method": "Executed the exact committed test and exact current source modules from the recorded blobs. The tests reproduce partial state mutation after a rejected multi-origin revision commit, acceptance/counting of an out-of-domain snapshot in the full publication coordinator, and two distinct strings with the same current FNV-1a 32-bit result."
+    },
+    "limitations": [
+      "These are negative-control receipts, not proof that all uses of chunk publication are incorrect.",
+      "The foreign snapshot is a valid snapshot from a different, larger grid; the coordinator currently does not enforce that its grid identity and chunk membership match the declared target domain.",
+      "The FNV collision establishes that the current signature is not collision-resistant; it does not claim cryptographic security analysis."
+    ]
+  },
+  "existingSubsystemDonorAudit": {
+    "file": "docs/PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md",
+    "commit": "e7120dfa8c295a27fcf5f7dfaa48f95d8b3d95ca",
+    "conclusion": "Feature certificates, analytic primitives, global-lattice scalar chunks, revision tickets, neighbor publication and ownership/provenance concepts are useful bounded donors. None is current authoritative material truth. Several transaction/publication/hash components require hardening before promotion. No universal matter representation is selected."
   }
 }
