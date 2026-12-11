@@ -278,7 +278,6 @@ const polyhedronMeasure = (inputPlanes) => {
     throw new Error('Reference oracle found a bounded feasible region without a vertex.');
   }
   if (affineDimension(vertices) !== 3) return { ...ZERO_MEASURE, vertices };
-  if (affineDimension(vertices) !== 3) return { ...ZERO_MEASURE, vertices };
   const center = vScale(vSum(vertices), qDiv(ONE, Q(vertices.length)));
   let result = ZERO_MEASURE;
   for (const plane of planes) {
