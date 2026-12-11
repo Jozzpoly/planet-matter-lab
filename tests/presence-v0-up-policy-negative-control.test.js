@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ScalarVertexGrid } from '../src/core/surface/ScalarVertexGrid.js';
+import { sampleTrilinearScalarField } from '../src/core/fields/trilinearScalarSampler.js';
 import { createTrilinearWorldQuery } from '../src/core/world/createTrilinearWorldQuery.js';
 import {
   createPlanetaryPawn,
@@ -74,4 +75,30 @@ test('negative control: Presence v0 adopts a distant wall normal without contact
   assert.equal(next.grounded, false);
   assert.deepEqual(next.position, pawn.position);
   assert.deepEqual(next.up, [2 / Math.sqrt(5), 1 / Math.sqrt(5), 0]);
+});
+
+
+test('World Query conservatively rejects a cell boundary even when both one-sided gradients agree', () => {
+  const grid = new ScalarVertexGrid({
+    cellResolution: 2,
+    cellSize: 1,
+    sampler: (point) => 2 * point.x - 3 * point.y + 4 * point.z + 0.5,
+  });
+  const point = { x: 0, y: 0.2, z: 0.2 };
+  const query = createTrilinearWorldQuery({ specimen: makeSpecimen(grid) });
+  const result = query.samplePoint(point);
+
+  assert.equal(result.status, 'resolved');
+  assert.equal(result.field.gradientStatus, 'unresolved-cell-boundary-gradient');
+  assert.equal(result.field.gradient, null);
+
+  const epsilon = 1e-6;
+  const left = sampleTrilinearScalarField(grid, { ...point, x: point.x - epsilon });
+  const right = sampleTrilinearScalarField(grid, { ...point, x: point.x + epsilon });
+
+  for (let axis = 0; axis < 3; axis += 1) {
+    assert.ok(Math.abs(left.gradient[axis] - right.gradient[axis]) < 1e-9);
+  }
+  assert.deepEqual(left.gradient, [2, -3, 4]);
+  assert.deepEqual(right.gradient, [2, -3, 4]);
 });
