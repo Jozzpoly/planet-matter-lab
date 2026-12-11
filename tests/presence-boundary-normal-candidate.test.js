@@ -72,3 +72,11 @@ test('normal-only candidate is invariant to positive scalar rescaling of the fie
   for(let axis=0;axis<3;axis++)assert.ok(Math.abs(result.normal[axis]-expected[axis])<1e-10);
  }
 });
+
+test('normal-only candidate explicitly tolerates a sub-threshold kink',()=>{
+ const smallKink=new ScalarVertexGrid({cellResolution:4,cellSize:1,sampler:p=>p.x<0?p.x+100*p.y:2*p.x+100*p.y});
+ const result=resolveBoundaryNormal(smallKink,{x:0,y:0,z:.2},2);
+ assert.equal(result.status,'resolved');
+ assert.ok(result.maximumAngleDegrees<2);
+ assert.ok(result.maximumAngleDegrees>0);
+});
