@@ -137,7 +137,8 @@ test('candidate resolves smooth flat CAVE floor faces and edges from all inciden
     const specimen = createCavePlanetSpecimen({ geometryProfile: 'walkable-room-v1', radialDirection, offsetFractions });
     const { grid, metadata, analyticTruth } = specimen;
     for (let axis = 0; axis < 3; axis += 1) {
-      const point = makeCaveFloorPointOnAxisPlane(specimen, axis);
+      const { position } = makeCaveFloorPointOnAxisPlane(specimen, axis);
+      const point = asPoint(position);
       const result = resolveBoundaryGradientCandidate(grid, point);
       const analytic = analyticTruth.sampleDetailed(point);
       assert.equal(result.status, 'resolved');
