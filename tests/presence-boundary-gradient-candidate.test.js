@@ -32,6 +32,9 @@ const resolveBoundaryGradientCandidate = (grid, point, {
 
   if (boundaryAxes.length === 0) {
     const sample = sampleTrilinearScalarField(grid, point);
+    if (length(sample.gradient) <= absoluteTolerance) {
+      return { status: 'unresolved', reason: 'degenerate-gradient', method: 'single-cell', boundaryAxes: [], adjacentCells: [sample.cellAddress] };
+    }
     return { status: 'resolved', gradient: [...sample.gradient], method: 'single-cell', boundaryAxes: [], adjacentCells: [sample.cellAddress] };
   }
 
@@ -82,6 +85,9 @@ const resolveBoundaryGradientCandidate = (grid, point, {
 
   if (!agrees) {
     return { status: 'unresolved', reason: 'adjacent-cell-gradients-disagree', gradients, ...provenance };
+  }
+  if (meanLength <= absoluteTolerance) {
+    return { status: 'unresolved', reason: 'degenerate-gradient', gradients, ...provenance };
   }
   return { status: 'resolved', gradient: mean, ...provenance };
 };
@@ -200,4 +206,21 @@ test('candidate refuses to invent missing one-sided data at a local field domain
   const result = resolveBoundaryGradientCandidate(grid, { x: -2, y: 0, z: 0 });
   assert.equal(result.status, 'unresolved');
   assert.equal(result.reason, 'incomplete-neighbourhood-at-domain-edge');
+});
+
+
+test('candidate does not resolve a zero gradient merely because all adjacent cells agree', () => {
+  const grid = new ScalarVertexGrid({
+    cellResolution: 4,
+    cellSize: 1,
+    sampler: () => 3,
+  });
+  const interior = resolveBoundaryGradientCandidate(grid, { x: 0.2, y: 0.3, z: 0.4 });
+  const face = resolveBoundaryGradientCandidate(grid, { x: 0, y: 0.3, z: 0.4 });
+
+  assert.equal(interior.status, 'unresolved');
+  assert.equal(interior.reason, 'degenerate-gradient');
+  assert.equal(face.status, 'unresolved');
+  assert.equal(face.reason, 'degenerate-gradient');
+  assert.equal(face.adjacentCellCount, 2);
 });
