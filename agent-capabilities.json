@@ -1134,7 +1134,7 @@
   },
   "existingSubsystemDonorAudit": {
     "file": "docs/PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md",
-    "commit": "e7120dfa8c295a27fcf5f7dfaa48f95d8b3d95ca",
-    "conclusion": "Feature certificates, analytic primitives, global-lattice scalar chunks, revision tickets, neighbor publication and ownership/provenance concepts are useful bounded donors. None is current authoritative material truth. Several transaction/publication/hash components require hardening before promotion. No universal matter representation is selected."
+    "commit": "3bdb4f5368632293c3a63cb105dc1fb9f614bfaf",
+    "conclusion": "Feature certificates (including the experimental sphere/cylinder family and its patch projection), analytic primitives, global-lattice scalar chunks, revision tickets, partial publication and neighbor dependency checks are useful bounded donors. The partial revision-aware publisher is structurally stricter than the full publisher. None is current authoritative material truth. The ownership ledger, full publication coordinator, revision commit atomicity and 32-bit signatures have reproduced defects. No universal matter representation is selected."
   }
 }
