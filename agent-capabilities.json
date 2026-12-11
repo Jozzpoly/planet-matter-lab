@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "68b14ac00face91fb0e0501a24c0297207c50604",
+    "sourceTestCheckpoint": "c12feda42a6c733bd9db95bb85a5338776e4b6be",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "MCC-001 exact-rational oracle: 12 cases passed in a V8 tool-isolate harness against exact oracle source. Material negative control: focused Node.js v22.16.0 reconstruction passed 2/2 but follow-up was not Git-blob matched. Focused Presence/CAVE run: Node.js v22.16.0, isolated layout, exact Git-blob-matched files, 17/17 PASS (11 existing Presence tests, 3 boundary/up-policy controls, 1 sampled CAVE sphere route test, 1 sampled capsule/domain comparison, 1 actual CAVE floor boundary-gradient test). The CAVE floor test checks 27 boundary points (3 orientations × 3 phases × 3 axes): analytic normals are resolved and one-sided stored gradients agree within 1e-8, while World Query returns unresolved at every point. The motor's one-sided-gradient bypass and unsupported wall-up are also reproduced. The capsule probe finds 14 default-grid domain misses, all in exterior air beyond the planet; a 12-wu/62-cell candidate covers them. Other negative controls reproduce ownership recovery loss, non-atomic revision updates, foreign chunk publication acceptance and FNV-1a collision. These are diagnostic results, not product acceptance. Full native npm test/check/build, independent external review, browser runtime, Owner acceptance, durable persistence and Play/Inspect convergence remain open.",
+    "validation": "MCC-001 exact-rational oracle: 12 cases passed in a V8 tool-isolate harness against exact oracle source. Focused Presence/CAVE run: Node.js v22.16.0, isolated layout, exact Git-blob-matched production/test files, 22/22 PASS (17 prior Presence/CAVE regressions/negative controls plus 5 normal-only boundary candidate tests). The normal candidate tests 135 curved planetary shell boundary intersections across resolutions 40/48/56/64/80, three orientations, three phases and three axes; all return a normal within a 2-degree deviation budget aligned with analytic truth. Additional cases preserve strong kinks and opposed directions as unresolved, report magnitude-only derivative jumps separately, demonstrate intentional acceptance of a sub-threshold kink, and remain invariant under positive field scaling 1e-12 to 1e12. These are test-only candidates, not production query/motor code. Full native npm test/check/build, browser Play runtime, continuous swept collision, independent external review, Owner acceptance, durable persistence and Play/Inspect convergence remain open.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1363,5 +1363,98 @@
       "The test is a focused isolated Node run with exact Git-blob-matched files, not a full repository package gate."
     ],
     "candidateRequirement": "Compare the one-sided gradients from all adjacent cells (2 at a face, 4 at an edge, 8 at a vertex). Resolve only when they agree within an explicit scale-aware tolerance; otherwise preserve an unresolved or set-valued normal result. This is a proposed contract, not production implementation."
+  },
+  "presenceBoundaryGradientCandidate": {
+    "file": "tests/presence-boundary-gradient-candidate.test.js",
+    "sourceCommit": "c12feda42a6c733bd9db95bb85a5338776e4b6be",
+    "testBlob": "d5fbdad8168987228e84540e696f4280de7f161e",
+    "priorExecution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "combinedResult": "20/20 PASS in the earlier focused batch",
+      "cases": "Exact cell-local trilinear derivatives; 27 actual CAVE floor faces; 9 actual CAVE floor edges; smooth eight-cell synthetic vertex; kinked vertex; local-domain boundary; zero gradient."
+    },
+    "role": "strict one-sided gradient-vector agreement reference; test-only, not production API",
+    "limitation": "Too conservative for curved sampled planetary surfaces where normal direction remains stable but gradient magnitudes differ."
+  },
+  "presenceBoundaryNormalCandidate": {
+    "file": "tests/presence-boundary-normal-candidate.test.js",
+    "sourceCommit": "c12feda42a6c733bd9db95bb85a5338776e4b6be",
+    "testBlob": "70ee31fd0157e42f00c92b1cc4c3c15b4ce9e24a",
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "combinedCommand": "node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js tests/cave-walkable-room-character-capsule-domain-negative-control.test.js tests/cave-walkable-room-boundary-gradient-conservatism.test.js tests/presence-boundary-normal-candidate.test.js",
+      "normalCandidateCases": 5,
+      "totalCombinedCases": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "angularDeviationBudgetDegrees": 2,
+      "curvedShellSamples": 135,
+      "cellResolutions": [
+        40,
+        48,
+        56,
+        64,
+        80
+      ],
+      "orientations": [
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          6,
+          1,
+          2
+        ]
+      ],
+      "gridPhases": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.25,
+          -0.2,
+          0.15
+        ],
+        [
+          -0.31,
+          0.27,
+          -0.18
+        ]
+      ],
+      "worldAxes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "assertions": [
+        "All 135 curved host-shell boundary samples resolve within the 2-degree maximum-deviation budget and align with analytic truth.",
+        "Strong synthetic kink remains unresolved.",
+        "A magnitude-only derivative jump returns a normal but reports relative magnitude spread separately.",
+        "Positive field rescaling 1e-12, 1 and 1e12 leaves the returned normal unchanged.",
+        "A sub-threshold kink is intentionally accepted under the 2-degree budget.",
+        "Opposing one-sided normal directions remain unresolved."
+      ]
+    },
+    "limitations": [
+      "The 2-degree budget is empirical for the tested CAVE host shell and 40–80 cell resolutions, not a production-wide tolerance.",
+      "Sub-threshold geometric kinks are intentionally accepted; resolved means normal-stable within the declared angular budget, not differentiable or feature-smooth.",
+      "A stable normal does not imply continuity of gradient magnitude or of F/|grad(F)| distance estimates.",
+      "The test does not exercise grid edges/vertices on curved surfaces, CSG feature junctions, normal cones, material interfaces, moving bodies or physical contact/support.",
+      "The 22/22 result is a focused isolated Node test run, not the full repository npm test/check/build gate."
+    ],
+    "role": "test-only tolerance-bounded normal-direction query hypothesis; not a production API"
   }
 }

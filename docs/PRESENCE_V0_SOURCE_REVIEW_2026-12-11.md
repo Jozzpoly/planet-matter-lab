@@ -253,3 +253,49 @@ The next implementation candidate should add a local boundary-continuity query t
 If they agree within a scale-aware tolerance, return a resolved normal with explicit multi-cell provenance. If they disagree, preserve the discontinuity as unresolved or expose a set/normal cone. The tolerance must be tested against scale, interpolation error, and actual CAVE surfaces. Edge/vertex cases and CSG feature ties remain untested; no production resolver has been implemented.
 
 This does not make the gradient the character's `up`: gravity policy, contact normal, support classification and character orientation remain independent. It only makes the geometric query capable of returning a useful normal where one exists.
+
+
+## 13. Normal-direction continuity is not gradient-vector continuity
+
+The strict one-sided-gradient candidate in `tests/presence-boundary-gradient-candidate.test.js` (Git blob `d5fbdad8168987228e84540e696f4280de7f161e`) computes the exact derivative of every adjacent trilinear cell at the same boundary point. It resolves the flat CAVE floor faces/edges because the one-sided gradient vectors agree, and rejects a synthetic kink, a zero-gradient point and an incomplete domain neighbourhood. This is a useful exact-`C1`-style control, but it is too strict as a normal query on curved sampled surfaces.
+
+A second test-only candidate was added in `tests/presence-boundary-normal-candidate.test.js` (Git blob `70ee31fd0157e42f00c92b1cc4c3c15b4ce9e24a`). It deliberately answers a narrower question: **do all incident cells provide sufficiently aligned normal directions?** It normalizes each one-sided gradient, computes a representative direction, and reports:
+- maximum angular deviation from that direction;
+- the one-sided gradient magnitudes and their relative spread;
+- adjacent cell addresses and count;
+- unresolved reasons for opposite normals, degenerate gradients, domain-edge neighbourhoods and excessive directional disagreement.
+
+The current candidate uses a **2° maximum deviation from the representative normal**. This is an experimental query tolerance, not a universal geometric smoothness threshold or accepted gameplay parameter.
+
+### Curved planetary shell result
+
+The candidate was exercised on actual CAVE-001 specimen grids at five cell resolutions: 40, 48, 56, 64 and 80 cells per axis. Each resolution used three radial orientations, three phase offsets and three exact world-axis grid-plane intersections with the far side of the host sphere: **135 curved-shell boundary samples** in total. Every point was verified to lie on the analytic planet-exterior boundary; the candidate returned a normal within the 2° limit and aligned with the analytic truth gradient.
+
+At the default 56-cell configuration, the earlier strict vector-continuity probe measured one-sided normal deviation below about 1.1° from the representative direction while raw gradient magnitude spread reached about 1.93%. Across the five tested resolutions, the raw gradient-vector spread remained greater than 1% in the coarsest cases. Thus a field can be geometrically usable for a stable contact normal while its one-sided derivative magnitudes differ. The exact numerical values for the candidate run are guarded by the test assertions (<2° and >1% magnitude spread), rather than copied as universal constants.
+
+### Adversarial limits made explicit
+
+The normal-only tests also establish that:
+- a sharp synthetic kink with clearly divergent directions remains unresolved;
+- a continuous, magnitude-only derivative jump can still return a stable normal, while its relative gradient-magnitude spread is reported separately;
+- positive field rescaling by factors 1e-12, 1 and 1e12 does not change the returned normal;
+- a sub-threshold kink is intentionally accepted under the 2° policy;
+- opposing one-sided normals are rejected.
+
+The sub-threshold case is important. This candidate does **not** prove differentiability or absence of a material/feature crease. It says only that the local normal directions fall within a declared angular budget. A downstream consumer must decide whether that approximation is safe for its operation, and the result must keep the tolerance and one-sided evidence visible.
+
+### Combined focused execution receipt
+
+The latest combined command was:
+
+`node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js tests/cave-walkable-room-character-capsule-domain-negative-control.test.js tests/cave-walkable-room-boundary-gradient-conservatism.test.js tests/presence-boundary-normal-candidate.test.js`
+
+**22/22 PASS**, Node.js `v22.16.0`, zero failures, skipped or cancelled, using exact Git-blob-matched production and test files. The separate exact-gradient candidate retains its previous 20/20 receipt on blob `d5fbdad...`; it is not included in this latest 22-case command. The new normal-only test blob is `70ee31fd0157e42f00c92b1cc4c3c15b4ce9e24a`.
+
+**Decision:** keep both candidates as research controls, not production APIs. Presence v1 must not confuse:
+1. a usable contact-normal direction;
+2. continuity of the gradient magnitude used by `F/|grad(F)|`;
+3. actual finite-body contact/support;
+4. character-up policy and gravity.
+
+No production `src/` code changed. The 22/22 result is a focused suite only; full package gates, browser Play runtime, continuous swept collision, independent external review and Owner acceptance remain open.
