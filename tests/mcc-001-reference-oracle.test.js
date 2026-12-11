@@ -705,6 +705,48 @@ test('MCC-001 oracle reproduces analytic cube and tetrahedron moments', () => {
   }
 });
 
+test('MCC-001 affine reflection reverses orientation without changing positive spatial measure', () => {
+  const tetrahedronPlanes = [
+    makePlane([Q(-1), ZERO, ZERO], ZERO),
+    makePlane([ZERO, Q(-1), ZERO], ZERO),
+    makePlane([ZERO, ZERO, Q(-1)], ZERO),
+    makePlane([ONE, ONE, ONE], ONE),
+  ];
+  const tetrahedron = polyhedronMeasure(tetrahedronPlanes);
+  const linear = [
+    [Q(-1), ONE, ZERO],
+    [ZERO, Q(2), ONE],
+    [ZERO, ZERO, ONE],
+  ];
+  const inverseTranspose = [
+    [Q(-1), ZERO, ZERO],
+    [Q(1, 2), Q(1, 2), ZERO],
+    [Q(-1, 2), Q(-1, 2), ONE],
+  ];
+  const translation = [Q(3, 2), Q(-2, 3), Q(5, 4)];
+  const determinantMagnitude = Q(2);
+  const transformedPlanes = transformPlanes(tetrahedronPlanes, inverseTranspose, translation);
+
+  const firstLinear = linear.map((row) => vDot(row, tetrahedron.firstMoment));
+  const firstTranslated = vAdd(firstLinear, vScale(translation, tetrahedron.volume));
+  let second = mMultiply(mMultiply(linear, tetrahedron.secondMoment), mTranspose(linear));
+  second = mAdd(second, outer(firstLinear, translation));
+  second = mAdd(second, outer(translation, firstLinear));
+  second = mAdd(second, mScale(outer(translation, translation), tetrahedron.volume));
+  const expected = {
+    volume: qMul(tetrahedron.volume, determinantMagnitude),
+    firstMoment: vScale(firstTranslated, determinantMagnitude),
+    secondMoment: mScale(second, determinantMagnitude),
+    vertices: [],
+  };
+
+  const actual = polyhedronMeasure(transformedPlanes);
+  const surface = polyhedronSurfaceMeasure(transformedPlanes);
+  assertMeasureEqual(actual, expected, 'orientation-reversing affine transform, tetrahedral-fan path');
+  assertMeasureEqual(surface, expected, 'orientation-reversing affine transform, surface-flux path');
+  assert.equal(qString(actual.volume), '1/3');
+});
+
 test('MCC-001 oracle handles a non-simple octahedron and redundant supporting constraints', () => {
   // |x| + |y| + |z| <= 1, represented by all eight signed support planes.
   // Each axial vertex is incident to four facets, so this is deliberately
