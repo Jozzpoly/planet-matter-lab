@@ -17,8 +17,9 @@ const asPoint = ([x, y, z]) => ({ x, y, z });
 
 /**
  * Test-only candidate. This is not a production World Query or accepted API.
- * It probes all one-sided trilinear gradients from the cells incident to a
- * face (2), edge (4) or vertex (8). It only resolves when the gradients agree.
+ * It evaluates the exact one-sided derivative of each incident trilinear cell
+ * at the shared point: 2 cells at a face, 4 at an edge, 8 at a vertex. It
+ * only resolves when the gradients agree.
  */
 const resolveBoundaryGradientCandidate = (grid, point, {
   relativeTolerance = 1e-8,
@@ -49,18 +50,19 @@ const resolveBoundaryGradientCandidate = (grid, point, {
     }
   }
 
-  const epsilon = grid.cellSize * 1e-6;
+  const baseCell = coordinates.map((coordinate) => Math.min(grid.cellResolution - 1, Math.max(0, Math.floor(coordinate))));
   const gradients = [];
   const cellAddresses = new Map();
   for (let mask = 0; mask < 2 ** boundaryAxes.length; mask += 1) {
-    const samplePoint = { ...point };
+    const cell = [...baseCell];
     for (let bit = 0; bit < boundaryAxes.length; bit += 1) {
-      const axis = boundaryAxes[bit].axis;
-      samplePoint[AXES[axis]] += (mask & (1 << bit)) ? epsilon : -epsilon;
+      const boundary = boundaryAxes[bit];
+      // Bit 0 selects the lower-side cell; bit 1 selects the upper-side cell.
+      cell[boundary.axis] = boundary.index - ((mask & (1 << bit)) ? 0 : 1);
     }
-    const sample = sampleTrilinearScalarField(grid, samplePoint);
-    gradients.push([...sample.gradient]);
-    cellAddresses.set(sample.cellAddress.join(','), sample.cellAddress);
+    const gradient = gradientInCellAtPoint(grid, point, cell);
+    gradients.push(gradient);
+    cellAddresses.set(cell.join(','), cell);
   }
 
   const mean = [0, 0, 0];
@@ -134,6 +136,35 @@ const makeCaveFloorEdgePoint = (specimen) => {
   const t = (tangent[0][a] * db - tangent[0][b] * da) / determinant;
   return asPoint(add(floorBase, add(scale(tangent[0], s), scale(tangent[1], t))));
 };
+
+test('exact selected-cell derivative matches the production trilinear sampler in cell interiors', () => {
+  const grid = new ScalarVertexGrid({
+    cellResolution: 5,
+    cellSize: 0.75,
+    offsetFractions: [0.1, -0.2, 0.3],
+    sampler: (point) => 3 * point.x * point.y - 2 * point.y * point.z
+      + point.x * point.z + 0.25 * point.x * point.y * point.z + 4 * point.x,
+  });
+  const samples = [
+    { x: -0.81, y: -0.32, z: 0.14 },
+    { x: -0.27, y: 0.53, z: 0.81 },
+    { x: 0.42, y: -0.91, z: 0.23 },
+    { x: 1.11, y: 0.22, z: -0.44 },
+    { x: -1.02, y: 1.07, z: 0.66 },
+    { x: 0.73, y: 0.89, z: 1.02 },
+  ];
+
+  for (const point of samples) {
+    const coordinates = AXES.map((axis, index) =>
+      (point[axis] + grid.halfExtent) / grid.cellSize - grid.offsetFractions[index]);
+    const cell = coordinates.map((coordinate) => Math.floor(coordinate));
+    const production = sampleTrilinearScalarField(grid, point);
+    const candidate = gradientInCellAtPoint(grid, point, cell);
+    for (let axis = 0; axis < 3; axis += 1) {
+      assert.ok(Math.abs(candidate[axis] - production.gradient[axis]) < 1e-12);
+    }
+  }
+});
 
 test('candidate resolves smooth flat CAVE floor faces and edges from all incident cells', () => {
   let faceCount = 0;
