@@ -32,6 +32,7 @@ The current implementations also have specific limits that matter if we reuse th
 |---|---|---|
 | `FeatureCertificate` | Stable feature/surface IDs, operation ownership reference, host relationship, plane/crease semantics, query support bounds, cell evidence that can be derived at different scales. | Material volume, density, mass, spatial material custody, arbitrary feature topology or persistent geometry storage. |
 | `CurvedFeatureCertificate` | A useful analytic curved-feature contract for a sphere host with one coaxial infinite-cylinder exclusion and two analytic rim identities. | General curved CSG. Its bore is constrained to pass through the sphere centre; the family is deliberately narrow and experimental. |
+| `CurvedFeaturePatchProjection` | Deterministic axial patches for the sphere/cylinder host and bore surfaces, explicit patch intervals, shared boundary IDs, copied patch buffers and triangle orientation correction. | Material-domain topology or authoritative feature measure. It produces Float32 mesh projection patches; its own FNV-1a signatures are explicitly diagnostic-only. |
 | `trilinearScalarSampler` | Deterministic sampling of stored Float64 vertex values, analytic within-cell gradient, explicit interpolation and derivative-continuity semantics. | A guaranteed signed-distance field, globally smooth normals, material fractions or local material identity. Its gradient may jump at cell boundaries. |
 | `truncatedSignedDistance` | A bounded narrow-band representation and a cell-size-related reference band. | Exact distance outside the band or an authority for the quantity and identity of matter. |
 | `orientedBoxSdf`, `chunkTruth`, `topologyTruth` | Small analytic geometric primitives and compositional signed-distance expressions. Useful as cutters, fixtures and reference truth. | General robust Boolean geometry, material measure, arbitrary curved intersections or durable edit history. |
@@ -40,7 +41,7 @@ The current implementations also have specific limits that matter if we reuse th
 | `deriveChangedChunkOrigins` | A slow full-sampling comparison that can act as a correctness oracle for chunk invalidation in the current scalar representation. | A scalable operation-support invalidation algorithm. It recomputes both representations throughout the chunk domain. |
 | `ChunkSemanticAuthority` | Revision identity, operation-set identity, work tickets, superseding stale jobs and accepting only results matching the current ticket state. | Atomic multi-chunk commits in its current implementation, material semantics or durable transaction storage. |
 | `ChunkPublicationCoordinator` | Whole-domain completeness checks, revision/operation-set checks and neighboring face-signature comparison. | Strict domain membership in its current implementation, collision-resistant content identity or matter authority. |
-| `RevisionAwarePartialChunkPublicationCoordinator` | A useful target-plus-neighbor-dependency model for localized publication and boundary checks. | A complete world transaction or a material-aware spatial representation. Its current hashes and source chunk semantics retain their limitations. |
+| `RevisionAwarePartialChunkPublicationCoordinator` | A stronger partial-publication donor: validates target origins against the declared domain, derives face-neighbor dependencies, requires semantic revision/operation-set state, checks local/global chunk resolution, compares target/dependency faces, and quarantines extra snapshots separately. | A complete world transaction or a material-aware spatial representation. It still relies on the current scalar chunk and 32-bit snapshot signatures. |
 | `ChunkSnapshot` / `ContentSignedChunkSnapshot` | Deterministic scalar-value serialization, face diagnostics and an expanded content fingerprint that includes interior samples. | Cryptographic integrity. The current signatures are FNV-1a 32-bit. |
 | `OwnershipLedger` | A small scalar ownership API, provenance list, version precondition, transaction intent and an in-memory export/recovery experiment. | Local composition of a spatial cut, geometry, material support or safe concurrent recovery in its present form. |
 
@@ -54,7 +55,7 @@ However, this certificate describes surfaces and feature semantics. It does not 
 
 `CurvedFeatureCertificate.js` advances the same idea for a narrow analytic case: a sphere with a coaxial cylindrical void and two circular rims. Its own code documents the restriction. It is an excellent analytic fixture and a possible feature-identity donor, not a general curved-matter representation.
 
-Both certificate families use the shared `hashJson` signature. That signature is only eight hexadecimal digits; it must not be treated as collision-resistant world identity.
+Both certificate families use the shared `hashJson` signature. That signature is only eight hexadecimal digits; it must not be treated as collision-resistant world identity. The plane/crease certificate is a Float64, tolerance-governed contract (`EPSILON` and a near-parallel sine threshold), restricted to one plane or a two-plane crease with intersection composition. It should retain semantic identity and bounded feature evidence, not silently become an exact Boolean kernel.
 
 ## 4. Scalar geometry and chunking are useful projections and spatial supports
 
@@ -88,7 +89,7 @@ The committed test `tests/current-spatial-publication-negative-controls.test.js`
 
 `ChunkPublicationCoordinator` checks that all expected origins are present, that submitted snapshots have the required revision and operation-set hash, and that adjacent signatures match. It does not reject a submitted snapshot whose origin and grid dimensions lie outside the coordinator's declared domain.
 
-The negative-control fixture supplies the one expected chunk plus a valid snapshot from a different, larger grid. The coordinator returns `status: pass` and counts two accepted chunks although its declared domain contains one.
+The negative-control fixture supplies the one expected chunk plus a valid snapshot from a different, larger grid. The coordinator returns `status: pass` and counts two accepted chunks although its declared domain contains one. This finding is specific to the full `ChunkPublicationCoordinator`; the separate `RevisionAwarePartialChunkPublicationCoordinator` does explicitly validate target membership and structural resolution, and stores unrelated snapshots in a separate extraneous collection.
 
 The committed test `tests/current-spatial-publication-negative-controls.test.js` reproduces this behavior using snapshots built by the current official chunk/snapshot constructors.
 
