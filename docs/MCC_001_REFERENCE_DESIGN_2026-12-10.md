@@ -654,21 +654,22 @@ It is deliberately test-only. It does not import production geometry, field, own
 - reconstructs planar convex faces with exact 2D orientation predicates;
 - integrates volume, first moments and second moments through an exact tetrahedral fan;
 - derives material mass, centre of mass and inertia;
+- independently cross-checks volume and spatial moments with a surface-flux integration path that does not use the tetrahedral fan around an interior point;
 - computes the six-piece first-failed-halfspace source remainder;
 - checks that the cutter basis is orthonormal with positive determinant, that only the exposed `y=3` source face is intersected, and that all material remainder pieces have positive volume;
 - tests fixture-specific face connectivity, artificial partition invariance and rigid placement.
 
-The module currently contains seven `node:test` cases. The exact committed file was fetched from the branch and its seven test callbacks were executed in a V8 tool-isolate harness. Only the `node:test` registration and `node:assert/strict` imports were adapted to the harness; the oracle algorithms and assertions were unchanged.
+The module currently contains eight `node:test` cases. The exact committed file was fetched from the branch and its eight test callbacks were executed in a V8 tool-isolate harness. Only the `node:test` registration and `node:assert/strict` imports were adapted to the harness; the oracle algorithms and assertions were unchanged.
 
-An adversarial pass found that the earlier implementation returned an empty zero-measure region whenever vertex enumeration returned no points, before checking feasibility or boundedness. That conflated an empty intersection with a feasible unbounded half-space. The oracle now performs exact Fourier–Motzkin elimination first, then checks the recession cone, then enumerates vertices. It distinguishes an infeasible empty system, a non-empty unbounded region with no vertices, an unbounded octant that has a vertex, a bounded lower-dimensional zero-volume region, and a full-dimensional bounded region. The rotated cutter's own six half-spaces are also checked as a bounded feasible polyhedron. Constituent mass is now explicitly checked across extracted plus remaining material. A separate exact analytic test verifies unit-cube volume, first/second moments, centre of mass and inertia, plus the corresponding exact moments for the standard tetrahedron.
+An adversarial pass found that the earlier implementation returned an empty zero-measure region whenever vertex enumeration returned no points, before checking feasibility or boundedness. That conflated an empty intersection with a feasible unbounded half-space. The oracle now performs exact Fourier–Motzkin elimination first, then checks the recession cone, then enumerates vertices. It distinguishes an infeasible empty system, a non-empty unbounded region with no vertices, an unbounded octant that has a vertex, a bounded lower-dimensional zero-volume region, and a full-dimensional bounded region. The rotated cutter's own six half-spaces are also checked as a bounded feasible polyhedron. Constituent mass is now explicitly checked across extracted plus remaining material. A separate exact analytic test verifies unit-cube volume, first/second moments, centre of mass and inertia, plus the corresponding exact moments for the standard tetrahedron. A separate surface-flux test matches the tetrahedral-fan integrator exactly for both source materials, both extracted materials and all twelve material-remainder pieces. The two paths share exact vertex enumeration and planar face-hull reconstruction, so this is an independent integration cross-check rather than a second geometry kernel.
 
-**Current harness result: 7/7 PASS; native package gate pending.**
+**Current harness result: 8/8 PASS; native package gate pending.**
 
 **Execution boundary:** this is not a native `node --test` or `npm test` run. Neither `npm run check` nor `npm run build` has been run for this branch in the current environment. The full local repository archive could not be obtained here, and direct network access from the execution container is unavailable.
 
 **Review boundary:** no independent external agent has reviewed this fixture or oracle yet. The code is therefore a first executable reference candidate, not an accepted oracle and not an architecture selection. The design sequence was advanced to make a concrete object available for review; the outstanding review and native package gate remain mandatory before the reference is used to qualify any production candidate.
 
-The exact test-source checkpoint containing the current version of this file is `a665e377080b4ce3f12e6084c5c2ce9e434bc9ff`. The current `sourceCodeCheckpoint` remains unchanged because no product/runtime source was modified.
+The exact test-source checkpoint containing the current version of this file is `7fa9641923db43e82e55098eeffadcec83c7d3bc`. The current `sourceCodeCheckpoint` remains unchanged because no product/runtime source was modified.
 
 ---
 
