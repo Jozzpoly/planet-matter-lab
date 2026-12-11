@@ -230,6 +230,16 @@ MCC-001 passes only for its declared bounded scope when:
 
 The final report must state what the experiment did **not** prove. Passing MCC-001 does not prove deformable rock, fracture, granular flow, fluid behavior, planetary-scale streaming or a complete game.
 
+### 6.5 Current representation negative control — completed 2026-12-11
+
+The first production-baseline negative control is committed at `tests/mcc-001-current-baseline-negative-control.test.js`.
+
+- `UniformCartesianField` stores binary occupancy only; `PlanetWorldQuery` returns material and feature identity as unavailable; `OwnershipLedger` stores aggregate batch composition and copies it on a partial transfer.
+- The current ledger preserves the source's global mass and constituent totals but assigns the wrong composition to the detached MCC-001 mass: +3.293910456976 silicate and -3.293910456976 iron mass units relative to the spatial oracle.
+- The exact committed test and three exact production modules were verified by Git blob hash and run with Node.js v22.16.0 in an isolated scratch project: 2/2 PASS. This is not the full repository package gate.
+- The test's PASS means the negative control successfully reproduces the known limitation. It is not an MCC-001 product pass and does not claim a production geometry cut occurred.
+- Conclusion: the current binary occupancy + aggregate ledger is rejected as authoritative material-custody truth for MCC-001. Keep useful parts only as bounded donors; no global matter representation is selected yet.
+
 ## 7. Two connected product workstreams
 
 Do not make the user wait for a complete matter theory before the planet becomes a place. Equally, do not build a pleasant movement demo whose world can never support material operations.
