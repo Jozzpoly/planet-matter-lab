@@ -12,7 +12,7 @@
 | File | Git blob | Role |
 |---|---|---|
 | `src/core/geometry/planetaryPresence.js` | `6fcf30d8c18a6a31171efb81326abb68ee8936dd` | Pawn state, gravity reference and fixed-step update |
-| `src/core/fields/trilinearScalarSampler.js` | `8a` | Stored trilinear field sample and cell-local gradient |
+| `src/core/fields/trilinearScalarSampler.js` | `0eb2682d4b5ff89389e2ce362c213a08843bdf18` | Stored trilinear field sample and cell-local gradient |
 | `src/core/world/createTrilinearWorldQuery.js` | `0b90e94aca086d763ecf847b9d60028495124979` | World Query adapter and gradient validity status |
 | `tests/planetary-presence.test.js` | `698ec693d53d2c7e3909f893aab7ed4d9c339953` | Current Presence v0 regression scope |
 | `src/core/geometry/CaveWalkablePlanetTruth.js` | `eb6ad5558bdf4c9ac4bbb9cf21e8935ed0014b1a` | Rounded-room and bent-passage implicit geometry |
