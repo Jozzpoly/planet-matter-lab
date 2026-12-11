@@ -854,6 +854,60 @@ test('MCC-001 oracle preserves exact moments under non-uniform affine scale, she
   );
 });
 
+test('MCC-001 oracle preserves exact tetrahedron moments across a deterministic affine stress sweep', () => {
+  const basePlanes = [
+    makePlane([Q(-1), ZERO, ZERO], ZERO),
+    makePlane([ZERO, Q(-1), ZERO], ZERO),
+    makePlane([ZERO, ZERO, Q(-1)], ZERO),
+    makePlane([ONE, ONE, ONE], ONE),
+  ];
+  const base = polyhedronMeasure(basePlanes);
+  for (let index = 0; index < 64; index += 1) {
+    const a = Q((index * 7) % 13 - 6);
+    const b = Q((index * 11) % 17 - 8);
+    const c = Q((index * 5) % 11 - 5);
+    const sign = index % 2 === 0 ? ONE : Q(-1);
+    const linear = [
+      [sign, qMul(sign, a), qMul(sign, b)],
+      [ZERO, ONE, c],
+      [ZERO, ZERO, ONE],
+    ];
+    const inverseTranspose = [
+      [sign, ZERO, ZERO],
+      [qNeg(a), ONE, ZERO],
+      [qSub(qMul(a, c), b), qNeg(c), ONE],
+    ];
+    const translation = [
+      Q(index % 19 - 9, 7),
+      Q(index % 11 - 5, 5),
+      Q(index % 23 - 11, 9),
+    ];
+    const transformedPlanes = transformPlanes(basePlanes, inverseTranspose, translation);
+    const firstLinear = linear.map((row) => vDot(row, base.firstMoment));
+    const firstTranslated = vAdd(firstLinear, vScale(translation, base.volume));
+    let second = mMultiply(mMultiply(linear, base.secondMoment), mTranspose(linear));
+    second = mAdd(second, outer(firstLinear, translation));
+    second = mAdd(second, outer(translation, firstLinear));
+    second = mAdd(second, mScale(outer(translation, translation), base.volume));
+    const expected = {
+      volume: base.volume,
+      firstMoment: firstTranslated,
+      secondMoment: second,
+      vertices: [],
+    };
+    assertMeasureEqual(
+      polyhedronMeasure(transformedPlanes),
+      expected,
+      'affine stress tetrahedral-fan case ' + index,
+    );
+    assertMeasureEqual(
+      polyhedronSurfaceMeasure(transformedPlanes),
+      expected,
+      'affine stress surface-flux case ' + index,
+    );
+  }
+});
+
 test('MCC-001 half-space oracle preserves orientation and rejects degenerate/unbounded regions', () => {
   const xLessEqualZero = makePlane([ONE, ZERO, ZERO], ZERO);
   const xGreaterEqualZero = makePlane([Q(-1), ZERO, ZERO], ZERO);
