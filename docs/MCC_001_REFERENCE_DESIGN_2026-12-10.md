@@ -672,11 +672,54 @@ The exact test-source checkpoint containing the current version of this file is 
 
 ---
 
+## 12.9 Current implementation negative control — 2026-12-11
+
+The current production baseline was exercised against the exact MCC-001 material masses in:
+
+`tests/mcc-001-current-baseline-negative-control.test.js`
+
+The relevant source boundaries are:
+
+| Production source | Current representation | Consequence for MCC-001 |
+|---|---|---|
+| `src/core/volume/UniformCartesianField.js` | `Uint8Array` occupancy populated from a scalar sample's sign | No per-cell material identity, constituent fractions or partial-cell material measure. |
+| `src/core/world/PlanetWorldQuery.js` | Explicit `specimen-reference` field adapter; query result returns `materialIdentity: unavailable` and `featureIdentity: unavailable` | A point can be classified as air/solid/boundary, but not resolved to authoritative matter or feature identity. |
+| `src/core/matter/OwnershipLedger.js` | In-memory batches with scalar mass, aggregate composition fractions, owner, provenance and version | A partial transfer copies the source batch's aggregate composition into the detached batch; it has no spatial support from which to determine the local composition of a cut. |
+
+### Measured scalar-ledger negative control
+
+The reference fixture's whole source contains:
+
+- total mass: 520.39453125;
+- silicate mass: 312.53642578125;
+- iron mass: 207.85810546875.
+
+The extracted portion has total mass 17.998134699683. The spatial oracle gives the correct extracted constituent masses below. The current ledger instead applies the whole-source average composition to the extracted scalar mass:
+
+| Constituent | Spatial reference | Current ledger assigns | Error |
+|---|---:|---:|---:|
+| Silicate | 7.515335897433 | 10.809246354409 | +3.293910456976 |
+| Iron | 10.482798802250 | 7.188888345274 | -3.293910456976 |
+
+The ledger conserves total mass and its global `massByMaterial()` totals remain unchanged. That aggregate conservation is precisely why scalar mass checks alone are an insufficient material-custody test: the extracted fragment has the wrong local composition even though the global totals still look correct.
+
+### Execution receipt and limits
+
+The two cases in the committed negative-control test were run under Node.js v22.16.0 using `node --test` in an isolated scratch project. The exact committed test file and exact production files `OwnershipLedger.js`, `UniformCartesianField.js` and `PlanetWorldQuery.js` were copied into that project; their Git blob hashes matched the current branch before execution. Result: **2/2 PASS**.
+
+This is a targeted native Node test of the committed files, not a full repository package run. It is not `npm test`, `npm run check` or `npm run build` on the repository. The test deliberately passes by reproducing a known limitation; it is not a product PASS.
+
+**Scope boundary:** the production baseline has no spatially material-aware cut operation, so this test does not claim that a real production geometry cut was executed. It feeds the oracle's exact extracted mass into the existing scalar transfer API and separately verifies that the field/query path cannot report material identity. It therefore establishes a strong negative control for the current baseline, not a complete MCC-001 implementation.
+
+**Decision:** the current binary-occupancy + aggregate-ledger path is not a viable authoritative material-custody backend for MCC-001. Preserve it as a bounded field/reference donor where useful, but do not harden its current semantics into the planet's material foundation.
+
+---
+
 ## 13. Next step
 
 1. Resolve the exact current branch HEAD on the Owner's local checkout and run the complete native package gate: `npm test`, `npm run check`, and `npm run build`. Bind every result to that exact HEAD and Node version.
 2. Obtain an independent adversarial review of this reference design and `tests/mcc-001-reference-oracle.test.js`. In particular, challenge half-space boundedness, degeneracy handling, face reconstruction, moment integration, the adjacency test and the material-bond assumption.
 3. Correct any review findings, then run the oracle under the native Node test runner and preserve exact output and source/build identity.
-4. Exercise the current binary occupancy plus aggregate ledger as the explicit negative control. Quantify its local composition error against the spatial oracle; do not disguise total-mass conservation as material correctness.
-5. Compare a bounded first candidate only after those gates. Do not select a global matter representation from this one fixture.
+4. Treat the current binary-occupancy plus aggregate-ledger path as a measured negative control; its local-composition error and missing material identity are now recorded in section 12.9.
+5. After the native package gate and independent review, compare at least two bounded candidate representations against this negative control and the exact oracle. Do not select a global matter representation from this one fixture.
 
