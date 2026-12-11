@@ -80,3 +80,10 @@ test('normal-only candidate explicitly tolerates a sub-threshold kink',()=>{
  assert.ok(result.maximumAngleDegrees<2);
  assert.ok(result.maximumAngleDegrees>0);
 });
+
+test('normal-only candidate rejects opposed one-sided directions',()=>{
+ const fold=new ScalarVertexGrid({cellResolution:4,cellSize:1,sampler:p=>p.x<0?-p.x:p.x});
+ const result=resolveBoundaryNormal(fold,{x:0,y:.2,z:.3},2);
+ assert.equal(result.status,'unresolved');
+ assert.equal(result.reason,'opposed-normal-directions');
+});
