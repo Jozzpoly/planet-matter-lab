@@ -12,7 +12,7 @@ The first major falsifier is MCC-001 — Cut, Lift, Place. Its exact reference d
 
 ### Exact repository baseline and provenance
 - Working ref: revival/boot-to-planet-v0.
-- Last verified branch HEAD immediately before this handoff refresh: `50b300d3b964eeaa484981d433e5b262539d4b85`.
+- Last verified branch HEAD immediately before this handoff refresh: `8bc9adc445dfdda20df2b8fea68d4e04e3269877`.
 - Latest implementation baseline before this design commit: 9c7722cf4b4088eb51fb8eb170611dd4a38b7e90.
 - main remains read-only. No branch creation, merge, force-push or manual Actions dispatch.
 - Source-code checkpoint: 50d3c05a08c01d7c1f0086fe359e43b643c15bb6.
