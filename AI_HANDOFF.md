@@ -12,12 +12,13 @@ The first major falsifier is MCC-001 — Cut, Lift, Place. Its exact reference d
 
 ### Exact repository baseline and provenance
 - Working ref: revival/boot-to-planet-v0.
-- Last verified branch HEAD immediately before this handoff refresh: `5ae3447ff83a7ae366e296531e7bc842e4698729`.
+- Last verified branch HEAD immediately before this handoff refresh: `59b7cc5e2062e687c82912cc5f24a94154a51aeb`.
 - Latest implementation baseline before this design commit: 9c7722cf4b4088eb51fb8eb170611dd4a38b7e90.
 - main remains read-only. No branch creation, merge, force-push or manual Actions dispatch.
 - Source-code checkpoint: 50d3c05a08c01d7c1f0086fe359e43b643c15bb6.
 - Current test-source commit: `5ae3447ff83a7ae366e296531e7bc842e4698729`, containing the current exact-rational oracle and the new `tests/mcc-001-current-baseline-negative-control.test.js`. The oracle's own last code commit remains `92e78402a8f5d829ceb55620dde8d2078f2f419b`. `sourceCodeCheckpoint` remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`; no product/runtime source was changed.
 - The oracle's V8 harness receipt is recorded in `agent-capabilities.json`. It is not a native Node or full-package test receipt.
+- The current implementation negative control is committed at `tests/mcc-001-current-baseline-negative-control.test.js`. Its two tests passed under Node.js v22.16.0 in an isolated `node --test` project built from exact branch files verified by Git blob SHA. This is a targeted negative-control receipt, not the full repository package gate.
 
 ### Verification boundary
 The latest recorded Owner attempt before the capability self-check refactor was 390/391 tests on b80b554, with npm run check passing for 235 modules and no build result in the supplied excerpt. The exact current baseline has not received a fresh full native package gate. The older 385/385 PASS and six-state Opera inspection belong to the exact historical dd72 radial-profile archive only.
