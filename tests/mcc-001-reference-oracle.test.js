@@ -654,12 +654,13 @@ test('MCC-001 oracle reproduces analytic cube and tetrahedron moments', () => {
     }
   }
 
-  const tetrahedron = polyhedronMeasure([
+  const tetrahedronPlanes = [
     makePlane([Q(-1), ZERO, ZERO], ZERO),
     makePlane([ZERO, Q(-1), ZERO], ZERO),
     makePlane([ZERO, ZERO, Q(-1)], ZERO),
     makePlane([ONE, ONE, ONE], ONE),
-  ]);
+  ];
+  const tetrahedron = polyhedronMeasure(tetrahedronPlanes);
   assert.equal(qString(tetrahedron.volume), '1/6');
 
   // A unimodular shear plus translation creates an oblique tetrahedron while
