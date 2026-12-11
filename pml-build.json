@@ -4,7 +4,7 @@
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
   "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-  "sourceTestCheckpoint": "5ae3447ff83a7ae366e296531e7bc842e4698729",
+  "sourceTestCheckpoint": "a665e377080b4ce3f12e6084c5c2ce9e434bc9ff",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
@@ -12,7 +12,7 @@
   },
   "semantics": {
     "sourceCodeCheckpoint": "Exact source commit containing the explicit walkable-room-v1 CAVE geometry profile, profile-aware stored-sample specimen, true entrance-direction camera, and the radial-reference camera compatibility correction. This identifies source presence only; validation remains a separate gate.",
-    "sourceTestCheckpoint": "Exact source/test commit containing five walkable-room product-contract tests, the cached-route source contract, capability-map self-validation split into named independently reported contract groups, the standalone exact-rational MCC-001 reference oracle, and the MCC-001 current-representation negative-control tests. The oracle includes six exact cases for spatial measure, material composition, moment conservation, partition invariance, fixture topology, rigid placement and half-space edge conditions. The negative-control test file includes two cases that exercise the current OwnershipLedger, UniformCartesianField and PlanetWorldQuery sources: aggregate-ledger local-composition error and unavailable spatial material identity. Targeted Node 22.16.0 tests ran in an isolated scratch project against exact source copies whose Git blob hashes matched the branch. This is not a full repository npm test/check/build gate.",
+    "sourceTestCheckpoint": "Exact source/test commit containing five walkable-room product-contract tests, the cached-route source contract, capability-map self-validation split into named independently reported contract groups, the standalone exact-rational MCC-001 reference oracle, and the MCC-001 current-representation negative-control tests. The oracle includes seven exact cases for spatial measure, material composition, moment conservation, partition invariance, fixture topology, rigid placement, analytic unit-cube and standard-tetrahedron moments, and half-space edge conditions. The negative-control test file includes two cases that exercise the current OwnershipLedger, UniformCartesianField and PlanetWorldQuery sources: aggregate-ledger local-composition error and unavailable spatial material identity. Targeted Node 22.16.0 tests ran in an isolated scratch project against exact source copies whose Git blob hashes matched the branch. This is not a full repository npm test/check/build gate.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
   "note": "Source and test checkpoints identify the exact repository commit containing this candidate. They do not claim that the current code passed execution. Native validation and browser inspection remain separate gates. The radial-chamber-v0 profile remains the default; walkable-room-v1 is an explicit experimental Inspect candidate only."
