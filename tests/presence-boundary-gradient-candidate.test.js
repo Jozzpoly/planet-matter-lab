@@ -16,6 +16,46 @@ const dot = (a, b) => a.reduce((sum, value, index) => sum + value * b[index], 0)
 const asPoint = ([x, y, z]) => ({ x, y, z });
 
 /**
+ * Test-only exact one-sided derivative of one stored trilinear cell.
+ * The selected cell may be incident to a face, edge or vertex containing point.
+ * This intentionally mirrors the sampler's derivative equations and is
+ * cross-checked against the production sampler below. It is not a production API.
+ */
+const gradientInCellAtPoint = (grid, point, cellAddress) => {
+  const n = grid.cellResolution;
+  if (!Array.isArray(cellAddress) || cellAddress.length !== 3
+    || cellAddress.some((index) => !Number.isInteger(index) || index < 0 || index >= n)) {
+    throw new Error('A valid adjacent trilinear cell address is required.');
+  }
+  const coordinates = AXES.map((axis, index) =>
+    (point[axis] + grid.halfExtent) / grid.cellSize - grid.offsetFractions[index]);
+  const fractions = coordinates.map((coordinate, index) => clamp(coordinate - cellAddress[index], 0, 1));
+  const width = grid.vertexResolution;
+  const read = (dx, dy, dz) => {
+    const x = cellAddress[0] + dx;
+    const y = cellAddress[1] + dy;
+    const z = cellAddress[2] + dz;
+    return grid.values[x + width * (y + width * z)];
+  };
+  const c000 = read(0, 0, 0), c100 = read(1, 0, 0);
+  const c010 = read(0, 1, 0), c110 = read(1, 1, 0);
+  const c001 = read(0, 0, 1), c101 = read(1, 0, 1);
+  const c011 = read(0, 1, 1), c111 = read(1, 1, 1);
+  const [u, v, w] = fractions;
+
+  const dx0 = mix(c100 - c000, c110 - c010, v);
+  const dx1 = mix(c101 - c001, c111 - c011, v);
+  const dy0 = mix(c010 - c000, c110 - c100, u);
+  const dy1 = mix(c011 - c001, c111 - c101, u);
+  const dz0 = mix(mix(c001 - c000, c101 - c100, u), mix(c011 - c010, c111 - c110, u), v);
+  return [
+    mix(dx0, dx1, w) / grid.cellSize,
+    mix(dy0, dy1, w) / grid.cellSize,
+    dz0 / grid.cellSize,
+  ];
+};
+
+/**
  * Test-only candidate. This is not a production World Query or accepted API.
  * It evaluates the exact one-sided derivative of each incident trilinear cell
  * at the shared point: 2 cells at a face, 4 at an edge, 8 at a vertex. It
