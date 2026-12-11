@@ -7,7 +7,7 @@
 
 ## Current Owner intent and continuity pointer
 
-The Owner's deliberate incubation runway, product destination, parallel Play/material workstreams and successor-agent expectations are recorded in [Owner Intent and Long-Horizon Agent Continuity](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md). Read it together with the live `AI_HANDOFF.md`. This file remains accumulated first-run knowledge, not the current session pointer.
+The Owner's deliberate incubation runway, product destination, parallel Play/material workstreams and successor-agent expectations are recorded in [Owner Intent and Long-Horizon Agent Continuity](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md). The latest source-grounded Presence constraints are in [Presence v0 Source Review](docs/PRESENCE_V0_SOURCE_REVIEW_2026-12-11.md). Read them together with the live `AI_HANDOFF.md`. This file remains accumulated first-run knowledge, not the current session pointer.
 
 ## Identity and confirmed vision
 

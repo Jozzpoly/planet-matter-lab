@@ -1,0 +1,87 @@
+# Presence v0 — source review and the smallest useful Presence v1 falsifier
+
+**Date:** 2026-12-11  
+**Working ref:** `revival/boot-to-planet-v0`  
+**Production source checkpoint:** `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`  
+**Review type:** direct source/test inspection; no runtime execution or Owner observation in this review.
+
+> This is a bounded review of the existing Presence prototype, not a final controller design and not an architecture selection. Presence v0 remains useful historical research. The findings below describe what its source currently does and what remains unproven for CAVE-001.
+
+## 1. Exact sources inspected
+
+| File | Git blob | Role |
+|---|---|---|
+| `src/core/geometry/planetaryPresence.js` | `6fcf30d8c18a6a31171efb81326abb68ee8936dd` | Pawn state, gravity reference and fixed-step update |
+| `src/core/fields/trilinearScalarSampler.js` | `8a` | Stored trilinear field sample and cell-local gradient |
+| `src/core/world/createTrilinearWorldQuery.js` | `0b90e94aca086d763ecf847b9d60028495124979` | World Query adapter and gradient validity status |
+| `tests/planetary-presence.test.js` | `698ec693d53d2c7e3909f893aab7ed4d9c339953` | Current Presence v0 regression scope |
+| `src/core/geometry/CaveWalkablePlanetTruth.js` | `eb6ad5558bdf4c9ac4bbb9cf21e8935ed0014b1a` | Rounded-room and bent-passage implicit geometry |
+| `src/core/world/CavePlanetSpecimen.js` | `ef1a43743c3d593a0c3a881c0982bb66cace7263` | Stored CAVE-001 specimen and grid configuration |
+
+The sampler blob is identified separately by the source checkpoint; this review does not depend on a locally executed copy.
+
+## 2. What Presence v0 actually implements
+
+- `createPlanetaryPawn` creates a **spherical proxy**, default radius `0.22` world units. It is not a human capsule or a rigid body.
+- `sampleUniformSphereGravity` is an explicit uniform-sphere reference. Its own source comment says it ignores the tunnel's missing mass.
+- `stepPlanetaryPawn` advances a deterministic fixed step, accelerates from movement input plus gravity, caps speed at `4` and checks the destination position against the stored trilinear field.
+- Collision is an approximate local projection using `F / |grad(F)|`, with at most four correction iterations. It is not an exact offset-surface query and does not query the swept body volume between the old and new positions.
+- There is no explicit tangential friction or braking term. With neutral input, tangential velocity is not actively brought to rest by a motor brake.
+- Gravity is sampled at the initial position for the step and that same vector is used later for support classification.
+
+These are reasonable bounds for a first technical proxy. They are not yet a trustworthy planetary character motor.
+
+## 3. A specific contract bypass: field gradient becomes character up
+
+`createTrilinearWorldQuery` marks a gradient as `unresolved-cell-boundary-gradient` when a sample lies on a stored cell boundary. The adapter returns no gradient for that case.
+
+`stepPlanetaryPawn` does not consume that World Query result. It calls `sampleTrilinearScalarField` directly at the pawn's initial and destination positions, then uses the returned cell-local gradient without consulting the adapter's gradient status.
+
+There is a second, more consequential coupling in the motor:
+
+1. At the start of the step, the gradient at the pawn's position is assigned to `contactNormal` and immediately used as `localUp`, whether or not the pawn is supported.
+2. During the destination correction loop, `finalNormal` is assigned whenever the sampled gradient is non-degenerate, before the code decides whether the pawn is actually penetrating or in support contact.
+3. At the end of the step, any such `finalNormal` becomes the next character `up`. This can happen even while `grounded` remains false.
+
+Therefore the present motor's character-up policy is implicitly **field-gradient-following**, not clearly gravity-aligned and not strictly contact-supported. In a bent cave, the nearest active field boundary can be a wall, ceiling, passage side or floor. The field gradient is useful geometric evidence, but it is not automatically a valid character-up policy.
+
+This is a source-level conclusion from the assignments and branch conditions above. It is not a claim that a particular browser frame visibly failed; no current browser runtime was exercised here.
+
+## 4. What the current tests do and do not establish
+
+The 11-test suite checks useful bounded contracts: trilinear interpolation, a uniform-sphere gravity reference, one supported pawn on a spherical surface, deterministic tangent movement, clearance through an analytic **central through-tunnel**, unresolved zero-gradient contact and input validation.
+
+The tunnel test checks that a spherical proxy clears the analytic bore and exits it. It does not test the off-centre `walkable-room-v1` bent entrance, standing on its chamber floor, transition from floor to wall/ceiling, gravity/contact disagreement, character-up policy, active braking or swept collision against a thin feature.
+
+The `walkable-room-v1` specimen stores a passage radius of `0.5` with a reference cell size `22/56 ≈ 0.392857`; its nominal passage diameter is therefore about **2.55 cells** across. This is not proof of failure, but it is a reason to test finite-body clearance across grid phases and orientations rather than infer it from a closed mesh or a centreline sample.
+
+## 5. The smallest high-information Presence v1 falsifier
+
+Do not begin with a new general physics engine. Build one bounded test route through the actual CAVE-001 walkable specimen and ask whether one finite player body can reliably inhabit it.
+
+The test should exercise the same route at representative grid phases and radial orientations, with these separate quantities visible in every diagnostic:
+
+- **Gravity direction:** the chosen world/scene gravity model and its source/quality.
+- **Contact normal:** the geometric normal at an actual resolved contact, not merely the field gradient at an arbitrary point.
+- **Support classification:** whether the body has stable support under the declared policy.
+- **Character up:** a separately declared control policy; compare gravity-aligned and surface-following behaviour rather than silently equating it to the last gradient.
+- **Body query:** finite shape clearance over the intended displacement, including the bent passage and transitions onto the chamber floor.
+- **Locomotion:** accelerate, release, brake, stop, turn and resume without depending on frame rate.
+- **Field validity:** do not silently consume a gradient that the shared World Query has declared unresolved.
+
+A useful compact geometry matrix is exterior slope → bent entrance → chamber floor → side wall → ceiling/overhang → return to exterior. The same test should include rotated placements and shifted grid phases. Preserve unresolved states instead of manufacturing a normal.
+
+Do not choose the final character-up feel from code aesthetics alone. Gravity-aligned orientation, surface-following orientation and any constrained hybrid are different gameplay policies. The architecture must make the choice explicit and testable; the Owner's intended experience ultimately determines acceptance.
+
+## 6. Stop conditions
+
+- Do not polish Presence v0 into the permanent motor.
+- Do not treat deterministic replay as evidence of stable support or robust collision.
+- Do not treat `F/|grad(F)|` as an exact distance or finite-shape sweep.
+- Do not let the render mesh become collision or matter authority.
+- Do not claim CAVE-001 Play readiness until the actual bent route, floor support, braking and return path are observed in the product.
+- Keep Presence research in parallel with MCC-001. Neither workstream should be used to postpone the other; both must later converge on the same persistent world revision.
+
+## 7. Evidence boundary
+
+This review was performed by reading the exact GitHub source/test blobs listed above. It did not execute `node --test`, `npm test`, `npm run check` or `npm run build`; it did not open a current local PML runtime in Opera; and it did not include Owner observation or independent external review. Treat the findings as source-grounded constraints and a falsifier proposal, not as a tested runtime failure report.
