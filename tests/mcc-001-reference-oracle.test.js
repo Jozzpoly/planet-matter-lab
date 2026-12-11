@@ -374,6 +374,15 @@ const polyhedronSurfaceMeasure = (inputPlanes) => {
   return { volume, firstMoment, secondMoment, vertices };
 };
 
+const partitionedSurfaceMeasure = (regions, xCoordinate) => {
+  const left = makePlane([ONE, ZERO, ZERO], xCoordinate);
+  const right = makePlane([Q(-1), ZERO, ZERO], qNeg(xCoordinate));
+  return sumMeasures(regions.flatMap((region) => [
+    polyhedronSurfaceMeasure([...region.planes, left]),
+    polyhedronSurfaceMeasure([...region.planes, right]),
+  ]));
+};
+
 const assertMeasureEqual = (actual, expected, label) => {
   assert.equal(qString(actual.volume), qString(expected.volume), label + ' volume');
   for (let i = 0; i < 3; i += 1) {
@@ -538,6 +547,39 @@ test('MCC-001 surface-flux moments independently match the tetrahedral-fan oracl
     polyhedronSurfaceMeasure(extractedPlanesB),
   );
   assertMeasureEqual(combinedSurface, addMeasures(extractedA, extractedB), 'combined extracted composite');
+
+  const cubePlanes = [
+    makePlane([ONE, ZERO, ZERO], ONE), makePlane([Q(-1), ZERO, ZERO], ZERO),
+    makePlane([ZERO, ONE, ZERO], ONE), makePlane([ZERO, Q(-1), ZERO], ZERO),
+    makePlane([ZERO, ZERO, ONE], ONE), makePlane([ZERO, ZERO, Q(-1)], ZERO),
+  ];
+  const tetrahedronPlanes = [
+    makePlane([Q(-1), ZERO, ZERO], ZERO),
+    makePlane([ZERO, Q(-1), ZERO], ZERO),
+    makePlane([ZERO, ZERO, Q(-1)], ZERO),
+    makePlane([ONE, ONE, ONE], ONE),
+  ];
+  assertMeasureEqual(polyhedronSurfaceMeasure(cubePlanes), polyhedronMeasure(cubePlanes), 'surface flux unit cube');
+  assertMeasureEqual(polyhedronSurfaceMeasure(tetrahedronPlanes), polyhedronMeasure(tetrahedronPlanes), 'surface flux standard tetrahedron');
+
+  const partitionPositions = [Q(0), Q(1, 4), Q(-1, 2), Q(1)];
+  const partitionCases = [
+    { name: 'source A', regions: [{ planes: [...sourcePlanes, materialAPlane] }], expected: sourceA },
+    { name: 'source B', regions: [{ planes: [...sourcePlanes, materialBPlane] }], expected: sourceB },
+    { name: 'extract A', regions: [{ planes: extractedPlanesA }], expected: extractedA },
+    { name: 'extract B', regions: [{ planes: extractedPlanesB }], expected: extractedB },
+    { name: 'remainder A', regions: remainderA.map((piece) => ({ planes: piece.planes })), expected: remainderMeasureA },
+    { name: 'remainder B', regions: remainderB.map((piece) => ({ planes: piece.planes })), expected: remainderMeasureB },
+  ];
+  for (const partition of partitionCases) {
+    for (const position of partitionPositions) {
+      assertMeasureEqual(
+        partitionedSurfaceMeasure(partition.regions, position),
+        partition.expected,
+        'surface-flux partition ' + partition.name + ' at x=' + qString(position),
+      );
+    }
+  }
 });
 
 test('MCC-001 oracle preserves mass properties under rigid destination placement', () => {
