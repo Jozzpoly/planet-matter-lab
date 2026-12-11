@@ -653,7 +653,7 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "a83ce8e3dbceb2f88706789284f23376c1b73da4",
+    "sourceTestCheckpoint": "7a6a5ce1995ea9546ce1653998d3f074c07d112c",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "Walkable-room-v1 source and five focused tests are committed. The capability self-check is split into independently reported contract groups and validates typed evidence rather than human-readable prose. The standalone exact-rational MCC-001 oracle is committed with eight cases, including exact unit-cube and standard-tetrahedron moments and an independent surface-flux integration cross-check against the tetrahedral-fan integrator and passed in a V8 tool-isolate harness against the exact committed file. After adversarial review found that an unbounded non-empty region with no vertices could be misclassified as empty, the oracle gained exact Fourier-Motzkin feasibility classification before boundedness and vertex enumeration. It now distinguishes infeasible empty sets, lower-dimensional zero-volume sets, and feasible unbounded sets, including an unbounded octant that has a vertex and an unbounded half-space that has none. A rotated bounded cutter is also checked. The current representation negative control adds two tests against the exact production OwnershipLedger, UniformCartesianField and PlanetWorldQuery sources. In Node v22.16.0 scratch execution, the exact committed test and source files were verified by Git blob SHA and passed 2/2; this is a targeted isolated test, not the full repository package gate. Current aggregate-ledger local-composition error is 3.293910456976 mass units of silicate and the same amount of iron in the opposite direction while total mass remains conserved. The surface-flux integration test also checks the analytic cube and standard tetrahedron and preserves exact moments under artificial partitions at x=0, x=1/4, x=-1/2 and x=1 for source, extracted and remainder material regions. The exact branch still requires fresh npm test, npm run check and npm run build; browser inspection and Owner product acceptance remain separate.",
@@ -1019,14 +1019,14 @@
   },
   "mcc001ReferenceOracle": {
     "file": "tests/mcc-001-reference-oracle.test.js",
-    "sourceCommit": "a83ce8e3dbceb2f88706789284f23376c1b73da4",
+    "sourceCommit": "7a6a5ce1995ea9546ce1653998d3f074c07d112c",
     "execution": {
       "runtime": "V8 tool isolate",
       "status": "passed-in-v8-harness-not-native-node",
       "authoredCases": 8,
       "passed": 8,
       "failed": 0,
-      "method": "Executed the exact source fetched from the committed branch. Only node:test registration and node:assert/strict imports were adapted to a synchronous harness; oracle algorithms and assertions were unchanged. The additional surface-flux path does not form interior tetrahedra. It uses exact face-triangle surface integrals and matches volume and first/second moments against the tetrahedral-fan path for the source, extracted materials and all twelve remainder pieces; both paths also agree on analytic cube/tetrahedron fixtures and under artificial x partitions at 0, 1/4, -1/2 and 1.",
+      "method": "Executed the exact source fetched from the committed branch. Only node:test registration and node:assert/strict imports were adapted to a synchronous harness; oracle algorithms and assertions were unchanged. The additional surface-flux path does not form interior tetrahedra. It uses exact face-triangle surface integrals and matches volume and first/second moments against the tetrahedral-fan path for the source, extracted materials and all twelve remainder pieces; both paths also agree on analytic cube/tetrahedron fixtures, artificial x partitions at 0, 1/4, -1/2 and 1, and positive rescaling/reordering of the oriented half-space constraints.",
       "nativeNodePackageGate": "pending-exact-package-rerun"
     },
     "scope": [
@@ -1041,7 +1041,8 @@
       "Exact Fourier-Motzkin feasibility classification, recession-cone boundedness, rotated bounded cutter, infeasible empty region, non-empty unbounded regions with and without vertices, and zero-volume degeneracy.",
       "Independent analytic unit-cube and standard-tetrahedron checks for exact volume, first and second spatial moments, centre of mass and inertia.",
       "Independent surface-flux integration of volume and first/second moments against the interior tetrahedral-fan method for both source material regions, both extracted material regions and all twelve first-failed-halfspace remainder pieces.",
-      "Surface-flux versus tetrahedral-fan integration agreement for the unit cube, standard tetrahedron, source A/B, extracted A/B and all twelve remainder pieces, including partition invariance at x=0, x=1/4, x=-1/2 and x=1."
+      "Surface-flux versus tetrahedral-fan integration agreement for the unit cube, standard tetrahedron, source A/B, extracted A/B and all twelve remainder pieces, including partition invariance at x=0, x=1/4, x=-1/2 and x=1.",
+      "Positive, nonuniform scaling and reversed ordering of the oriented half-space constraints preserve exact volume and spatial moments in both integrators."
     ],
     "limitations": [
       "No native node --test or full npm test execution on this branch.",
