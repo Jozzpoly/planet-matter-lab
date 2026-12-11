@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "a8b32bc3e8df30af67123e99cff2ad10a163f7ff",
+    "sourceTestCheckpoint": "661150f02497b0b5aa26926688ddfce47cb652a7",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Twelve exact-rational MCC-001 oracle cases are committed and passed in a V8 tool-isolate harness against the exact current oracle source. An embedded deterministic sweep exercises 64 exact rational upper-triangular affine shears/reflections with varied rational translations; both tetrahedral-fan and surface-flux methods reproduce analytically transformed first/second moments for every case (128 method comparisons). Other adversarial additions cover a non-simple octahedron (four active facets at every axial vertex), redundant support constraints, non-uniform affine scale/shear/translation with det=6, and an orientation-reversing affine transform with det=-2. Earlier checks cover analytic unit cube/tetrahedron, affine shear, surface-flux agreement, partition invariance, positive plane scaling/order and half-space edge conditions. The two-case current material representation negative control passed under Node.js v22.16.0 in an isolated scratch project using exact Git-blob-matched files. A separate ownership recovery negative control reproduced the loss of one of two concurrent transfer intents while the journal marked both committed. Three further V8 negative controls reproduced non-atomic multi-origin revision mutation, foreign full-publication chunk acceptance, and an actual FNV-1a 32-bit collision. These are diagnostic negative-control PASS results, not approval of the defective behavior. The exact branch still requires full native npm test, npm run check and npm run build; no independent external agent review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
+    "validation": "Twelve exact-rational MCC-001 oracle cases passed in a V8 tool-isolate harness against the exact oracle source. The current material representation negative control contains a corrected occupancy-backed query case: it disables the analytic sampler after field population and derives point classification only from stored Uint8 cells. A focused local scratch reconstruction of the two cases passed 2/2 on Node.js v22.16.0; this follow-up was not Git-blob-identity matched. A separate ownership recovery negative control reproduced the loss of one of two concurrent transfer intents while the journal marked both committed. Three further V8 negative controls reproduced non-atomic multi-origin revision mutation, foreign full-publication chunk acceptance, and an actual FNV-1a 32-bit collision. These are diagnostic negative-control results, not approval of the defective behavior. The exact branch still requires full native npm test, npm run check and npm run build; no independent external PML review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1059,14 +1059,14 @@
   },
   "mcc001CurrentRepresentationNegativeControl": {
     "file": "tests/mcc-001-current-baseline-negative-control.test.js",
-    "sourceCommit": "5ae3447ff83a7ae366e296531e7bc842e4698729",
+    "sourceCommit": "661150f02497b0b5aa26926688ddfce47cb652a7",
     "execution": {
       "runtime": "Node.js v22.16.0",
-      "status": "passed-in-isolated-node-test-harness-not-full-repository-package",
+      "status": "passed-in-focused-local-scratch-reconstruction-not-blob-matched-not-full-package",
       "authoredCases": 2,
       "passed": 2,
       "failed": 0,
-      "method": "The exact committed test file and exact production modules OwnershipLedger.js, UniformCartesianField.js and PlanetWorldQuery.js were copied into an isolated scratch project. Git blob hashes for all four files matched the current branch; node --test executed the two committed cases there. No full repository npm test/check/build was run."
+      "method": "A focused scratch project ran the two negative-control cases on Node.js v22.16.0. The corrected second case disables the construction-time analytic sampler after occupancy population, maps points to cell indices and reads only UniformCartesianField.get() over stored Uint8 occupancy. It checks solid, air and outside-domain samples. This follow-up run was not Git-blob-identity matched and is not a full-repository npm test/check/build gate."
     },
     "measuredNegativeControl": {
       "sourceMass": 520.39453125,
@@ -1088,9 +1088,9 @@
     ],
     "limitations": [
       "This negative control exercises the current scalar ledger using the exact MCC-001 reference masses; it does not execute a production spatial cut because the current production path has no such material-aware cut operation.",
-      "The query/field test demonstrates the current missing material identity boundary, not a persistent world material system.",
+      "The corrected field/query case reads only stored binary occupancy after disabling the original sampler; it proves the current query path can classify occupancy cells but still has no per-cell material IDs, fractions or local material identity.",
       "Passing these tests means the known limitation was reproduced, not that the current product passes MCC-001.",
-      "No native full-repository npm test, npm run check or npm run build was run."
+      "The corrected follow-up was run in a focused local scratch reconstruction, not as a Git-blob-matched receipt and not as a native full-repository npm test, npm run check or npm run build."
     ]
   },
   "ownershipRecoveryConcurrencyNegativeControl": {

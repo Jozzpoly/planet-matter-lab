@@ -5,6 +5,8 @@
 ### Current destination
 Build one persistent globally curved planetary world that can be inhabited and physically changed. Planetary presence and material continuity are connected workstreams and must converge in the same Play/Inspect world state. The goal is not another research instrument or a chosen universal storage format.
 
+The Owner intentionally gave the preceding iteration a broad incubation runway to gather breadth and momentum before narrowing. Do not rush straight into the next checklist item; use independent curiosity to inspect sources, recover failures and challenge assumptions. Do not let exploration become endless speculation: leave a better falsifier, measured result, correction, decision or world capability. Read [Owner Intent and Long-Horizon Agent Continuity](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md).
+
 ### Current campaign
 Read **[Campaign Wave 001 — World Truth and Material Continuity](docs/CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md)** before implementing the next feature.
 
@@ -12,13 +14,13 @@ The first major falsifier is MCC-001 — Cut, Lift, Place. Its exact reference d
 
 ### Exact repository baseline and provenance
 - Working ref: revival/boot-to-planet-v0.
-- Last verified branch HEAD immediately before this handoff refresh: `4a022e9f216b19ea9b69bd25d457ca5d86b438c8`.
+- Last verified branch HEAD immediately before this handoff refresh: `661150f02497b0b5aa26926688ddfce47cb652a7`.
 - Latest implementation baseline before this design commit: 9c7722cf4b4088eb51fb8eb170611dd4a38b7e90.
 - main remains read-only. No branch creation, merge, force-push or manual Actions dispatch.
 - Source-code checkpoint: 50d3c05a08c01d7c1f0086fe359e43b643c15bb6.
-- Current complete test-source checkpoint: `a8b32bc3e8df30af67123e99cff2ad10a163f7ff`. The twelve-case MCC-001 oracle is in the same commit. The current-material two-case negative control is `5ae3447ff83a7ae366e296531e7bc842e4698729`; concurrent ownership-recovery negative control is `e2403619aa6a3df52a68d4f2bb86fc21980f011a`; revision/publication/hash negative controls are in the complete checkpoint `6689bacb0658bca691005422b13c02119a2945cb`. `sourceCodeCheckpoint` remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`; no `src/` product code changed.
+- Current complete test-source checkpoint: `661150f02497b0b5aa26926688ddfce47cb652a7`. It inherits the twelve-case MCC-001 oracle from `a8b32bc3e8df30af67123e99cff2ad10a163f7ff`, the current-material negative control with its occupancy-backed query correction, the concurrent ownership-recovery negative control `e2403619aa6a3df52a68d4f2bb86fc21980f011a`, and revision/publication/hash negative controls from `6689bacb0658bca691005422b13c02119a2945cb`. `sourceCodeCheckpoint` remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`; no `src/` product code changed.
 - The oracle's 12/12 V8 harness receipt, including 64 exact affine transforms checked by both integration paths, and the separate V8 negative-control receipts are recorded in `agent-capabilities.json`. They are not native full-package test receipts.
-- The current implementation negative control is committed at `tests/mcc-001-current-baseline-negative-control.test.js`. Its two tests passed under Node.js v22.16.0 in an isolated `node --test` project built from exact branch files verified by Git blob SHA. This is a targeted negative-control receipt, not the full repository package gate.
+- The current implementation negative control is committed at `tests/mcc-001-current-baseline-negative-control.test.js`. Its second case now disables the analytic sampler after occupancy population and queries only stored `Uint8Array` cells; it checks solid, air and outside-domain results and labels the ±1 values as a dimensionless sign proxy, not a distance. A focused scratch reconstruction passed 2/2 on Node.js v22.16.0. This follow-up was not Git-blob-identity matched and is not the full repository package gate.
 - `tests/ownership-recovery-concurrency-negative-control.test.js` reproduces two journal intents being marked committed while one fragment is lost during recovery (1/1 V8 harness case). `tests/current-spatial-publication-negative-controls.test.js` reproduces non-atomic multi-origin revision mutation, foreign full-publication acceptance and an FNV-1a 32-bit collision (3/3 V8 harness cases). Both are passing tests of deliberately reproduced current defects, not product acceptance.
 - The source-grounded donor audit is committed at `docs/PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md` (latest content commit `6c59d6f8f19d274266be06e684cc53ffa342b055`). It distinguishes the stronger partial-publication donor from the weaker full-publication coordinator and records exact reuse boundaries for feature, geometry, chunk, ownership, revision and hash modules.
 
@@ -31,7 +33,7 @@ walkable-room-v1 remains an experimental Inspect candidate. It is not Play, coll
 
 The reference design includes exact-rational source reconstruction and a second executable BigInt-rational implementation in `tests/mcc-001-reference-oracle.test.js`. The expected fixture values include extracted A/B masses `7.119470831811` and `10.878663867872`, total extracted mass `17.998134699683`, and extracted composition `41.7562%` silicate / `58.2438%` iron by mass. The whole-source composition is approximately `60.0576%` / `39.9424%`.
 
-**Aggregate-ledger negative control:** assigning extracted mass the whole-source average composition conserves total mass but misattributes approximately `3.293910456976` mass units of silicate and the same amount of iron in the opposite direction. The two-case production-baseline test now exercises the current `OwnershipLedger`, `UniformCartesianField` and `PlanetWorldQuery` sources. Exact source and test Git blob hashes were matched; Node.js v22.16.0 `node --test` in an isolated scratch project passed 2/2. This is not the full repository package gate.
+**Aggregate-ledger negative control:** assigning extracted mass the whole-source average composition conserves total mass but misattributes approximately `3.293910456976` mass units of silicate and the same amount of iron in the opposite direction. The two-case production-baseline test exercises the current `OwnershipLedger`, `UniformCartesianField` and `PlanetWorldQuery` sources. Its occupancy-backed query correction now reads stored cells after disabling the original sampler; the follow-up focused scratch reconstruction passed 2/2 on Node.js v22.16.0, but that run was not Git-blob-identity matched. This is not the full repository package gate.
 
 The first-failed-halfspace remainder decomposition balances volume and first/second spatial moments per material. Artificial partitions at x=0, x=1/4, x=-1/2 and x=1 preserve those measures. The exact six-piece source remainder is connected through positive-area faces; the extracted A/B domains share a non-zero-area material interface under the fixture's perfect-bond assumption. A first adjacency attempt was rejected after detecting sign-insensitive plane normalization; orientation-preserving normalization leaves the exact mass and moment results unchanged.
 
@@ -40,15 +42,15 @@ The committed reference oracle currently has twelve cases covering exact source/
 **Evidence boundary:** this is a V8 harness execution, not native `node --test`, `npm test`, `npm run check` or `npm run build`. No independent external design review has been performed. The oracle establishes fixture reference behavior only; it does not prove a candidate backend, durable persistence, browser convergence or Owner-observed product behavior. MCC-001A remains unaccepted.
 
 ### Immediate operation
-1. Obtain a fresh exact native package gate for the current HEAD: `npm test`, `npm run check`, and `npm run build`, with Node version and HEAD recorded.
-2. Obtain an independent adversarial review of the reference design and test-only oracle, especially oriented half-space normalization, Fourier–Motzkin feasibility, recession-cone boundedness proof, face hull construction, moment formulas, adjacency and perfect bonding.
-3. Apply any review corrections, then run the native Node test runner and preserve exact output.
-4. The current binary occupancy + aggregate ledger is now recorded as a measured negative control. After the exact native package gate and independent review, compare at least two bounded candidate representations against it and the exact oracle. Do not choose a universal representation yet.
+1. Establish one exact native baseline on the live HEAD: `npm test`, `npm run check`, and `npm run build`, recording Node version, command output and commit identity.
+2. Continue the MCC path with an independent adversarial review of the oracle and fixture. The review must be allowed to reject the geometry, material or bonding assumptions.
+3. In parallel, re-open the Presence path at source level: derive the smallest finite-body/support experiment that can challenge current collision and character-up assumptions in a bent cave, not just another centre-bore replay.
+4. Keep both evidence tracks separate until each has a bounded contract; then identify the smallest shared Play/Inspect world-state contract that lets them converge. Do not select a global representation yet.
 
-The execution container could not clone the repository because direct GitHub network access is unavailable, and the archive endpoints were not accessible through the web path. Do not fabricate native package or browser results. The Opera tab list was accessible and showed Claude Code, Claude analysis and Gemini sessions, but attempts to inspect their page contents returned no usable page tree. No independent external agent review has been completed.
+The execution container could not clone the repository because direct GitHub network access is unavailable. Opera successfully exposed this recovery conversation and the main PML conversation. A screenshot of the open Claude analysis tab showed a Jaskinia/Cloudflare discussion unrelated to PML; Claude Code and Muse content reads timed out. No independent external MCC/PML review has been observed. Do not fabricate native package or browser results.
 
 ### Agent continuity
-At every substantial iteration: resolve HEAD; separate facts from hypotheses; preserve failed cases; bind evidence to exact source and environment; update the handoff and campaign record; leave the repository more inspectable than before. Owner-observed product behavior outranks machine PASS. Never claim a browser, native run or Owner acceptance that did not occur.
+At every substantial iteration: resolve HEAD; recover the Owner's destination and deliberate incubation intent; separate facts from hypotheses; preserve failed cases; bind evidence to exact source and environment; update the handoff and relevant evidence record; leave the repository more inspectable than before. Planetary presence and material continuity are parallel workstreams. Owner-observed product behavior outranks machine PASS. Never claim a browser, native run, independent review or Owner acceptance that did not occur.
 
 ---
 

@@ -709,9 +709,9 @@ The ledger conserves total mass and its global `massByMaterial()` totals remain 
 
 ### Execution receipt and limits
 
-The two cases in the committed negative-control test were run under Node.js v22.16.0 using `node --test` in an isolated scratch project. The exact committed test file and exact production files `OwnershipLedger.js`, `UniformCartesianField.js` and `PlanetWorldQuery.js` were copied into that project; their Git blob hashes matched the current branch before execution. Result: **2/2 PASS**.
+The initial two-case negative control was run under Node.js v22.16.0 using `node --test` in an isolated scratch project, with exact source/test blob matching recorded at that earlier checkpoint. A later source review found that its field/query case still called the retained analytic sampler rather than reading stored occupancy. That test has now been corrected in test checkpoint `661150f02497b0b5aa26926688ddfce47cb652a7` to disable the sampler after population and query only stored cell occupancy. A focused local scratch reconstruction of the corrected cases passed **2/2** on Node.js v22.16.0; this follow-up run was not blob-identity matched and is not the full repository package gate.
 
-This is a targeted native Node test of the committed files, not a full repository package run. It is not `npm test`, `npm run check` or `npm run build` on the repository. The test deliberately passes by reproducing a known limitation; it is not a product PASS.
+The follow-up correction makes the query test read only the stored binary occupancy after disabling the analytic sampler. Its focused scratch result is not blob-identity matched and is not a full repository package run. It is not `npm test`, `npm run check` or `npm run build` on the repository. The test deliberately passes by reproducing known limitations; it is not a product PASS.
 
 **Scope boundary:** the production baseline has no spatially material-aware cut operation, so this test does not claim that a real production geometry cut was executed. It feeds the oracle's exact extracted mass into the existing scalar transfer API and separately verifies that the field/query path cannot report material identity. It therefore establishes a strong negative control for the current baseline, not a complete MCC-001 implementation.
 

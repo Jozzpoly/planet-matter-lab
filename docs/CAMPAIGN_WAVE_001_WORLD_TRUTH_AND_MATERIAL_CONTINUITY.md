@@ -277,6 +277,8 @@ It is one continuous place on one planet where the Owner can stand, move, reach 
 
 ## 8. Campaign phases and exit gates
 
+**Scheduling clarification:** the phase labels below are evidence gates, not a strict serial queue. W0 is a shared repository/evidence baseline. After it, Workstream A (planetary presence) can begin bounded source review, design and falsification in parallel with Workstream B's W1 (MCC-001 contract and reference review). Workstream B still depends on W1 before its W2 production candidate; Workstream A does not need to wait for W1 or W2 to complete. W4 is where the two tracks must converge on one world identity and revision. The Owner intentionally gave the preceding iteration time to build breadth and momentum before narrowing; preserve that runway without allowing unbounded speculation. Each substantial iteration must leave a falsifier, measured result, correction, decision or capability another agent can use.
+
 ### W0 — Re-establish an exact evidence baseline
 
 - Resolve the live branch HEAD and inspect the complete diff since the previous verified package.
@@ -305,7 +307,7 @@ It is one continuous place on one planet where the Owner can stand, move, reach 
 
 **Exit:** MCC-001 passes its declared scope, or produces a documented, reproducible failure that invalidates the candidate design.
 
-### W3 — Develop planetary presence alongside matter work
+### W3 — Develop planetary presence in parallel with the MCC path
 
 - Re-establish the actual visual and physical limitations of the current CAVE profile.
 - Design Presence v1 around finite-shape queries and declared gravity/support policy rather than copying Presence v0.
@@ -376,14 +378,14 @@ A future agent should immediately be able to answer: current HEAD; current campa
 
 ## 11. Immediate next operation
 
-The next technical iteration is W0 plus the MCC-001 reference-design review:
+The next technical iteration should close W0 while keeping both tracks alive:
 
-1. Re-resolve the exact branch HEAD and review the diff from the campaign baseline.
-2. Prepare and execute the full exact-package native gate before any Owner-facing package.
-3. Verify walkable-room through direct URLs if the running environment is available; preserve the distinction between source, browser and Owner evidence.
-4. Design the smallest analytic/polyhedral MCC-001 fixture and its independent per-material mass/topology oracle.
-5. Conduct an adversarial review of the proposed authority/custody and transformation contracts.
-6. Only then implement the narrowest MCC-001 vertical slice.
+1. Re-resolve the exact branch HEAD and inspect the complete diff from the current source/test checkpoints.
+2. Prepare and execute the full exact-package native gate before any Owner-facing package or new runtime implementation.
+3. In parallel, continue MCC-001's independent reference review and a separate Presence study of finite-body clearance, support, gravity/up policy and an exterior-to-interior route.
+4. Verify walkable-room through direct URLs only when the exact running build is available; preserve source, browser and Owner evidence as separate claims.
+5. Do not choose a global matter representation. Compare bounded candidates only after the reference and current implementation baseline have been challenged.
+6. Converge only when each path has a measured contract that can operate on the same world identity and revision.
 
 Do not start a universal rewrite. Do not promote CAVE-001, Presence v0, the current grid, the mesh, the ledger or any candidate storage format into a permanent foundation. The campaign earns its architecture through falsifiable material transitions and an inhabited product slice.
 

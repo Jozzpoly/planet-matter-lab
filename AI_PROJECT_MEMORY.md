@@ -5,6 +5,10 @@
 > **Scope and lineage warning:** this file preserves the first application/research line. It is not a complete or automatically current project truth, and its earlier candidate ranking is not a binding architecture decision. The Research Reset v2 and Track C materials are separate read-only research sources. The Owner has explicitly made `main` read-only. Read [AI_HANDOFF.md](AI_HANDOFF.md), [Branch Lineage Audit](docs/REVIVAL_LINEAGE_AUDIT.md), and [Research Convergence Map](docs/RESEARCH_CONVERGENCE_MAP.md) to understand the full context before continuing.
 
 
+## Current Owner intent and continuity pointer
+
+The Owner's deliberate incubation runway, product destination, parallel Play/material workstreams and successor-agent expectations are recorded in [Owner Intent and Long-Horizon Agent Continuity](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md). Read it together with the live `AI_HANDOFF.md`. This file remains accumulated first-run knowledge, not the current session pointer.
+
 ## Identity and confirmed vision
 
 Planet Matter Lab researches globally curved, adaptive, editable planetary matter. It is not Minecraft on a sphere. A voxel is not assumed to be a visible cube, fixed-size cell, permanent authoritative unit, or world ontology.

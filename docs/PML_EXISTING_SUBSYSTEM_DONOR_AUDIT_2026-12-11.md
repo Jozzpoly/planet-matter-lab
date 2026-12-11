@@ -135,7 +135,7 @@ These tests intentionally pass when the named current limitation is reproduced. 
 | Test file | Cases | Execution receipt | What it proves |
 |---|---:|---|---|
 | `tests/mcc-001-reference-oracle.test.js` | 12 | V8 tool-isolate harness, 12/12 PASS; not native Node package execution | Exact fixture, moment integration, non-simple polyhedron, affine transforms including a 64-case rational stress sweep, material composition, topology, partitioning and half-space edge behavior. |
-| `tests/mcc-001-current-baseline-negative-control.test.js` | 2 | Node.js v22.16.0, isolated scratch `node --test`, 2/2 PASS; exact source/test blobs matched | Current aggregate ledger loses local composition; current field/query path cannot return material identity. |
+| `tests/mcc-001-current-baseline-negative-control.test.js` | 2 | Initial receipt: isolated Node.js v22.16.0, 2/2 with exact blob matching; follow-up occupancy-path correction: focused scratch reconstruction 2/2, not blob-matched or full-repo gate | Aggregate ledger loses local composition; corrected second case now reads stored binary occupancy and still finds no material identity. |
 | `tests/ownership-recovery-concurrency-negative-control.test.js` | 1 | V8 tool-isolate harness against exact fetched test and production source | Two recovered intents can be marked committed while one detached body is lost. |
 | `tests/current-spatial-publication-negative-controls.test.js` | 3 | V8 tool-isolate harness against exact fetched test and production source | Partial revision mutation, foreign full-publication acceptance and an actual FNV-1a collision. |
 
@@ -186,3 +186,17 @@ This separation does not prescribe one storage backend. An analytic operation hi
 4. Only then implement bounded test candidates for Cut/Lift/Place. Compare at least an analytic-operation candidate and an explicit material-domain candidate against the same oracle and negative controls.
 5. Do not claim MCC-001 product acceptance until extraction, placement, persistence/reload and Play/Inspect convergence are separately demonstrated.
 
+
+## 11. Follow-up correction — occupancy negative control now reads stored cells
+
+A review of `tests/mcc-001-current-baseline-negative-control.test.js` found that its original second case constructed a `UniformCartesianField` but then passed `field.sample(point)` to `PlanetWorldQuery`. `UniformCartesianField.sample` is the analytic callback retained after the binary occupancy array is populated. The test therefore proved that the query adapter did not expose material identity, but it did **not** prove that the query was reading the stored occupancy.
+
+The second case has been corrected in test checkpoint `661150f02497b0b5aa26926688ddfce47cb652a7`:
+
+- it disables the construction-time analytic sampler after field population;
+- maps query points to stored cell indices and reads only `field.get(...)` over the `Uint8Array` occupancy;
+- checks a solid cell, an air cell and the outside-domain boundary;
+- declares the returned ±1 value to be a dimensionless binary sign proxy, not a signed-distance measurement;
+- still verifies that material and feature identity are unavailable.
+
+A focused local scratch reconstruction ran 2/2 cases on Node.js v22.16.0. The follow-up execution was not Git-blob-identity matched and is not a native full-repository package gate. This correction strengthens the negative control only; it does not add material identity, mixed-cell measure or persistent matter authority to production code.
