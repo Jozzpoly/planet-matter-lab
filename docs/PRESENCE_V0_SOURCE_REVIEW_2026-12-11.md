@@ -84,4 +84,28 @@ Do not choose the final character-up feel from code aesthetics alone. Gravity-al
 
 ## 7. Evidence boundary
 
-This review was performed by reading the exact GitHub source/test blobs listed above. It did not execute `node --test`, `npm test`, `npm run check` or `npm run build`; it did not open a current local PML runtime in Opera; and it did not include Owner observation or independent external review. Treat the findings as source-grounded constraints and a falsifier proposal, not as a tested runtime failure report.
+This review began as a source-only inspection. A later focused execution now supplements it: exact current GitHub blobs for the six production modules and the two Presence test files were reconstructed in an isolated Node project and run with Node.js v22.16.0 using `node --test`. The result is **13/13 PASS**: all 11 existing `tests/planetary-presence.test.js` cases plus the two cases in `tests/presence-v0-up-policy-negative-control.test.js`. Exact blob identities are recorded below. This is a focused scratch run, not the repository's full `npm test`, `npm run check` or `npm run build`; it is not browser/Owner acceptance or an independent external review.
+
+## 8. Focused execution receipt — Presence v0 up-policy negative controls
+
+**Execution:** Node.js `v22.16.0`; `node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js`; **13/13 PASS**, zero failures, skipped or cancelled. The run used an isolated project layout. The following upstream Git blob identities were checked against the exact files used:
+
+| File | Git blob SHA |
+|---|---|
+| `src/core/geometry/planetaryPresence.js` | `6fcf30d8c18a6a31171efb81326abb68ee8936dd` |
+| `src/core/fields/trilinearScalarSampler.js` | `0eb2682d4b5ff89389e2ce362c213a08843bdf18` |
+| `src/core/surface/ScalarVertexGrid.js` | `06d100a5540e5e9bc00680a669565c6aac1f18c5` |
+| `src/core/world/createTrilinearWorldQuery.js` | `0b90e94aca086d763ecf847b9d60028495124979` |
+| `src/core/world/PlanetWorldQuery.js` | `06090ae13bb3466974ecad1165bae71442de46a4` |
+| `src/core/geometry/topologyTruth.js` | `09007fb1aabfa941ceb8f8ffa25c7eb15edce3d0` |
+| `tests/planetary-presence.test.js` | `698ec693d53d2c7e3909f893aab7ed4d9c339953` |
+| `tests/presence-v0-up-policy-negative-control.test.js` | `e94629ea5d782f3057aba6d148f4684915b4499a` |
+
+### What the two negative controls reproduce
+
+1. A synthetic continuous kinked field has distinct one-sided cell gradients at `x=0`: `[1,1,0]` on the left and `[2,1,0]` on the right. At the boundary, the shared World Query correctly returns `unresolved-cell-boundary-gradient` and no gradient. Presence v0 bypasses that contract, selects the right-cell gradient, projects along it and uses its normalized direction as character `up`, despite `grounded === false`.
+2. In a resolved cell, the pawn is about `0.671` world units from the implicit surface while its radius is `0.22`; it does not move or make contact. Presence v0 still sets `up` to the normalized wall gradient and remains ungrounded.
+
+This confirms two independent source-level defects in the current v0 policy: one-sided gradient selection at a derivative-discontinuous grid boundary, and coupling character-up to a field gradient even without contact/support. The fixtures are synthetic and do **not** prove that the actual CAVE-001 bent route has already failed in a browser. They prove the motor's current behaviour under the declared inputs.
+
+**Limits:** no `src/` production code changed; no full repository package gate, current browser session, Owner observation or independent external review was performed. These are passing negative controls because they reproduce the current defect, not because the behaviour is accepted.

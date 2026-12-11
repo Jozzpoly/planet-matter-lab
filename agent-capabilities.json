@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "661150f02497b0b5aa26926688ddfce47cb652a7",
+    "sourceTestCheckpoint": "206c9dc6466d6b27c2375ab9f0077cbb2a49b5e2",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Twelve exact-rational MCC-001 oracle cases passed in a V8 tool-isolate harness against the exact oracle source. The current material representation negative control contains a corrected occupancy-backed query case: it disables the analytic sampler after field population and derives point classification only from stored Uint8 cells. A focused local scratch reconstruction of the two cases passed 2/2 on Node.js v22.16.0; this follow-up was not Git-blob-identity matched. A separate ownership recovery negative control reproduced the loss of one of two concurrent transfer intents while the journal marked both committed. Three further V8 negative controls reproduced non-atomic multi-origin revision mutation, foreign full-publication chunk acceptance, and an actual FNV-1a 32-bit collision. These are diagnostic negative-control results, not approval of the defective behavior. The exact branch still requires full native npm test, npm run check and npm run build; no independent external PML review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
+    "validation": "Twelve exact-rational MCC-001 oracle cases passed in a V8 tool-isolate harness against the exact oracle source. The current material representation negative control reads stored Uint8 occupancy after disabling the analytic sampler; a focused Node.js v22.16.0 reconstruction passed 2/2, but that material follow-up was not Git-blob-identity matched. A Presence focused Node.js v22.16.0 run executed the exact Git-blob-matched production and test files: the existing 11-case Presence suite plus two new up-policy negative controls, 13/13 PASS. The negative controls reproduce (a) the motor selecting one side of a derivative-discontinuous cell-boundary gradient that World Query marks unresolved, and (b) character-up adopting a distant wall normal with no contact or support. Separate controls reproduce concurrent ownership recovery loss, non-atomic multi-origin revision updates, foreign full-publication chunk acceptance and an FNV-1a 32-bit collision. These are diagnostic results, not approval of the defective behaviour. The exact branch still requires full native npm test, npm run check and npm run build; no independent external PML review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1140,5 +1140,40 @@
     "file": "docs/PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md",
     "commit": "6c59d6f8f19d274266be06e684cc53ffa342b055",
     "conclusion": "Feature certificates (including the experimental sphere/cylinder family and its patch projection), analytic primitives, global-lattice scalar chunks, revision tickets, partial publication and neighbor dependency checks are useful bounded donors. The partial revision-aware publisher is structurally stricter than the full publisher. None is current authoritative material truth. The ownership ledger, full publication coordinator, revision commit atomicity and 32-bit signatures have reproduced defects. No universal matter representation is selected."
+  },
+  "presenceV0UpPolicyNegativeControl": {
+    "file": "tests/presence-v0-up-policy-negative-control.test.js",
+    "sourceCommit": "206c9dc6466d6b27c2375ab9f0077cbb2a49b5e2",
+    "testBlob": "e94629ea5d782f3057aba6d148f4684915b4499a",
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "command": "node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js",
+      "authoredCases": 2,
+      "existingPresenceCases": 11,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exactSourceBlobs": {
+        "src/core/geometry/planetaryPresence.js": "6fcf30d8c18a6a31171efb81326abb68ee8936dd",
+        "src/core/fields/trilinearScalarSampler.js": "0eb2682d4b5ff89389e2ce362c213a08843bdf18",
+        "src/core/surface/ScalarVertexGrid.js": "06d100a5540e5e9bc00680a669565c6aac1f18c5",
+        "src/core/world/createTrilinearWorldQuery.js": "0b90e94aca086d763ecf847b9d60028495124979",
+        "src/core/world/PlanetWorldQuery.js": "06090ae13bb3466974ecad1165bae71442de46a4",
+        "src/core/geometry/topologyTruth.js": "09007fb1aabfa941ceb8f8ffa25c7eb15edce3d0",
+        "tests/planetary-presence.test.js": "698ec693d53d2c7e3909f893aab7ed4d9c339953",
+        "tests/presence-v0-up-policy-negative-control.test.js": "e94629ea5d782f3057aba6d148f4684915b4499a"
+      },
+      "findings": [
+        "At a derivative-discontinuous grid boundary, World Query reports unresolved-cell-boundary-gradient and returns no gradient, while Presence v0 samples directly and chooses the selected cell's one-sided gradient as character-up.",
+        "In a resolved cell, Presence v0 adopts a distant wall gradient as character-up while the body is not in contact and remains ungrounded."
+      ]
+    },
+    "limitations": [
+      "This is a focused isolated Node test run against exact Git-blob-matched source/test files, not a full repository npm test, npm run check or npm run build.",
+      "The kinked-plane fixture is synthetic; it establishes current motor behaviour but does not prove a specific failure in the actual CAVE-001 bent route or browser runtime.",
+      "No product source was changed and no Owner product acceptance or independent external review was performed."
+    ]
   }
 }

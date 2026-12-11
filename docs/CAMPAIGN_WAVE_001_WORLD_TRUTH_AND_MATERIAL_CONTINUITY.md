@@ -246,7 +246,7 @@ Do not make the user wait for a complete matter theory before the planet becomes
 
 ### Workstream A — Inhabiting a planet in space
 
-The latest source re-entry is recorded in [Presence v0 Source Review](PRESENCE_V0_SOURCE_REVIEW_2026-12-11.md). It identifies a concrete risk: Presence v0 derives character-up from local field gradients even when support is not established, and bypasses the stored World Query's unresolved-gradient status at cell boundaries. This does not invalidate the historical proxy; it defines what a Presence v1 falsifier must challenge.
+The latest source re-entry and focused execution receipt are recorded in [Presence v0 Source Review](PRESENCE_V0_SOURCE_REVIEW_2026-12-11.md) and `tests/presence-v0-up-policy-negative-control.test.js`. The 13/13 isolated Node run reproduces two independent v0 behaviours using exact source blobs: one-sided gradient selection where World Query reports a derivative-discontinuous boundary unresolved, and character-up following a wall gradient while the pawn is distant and unsupported. This does not invalidate the historical proxy; it turns its hidden coupling into a testable requirement for Presence v1.
 
 The first inhabitable slice must eventually demonstrate:
 - a meaningful exterior position and a continuous path into a cave or other interior space;
