@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "206c9dc6466d6b27c2375ab9f0077cbb2a49b5e2",
+    "sourceTestCheckpoint": "089cc26fd0d77da403417251ff4d5c1b7244ef25",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Twelve exact-rational MCC-001 oracle cases passed in a V8 tool-isolate harness against the exact oracle source. The current material representation negative control reads stored Uint8 occupancy after disabling the analytic sampler; a focused Node.js v22.16.0 reconstruction passed 2/2, but that material follow-up was not Git-blob-identity matched. A Presence focused Node.js v22.16.0 run executed the exact Git-blob-matched production and test files: the existing 11-case Presence suite plus two new up-policy negative controls, 13/13 PASS. The negative controls reproduce (a) the motor selecting one side of a derivative-discontinuous cell-boundary gradient that World Query marks unresolved, and (b) character-up adopting a distant wall normal with no contact or support. Separate controls reproduce concurrent ownership recovery loss, non-atomic multi-origin revision updates, foreign full-publication chunk acceptance and an FNV-1a 32-bit collision. These are diagnostic results, not approval of the defective behaviour. The exact branch still requires full native npm test, npm run check and npm run build; no independent external PML review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
+    "validation": "Twelve exact-rational MCC-001 oracle cases passed in a V8 tool-isolate harness against the exact oracle source. The current material representation negative control reads stored Uint8 occupancy after disabling the analytic sampler; a focused Node.js v22.16.0 reconstruction passed 2/2, but that material follow-up was not Git-blob-identity matched. A Presence focused Node.js v22.16.0 run executed the exact Git-blob-matched production and test files: the existing 11-case Presence suite, two up-policy negative controls and one actual walkable-room CAVE sampled-clearance test, 14/14 PASS. The negative controls reproduce the motor selecting a one-sided cell-boundary gradient marked unresolved by World Query and adopting a distant wall normal without contact/support. The CAVE clearance test samples the actual specimen route in nine orientation/grid-phase variants, using 223 route centres and 1,024 sphere-boundary directions per centre against analytic and stored trilinear fields; all sampled points remain positive-air. Separate controls reproduce concurrent ownership recovery loss, non-atomic multi-origin revision updates, foreign full-publication chunk acceptance and an FNV-1a 32-bit collision. These are diagnostic results, not approval of the defective behaviour. The exact branch still requires full native npm test, npm run check and npm run build; no independent external PML review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1174,6 +1174,84 @@
       "This is a focused isolated Node test run against exact Git-blob-matched source/test files, not a full repository npm test, npm run check or npm run build.",
       "The kinked-plane fixture is synthetic; it establishes current motor behaviour but does not prove a specific failure in the actual CAVE-001 bent route or browser runtime.",
       "No product source was changed and no Owner product acceptance or independent external review was performed."
+    ]
+  },
+  "caveWalkableRoomPresenceClearance": {
+    "file": "tests/cave-walkable-room-presence-clearance.test.js",
+    "sourceCommit": "089cc26fd0d77da403417251ff4d5c1b7244ef25",
+    "testBlob": "20ce4a8f33d82ecffc2070734820f02fb918bae3",
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "combinedCommand": "node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js",
+      "totalAuthoredCases": 14,
+      "existingPresenceCases": 11,
+      "upPolicyNegativeControls": 2,
+      "caveClearanceCases": 1,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "specimenVariants": 9,
+      "orientations": [
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          6,
+          1,
+          2
+        ]
+      ],
+      "gridPhases": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.25,
+          -0.2,
+          0.15
+        ],
+        [
+          -0.31,
+          0.27,
+          -0.18
+        ]
+      ],
+      "cellsPerAxis": 56,
+      "cellSize": 0.39285714285714285,
+      "routeCentreSpacingMax": 0.025,
+      "routeSamplesPerVariant": 223,
+      "pawnRadius": 0.22,
+      "sphereBoundaryDirections": 1024,
+      "checkedAgainst": [
+        "analytic CAVE truth",
+        "stored trilinear Float64 field"
+      ],
+      "exactSourceBlobs": {
+        "src/core/world/CavePlanetSpecimen.js": "ef1a43743c3d593a0c3a881c0982bb66cace7263",
+        "src/core/geometry/CaveWalkablePlanetTruth.js": "eb6ad5558bdf4c9ac4bbb9cf21e8935ed0014b1a",
+        "src/core/geometry/caveWorldTruth.js": "3226a807523ba25efd9a6b973d79ed0861b71515",
+        "src/core/surface/ScalarVertexGrid.js": "06d100a5540e5e9bc00680a669565c6aac1f18c5",
+        "src/core/fields/trilinearScalarSampler.js": "0eb2682d4b5ff89389e2ce362c213a08843bdf18",
+        "tests/cave-walkable-room-presence-clearance.test.js": "20ce4a8f33d82ecffc2070734820f02fb918bae3"
+      }
+    },
+    "limitations": [
+      "The sphere boundary is direction-sampled, not an exhaustive continuous body-volume test.",
+      "Route centres are sampled at up to 0.025 world-unit spacing; this is not a continuous swept-volume or collision proof.",
+      "No character motor, contact stability over time, braking, Play runtime, browser observation or Owner acceptance was exercised.",
+      "The field is signed implicit, not globally exact distance; the floor offset is a test parameter and radial gravity is only a reference direction.",
+      "The 14/14 result is a focused isolated Node test run with exact Git-blob-matched files, not a full repository npm test, npm run check or npm run build."
     ]
   }
 }

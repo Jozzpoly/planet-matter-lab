@@ -246,7 +246,7 @@ Do not make the user wait for a complete matter theory before the planet becomes
 
 ### Workstream A — Inhabiting a planet in space
 
-The latest source re-entry and focused execution receipt are recorded in [Presence v0 Source Review](PRESENCE_V0_SOURCE_REVIEW_2026-12-11.md) and `tests/presence-v0-up-policy-negative-control.test.js`. The 13/13 isolated Node run reproduces two independent v0 behaviours using exact source blobs: one-sided gradient selection where World Query reports a derivative-discontinuous boundary unresolved, and character-up following a wall gradient while the pawn is distant and unsupported. This does not invalidate the historical proxy; it turns its hidden coupling into a testable requirement for Presence v1.
+The latest source re-entry and focused execution receipt are recorded in [Presence v0 Source Review](PRESENCE_V0_SOURCE_REVIEW_2026-12-11.md), `tests/presence-v0-up-policy-negative-control.test.js` and `tests/cave-walkable-room-presence-clearance.test.js`. The combined 14/14 isolated Node run reproduces two independent v0 up-policy behaviours and statically samples the actual bent CAVE route for a 0.22-wu sphere across three orientations and three grid phases. It finds no sampled analytic/stored-field penetration. This does not prove continuous sweep or Play readiness; it indicates the current cave fixture is a reasonable geometry for the next controller experiment rather than a reason to redesign the cave now.
 
 The first inhabitable slice must eventually demonstrate:
 - a meaningful exterior position and a continuous path into a cave or other interior space;

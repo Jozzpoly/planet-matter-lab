@@ -109,3 +109,42 @@ This review began as a source-only inspection. A later focused execution now sup
 This confirms two independent source-level defects in the current v0 policy: one-sided gradient selection at a derivative-discontinuous grid boundary, and coupling character-up to a field gradient even without contact/support. The fixtures are synthetic and do **not** prove that the actual CAVE-001 bent route has already failed in a browser. They prove the motor's current behaviour under the declared inputs.
 
 **Limits:** no `src/` production code changed; no full repository package gate, current browser session, Owner observation or independent external review was performed. These are passing negative controls because they reproduce the current defect, not because the behaviour is accepted.
+
+## 9. Actual walkable-room CAVE route — static sampled finite-body clearance
+
+A second, separate experiment now checks the actual `walkable-room-v1` CAVE specimen rather than relying only on a synthetic plane. The committed test is `tests/cave-walkable-room-presence-clearance.test.js` (Git blob `20ce4a8f33d82ecffc2070734820f02fb918bae3`). It constructs the specimen through the exact upstream `createCavePlanetSpecimen({ geometryProfile: 'walkable-room-v1' })` path, including the actual bent capsule entrance, rounded chamber, stored Float64 samples and trilinear interpolant.
+
+### Tested matrix
+
+- 3 radial orientations: `[3,2,6]`, `[1,3,2]`, `[6,1,2]`.
+- 3 grid phases: `[0,0,0]`, `[0.25,-0.2,0.15]`, `[-0.31,0.27,-0.18]`.
+- 9 actual specimen variants, each with 56 cells per axis and cell size `22/56 ≈ 0.392857` wu.
+- Route: exterior endpoint → first bent-passage control point → second passage control point → chamber centre → a deliberately selected standing position above the chamber floor.
+- Route centre spacing no greater than `0.025` wu; 223 route-centre samples in each variant.
+- At every route-centre sample, the test checks the centre plus 1,024 Fibonacci-distributed points on the boundary of a sphere of radius `0.22` wu. Both analytic truth and the stored trilinear field must classify every sampled point as positive-air.
+- At the floor, the analytic boundary gradient must align with the radial direction; the declared radial gravity reference must point into the floor, not away from it.
+
+### Result
+
+The exact test passed in a focused isolated Node.js `v22.16.0` project. It was run together with all 11 existing Presence tests and the two Presence v0 up-policy negative controls:
+
+`node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js`
+
+**14/14 PASS**, zero failures, skipped or cancelled. The following exact GitHub blob identities were checked against the files used:
+
+| File | Git blob SHA |
+|---|---|
+| `src/core/world/CavePlanetSpecimen.js` | `ef1a43743c3d593a0c3a881c0982bb66cace7263` |
+| `src/core/geometry/CaveWalkablePlanetTruth.js` | `eb6ad5558bdf4c9ac4bbb9cf21e8935ed0014b1a` |
+| `src/core/geometry/caveWorldTruth.js` | `3226a807523ba25efd9a6b973d79ed0861b71515` |
+| `src/core/surface/ScalarVertexGrid.js` | `06d100a5540e5e9bc00680a669565c6aac1f18c5` |
+| `src/core/fields/trilinearScalarSampler.js` | `0eb2682d4b5ff89389e2ce362c213a08843bdf18` |
+| `tests/cave-walkable-room-presence-clearance.test.js` | `20ce4a8f33d82ecffc2070734820f02fb918bae3` |
+
+### What this result does and does not say
+
+This is positive evidence that the present analytic fixture and its 56-cells-per-axis stored field do not obviously pinch off the chosen bent route for the current 0.22-wu spherical proxy under the sampled orientations and grid phases. It makes the geometry a reasonable candidate for a first controller experiment; it does not certify continuous clearance.
+
+The body boundary is sampled at 1,024 directions, not exhaustively. Route centres are sampled at 0.025-wu spacing, not continuously swept. The test does not run a character motor, resolve stable contact over time, test braking, or prove support on the floor during movement. The field value is explicitly a signed implicit quantity, not a globally exact distance. The chosen floor offset is a test parameter, not a physical support tolerance. The radial gravity value is only a reference direction at that floor, not a mass-distribution solution for the carved planet.
+
+**Decision:** do not redesign the cave geometry or increase its resolution on the basis of Presence v0's poor behaviour. The first bounded Presence v1 experiment should consume this exact specimen, add a finite-body movement/sweep and support policy, and compare explicit gravity-aligned versus surface-aligned character orientation. No product `src/` code changed in this iteration.
