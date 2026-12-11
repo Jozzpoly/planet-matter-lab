@@ -12,7 +12,7 @@ The first major falsifier is MCC-001 — Cut, Lift, Place. Its exact reference d
 
 ### Exact repository baseline and provenance
 - Working ref: revival/boot-to-planet-v0.
-- Last verified branch HEAD immediately before this handoff refresh: `ab5b6a29386d526116a533e62e124609ac7b85b3`.
+- Last verified branch HEAD immediately before this handoff refresh: `4a022e9f216b19ea9b69bd25d457ca5d86b438c8`.
 - Latest implementation baseline before this design commit: 9c7722cf4b4088eb51fb8eb170611dd4a38b7e90.
 - main remains read-only. No branch creation, merge, force-push or manual Actions dispatch.
 - Source-code checkpoint: 50d3c05a08c01d7c1f0086fe359e43b643c15bb6.
@@ -20,7 +20,7 @@ The first major falsifier is MCC-001 — Cut, Lift, Place. Its exact reference d
 - The oracle's 12/12 V8 harness receipt, including 64 exact affine transforms checked by both integration paths, and the separate V8 negative-control receipts are recorded in `agent-capabilities.json`. They are not native full-package test receipts.
 - The current implementation negative control is committed at `tests/mcc-001-current-baseline-negative-control.test.js`. Its two tests passed under Node.js v22.16.0 in an isolated `node --test` project built from exact branch files verified by Git blob SHA. This is a targeted negative-control receipt, not the full repository package gate.
 - `tests/ownership-recovery-concurrency-negative-control.test.js` reproduces two journal intents being marked committed while one fragment is lost during recovery (1/1 V8 harness case). `tests/current-spatial-publication-negative-controls.test.js` reproduces non-atomic multi-origin revision mutation, foreign full-publication acceptance and an FNV-1a 32-bit collision (3/3 V8 harness cases). Both are passing tests of deliberately reproduced current defects, not product acceptance.
-- The source-grounded donor audit is committed at `docs/PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md` (latest content commit `3bdb4f5368632293c3a63cb105dc1fb9f614bfaf`). It distinguishes the stronger partial-publication donor from the weaker full-publication coordinator and records exact reuse boundaries for feature, geometry, chunk, ownership, revision and hash modules.
+- The source-grounded donor audit is committed at `docs/PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md` (latest content commit `6c59d6f8f19d274266be06e684cc53ffa342b055`). It distinguishes the stronger partial-publication donor from the weaker full-publication coordinator and records exact reuse boundaries for feature, geometry, chunk, ownership, revision and hash modules.
 
 ### Verification boundary
 The latest recorded Owner attempt before the capability self-check refactor was 390/391 tests on b80b554, with npm run check passing for 235 modules and no build result in the supplied excerpt. The exact current baseline has not received a fresh full native package gate. The older 385/385 PASS and six-state Opera inspection belong to the exact historical dd72 radial-profile archive only.
