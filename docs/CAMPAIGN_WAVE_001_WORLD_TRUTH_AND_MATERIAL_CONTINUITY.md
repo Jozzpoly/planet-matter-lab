@@ -447,7 +447,7 @@ This section supersedes the earlier next-operation wording in the 2026-12-10 che
 ### Test-only reference implementation
 
 - Committed file: `tests/mcc-001-reference-oracle.test.js`.
-- Exact test-source commit: `7fa9641923db43e82e55098eeffadcec83c7d3bc`.
+- Exact test-source commit: `a83ce8e3dbceb2f88706789284f23376c1b73da4`.
 - `pml-build.json` and `agent-capabilities.json` now point `sourceTestCheckpoint` at that exact commit.
 - No product/runtime source was modified. The source-code checkpoint remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`.
 - The oracle uses reduced `BigInt` rationals, oriented half-space constraints, exact Fourier–Motzkin feasibility elimination, exact triple-plane intersections, exact face hulls and tetrahedral moment integration. It is separate from the current field, ownership ledger and production geometry.
@@ -480,6 +480,6 @@ The implementation is therefore an executable reference prototype, not an accept
 1. Obtain the exact current branch checkout and run native `npm test`, `npm run check` and `npm run build` with HEAD and Node version recorded.
 2. Have an independent reviewer attempt to falsify the fixture and oracle, especially boundedness, degeneracies, hull construction, moment formulas, adjacency and material assumptions.
 3. Apply corrections and repeat the native Node test.
-4. Only then run the existing binary occupancy + aggregate ledger as the explicit negative control and compare bounded candidate representations.
+4. Treat the current binary occupancy + aggregate ledger as the measured negative control documented in section 6.5. After the native package gate and independent review, compare at least two bounded candidate representations against the oracle and negative control.
 
-Do not use the 6/6 V8 harness result as a substitute for any of these gates.
+Do not use the 8/8 V8 harness result as a substitute for any of these gates.
