@@ -447,8 +447,8 @@ This section supersedes the earlier next-operation wording in the 2026-12-10 che
 ### Test-only reference implementation
 
 - Committed file: `tests/mcc-001-reference-oracle.test.js`.
-- Exact test-source commit: `7a6a5ce1995ea9546ce1653998d3f074c07d112c`.
-- `pml-build.json` and `agent-capabilities.json` now point `sourceTestCheckpoint` at that exact commit.
+- Oracle source commit: `8c18df5b5683810c4e18b55c949ae03e58031365`. The current test-set checkpoint, including the later ownership and chunk/publication negative controls, is `6689bacb0658bca691005422b13c02119a2945cb`.
+- `pml-build.json` and `agent-capabilities.json` point `sourceTestCheckpoint` at the complete test-set checkpoint `6689bacb0658bca691005422b13c02119a2945cb`; the MCC-001 oracle itself is from `8c18df5b5683810c4e18b55c949ae03e58031365`.
 - No product/runtime source was modified. The source-code checkpoint remains `50d3c05a08c01d7c1f0086fe359e43b643c15bb6`.
 - The oracle uses reduced `BigInt` rationals, oriented half-space constraints, exact Fourier–Motzkin feasibility elimination, exact triple-plane intersections, exact face hulls and tetrahedral moment integration. It is separate from the current field, ownership ledger and production geometry.
 - Zero-normal pseudo-planes are rejected. Opposing half-spaces remain distinct. Feasibility is decided before boundedness; the recession cone distinguishes unbounded regions whether or not they have vertices. Lower-dimensional bounded regions have zero volume, while infeasible systems return empty zero-measure regions.
@@ -483,3 +483,20 @@ The implementation is therefore an executable reference prototype, not an accept
 4. Treat the current binary occupancy + aggregate ledger as the measured negative control documented in section 6.5. After the native package gate and independent review, compare at least two bounded candidate representations against the oracle and negative control.
 
 Do not use the 8/8 V8 harness result as a substitute for any of these gates.
+
+## 15. Existing subsystem donor audit and authority negative controls — 2026-12-11
+
+The source-grounded reuse audit is recorded in **[PML Existing Subsystem Donor Audit](PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md)**.
+
+It confirms useful donors already exist for semantic feature identity, analytic primitive geometry, global-lattice scalar sampling, chunk boundaries, revision tickets and partial publication. None currently supplies spatial material authority.
+
+Three more current implementation defects are now executable negative controls:
+
+- The ownership recovery path can overwrite one of two concurrent transfer intents while marking both committed.
+- A rejected multi-origin revision commit can still mutate earlier valid chunk revisions.
+- Full chunk publication can report pass while accepting a valid snapshot from a different, larger grid; its eight-hex-digit FNV-1a fingerprints also have actual collisions.
+
+The committed tests are `tests/ownership-recovery-concurrency-negative-control.test.js` (1/1 V8 harness case) and `tests/current-spatial-publication-negative-controls.test.js` (3/3 V8 harness cases). The cases intentionally pass by reproducing the current behavior, not by accepting it. Exact source blobs and receipts are recorded in `agent-capabilities.json`.
+
+**Decision:** these modules are bounded donors only until their invariants are redesigned and independently verified. Do not select or compose them as authoritative world transaction, publication or material identity services unchanged.
+
