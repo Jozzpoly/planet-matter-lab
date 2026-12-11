@@ -653,10 +653,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "ddb1f0b34a9a98abbacb1788cf2feb4deae49dfd",
+    "sourceTestCheckpoint": "a8b32bc3e8df30af67123e99cff2ad10a163f7ff",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Eleven exact-rational MCC-001 oracle cases are committed and passed in a V8 tool-isolate harness against the exact current oracle source. Adversarial additions cover a non-simple octahedron (four active facets at every axial vertex), redundant support constraints, non-uniform affine scale/shear/translation with det=6, and an orientation-reversing affine transform with det=-2. The tetrahedral-fan and surface-flux integrators both match analytically transformed moments in the affine cases. Earlier checks cover analytic unit cube/tetrahedron, affine shear, surface-flux agreement, partition invariance, positive plane scaling/order and half-space edge conditions. The two-case current material representation negative control passed under Node.js v22.16.0 in an isolated scratch project using exact Git-blob-matched files. A separate ownership recovery negative control reproduced the loss of one of two concurrent transfer intents while the journal marked both committed. Three further V8 negative controls reproduced non-atomic multi-origin revision mutation, foreign full-publication chunk acceptance, and an actual FNV-1a 32-bit collision. These are diagnostic negative-control PASS results, not approval of the defective behavior. The exact branch still requires full native npm test, npm run check and npm run build; no independent external agent review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
+    "validation": "Twelve exact-rational MCC-001 oracle cases are committed and passed in a V8 tool-isolate harness against the exact current oracle source. An embedded deterministic sweep exercises 64 exact rational upper-triangular affine shears/reflections with varied rational translations; both tetrahedral-fan and surface-flux methods reproduce analytically transformed first/second moments for every case (128 method comparisons). Other adversarial additions cover a non-simple octahedron (four active facets at every axial vertex), redundant support constraints, non-uniform affine scale/shear/translation with det=6, and an orientation-reversing affine transform with det=-2. Earlier checks cover analytic unit cube/tetrahedron, affine shear, surface-flux agreement, partition invariance, positive plane scaling/order and half-space edge conditions. The two-case current material representation negative control passed under Node.js v22.16.0 in an isolated scratch project using exact Git-blob-matched files. A separate ownership recovery negative control reproduced the loss of one of two concurrent transfer intents while the journal marked both committed. Three further V8 negative controls reproduced non-atomic multi-origin revision mutation, foreign full-publication chunk acceptance, and an actual FNV-1a 32-bit collision. These are diagnostic negative-control PASS results, not approval of the defective behavior. The exact branch still requires full native npm test, npm run check and npm run build; no independent external agent review, Owner product acceptance, durable persistence gate or Play/Inspect convergence receipt exists.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1019,14 +1019,14 @@
   },
   "mcc001ReferenceOracle": {
     "file": "tests/mcc-001-reference-oracle.test.js",
-    "sourceCommit": "ddb1f0b34a9a98abbacb1788cf2feb4deae49dfd",
+    "sourceCommit": "a8b32bc3e8df30af67123e99cff2ad10a163f7ff",
     "execution": {
       "runtime": "V8 tool isolate",
       "status": "passed-in-v8-harness-not-native-node",
-      "authoredCases": 11,
-      "passed": 11,
+      "authoredCases": 12,
+      "passed": 12,
       "failed": 0,
-      "method": "Executed the exact source fetched from commit ddb1f0b34a9a98abbacb1788cf2feb4deae49dfd. Only node:test registration and node:assert/strict imports were adapted to a synchronous harness; oracle algorithms and assertions were unchanged. Added exact reference checks for a non-simple octahedron with four planes active at each axial vertex and redundant supporting constraints, a non-uniform affine transform with shear and translation (determinant 6), and an orientation-reversing affine transform (determinant -2). Both tetrahedral-fan and surface-flux moment integrations matched exact analytically transformed values.",
+      "method": "Executed the exact source fetched from commit a8b32bc3e8df30af67123e99cff2ad10a163f7ff. Only node:test registration and node:assert/strict imports were adapted to a synchronous harness; oracle algorithms and assertions were unchanged. The committed affine stress case contains 64 deterministic exact rational upper-triangular shears/reflections with varied rational translations. For each transform, the tetrahedral-fan and surface-flux integrations independently matched analytically transformed volume, first moments and second moments: 128 exact method comparisons. This supplements analytic primitive, non-simple octahedron, single affine determinant +6/-2, partition and half-space cases.",
       "nativeNodePackageGate": "pending-exact-package-rerun"
     },
     "scope": [
@@ -1045,7 +1045,8 @@
       "Positive, nonuniform scaling and reversed ordering of the oriented half-space constraints preserve exact volume and spatial moments in both integrators.",
       "Non-simple octahedron |x|+|y|+|z|<=1 with four facets incident to each axial vertex, analytic volume/first/second moments and redundant supporting constraints.",
       "Exact moment transformation under non-uniform affine scale, shear and translation with determinant 6.",
-      "Exact positive-measure handling under an orientation-reversing affine transform with determinant -2."
+      "Exact positive-measure handling under an orientation-reversing affine transform with determinant -2.",
+      "Deterministic 64-case exact affine stress sweep: upper-triangular integer shears with determinant +1 or -1 and rational translations; both integration methods match analytically transformed first/second moments across 128 comparisons."
     ],
     "limitations": [
       "No native node --test or full npm test execution on this branch.",
