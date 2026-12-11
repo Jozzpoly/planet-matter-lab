@@ -754,6 +754,64 @@ test('MCC-001 oracle handles a non-simple octahedron and redundant supporting co
   );
 });
 
+test('MCC-001 oracle preserves exact moments under non-uniform affine scale, shear and translation', () => {
+  const tetrahedronPlanes = [
+    makePlane([Q(-1), ZERO, ZERO], ZERO),
+    makePlane([ZERO, Q(-1), ZERO], ZERO),
+    makePlane([ZERO, ZERO, Q(-1)], ZERO),
+    makePlane([ONE, ONE, ONE], ONE),
+  ];
+  const tetrahedron = polyhedronMeasure(tetrahedronPlanes);
+  const linear = [
+    [Q(2), ONE, ZERO],
+    [ZERO, ONE, ONE],
+    [ZERO, ZERO, Q(3)],
+  ];
+  const inverseTranspose = [
+    [Q(1, 2), ZERO, ZERO],
+    [Q(-1, 2), ONE, ZERO],
+    [Q(1, 6), Q(-1, 3), Q(1, 3)],
+  ];
+  const translation = [Q(-5, 3), Q(7, 4), Q(2, 5)];
+  const determinant = Q(6);
+  const transformedPlanes = transformPlanes(tetrahedronPlanes, inverseTranspose, translation);
+
+  const transformedFirstBeforeTranslation = linear.map((row) => vDot(row, tetrahedron.firstMoment));
+  const transformedFirst = vAdd(
+    transformedFirstBeforeTranslation,
+    vScale(translation, tetrahedron.volume),
+  );
+  let transformedSecond = mMultiply(
+    mMultiply(linear, tetrahedron.secondMoment),
+    mTranspose(linear),
+  );
+  transformedSecond = mAdd(transformedSecond, outer(transformedFirstBeforeTranslation, translation));
+  transformedSecond = mAdd(transformedSecond, outer(translation, transformedFirstBeforeTranslation));
+  transformedSecond = mAdd(
+    transformedSecond,
+    mScale(outer(translation, translation), tetrahedron.volume),
+  );
+  const expected = {
+    volume: qMul(tetrahedron.volume, determinant),
+    firstMoment: vScale(transformedFirst, determinant),
+    secondMoment: mScale(transformedSecond, determinant),
+    vertices: [],
+  };
+
+  const actual = polyhedronMeasure(transformedPlanes);
+  const surface = polyhedronSurfaceMeasure(transformedPlanes);
+  assertMeasureEqual(actual, expected, 'non-uniform affine tetrahedron, tetrahedral-fan path');
+  assertMeasureEqual(surface, expected, 'non-uniform affine tetrahedron, surface-flux path');
+  assert.equal(qString(actual.volume), '1');
+  const actualProperties = massProperties([{ geometry: actual, density: ONE }]);
+  const expectedProperties = massProperties([{ geometry: expected, density: ONE }]);
+  assert.deepEqual(actualProperties.center.map(qString), expectedProperties.center.map(qString));
+  assert.deepEqual(
+    actualProperties.inertiaCenter.map((row) => row.map(qString)),
+    expectedProperties.inertiaCenter.map((row) => row.map(qString)),
+  );
+});
+
 test('MCC-001 half-space oracle preserves orientation and rejects degenerate/unbounded regions', () => {
   const xLessEqualZero = makePlane([ONE, ZERO, ZERO], ZERO);
   const xGreaterEqualZero = makePlane([Q(-1), ZERO, ZERO], ZERO);
