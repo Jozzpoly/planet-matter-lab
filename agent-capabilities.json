@@ -1,7 +1,7 @@
 {
   "schema": "pml.agent-capability-map",
   "schemaVersion": 1,
-  "updatedOn": "2026-12-12",
+  "updatedOn": "2026-12-13",
   "purpose": "Machine-readable entry map for agents inspecting or operating this laboratory. Verification fields distinguish source presence, browser reachability, actual execution, observed effect, and Owner acceptance.",
   "source": {
     "repository": "Jozzpoly/planet-matter-lab",
@@ -534,11 +534,11 @@
     "observationScopeKind": "historical-link-control-v1-observation"
   },
   "releaseGates": {
-    "nativeTests": "Three distinct Owner package receipts are preserved. The self-check is split into independently reported contract groups and validates typed evidence rather than human-readable prose. The corrected exact package still requires a fresh native run.",
-    "nativeSyntaxCheck": "The Owner's latest supplied attempt on b80b554 reports npm run check PASS, 235 JavaScript modules. The corrected self-check change has not yet been rerun.",
-    "staticBuild": "The Owner's b5faa6b attempt reported npm run build PASS. The latest b80b554 excerpt ends at the npm run build command without its result, so the latest build is unconfirmed.",
-    "fullBrowserVerification": "partial: on exact dd72 in Owner-connected Opera, all six Exterior/Entrance/Chamber × Field/Mesh routes rendered and screenshots were inspected. Chamber+Mesh produced visible surface pixels and a clean diagnostic readback, resolving the former black canvas. Entrance+Mesh remains strongly faceted in the straight-on preset; Chamber+Field and Chamber+Mesh still do not communicate the chamber as a room. A custom oblique Entrance camera URL showed more shell context and a centred mouth; this has now been promoted into a source preset and awaits the next exact-package browser gate. Owner product acceptance remains not-assessed. The new walkable-room profile has not been opened in the product browser; its six named view/representation states require inspection after the exact package gate.",
-    "ownerProductAcceptance": "Presence v0 is not accepted as playable; CAVE-001 is an Inspect-only bounded specimen and has not been browser- or Owner-accepted.",
+    "nativeTests": "Pending: no full npm test run is recorded for the current source/test checkpoint 13d6d44d7ef3c967bc311bf712310490a8defada.",
+    "nativeSyntaxCheck": "The last supplied Owner syntax-check PASS is on historical HEAD b80b554 (235 modules); no current-checkpoint syntax receipt is recorded.",
+    "staticBuild": "The supplied latest Owner attempt on b80b554 did not include a build result; no current-checkpoint build receipt is recorded.",
+    "fullBrowserVerification": "Historical only: the complete six-state Opera matrix belongs to exact dd72 radial CAVE. The current source/test checkpoint and walkable-room profile have no browser receipt.",
+    "ownerProductAcceptance": "Not assessed. CAVE Inspect and Presence v0 are not accepted as playable.",
     "githubActions": "not-triggered; manual-only",
     "statuses": {
       "nativeTests": "pending",
@@ -547,19 +547,27 @@
       "browser": "partial-historical-radial-profile-only",
       "walkableRoomBrowser": "not-run",
       "ownerProductAcceptance": "not-assessed"
+    },
+    "currentCheckpoint": {
+      "sourceTestCommit": "13d6d44d7ef3c967bc311bf712310490a8defada",
+      "nativePackage": "pending",
+      "browserOnCurrentCheckpoint": "not-run",
+      "walkableRoomBrowser": "not-run",
+      "ownerProductAcceptance": "not-assessed",
+      "note": "The statuses in releaseGates.statuses retain their dated historical meaning. Use this currentCheckpoint and currentEvidenceOverride for the active package state."
     }
   },
   "knownGaps": [
-    "Workbench links still need additive source/build and measurement-implementation identity before cross-revision scientific reproduction can be claimed.",
-    "Presence v0 is a replaceable spherical-proxy experiment; its movement, collision and gravity are not accepted as playable mechanics.",
-    "CAVE-001 still lacks a Play controller, physically modelled gravity for the cave mass deficit, material identity/ownership, persistent excavation, save/load and construction.",
-    "The current CAVE-001 specimen is a single blind chamber with one small radial entrance, not a natural cave and not a through-planet tunnel.",
-    "The exact d590cc Owner package passed 384/384 tests, syntax check of 233 modules and build. The later c72ec70 package failed one static assertion due to a test variable-name mismatch; that assertion was corrected but not yet rerun.",
-    "Chamber+Mesh was fully black on the d590cc runtime. The CPU reconstruction reproduces all 74,168 runtime triangles and finds in-frustum ray/triangle hits; the actual GPU/WebGL draw mismatch remains unresolved.",
-    "The renderDebug=1 panel is designed to expose camera/matrix uniform, mesh buffer/attributes, GL state, GL error stages and a 3x3 centre framebuffer RGBA readback. The corrected test package has not yet passed native verification or browser observation. The default render path does not perform diagnostic GL polling or pixel readback.",
-    "Entrance+Mesh framing remains unusable; Exterior+Mesh entrance legibility remains weak; Chamber+Field is not yet a clearly interpretable interior view.",
-    "Custom cameraVersion=1 URL restoration and PLANET-001 control isolation were browser-verified on d590cc; this does not establish that the revised diagnostic package has passed or that every custom camera pose renders well.",
-    "Owner product acceptance is not assessed; the six-state CAVE visual gate remains open."
+    "No full npm test, npm run check or npm run build receipt exists for the current executable source/test checkpoint 13d6d44d7ef3c967bc311bf712310490a8defada.",
+    "No current-source browser verification or Owner acceptance exists for the walkable-room-v1 profile; the last complete six-state Opera matrix was the older dd72 radial CAVE archive.",
+    "Presence v0 remains a rough spherical-proxy comparator: finite-body sweep, stable support/contact, declared character-up policy, physically justified cave gravity and reliable braking are not accepted.",
+    "CAVE-001 remains an Inspect specimen, not a continuous natural cave route or Play-ready planetary environment.",
+    "The production path has no accepted spatially meaningful cut/lift/place operation, local material composition/quantity custody, durable edit persistence or reload recovery.",
+    "OwnershipLedger aggregate composition is not spatial material identity; its concurrent recovery negative control reproduces a lost-fragment defect.",
+    "Current spatial publication/revision mechanisms include reproduced atomicity and domain-membership defects; FNV-1a 32-bit is not an integrity-grade content identity.",
+    "No cross-platform browser runner or current walkable-room six-state browser matrix is implemented and verified.",
+    "Workbench share links do not yet bind complete source/build and measurement-implementation identity for cross-revision scientific reproduction.",
+    "GitHub Actions are manual-only and have no run/status receipt for the current source/test checkpoint."
   ],
   "safety": {
     "linkContractsAreReadOnly": true,
@@ -758,11 +766,88 @@
     "evidence": "Owner supplied complete Windows PowerShell 5.1 output for exact archive dd72. The local server was then inspected through Owner-connected Opera. This gate predates the subsequent oblique Entrance camera source/test commits."
   },
   "currentEvidenceOverride": {
-    "date": "2026-12-07",
-    "ownerNativeGate": "Exact archive dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e: npm test 385/385 PASS; npm run check 233 modules PASS; npm run build PASS; npm run serve started at 127.0.0.1:8123.",
-    "browser": "Opera confirmed WEBGL2 READY on NVIDIA GTX 1080, 74,168 triangles, 222,504 vertices, 5,340,096 buffer bytes, matching CPU/shader matrix, non-clear framebuffer pixels [85,63,40,255], and no GL errors in the Chamber Mesh diagnostic run. All six named view/representation routes were opened and screenshots visually inspected.",
-    "currentSourceChange": "After the dd72 gate, source commit bb94f9a4fe49cdc9e49b7347abf65c720d93e6c7 changes only the Entrance camera presentation: it adds a 1.25 wu tangent offset while keeping the sightline through the small radial aperture. Test commit d07b6790980835707cf7441f5e80741f2c5627f5 adds six-orientation coverage. These changes have not yet been included in an Owner native package gate.",
-    "nextGate": "Resolve the live branch HEAD, package it, and obtain npm test, npm run check and npm run build before replacing the running dd72 server."
+    "date": "2026-12-13",
+    "status": "current-live-state",
+    "workingRef": "revival/boot-to-planet-v0",
+    "branchHeadBeforeThisControlPlaneUpdate": "d9c152c6fd95828829d14600e5e2bb2d56e76b70",
+    "sourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "sourceTestCheckpointIsExecutableAuthority": true,
+    "sourceTestCheckpointNote": "pml-build.json identifies this exact commit for both current source and tests. The control-plane update is documentation/metadata only and does not change executable source or tests.",
+    "nativePackageGate": {
+      "status": "not-run-on-current-source-test-checkpoint",
+      "requiredCommands": [
+        "npm test",
+        "npm run check",
+        "npm run build"
+      ],
+      "latestOwnerAttempt": {
+        "date": "2026-12-08",
+        "testedCommit": "b80b554fa138ec4ad2eee24d781a5ab36aa6ac21",
+        "npmTest": "390/391; one capability-map historical-phrase assertion failed before the later self-check refactor",
+        "npmRunCheck": "passed; 235 JavaScript modules",
+        "npmRunBuild": "result not present in the supplied Owner excerpt",
+        "scope": "historical attempt only; not a gate on the current source/test checkpoint"
+      },
+      "lastCompleteOwnerGate": {
+        "date": "2026-12-07",
+        "packageCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
+        "npmTest": "385/385 passed",
+        "npmRunCheck": "passed; 233 JavaScript modules",
+        "npmRunBuild": "passed",
+        "scope": "exact historical radial-profile archive only"
+      }
+    },
+    "focusedEvidence": {
+      "trilinearBoundaryNormalEvidence": {
+        "status": "passed-focused-isolated-not-full-package",
+        "sourceTestCommit": "13d6d44d7ef3c967bc311bf712310490a8defada",
+        "runtime": "Node.js v22.16.0",
+        "command": "node --test tests/trilinear-boundary-normal-evidence.test.js tests/trilinear-world-query-boundary-evidence.test.js",
+        "passed": 11,
+        "failed": 0,
+        "sourceMode": "exact Git-blob-matched files in an isolated scratch project"
+      },
+      "mcc001ReferenceOracle": {
+        "status": "passed-v8-tool-isolate-not-native-node",
+        "sourceCommit": "a8b32bc3e8df30af67123e99cff2ad10a163f7ff",
+        "passed": 12,
+        "failed": 0,
+        "independentExternalReview": "not-performed",
+        "productionCandidate": "not-implemented"
+      },
+      "negativeControls": {
+        "status": "known-current-defects-reproduced",
+        "materialComposition": "aggregate ownership ledger assigns incorrect local composition to spatially extracted material",
+        "ownershipRecovery": "two recovered intents can both be marked committed while one fragment is lost",
+        "spatialPublication": "non-atomic revision mutation and foreign-domain snapshot acceptance reproduced",
+        "contentFingerprint": "FNV-1a 32-bit collision demonstrated",
+        "interpretation": "passing these tests proves reproduction of the defects, not product acceptance"
+      }
+    },
+    "browser": {
+      "status": "no-current-source-test-checkpoint-browser-verification",
+      "lastCompleteMatrix": {
+        "date": "2026-12-07",
+        "browser": "Owner-connected Opera",
+        "packageCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
+        "scope": "six named view/representation states of the older radial CAVE profile only"
+      },
+      "walkableRoomProfile": "not-browser-verified",
+      "ownerProductAcceptance": "not-assessed",
+      "currentAuditLimit": "Opera could inspect public GitHub pages but rejected the Owner loopback address; the generic Browser connector could not be confirmed as Chrome and its attempted ChatGPT page read was blocked."
+    },
+    "githubActions": {
+      "workflow": "workflow_dispatch-only",
+      "currentCommitRuns": 0,
+      "currentCommitStatuses": 0,
+      "dispatchPolicy": "explicit Owner approval required"
+    },
+    "productBoundary": {
+      "presence": "Presence v0 is a rough comparator, not accepted Play movement/physics.",
+      "cave": "CAVE-001 is Inspect-only; walkable-room-v1 remains experimental and Owner-unaccepted.",
+      "material": "No accepted spatial material cut/lift/place path or durable edited-world persistence exists."
+    },
+    "immediateNextGate": "Obtain the exact full native package baseline on the current branch archive. Then independently challenge MCC-001's reference/fixture assumptions while the bounded Presence boundary investigation continues in parallel."
   },
   "latestDiagnosticInstrumentation": {
     "date": "2026-12-07",

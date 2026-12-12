@@ -2,9 +2,11 @@
 
 ## Start here — Owner and new AI sessions
 
-Read [AI_HANDOFF.md](AI_HANDOFF.md) first when resuming work or opening a fresh conversation.
+Read [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md) first. It is the compact current control plane: live baseline, project authority, workstreams, evidence rules, safety boundaries and the next gate.
 
-**Current campaign state (2026-12-10):** the active working line is `revival/boot-to-planet-v0`, with implementation baseline `32aeaea13c942a7e7db247666b640830f601882f`. The exact current baseline has not received a fresh full native package gate. The latest recorded Owner attempt before the capability self-check refactor reported 390/391 tests; `npm run check` passed for 235 modules, and the supplied excerpt did not include the build result. The older 385/385 PASS and six-state Opera inspection apply only to the exact historical dd72 radial-profile archive. The walkable-room-v1 profile remains Inspect-only, unverified in the current browser and not Owner-accepted. Read [AI_HANDOFF.md](AI_HANDOFF.md), then [Campaign Wave 001](docs/CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md). `main` remains read-only; `revival/boot-to-planet-v0` is the writable campaign line.
+Then read [AI_HANDOFF.md](AI_HANDOFF.md) for detailed technical continuity. The handoff and older roadmaps preserve evidence and history; their dated next-action lists do not override the operating system or newer Owner instructions.
+
+**Current executable checkpoint (2026-12-13):** the writable campaign line is `revival/boot-to-planet-v0`; `pml-build.json` identifies `13d6d44d7ef3c967bc311bf712310490a8defada` as both the current source and test checkpoint. A full `npm test`, `npm run check` and `npm run build` receipt on that checkpoint is still missing. The 11/11 boundary-normal result is focused isolated testing, and MCC-001's 12/12 result is a V8 tool-isolate oracle run; neither is a full package gate. The last complete Owner package gate and six-state Opera inspection belong only to the older dd72 radial-profile archive. No current Play acceptance is claimed.
 
 A web-first research laboratory for globally curved, adaptive, editable planetary matter.
 
@@ -12,7 +14,7 @@ The project is not a spherical Minecraft clone. It investigates one real three-d
 
 ## Revival campaign
 
-The project has several divergent research lines. Do not treat the default branch as the complete project history. The controlled convergence work is recorded in [`docs/REVIVAL_CAMPAIGN.md`](docs/REVIVAL_CAMPAIGN.md) and [`docs/REVIVAL_LINEAGE_AUDIT.md`](docs/REVIVAL_LINEAGE_AUDIT.md) on branch `revival/boot-to-planet-v0`. `main` is read-only by explicit Owner instruction. The campaign branch is a protected-by-process working line, not a promotion path into `main`.
+The project has several divergent research lines. Do not treat the default branch as the complete project history. The controlled convergence work is recorded in [`docs/REVIVAL_CAMPAIGN.md`](docs/REVIVAL_CAMPAIGN.md) and [`docs/REVIVAL_LINEAGE_AUDIT.md`](docs/REVIVAL_LINEAGE_AUDIT.md) on branch `revival/boot-to-planet-v0`. `main` is read-only by explicit Owner instruction. The campaign branch is the only writable synthesis line, not a promotion path into `main`. GitHub reported branch protection disabled on all 21 refs at the 2026-12-13 audit; the read-only policy is currently process-enforced, not server-enforced.
 
 Campaign tracker: https://github.com/Jozzpoly/planet-matter-lab/issues/18
 

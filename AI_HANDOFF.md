@@ -1,4 +1,14 @@
-## CURRENT OVERRIDE — 2026-12-11 · CAMPAIGN WAVE 001
+# Current operating pointer — 2026-12-13
+
+Read [docs/PROJECT_OPERATING_SYSTEM.md](docs/PROJECT_OPERATING_SYSTEM.md) first. It is the compact authority for current operating state, reading order, workstreams, evidence labels, branch safety and the next gate.
+
+This file remains the detailed technical recovery record. Its 2026-12-11 Wave 001 block below preserves important source/test findings, but its branch-HEAD snapshot and immediate sequencing are historical where they differ from the operating system or live GitHub state. The executable source/test checkpoint remains `13d6d44d7ef3c967bc311bf712310490a8defada`; resolve the actual branch HEAD before every continuation.
+
+---
+
+## Technical handoff checkpoint — 2026-12-11 · Campaign Wave 001 (historical technical evidence)
+
+**Read this after the Project Operating System.** The technical evidence below remains useful within its stated source/test scope; it is not the current control plane.
 
 **Read this block first.** It is the newest operational direction and supersedes older immediate next-action lists where they conflict. It does not erase the Vision Contract, Owner requirements, historical evidence or negative controls.
 
