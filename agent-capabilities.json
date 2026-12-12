@@ -1,7 +1,7 @@
 {
   "schema": "pml.agent-capability-map",
   "schemaVersion": 1,
-  "updatedOn": "2026-12-11",
+  "updatedOn": "2026-12-12",
   "purpose": "Machine-readable entry map for agents inspecting or operating this laboratory. Verification fields distinguish source presence, browser reachability, actual execution, observed effect, and Owner acceptance.",
   "source": {
     "repository": "Jozzpoly/planet-matter-lab",
@@ -652,11 +652,11 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-    "sourceTestCheckpoint": "c12feda42a6c733bd9db95bb85a5338776e4b6be",
+    "sourceCodeCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "sourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "MCC-001 exact-rational oracle: 12 cases passed in a V8 tool-isolate harness against exact oracle source. Focused Presence/CAVE run: Node.js v22.16.0, isolated layout, exact Git-blob-matched production/test files, 22/22 PASS (17 prior Presence/CAVE regressions/negative controls plus 5 normal-only boundary candidate tests). The normal candidate tests 135 curved planetary shell boundary intersections across resolutions 40/48/56/64/80, three orientations, three phases and three axes; all return a normal within a 2-degree deviation budget aligned with analytic truth. Additional cases preserve strong kinks and opposed directions as unresolved, report magnitude-only derivative jumps separately, demonstrate intentional acceptance of a sub-threshold kink, and remain invariant under positive field scaling 1e-12 to 1e12. These are test-only candidates, not production query/motor code. Full native npm test/check/build, browser Play runtime, continuous swept collision, independent external review, Owner acceptance, durable persistence and Play/Inspect convergence remain open.",
+    "validation": "Focused add-on: Node.js v22.16.0 isolated test run, 11/11 PASS with exact Git-blob-matched source and test files. The branch now exposes an additive one-sided trilinear boundary-normal evidence API and CAVE query method. Tests cover face/edge/vertex 2/4/8 incident-cell derivatives; kink, opposed, degenerate and non-finite sets; magnitude-only derivative jumps; positive field-scale invariance; 135 host-sphere grid-edge and 2,864 grid-vertex samples across N=40/48/56/64/80; domain/incomplete-neighbourhood statuses; immutability; and World Query integration. Existing samplePoint() behavior and Presence motor policy are unchanged. The returned enclosing cap applies only to adjacent normals of the stored trilinear interpolant; it is a normalized-mean-axis cap, not minimal, and does not guarantee enclosing the analytic/source normal. Focused run is not full npm test/check/build; no browser Play runtime, continuous sweep, external review or Owner acceptance.",
     "validationStatus": "pending-exact-package-rerun"
   },
   "latestBrowserObservation": {
@@ -1456,5 +1456,57 @@
       "The 22/22 result is a focused isolated Node test run, not the full repository npm test/check/build gate."
     ],
     "role": "test-only tolerance-bounded normal-direction query hypothesis; not a production API"
+  },
+  "trilinearBoundaryNormalEvidence": {
+    "file": "src/core/fields/trilinearBoundaryNormalEvidence.js",
+    "sourceCommit": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "blob": "9abfd039f79c412b492df31900443740aec4ab14",
+    "queryAdapterFile": "src/core/world/createTrilinearWorldQuery.js",
+    "queryAdapterBlob": "6ba48b71d5368e06702babef951e5bc7b28972d5",
+    "queryMethod": "createTrilinearWorldQuery().sampleBoundaryNormalEvidence(point, options)",
+    "role": "Additive geometric evidence channel. Preserves all incident stored-trilinear one-sided derivatives and normals at faces/edges/vertices; does not decide smoothness, contact normal, support, character-up or gravity.",
+    "tests": [
+      {
+        "file": "tests/trilinear-boundary-normal-evidence.test.js",
+        "blob": "80385f6c7f0f92d7ba20039744eabe872a532c1f"
+      },
+      {
+        "file": "tests/trilinear-world-query-boundary-evidence.test.js",
+        "blob": "6c522701c689a316d1be8a52f5a3cd8ab6795347"
+      }
+    ],
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "command": "node --test tests/trilinear-boundary-normal-evidence.test.js tests/trilinear-world-query-boundary-evidence.test.js",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "faceEdgeVertexIncidentCells": [
+        2,
+        4,
+        8
+      ],
+      "hostSphereGridEdgeSamples": 135,
+      "hostSphereGridVertexSamples": 2864,
+      "testedResolutions": [
+        40,
+        48,
+        56,
+        64,
+        80
+      ],
+      "edgeCapsOver2Degrees": 3,
+      "vertexCapsOver2Degrees": 217,
+      "allMeasuredCapsOver2DegreesAtResolution": 40
+    },
+    "limitations": [
+      "The enclosing cap is the normalized-mean-axis cap, not the minimum spherical cap.",
+      "It bounds only normals of incident stored-trilinear interpolant cells, not the analytic/source surface normal.",
+      "No fixed angular threshold is applied; available means evidence computed, not smoothness proven.",
+      "No contact/support, finite-body sweep, locomotion, gravity or character-up policy is implemented by this API.",
+      "11/11 is a focused isolated Node test run, not full repository npm test/check/build."
+    ]
   }
 }

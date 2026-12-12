@@ -3,17 +3,17 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
-  "sourceCodeCheckpoint": "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
-  "sourceTestCheckpoint": "c12feda42a6c733bd9db95bb85a5338776e4b6be",
+  "sourceCodeCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+  "sourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
     "caveWalkable": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "Exact source commit containing the explicit walkable-room-v1 CAVE geometry profile, profile-aware stored-sample specimen, true entrance-direction camera, and the radial-reference camera compatibility correction. This identifies source presence only; validation remains a separate gate.",
-    "sourceTestCheckpoint": "Exact complete test-source commit containing MCC-001 reference/negative controls, Presence v0 motor and World Query boundary controls, actual walkable CAVE sphere/capsule/flat-floor probes, the strict exact one-sided trilinear-gradient candidate, and the separate normal-direction continuity candidate. The normal candidate tests 135 actual curved host-shell grid-plane intersections across five resolutions, three orientations and three phases; it reports normal angular deviation separately from gradient-magnitude spread, rejects strong/opposed kinks, records sub-threshold kink tolerance, and checks positive field-scale invariance. Test-source presence only; validation remains a separate claim.",
+    "sourceCodeCheckpoint": "Exact source commit adding sampleTrilinearBoundaryNormalEvidence() for exact same-point one-sided derivatives of all incident stored trilinear polynomials (2/4/8 at face/edge/vertex) and the additive CAVE World Query sampleBoundaryNormalEvidence() method. Existing samplePoint() and its unresolved boundary status are unchanged. This identifies source presence only; validation remains a separate gate.",
+    "sourceTestCheckpoint": "Exact source/test commit adding the one-sided trilinear boundary-normal evidence module, CAVE World Query adapter method and 11 focused tests. Tests cover 2/4/8 incident derivatives, kink/opposed/degenerate/invalid sets, magnitude vs normal direction, positive field-scale invariance, 135 host-sphere grid-edge and 2,864 grid-vertex samples across resolutions 40–80, domain boundaries, immutability and adapter integration. Test-source presence only; validation remains a separate claim.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Source and test checkpoints identify the exact repository commit containing this candidate. They do not claim that the current code passed execution. Native validation and browser inspection remain separate gates. The radial-chamber-v0 profile remains the default; walkable-room-v1 is an explicit experimental Inspect candidate only."
+  "note": "Source and test checkpoints identify the exact commit containing this additive evidence API. The 11/11 focused Node.js run is not a full repository package receipt. samplePoint() remains conservatively unresolved at cell boundaries; the new method exposes evidence only and does not choose contact/controller policy. Native full-package validation and browser inspection remain separate gates."
 }

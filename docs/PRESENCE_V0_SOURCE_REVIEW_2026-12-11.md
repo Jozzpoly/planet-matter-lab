@@ -299,3 +299,65 @@ The latest combined command was:
 4. character-up policy and gravity.
 
 No production `src/` code changed. The 22/22 result is a focused suite only; full package gates, browser Play runtime, continuous swept collision, independent external review and Owner acceptance remain open.
+
+
+## 14. Additive one-sided boundary-normal evidence API
+
+The 2° normal-only candidate was useful for discovering resolution-dependent variation, but its binary tolerance was not a sound universal contract. It intentionally accepts sub-threshold kinks, and the host-shell edge/vertex probe showed that even a smooth sphere produces a resolution-dependent spread. The better next step was not another threshold. It was to preserve the one-sided evidence itself.
+
+### Implemented capability
+
+Two exact source files were added in commit `13d6d44d7ef3c967bc311bf712310490a8defada`:
+
+- `src/core/fields/trilinearBoundaryNormalEvidence.js` — `sampleTrilinearBoundaryNormalEvidence(grid, point, options)`, blob `9abfd039f79c412b492df31900443740aec4ab14`.
+- `src/core/world/createTrilinearWorldQuery.js` — adds `sampleBoundaryNormalEvidence(point, options)` to the CAVE query adapter, blob `6ba48b71d5368e06702babef951e5bc7b28972d5`.
+
+The method is additive. Existing `samplePoint()` remains unchanged: at a cell boundary it still reports `unresolved-cell-boundary-gradient` with `gradient: null`. A caller can separately request the evidence record.
+
+At a grid face, edge or vertex, the new function evaluates the exact derivative of every incident stored trilinear polynomial at the **same world-space point** and retains all one-sided results:
+- 2 incident cells at a face;
+- 4 at an edge;
+- 8 at a vertex.
+
+For each incident cell it returns the cell address, exact one-sided derivative vector, its magnitude and (when non-degenerate) its unit normal. It also reports the gradient-magnitude range and a convenient enclosing angular cap around the normalized mean axis. The cap is explicitly a **normalized-mean-axis enclosing cap, not a minimum spherical cap**.
+
+It does not:
+- decide whether the boundary is geometrically smooth;
+- collapse the one-sided normals into an accepted contact normal;
+- claim that the interpolated field is an exact signed-distance field;
+- prove that the analytic/source surface normal lies inside the interpolant-normal cap;
+- infer contact, support, character-up or gravity policy.
+
+The returned status `available` means that the evidence was computed. It is not a verdict that the geometry is smooth or safe for every consumer. Opposed normal sets, degenerate gradients, invalid stored derivatives, outside-domain points and incomplete incident-cell neighbourhoods remain explicit statuses.
+
+### Why the 2° threshold was retired as a global decision
+
+The host-sphere experiment was repeated using the exact current `ScalarVertexGrid` and the stored trilinear interpolant on the far side of the host, where the CAVE subtraction is inactive. It covered five resolutions (40, 48, 56, 64, 80), three orientations, three phase offsets and three axis-pair/grid-vertex cases:
+- **135 grid-edge intersections**, each with four incident derivatives;
+- **2,864 grid vertices**, each with eight incident derivatives.
+
+The measured one-sided-normal caps exceeded 2° at:
+- **3/135 edges**;
+- **217/2,864 vertices**.
+
+All measured exceedances occurred at the coarsest tested resolution, N=40. At N=56 and above, none of these sampled caps exceeded 2°. This does not establish a universal convergence law, but it does show why 2° must not be used as a global smoothness predicate. The evidence API preserves the distribution instead of hiding it behind that threshold.
+
+The cap is scoped to the normals of the sampled adjacent **trilinear interpolant cells**. It is not a minimal cap, and one independently measured analytic sphere normal lay just outside the interpolant cap (by less than 0.1° in the test matrix). The consumer must retain both the one-sided data and this limitation.
+
+### Focused verification
+
+Two committed tests:
+- `tests/trilinear-boundary-normal-evidence.test.js`, blob `80385f6c7f0f92d7ba20039744eabe872a532c1f`;
+- `tests/trilinear-world-query-boundary-evidence.test.js`, blob `6c522701c689a316d1be8a52f5a3cd8ab6795347`.
+
+Command:
+
+`node --test tests/trilinear-boundary-normal-evidence.test.js tests/trilinear-world-query-boundary-evidence.test.js`
+
+**11/11 PASS**, Node.js `v22.16.0`, isolated scratch project, exact Git-blob-matched source and test files. This is not the full repository `npm test`, `npm run check` or `npm run build`.
+
+### Decision and remaining boundary
+
+The branch now has the missing *evidence channel*, not a completed Presence controller. The next hard review should challenge actual non-smooth CAVE locations: rounded-box feature ties, capsule passage joins, host-sphere/CAVE intersections, and any feature/CSG transition where the set of adjacent interpolant normals may not preserve the source feature's provenance.
+
+Do not let this API make the movement decision. Contact resolution, finite-body support, character-up, gravity and braking remain separate responsibilities. No browser Play runtime, continuous swept-body test, full package gate, independent external review or Owner acceptance has been completed by this focused iteration.

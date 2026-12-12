@@ -7,7 +7,7 @@
 
 ## Current Owner intent and continuity pointer
 
-The Owner's deliberate incubation runway, product destination, parallel Play/material workstreams and successor-agent expectations are recorded in [Owner Intent and Long-Horizon Agent Continuity](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md). The latest source-grounded Presence constraints and focused verification receipts are in [Presence v0 Source Review](docs/PRESENCE_V0_SOURCE_REVIEW_2026-12-11.md), the CAVE geometry/gradient tests, `tests/presence-boundary-gradient-candidate.test.js` and `tests/presence-boundary-normal-candidate.test.js`. Latest combined focused run: 22/22 on Node.js v22.16.0; this is not the full package gate. Read them together with the live `AI_HANDOFF.md`. This file remains accumulated first-run knowledge, not the current session pointer.
+The Owner's deliberate incubation runway, product destination, parallel Play/material workstreams and successor-agent expectations are recorded in [Owner Intent and Long-Horizon Agent Continuity](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md). The latest Presence boundary work is recorded in [Presence v0 Source Review](docs/PRESENCE_V0_SOURCE_REVIEW_2026-12-11.md). The new additive CAVE query method `sampleBoundaryNormalEvidence()` returns all 2/4/8 one-sided stored-trilinear normals, an enclosing cap scoped only to those normals, and the gradient-magnitude range; it does not change `samplePoint()` or select contact/controller policy. Its focused isolated Node.js v22.16.0 suite passed 11/11 on exact Git-blob-matched files, not a full package gate. Read it with the live `AI_HANDOFF.md`. This file remains accumulated first-run knowledge, not the current session pointer.
 
 ## Identity and confirmed vision
 
