@@ -1,5 +1,6 @@
 // @ts-check
 import { sampleTrilinearScalarField } from '../fields/trilinearScalarSampler.js';
+import { sampleTrilinearBoundaryNormalEvidence } from '../fields/trilinearBoundaryNormalEvidence.js';
 import { createPlanetWorldQuery } from './PlanetWorldQuery.js';
 
 const axes = ['x', 'y', 'z'];
@@ -14,6 +15,11 @@ const gridCoordinates = (grid, point) => axes.map((axis, index) =>
  * CAVE-001 Float64 sample grid. Its values are approximate relative to the
  * analytic truth; gradients are cell-local and unresolved exactly at cell
  * boundaries where one-sided derivatives may disagree.
+ *
+ * `sampleBoundaryNormalEvidence` is an additional evidence channel. It returns
+ * all incident-cell derivatives/normals and an enclosing cone for the stored
+ * interpolant. It does not change `samplePoint`, select a contact normal, or
+ * infer character-up/support.
  */
 export const createTrilinearWorldQuery = (options) => {
   const specimen = options?.specimen;
@@ -48,7 +54,7 @@ export const createTrilinearWorldQuery = (options) => {
     };
   };
 
-  return createPlanetWorldQuery({
+  const baseQuery = createPlanetWorldQuery({
     worldId,
     worldRevision,
     sampleField,
@@ -65,5 +71,15 @@ export const createTrilinearWorldQuery = (options) => {
       derivativeContinuity: 'piecewise-cell-local-gradient-may-jump-at-cell-boundaries',
       quality: 'approximate',
     },
+  });
+
+  const sampleBoundaryNormalEvidence = (inputPoint, evidenceOptions) => {
+    const evidence = sampleTrilinearBoundaryNormalEvidence(grid, inputPoint, evidenceOptions);
+    return Object.freeze({ ...evidence, world: baseQuery.world });
+  };
+
+  return Object.freeze({
+    ...baseQuery,
+    sampleBoundaryNormalEvidence,
   });
 };
