@@ -73,5 +73,6 @@
   },
   "statusCode": "owner-supplied-exact-package-pass",
   "scopeKind": "exact-owner-tested-package-source-test-checkpoint",
-  "evidence": "Owner supplied the exact Windows command receipt in Issue #18. This evidence is limited to the recorded package/source/test checkpoint and does not imply browser or product acceptance."
+  "evidence": "Owner supplied the exact Windows command receipt in Issue #18. This evidence is limited to the recorded package/source/test checkpoint and does not imply browser or product acceptance.",
+  "date": "2026-12-13"
 }

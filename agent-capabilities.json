@@ -559,7 +559,7 @@
     }
   },
   "knownGaps": [
-    "The last Owner native PASS (442/442, check 248 modules, build PASS) is bound to package 3e838974 and executable checkpoint 13d6d44. The later build-artifact correction at a4f5ea4 requires a new exact native package gate.",
+    "The last Owner native PASS (442/442, check 248 modules, build PASS) is bound to package 3e838974 and executable checkpoint 13d6d44. The complete build-artifact correction at source/test checkpoint 980628d packages both agent-capabilities.json and its referenced evidence receipts; this newer checkpoint requires a new exact native package gate.",
     "No current-source browser verification or Owner acceptance exists for the walkable-room-v1 profile; the last complete six-state Opera matrix was the older dd72 radial CAVE archive.",
     "Presence v0 remains a rough spherical-proxy comparator: finite-body sweep, stable support/contact, declared character-up policy, physically justified cave gravity and reliable braking are not accepted.",
     "CAVE-001 remains an Inspect specimen, not a continuous natural cave route or Play-ready planetary environment.",
@@ -811,7 +811,8 @@
     },
     "statusCode": "owner-supplied-exact-package-pass",
     "scopeKind": "exact-owner-tested-package-source-test-checkpoint",
-    "evidence": "Owner supplied the exact Windows command receipt in Issue #18. This evidence is limited to the recorded package/source/test checkpoint and does not imply browser or product acceptance."
+    "evidence": "Owner supplied the exact Windows command receipt in Issue #18. This evidence is limited to the recorded package/source/test checkpoint and does not imply browser or product acceptance.",
+    "date": "2026-12-13"
   },
   "currentEvidenceOverride": {
     "date": "2026-12-13",
@@ -1045,7 +1046,8 @@
     },
     "statusCode": "owner-supplied-exact-package-pass",
     "scopeKind": "exact-owner-tested-package-source-test-checkpoint",
-    "evidence": "Owner supplied the exact Windows command receipt in Issue #18. This evidence is limited to the recorded package/source/test checkpoint and does not imply browser or product acceptance."
+    "evidence": "Owner supplied the exact Windows command receipt in Issue #18. This evidence is limited to the recorded package/source/test checkpoint and does not imply browser or product acceptance.",
+    "date": "2026-12-13"
   },
   "latestOwnerNativeRun": {
     "schema": "pml.owner-native-gate-receipt",
@@ -1122,7 +1124,8 @@
     },
     "statusCode": "owner-supplied-exact-package-pass",
     "scopeKind": "exact-owner-tested-package-source-test-checkpoint",
-    "evidence": "Owner supplied the exact Windows command receipt in Issue #18. This evidence is limited to the recorded package/source/test checkpoint and does not imply browser or product acceptance."
+    "evidence": "Owner supplied the exact Windows command receipt in Issue #18. This evidence is limited to the recorded package/source/test checkpoint and does not imply browser or product acceptance.",
+    "date": "2026-12-13"
   },
   "previousOwnerNativeRun": {
     "observedAt": "2026-12-08T18:46:15Z",
