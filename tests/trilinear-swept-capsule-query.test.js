@@ -64,6 +64,30 @@ test('rotation is covered by an angular envelope around the midpoint capsule', (
   assert.ok(result.diagnostics.maxRotationPadding > 0.2);
 });
 
+test('a rotation-only cover witness outside the actual swept capsule is subdivided, not blocked', () => {
+  const query = createTrilinearWorldQuery({ specimen: specimenFor((p) => p.x + 0.45), sweptCapsuleMaxDepth: 8 });
+  const result = query.querySweptCapsule(motion({
+    startCenter: { x: 0, y: 0, z: 0 },
+    endCenter: { x: 0, y: 0, z: 0 },
+    upStart: [0, 1, 0], upEnd: [0, 0, 1],
+  }));
+  assert.equal(result.status, 'clear');
+  assert.ok(result.diagnostics.coverOnlyNegativeWitnesses > 0);
+  assert.ok(result.diagnostics.certifiedIntervals > 1);
+});
+
+test('a rotation that carries the actual capsule into solid returns a verified block', () => {
+  const query = createTrilinearWorldQuery({ specimen: specimenFor((p) => p.z + 0.5), sweptCapsuleMaxDepth: 8 });
+  const result = query.querySweptCapsule(motion({
+    startCenter: { x: 0, y: 0, z: 0 },
+    endCenter: { x: 0, y: 0, z: 0 },
+    upStart: [0, 1, 0], upEnd: [0, 0, 1],
+  }));
+  assert.equal(result.status, 'blocked');
+  assert.ok(result.witness.time >= 0 && result.witness.time <= 1);
+  assert.ok(result.witness.distanceToAxis < 0.2);
+});
+
 test('ambiguous antipodal orientation does not produce a clear result', () => {
   const query = createTrilinearWorldQuery({ specimen: specimenFor(() => 1) });
   const result = query.querySweptCapsule(motion({
