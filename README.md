@@ -4,7 +4,7 @@
 
 Read [Agent Entry](AGENT_ENTRY.md) first. It is the compact continuation contract: project identity, verified state, risks, source-of-truth boundaries and reading order.
 
-Then read [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md). It is the compact continuation contract: current project identity, verified state, risks, source-of-truth boundaries and reading order. [AI_HANDOFF.md](AI_HANDOFF.md) remains a historical recovery record; its dated “current override” sections are not live task authority.
+Then read [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md) for the live priorities, evidence rules and operating boundaries. [AI_HANDOFF.md](AI_HANDOFF.md) remains a historical recovery record; its dated “current override” sections are not live task authority. See the [documentation map](docs/README.md) to navigate research without reading the full corpus.
 
 **Current executable checkpoint (2026-12-13):** exact package `cdc17e49` on `revival/boot-to-planet-v0`, source/test checkpoint `980628d`. The Owner reported 443/443 tests PASS and 249 JavaScript modules checked PASS. The build-artifact regression test also executed `scripts/build.mjs` and verified the packaged capability map, manifest and receipt. The separate `npm run build` was invoked, but its final output is absent from the supplied transcript; standalone build completion is unconfirmed. The immutable partial receipt is [`evidence/native/2026-12-13-owner-partial-gate.json`](evidence/native/2026-12-13-owner-partial-gate.json). No current Play acceptance is claimed.
 
@@ -20,7 +20,7 @@ Campaign tracker: https://github.com/Jozzpoly/planet-matter-lab/issues/18
 
 ## Repository structure and branch cleanup
 
-The branch target is three refs: `main`, `revival/boot-to-planet-v0`, and `research/track-c-c0`. The [Branch Consolidation Ledger](docs/BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) records the 18 redundant refs, exact `DELETE/` destinations, and the guarded [rename helper](scripts/prepare-branch-delete.ps1). After the helper's SUCCESS message, delete the 18 `DELETE/` refs in GitHub. Do not delete the three retained branches.
+The branch target is three refs: `main`, `revival/boot-to-planet-v0`, and `research/track-c-c0`. The [Branch Consolidation Ledger](docs/BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) records the 18 redundant refs, exact `DELETE/` destinations, and the guarded [rename helper](scripts/prepare-branch-delete.ps1). Download the script, run it with authenticated GitHub CLI, then delete the 18 `DELETE/` refs in GitHub. Do not delete the three retained branches.
 
 ## Research workspace navigation
 
@@ -262,13 +262,7 @@ npm run browser:transition
 npm run browser:grounding
 ```
 
-CI runs complete numerical evidence and rendered interaction as independent gates. The reference laboratory has no external runtime dependencies. Read `AI_PROJECT_MEMORY.md` and `docs/` before significant changes.
+CI runs complete numerical evidence and rendered interaction as independent gates. The reference laboratory has no external runtime dependencies. Start from `AGENT_ENTRY.md`; use [docs/README.md](docs/README.md) to find only the relevant technical record.
 
 
-The CAVE capability map now advertises custom camera restoration explicitly: `cameraVersion=1` plus six bounded orbit values. The named view/representation route remains the default entrypoint; the custom link is available from the visible CAVE evidence card. This is committed capability metadata, not a browser or Owner acceptance result.
-
-The chamber preset has a deliberate off-axis camera position inside the chamber (not a view aligned with the shaft). It leaves the cave geometry unchanged and still awaits the new native/browser gates.
-
-The chamber preset now has an explicitly off-axis view validated across six radial orientations. Latest source/test checkpoints: 93b076f4445246717ff7c7e3aa6db830a6067ab9 / 256959740344c247e7c787b17c25747236e9ed90. Full package validation remains outstanding.
-
-The capability map regression now also checks that source and test SHA values match pml-build.json exactly. Latest test checkpoint: 256959740344c247e7c787b17c25747236e9ed90; this identifies test content, not test execution.
+The latest CAVE camera, link and provenance findings remain in the focused CAVE and Planet Viewer evidence documents, not duplicated here.
