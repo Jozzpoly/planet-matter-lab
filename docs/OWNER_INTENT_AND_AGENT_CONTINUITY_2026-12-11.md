@@ -64,17 +64,17 @@ These paths should advance in parallel without pretending their evidence is inte
 A future agent should inherit evidence and open questions, not imitate the previous agent or blindly trust its prose.
 
 - Resolve the live branch HEAD and inspect actual files before trusting memory or an old checkpoint.
-- Read `AI_HANDOFF.md`, this document, the current campaign and relevant source/tests. Treat documents as navigation and claims to verify, not as proof.
+- Read `AGENT_ENTRY.md`, `docs/PROJECT_OPERATING_SYSTEM.md`, this document, the active strategic campaign and only the relevant source/tests. `AI_HANDOFF.md` is historical recovery material for targeted lookup, not a live entry point. Treat documents as navigation and claims to verify, not as proof.
 - Reconstruct the Owner's intent from the latest direct statements. Earlier plans and memories are context, not higher authority than a newer Owner correction.
 - Separate source fact, test result, runtime observation, Owner observation, mathematical inference, architectural hypothesis and unknown.
 - Bind execution claims to exact source/test commit, runtime version, command and result. Never transfer an old PASS to a new snapshot.
 - Preserve failed experiments and negative controls. A PASS reproducing a known failure means the detector works, not that the product is accepted.
 - Prefer an independent implementation or analytic check for consequential oracles. Two paths sharing a geometry kernel are not two independent geometry oracles.
 - Update durable records with the relevant correction. Preserve raw fixtures, parameters, source identities and reproduction steps; do not dump entire chat transcripts into the repository.
-- Keep `AI_HANDOFF.md` as the current pointer, `AI_PROJECT_MEMORY.md` as accumulated orientation, and focused research documents as evidence records. Avoid duplicating the same long state in all three.
+- Keep `AGENT_ENTRY.md` as the first entry point and `docs/PROJECT_OPERATING_SYSTEM.md` as the compact live control plane. `AI_HANDOFF.md` and `AI_PROJECT_MEMORY.md` are historical recovery/orientation sources; focused research documents retain scoped evidence. Avoid duplicating the same long state in all of them.
 - Do not ask for Owner testing until obvious defects and the exact package gate are addressed. When Owner action is needed, provide exact branch, commit, one-step command, expected result and one narrow question.
 - Owner-observed product behaviour is the acceptance authority for experience. Source inspection and automated tests cannot overrule a reported real-world failure.
-- Preserve repository safety: `main` is read-only; do not force-push, merge, delete history, create routine branches or dispatch Actions without authorization.
+- Preserve repository safety: `main` is the sole canonical development line. Do not force-push, rewrite history, delete branches or evidence, create additional routine branches, or dispatch Actions without explicit authorization. The current main branch is not protected by a GitHub branch-protection setting.
 
 The repository should become a better home for the next agent after every meaningful iteration: easier to orient in, more honest about evidence, richer in reusable failures and less dependent on inaccessible conversation history.
 

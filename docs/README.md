@@ -1,6 +1,6 @@
 # PML documentation map
 
-This directory contains different kinds of documents. Do not read all 90 files to resume work. Use the live entry point, then open only the material relevant to the question.
+This directory contains current controls, strategy and historical evidence. Do not read the full corpus to resume work. Use the live entry point, then open only material relevant to the decision.
 
 ## Current project control
 
@@ -9,7 +9,7 @@ This directory contains different kinds of documents. Do not read all 90 files t
 3. [Owner Intent](OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) — long-horizon destination and the deliberate exploration runway.
 4. [Campaign Wave 001](CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md) — the current strategic model: Presence and Material Continuity converging on one world identity/revision.
 5. [Vision Contract](01_VISION_CONTRACT.md) and [Terms and Ontology](02_TERMS_AND_ONTOLOGY.md) — requirements and meanings that must survive implementation changes.
-6. [Repository Housekeeping](REPOSITORY_HOUSEKEEPING_2026-12-13.md) — cleanup decisions, safe deletion boundaries, and browser/test/documentation consolidation targets.
+6. [Recovery Baseline](RECOVERY_BASELINE_2026-12-13.md) — verified branch, package, history and current integrity facts. [Repository Housekeeping](REPOSITORY_HOUSEKEEPING_2026-12-13.md) is a historical audit, not a current cleanup queue.
 
 ## Active technical evidence
 
@@ -19,7 +19,7 @@ Read only the report related to the current decision:
 - [MCC-001 Reference Design](MCC_001_REFERENCE_DESIGN_2026-12-10.md) — material cut/lift/place semantics, oracle and negative controls.
 - [Existing Subsystem Donor Audit](PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md) — which current source mechanisms are useful bounded donors and which invariants they currently violate.
 - [CAVE Inspect Visual QA](CAVE_INSPECT_VISUAL_QA_2026-12-07.md), [Walkable Candidate](CAVE_WALKABLE_ROOM_CANDIDATE_2026-12-08.md), and [Walkable Research Recovery](CAVE_WALKABLE_RESEARCH_RECOVERY_2026-12-08.md) — CAVE geometry and Inspect evidence. These are not Play acceptance.
-- [Branch Consolidation Ledger](BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) — exact branch ancestry, retained lines and the guarded DELETE rename process.
+- [Branch Consolidation Ledger](BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) — historical analysis of the abandoned three-branch/DELETE-ref proposal; do not execute its script or use its branch topology as current.
 
 ## Scientific foundations
 
@@ -35,7 +35,7 @@ The numbered foundation set establishes the project's language and falsification
 ## Lineage and convergence research
 
 - [Research Convergence Map](RESEARCH_CONVERGENCE_MAP.md) — how the first application line, Tournament 0 and Track C differ and where their findings fit.
-- [Branch Lineage Audit](REVIVAL_LINEAGE_AUDIT.md) — historical source-lineage analysis; the 2026-12-13 branch ledger is the current inventory.
+- [Branch Lineage Audit](REVIVAL_LINEAGE_AUDIT.md) — historical source-lineage analysis. Use the Recovery Baseline for the current live branch inventory and the verified consequences of integration.
 - [Track C Donor Reconciliation](TRACK_C_DONOR_RECONCILIATION_2026-12-07.md) — fixture-level comparison; preserve the donor and do not merge it wholesale.
 - TOP, Transition, Feature, Geometry, Surface and session notes preserve their exact experiments. Use them by identifier or claim, not by reading the folder sequentially.
 

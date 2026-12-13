@@ -1,11 +1,13 @@
 # Planet Matter Lab — Campaign Wave 001: World Truth and Material Continuity
 
 **Date:** 2026-12-10 (Europe/Warsaw)  
-**Working line:** revival/boot-to-planet-v0  
-**Implementation baseline before this charter:** 32aeaea13c942a7e7db247666b640830f601882f  
-**Status:** active campaign charter; hypotheses are deliberately not implementation decisions.
+**Working line at charter creation:** `revival/boot-to-planet-v0` (branch ref subsequently deleted; relevant commit history is reachable from `main`).  
+**Implementation baseline before this charter:** `32aeaea13c942a7e7db247666b640830f601882f`  
+**Status:** strategic campaign charter; hypotheses are deliberately not implementation decisions.
 
-This is the current operational direction for the first high-rigor campaign after the CAVE-001 recovery and audit. It supersedes conflicting next-action sequencing in older roadmaps, but does not erase their source findings, negative controls, Owner observations or the Vision Contract. Start with [AGENT_ENTRY.md](../AGENT_ENTRY.md), then use the live Project Operating System to resolve current state before consulting this campaign record.
+> **Recovery correction — 2026-12-13:** this document preserves the strategic model and research questions, not live branch state or an executable task queue. The sole live branch is `main`. Old instructions that describe `main` as read-only, `revival` as writable, or a previous source checkpoint as current are historical. Resolve all live state, evidence and sequencing through [AGENT_ENTRY.md](../AGENT_ENTRY.md), [Project Operating System](PROJECT_OPERATING_SYSTEM.md) and [Recovery Baseline](RECOVERY_BASELINE_2026-12-13.md) before acting.
+
+This campaign remains useful for the product destination and its separation of World Truth and Material Continuity. It does not override newer direct Owner instructions or the live Project Operating System.
 
 ---
 
@@ -47,7 +49,7 @@ An iteration is successful even when its hypothesis fails, provided it produces 
 
 ## 3. Current reality and constraints
 
-### Repository facts at campaign start
+### Repository facts at campaign start (2026-12-10; historical, superseded by the Recovery Baseline)
 
 - Repository: Jozzpoly/planet-matter-lab.
 - Writable campaign line: revival/boot-to-planet-v0.
