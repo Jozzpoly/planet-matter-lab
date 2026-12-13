@@ -16,10 +16,15 @@ const point=v=>({x:v[0],y:v[1],z:v[2]});
 const distance=(a,b)=>length(subtract(a,b));
 const floorClearance=CAVE_WALKER_BODY.spawnClearance;
 
-const createFrame=(points,index)=>{
+const createFrame=(points,index,metadata)=>{
   const previous=points[Math.max(0,index-1)];
   const next=points[Math.min(points.length-1,index+1)];
-  const tangent=normalize(subtract(next,previous));
+  const tangent=index===0
+    ? normalize(metadata.tangentUp)
+    : index===points.length-1
+      ? normalize(subtract(scale(metadata.tangentUp,Math.cos(metadata.passageSweepAngle)),
+        scale(metadata.radialDirection,Math.sin(metadata.passageSweepAngle))))
+      : normalize(subtract(next,previous));
   const radial=normalize(points[index]);
   const up=normalize(subtract(radial,scale(tangent,dot(radial,tangent))));
   return {center:points[index],tangent,radial,up};
@@ -49,7 +54,7 @@ test('planetary-ascent-v2 preserves the old default and keeps its ascent separat
   assert.equal(ascent.metadata.passagePoints.length,65);
   assert.equal(ascent.metadata.passageRadius,1.15);
   assert.equal(ascent.metadata.halfExtent,13);
-  assert.equal(ascent.metadata.cellResolution,66);
+  assert.equal(ascent.metadata.cellResolution,67);
   assert.equal(oldRoom.metadata.passageRadius,0.5);
 });
 
@@ -72,7 +77,7 @@ test('the ramp leaves the chamber floor tangentially and has a bounded planetary
   assert.ok(metadata.passagePathLength>35&&metadata.passagePathLength<50);
 
   const firstWalker=createCaveWalker(metadata);
-  const firstFrame=createFrame(points,0);
+  const firstFrame=createFrame(points,0,metadata);
   const firstPose=createBodyPose(firstFrame,metadata.passageRadius);
   assert.ok(distance(firstPose.center,firstWalker.position)<1e-7,'passage floor and room spawn must be position-continuous');
 });
@@ -109,7 +114,7 @@ test('stored trilinear field certifies finite capsule clearance at distributed p
   const radius=specimen.metadata.passageRadius;
   const sampleIndices=Array.from({length:17},(_,index)=>Math.round(index*(points.length-1)/16));
   for(const index of sampleIndices){
-    const frame=createFrame(points,index);
+    const frame=createFrame(points,index,metadata);
     const pose=createBodyPose(frame,radius);
     const shape=query.queryStaticShape({
       type:'capsule',radius:CAVE_WALKER_BODY.radius,

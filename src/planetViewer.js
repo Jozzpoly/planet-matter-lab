@@ -74,7 +74,7 @@ if(isCaveMode){const descriptionMeta=document.querySelector('meta[name="descript
 const canvas=/** @type {HTMLCanvasElement} */(byId('planet-canvas'));
 const status=byId('renderer-status');
 const state=byId('frame-info');
-const caveSource=isCaveMode?createCavePlanetSpecimen(isRoundedCaveMode?{geometryProfile:caveProfile,halfExtent:isPlanetaryRampMode?13:12,cellResolution:isPlanetaryRampMode?66:62}:{}):null;
+const caveSource=isCaveMode?createCavePlanetSpecimen(isRoundedCaveMode?{geometryProfile:caveProfile,halfExtent:isPlanetaryRampMode?13:12,cellResolution:isPlanetaryRampMode?67:62}:{}):null;
 const caveProjection=isCaveMode?createCavePlanetProjection(caveSource):null;
 const specimen=isCaveMode
   ? createCavePlanetViewerSpecimen(caveSource,caveProjection)

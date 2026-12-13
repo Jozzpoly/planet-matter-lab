@@ -135,7 +135,7 @@ test('CAVE Inspect exposes the alternate profile as a shareable route without ch
     readFile(new URL('../scripts/build.mjs',import.meta.url),'utf8'),
   ]);
   assert.match(viewer,/\['walkable-room-v1','walkable-planetary-ramp-v2'\]\.includes\(requestedCaveProfile\)/);
-  assert.match(viewer,/createCavePlanetSpecimen\(isRoundedCaveMode\?\{geometryProfile:caveProfile,halfExtent:isPlanetaryRampMode\?13:12,cellResolution:isPlanetaryRampMode\?66:62\}:\{\}\)/);
+  assert.match(viewer,/createCavePlanetSpecimen\(isRoundedCaveMode\?\{geometryProfile:caveProfile,halfExtent:isPlanetaryRampMode\?13:12,cellResolution:isPlanetaryRampMode\?67:62\}:\{\}\)/);
   assert.match(viewer,/url\.searchParams\.set\('profile',caveProfile\)/);
   assert.ok(viewer.includes("isWalkableCaveMode&&manifest?.buildIds?.caveWalkable!=='PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL'"));
   assert.ok(viewer.includes("floorAir:offsetPoint(meta.chamberCenter,meta.radialDirection,-1.1)"));
