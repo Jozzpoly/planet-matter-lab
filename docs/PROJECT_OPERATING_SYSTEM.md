@@ -37,28 +37,27 @@ When records conflict, compare dates, exact commit/checkpoint and scope. Preserv
 
 ## 3. Live baseline — 2026-12-13
 
-The latest Owner package receipt and the current build correction are separate checkpoints. Never merge their statuses.
+The latest Owner package receipt and the build-artifact correction are separate checkpoints. The receipt was produced on the former `revival` ref; its executable source/test tree is now an ancestor of the single live `main` branch. Never merge receipt scopes.
 
 | Item | Observed state |
 |---|---|
-| Working ref | `main` |
-| Current source checkpoint | `980628d7a0bb54b294ee89f307ec1ed0f4f487b8` |
-| Current test checkpoint | `980628d7a0bb54b294ee89f307ec1ed0f4f487b8` |
-| Current manifest | `pml-build.json` identifies both exact checkpoints |
-| Latest completed Owner package | `3e83897425ebe74f80a942d455c6948376fbe1c9` |
-| Owner receipt scope | Source/test checkpoint `13d6d44d7ef3c967bc311bf712310490a8defada` |
-| Previous complete native receipt | Package `3e838974`; 442/442 tests, 248 modules, build PASS (source/test `13d6d44`) |
-| Latest Owner partial run | Package `cdc17e49`; 443/443 tests PASS and 249 modules checked PASS (source/test `980628`) |
-| Build status on latest package | The build-artifact contract test executed `scripts/build.mjs` and passed inside `npm test`; the separate `npm run build` was invoked, but its final output was not supplied |
-| Current full native gate | Partial: tests and check PASS; separate build completion is unconfirmed from the supplied output |
-| GitHub Actions | Manual-only; no workflow dispatched |
+| Working ref | `main` (only live branch ref) |
+| Pre-repair `main` HEAD | `edaba841167c699c783f7d67de64eac237f6828b` |
+| Executable source checkpoint | `980628d7a0bb54b294ee89f307ec1ed0f4f487b8` |
+| Executable test checkpoint | `980628d7a0bb54b294ee89f307ec1ed0f4f487b8` |
+| Checkpoint relation | Source/test checkpoint is an ancestor of `main`; no `src/` or `tests/` paths changed after it through pre-repair HEAD |
+| Latest Owner-tested archive | `cdc17e49e1fd41c43963e69686c7f2c0999375ce` (created on the now-deleted `revival` ref before integration) |
+| Latest Owner partial result | 443/443 tests PASS; `npm run check` reports 249 modules PASS |
+| Separate build result | `npm run build` was invoked, but final completion output was not supplied; **unconfirmed** |
+| Previous complete Owner receipt | Package `3e838974`; 442/442 tests, 248 modules and build PASS (source/test `13d6d44`) — historical scope only |
+| GitHub Actions | Manual-only (`workflow_dispatch`); no workflow dispatched for this repair |
 | Product acceptance | No accepted playable planet |
 
-The receipt is stored at [`evidence/native/2026-12-13-owner-gate.json`](../evidence/native/2026-12-13-owner-gate.json) and links to the [Owner's exact report](https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7662803027). It is historical evidence for its exact package and source/test scope; it is not a gate on the newer checkpoint.
+The partial receipt is stored at [`evidence/native/2026-12-13-owner-partial-gate.json`](../evidence/native/2026-12-13-owner-partial-gate.json) and links to the [Owner's exact report](https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7663217592). The previous complete receipt is [`evidence/native/2026-12-13-owner-gate.json`](../evidence/native/2026-12-13-owner-gate.json). Each remains bound to its exact package and source/test scope.
 
 ### Existing evidence and limits
 
-- **Latest Owner package run:** on exact archive `cdc17e49` / source-test checkpoint `980628`, the Owner reported 443/443 tests PASS and `npm run check` PASS for 249 JavaScript modules. The immutable partial report is `evidence/native/2026-12-13-owner-partial-gate.json`. The separate `npm run build` command was invoked but its completion output is not present in the supplied excerpt.
+- **Latest Owner package run:** exact archive `cdc17e49` / source-test checkpoint `980628`; the Owner reported 443/443 tests PASS and `npm run check` PASS for 249 JavaScript modules. The archive was created on the former `revival` branch before integration. `980628` is an ancestor of current `main`, and `src/` plus `tests/` are unchanged between that checkpoint and pre-repair `main` HEAD. The result is applicable to the current executable source/test tree, but it is not a separately executed package on `main`. The immutable partial report is `evidence/native/2026-12-13-owner-partial-gate.json`. The separate `npm run build` completion remains unconfirmed.
 - **Build correction exercised inside the suite:** `tests/build-artifact-contract.test.js` invokes `scripts/build.mjs` and verifies `dist/index.html`, the agent capability map, build manifest, Planet Viewer and the receipt referenced by the map. This contract passed as part of 443/443. It is not a substitute for recording the separate build command's completion.
 - **Previous complete Owner receipt:** package `3e838974` / source-test `13d6d44`, Node `v24.16.0`, 442/442 tests, 248 modules and standalone build PASS. It is valid only for that earlier package.
 - **Boundary-normal evidence:** 11/11 focused tests on Node 22.16.0 in an isolated scratch project using exact Git-blob-matched files. The API returns incident stored-trilinear derivatives/normals (2/4/8 at face/edge/vertex); it does not decide contact, support, character-up or gravity.
@@ -68,7 +67,7 @@ The receipt is stored at [`evidence/native/2026-12-13-owner-gate.json`](../evide
 
 ## 4. Product and engineering boundaries
 
-The current tree contains 406 files: 134 under `src/` (128 JavaScript), 95 test files, 90 Markdown documents under `docs/`, and 47 JavaScript experiments under `src/core/experiments/`. The large corpus preserves useful research; the risk is not file count by itself, but repeated and outdated status summaries. `AI_HANDOFF.md` is about 139 kB, has 95 headings and several dated sections still labelled “CURRENT OVERRIDE”. A short [Agent Entry](../AGENT_ENTRY.md) now defines the live reading order; the old handoff must be treated as historical evidence, not the current task queue.
+The pre-repair tree contains 410 tracked files: 134 under `src/`, 95 under `tests/`, 93 under `docs/`, and 27 under `scripts/`, plus root entrypoints, manifests, evidence and results. These are inventory counts, not a cleanup target. The large corpus preserves useful research; the risk is not file count by itself, but repeated and outdated status summaries. `AI_HANDOFF.md` is about 139 kB, has 95 headings and several dated sections still labelled “CURRENT OVERRIDE”. A short [Agent Entry](../AGENT_ENTRY.md) now defines the live reading order; the old handoff must be treated as historical evidence, not the current task queue.
 
 Current limits:
 - Default radial CAVE-001 is a small blind chamber with one entrance, not a natural cave network or through-planet passage. `walkable-room-v1` is experimental Inspect, not Play, collision authority or Owner-accepted.
@@ -121,23 +120,21 @@ A result can hold several labels, but each requires its own receipt. A test of a
 
 ## 8. Branch, browser and automation safety
 
-The former branch-cleanup plan is historical and superseded. `main` is now the sole canonical development line and the only branch ref. The `revival/boot-to-planet-v0` and `research/track-c-c0` refs are gone; their commit histories remain in `main` ancestry. Do not recreate them or run the old branch-delete helper.
+The live GitHub branch inventory contains exactly one ref: `main`. The `revival/boot-to-planet-v0` and `research/track-c-c0` refs have been deleted. Their reachable commit histories remain in `main` ancestry; do not recreate them merely to restore old names.
 
-- `main` is the sole canonical writable development line. All new PML changes are made directly on `main`.
-- The `revival/boot-to-planet-v0` ref was removed after integration; its commits remain ancestors of `main`.
-- The full Track C donor history (tip `bd413f90079f0ff274f9d47164aa819a73025b81`) is already an ancestor of `main`. Its separate donor application was not copied into the active project tree.
-- The latest live GitHub branch list contains exactly one ref: `main`. No other branches should be created without explicit Owner approval.
-- GitHub Actions remain manual-only (`workflow_dispatch`). Do not dispatch or change triggers without explicit approval.
-- There was one open campaign issue (#18) and no open pull requests at audit time.
-- GitHub Actions remain `workflow_dispatch`-only. Do not dispatch a run or restore automatic triggers without explicit Owner approval.
-- The former 18-ref rename/delete plan was superseded and was not executed by the assistant. The Owner removed the redundant refs manually; the live branch list now contains only `main` and the historical `revival/boot-to-planet-v0` snapshot. Do not run `scripts/prepare-branch-delete.ps1`, recreate deleted branches or repeat the old cleanup workflow.
-- GitHub currently returns no repository rulesets, and both existing branch refs report `protected=false`. Therefore `main` is canonical by operating policy, **not protected by GitHub enforcement**. Do not claim otherwise; no protection settings have been changed.
-- Make important application states addressable through validated URLs and expose runtime identity/diagnostics in accessible text. A cloud browser must not be assumed to reach Owner loopback. Opera can inspect public GitHub pages but rejects the Owner's `127.0.0.1` runtime. The connected Chrome surface can read the existing local Planet Specimen accessibility tree, but it is read-only, does not provide a controlled input matrix, and did not expose a source/package SHA. Treat that as a live observation, not a browser receipt.
+- `main` is the sole canonical development line. New PML changes belong on `main`, unless the Owner explicitly changes this policy.
+- The former `revival/boot-to-planet-v0` synthesis line contains the Owner-tested archive commit `cdc17e49e1fd41c43963e69686c7f2c0999375ce` and source/test checkpoint `980628d7a0bb54b294ee89f307ec1ed0f4f487b8`, both reachable from `main`.
+- Track C tip `bd413f90079f0ff274f9d47164aa819a73025b81` is an ancestor of `main`. Its separate donor application was not copied wholesale into the active tree.
+- The former 18-ref DELETE/rename script and three-branch topology are historical. `scripts/prepare-branch-delete.ps1` must not be run.
+- GitHub reports `main` as `protected=false`; the previous live ruleset inventory was empty. The canonical-main policy is therefore **not technically enforced** by branch protection. This audit session has not changed repository settings.
+- GitHub Actions remain manual-only (`workflow_dispatch`). Do not dispatch or change triggers without explicit Owner approval.
+- The former campaign Issue #18 contains old branch and package state in its body and comments. Treat its dated records as historical wherever they conflict with this live control plane.
+- Make important application states addressable through validated URLs and expose runtime identity/diagnostics in accessible text. A cloud browser must not be assumed to reach Owner loopback. Opera can inspect public GitHub pages but rejects the Owner's `127.0.0.1` runtime. The connected Chrome surface can read the existing local Planet Specimen accessibility tree, but it is read-only, does not provide a controlled input matrix, and did not expose a source/package SHA. Treat this as a live observation, not a browser receipt.
 - The next reusable tooling improvement is one cross-platform browser runner using the existing Node server, ephemeral ports, isolated profiles, explicit software/GPU modes, safe Windows process cleanup, console/network/runtime diagnostics and a machine-readable report with exact source/build identities. It should enhance the direct-link path, not replace it.
 
 ## 9. Current priority queue
 
-**Current package evidence:** the Owner has already run the exact `cdc17e49` archive: 443/443 tests and 249-module syntax check passed. The full native gate remains partial only because the supplied transcript does not contain the separate build command's completion. Do not reflexively ask for another full test run just to refresh documentation.
+**Current package evidence:** the Owner has run exact archive `cdc17e49` / source-test checkpoint `980628`: 443/443 tests and 249-module syntax check passed. That source/test checkpoint is an ancestor of current `main`, and no `src/` or `tests/` files changed through pre-repair HEAD. The separate `npm run build` completion is unconfirmed. Do not repeat the full test/check suite just to refresh branch metadata; resolve the missing build receipt or run a new exact package gate when source/tests change.
 
 The next source delivery should be one coherent batch, not a series of hotfix packages:
 1. **Agent/browser continuity:** actually invoke the existing build-provenance attachment in Planet Viewer; display and test exact source/test SHA for both Planet and CAVE views; consolidate the fragmented CDP scripts into a cross-platform Chromium runner using the existing Node server, ephemeral ports, isolated profiles, explicit software and hardware modes, diagnostics and exact-build receipts. Then run the six-state CAVE Inspect matrix.

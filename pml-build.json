@@ -2,7 +2,7 @@
   "schema": "pml.build-provenance",
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
-  "branch": "revival/boot-to-planet-v0",
+  "branch": "main",
   "sourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
   "sourceTestCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
   "buildIds": {
@@ -15,5 +15,5 @@
     "sourceTestCheckpoint": "The build-artifact contract test runs scripts/build.mjs and verifies index.html, agent-capabilities.json, pml-build.json and planet-viewer.html in dist. It resolves the Owner receipt path from the built capability map, validates that the path cannot escape dist, and confirms the packaged receipt, capability map and provenance manifest match their source versions.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "This source/test checkpoint contains the complete build-artifact chain for agent capabilities and their referenced evidence receipt. Native package validation is pending. The previous Owner receipt is bound to package 3e838974 / source-test checkpoint 13d6d44 and must not be inherited."
+  "note": "Current canonical branch: main. The source/test checkpoint 980628d7a0bb54b294ee89f307ec1ed0f4f487b8 is an ancestor of main. Owner reported 443/443 tests and 249-module syntax check PASS on archive cdc17e49e1fd41c43963e69686c7f2c0999375ce created before the former revival branch ref was deleted. No src/ or tests/ paths changed between that checkpoint and pre-repair main HEAD edaba841167c699c783f7d67de64eac237f6828b. The separate npm run build was invoked but its final completion output was not supplied; standalone build status is unconfirmed. Do not infer Owner Play acceptance."
 }

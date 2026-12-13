@@ -11,11 +11,10 @@ This is not a spherical Minecraft clone, a heightmap planet, a mesh-as-world, or
 ## Live repository state — 2026-12-13
 
 - Repository: `Jozzpoly/planet-matter-lab`
-- **Canonical working line: `main`** (current HEAD is the integration commit recorded in the repository history).
-- Package archive used for the latest Owner run: [`cdc17e49`](https://github.com/Jozzpoly/planet-matter-lab/archive/cdc17e49e1fd41c43963e69686c7f2c0999375ce.zip)
-- Package commit: `cdc17e49e1fd41c43963e69686c7f2c0999375ce`
-- Executable source **and** test checkpoint: `980628d7a0bb54b294ee89f307ec1ed0f4f487b8`
-- The Owner reported `npm test` **443/443 PASS** and `npm run check` **249 modules PASS** on that exact archive.
+- **Canonical working line: `main`**; GitHub currently exposes exactly this one branch ref.
+- Latest Owner-tested archive: [`cdc17e49`](https://github.com/Jozzpoly/planet-matter-lab/archive/cdc17e49e1fd41c43963e69686c7f2c0999375ce.zip), created while `revival/boot-to-planet-v0` still existed. That branch ref has since been deleted; the archive commit remains an ancestor of `main`.
+- Executable source **and** test checkpoint: `980628d7a0bb54b294ee89f307ec1ed0f4f487b8`, also an ancestor of `main`.
+- The Owner reported `npm test` **443/443 PASS** and `npm run check` **249 modules PASS** on that exact archive. A live GitHub comparison confirms no `src/` or `tests/` paths changed between that checkpoint and pre-repair `main` HEAD `edaba841167c699c783f7d67de64eac237f6828b`; these results describe the same executable source/test tree now carried by `main`, not a newly run `main` archive.
 - The build-artifact contract test passed within that test suite; it executes `scripts/build.mjs` and verifies the packaged capability map, manifest and referenced evidence receipt.
 - The supplied output ends immediately after the separate `npm run build` command banner. Its standalone completion is therefore **unconfirmed**, not failed and not passed.
 - The exact partial report is preserved at [`evidence/native/2026-12-13-owner-partial-gate.json`](evidence/native/2026-12-13-owner-partial-gate.json). The older complete receipt for package `3e838974` / source-test `13d6d44` applies only to that earlier package.

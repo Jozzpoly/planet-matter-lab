@@ -5,12 +5,12 @@
   "purpose": "Machine-readable entry map for agents inspecting or operating this laboratory. Verification fields distinguish source presence, browser reachability, actual execution, observed effect, and Owner acceptance.",
   "source": {
     "repository": "Jozzpoly/planet-matter-lab",
-    "workingRef": "revival/boot-to-planet-v0",
+    "workingRef": "main",
     "defaultBranch": "main",
-    "defaultBranchPolicy": "read-only",
-    "releaseStatus": "research-branch; not a promoted or Owner-accepted build",
-    "snapshotPolicy": "This is a committed capability snapshot, not an execution-time probe. Resolve the current HEAD of workingRef and revalidate the referenced source/tests before acting; never infer execution, permission, or effect from source presence alone.",
-    "mainWritePolicy": "Never write to main.",
+    "defaultBranchPolicy": "canonical-writable",
+    "releaseStatus": "mainline-research; not a promoted or Owner-accepted build",
+    "snapshotPolicy": "This is a committed capability snapshot, not an execution-time probe. The only live branch is main. Resolve its current HEAD and verify source/test checkpoints and receipts before acting; a historical commit or capability entry is not an execution receipt.",
+    "mainWritePolicy": "main is the sole canonical development line. Do not rewrite history, force-push, delete refs/evidence, or dispatch Actions without explicit Owner authorization.",
     "snapshotPolicyKind": "committed-snapshot-requires-current-head-resolution"
   },
   "runtime": {
@@ -816,13 +816,13 @@
   },
   "currentEvidenceOverride": {
     "date": "2026-12-13",
-    "status": "current-live-state",
-    "workingRef": "revival/boot-to-planet-v0",
+    "status": "current-mainline-state",
+    "workingRef": "main",
     "sourceTestCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
     "sourceTestCheckpointIsExecutableAuthority": true,
-    "sourceTestCheckpointNote": "Checkpoint 980628d packages both agent-capabilities.json and the evidence/ receipts it references, with a regression test that validates the full dist resource chain. The previous Owner native receipt predates this change; current gate pending.",
+    "sourceTestCheckpointNote": "This exact executable source/test checkpoint is an ancestor of main. GitHub comparison through pre-repair main HEAD edaba841167c699c783f7d67de64eac237f6828b showed no changed src/ or tests/ paths. Owner reported 443/443 tests and 249-module syntax check PASS on archive cdc17e49 created before the revival ref was deleted. The separate npm run build completion is unconfirmed.",
     "nativePackageGate": {
-      "status": "pending-after-build-artifact-fix",
+      "status": "owner-tests-and-check-pass; standalone-build-unconfirmed",
       "currentSourceTestCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
       "requiredCommands": [
         "npm test",
@@ -832,8 +832,13 @@
       "lastCompletedOwnerReceipt": "evidence/native/2026-12-13-owner-gate.json",
       "lastCompletedPackageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
       "lastCompletedSourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
-      "interpretation": "The 442/442, 248-module and build PASS receipt is valid for the exact prior executable checkpoint only. The new build copy and regression test are not covered.",
-      "currentSourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8"
+      "interpretation": "The 443/443 test result and 249-module syntax check are applicable to the current main executable source/test tree because checkpoint 980628 is an ancestor and no src/ or tests/ paths changed between it and pre-repair main HEAD. The run occurred on a ZIP created when the former revival ref existed; it was not a separately executed main ZIP. Standalone npm run build remains unconfirmed. The earlier complete 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test 13d6d44.",
+      "currentSourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+      "latestPartialOwnerReceipt": "evidence/native/2026-12-13-owner-partial-gate.json",
+      "latestPartialPackageCommit": "cdc17e49e1fd41c43963e69686c7f2c0999375ce",
+      "latestPartialTests": "443/443 PASS",
+      "latestPartialSyntaxCheck": "249 JavaScript modules PASS",
+      "standaloneBuild": "invoked; final completion output not supplied; unconfirmed"
     },
     "focusedEvidence": {
       "trilinearBoundaryNormalEvidence": {
@@ -875,7 +880,7 @@
       "cave": "CAVE-001 is Inspect-only; walkable-room-v1 remains experimental and Owner-unaccepted.",
       "material": "No accepted spatial material cut/lift/place path or durable edited-world persistence exists."
     },
-    "immediateNextGate": "Run the exact full native package gate on this checkpoint. Then continue the browser-runner/CAVE verification improvement and independent MCC-001 and Presence reviews.",
+    "immediateNextGate": "Do not repeat npm test/npm run check solely to refresh metadata while the source/test tree remains identical. First obtain a traceable standalone build result for the exact current main tree, or run a new exact-main package gate after any source/test changes. Then continue the browser provenance/runtime audit and the independent material and Presence reviews.",
     "sourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8"
   },
   "latestDiagnosticInstrumentation": {

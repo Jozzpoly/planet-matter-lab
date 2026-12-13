@@ -6,7 +6,7 @@ Read [Agent Entry](AGENT_ENTRY.md) first. It is the compact continuation contrac
 
 Then read [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md) for the live priorities, evidence rules and operating boundaries. [AI_HANDOFF.md](AI_HANDOFF.md) remains a historical recovery record; its dated “current override” sections are not live task authority. See the [documentation map](docs/README.md) to navigate research without reading the full corpus.
 
-**Current executable checkpoint (2026-12-13):** exact package `cdc17e49` on `revival/boot-to-planet-v0`, source/test checkpoint `980628d`. The Owner reported 443/443 tests PASS and 249 JavaScript modules checked PASS. The build-artifact regression test also executed `scripts/build.mjs` and verified the packaged capability map, manifest and receipt. The separate `npm run build` was invoked, but its final output is absent from the supplied transcript; standalone build completion is unconfirmed. The immutable partial receipt is [`evidence/native/2026-12-13-owner-partial-gate.json`](evidence/native/2026-12-13-owner-partial-gate.json). No current Play acceptance is claimed.
+**Current executable checkpoint (2026-12-13):** source/test checkpoint `980628d` is an ancestor of the only live branch, `main`. The Owner ran archive `cdc17e49` while the now-deleted `revival/boot-to-planet-v0` ref still existed; the archive's executable source/test tree is unchanged on current `main` through pre-repair HEAD. The Owner reported 443/443 tests PASS and 249 JavaScript modules checked PASS. The build-artifact regression test executed `scripts/build.mjs` and verified the packaged capability map, manifest and receipt. The separate `npm run build` was invoked, but its final output is absent; standalone build completion is unconfirmed. See [`evidence/native/2026-12-13-owner-partial-gate.json`](evidence/native/2026-12-13-owner-partial-gate.json). No current Play acceptance is claimed.
 
 A web-first research laboratory for globally curved, adaptive, editable planetary matter.
 
@@ -14,13 +14,13 @@ The project is not a spherical Minecraft clone. It investigates one real three-d
 
 ## Revival campaign
 
-`main` is now the canonical development line. The former `revival/boot-to-planet-v0` synthesis history, including the recovered Track C ancestry, has been integrated into `main` with a two-parent merge commit. The old campaign and lineage documents remain useful historical research records, but do not override the current mainline policy.
+`main` is now the canonical development line. The former `revival/boot-to-planet-v0` and `research/track-c-c0` branch refs have been deleted. Their commit histories remain reachable in `main` ancestry through the integration lineage. This does not mean every donor file is present in the current working tree. The old campaign and lineage documents remain historical research records, not live branch instructions.
 
 Campaign tracker: https://github.com/Jozzpoly/planet-matter-lab/issues/18
 
 ## Repository structure and branch cleanup
 
-The live branch policy is one working line: `main`. The old branch ledger and housekeeping plan are historical snapshots of a superseded cleanup attempt. Do not run the old PowerShell helper or recreate deleted branches. `revival/boot-to-planet-v0` remains only as a historical snapshot; no development should continue there.
+The live branch policy is one working line: `main`; GitHub currently exposes no other branch ref. The old branch ledger and housekeeping plan are historical records, not active procedures. Do not run the old PowerShell helper or recreate deleted refs. Former branch names identify reachable historical commits, not live branches.
 
 ## Research workspace navigation
 
