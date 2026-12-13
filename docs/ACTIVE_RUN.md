@@ -106,4 +106,15 @@ At the end of a substantial work unit, update only what changed:
 - `tests/conservative-sphere-aabb.test.js`: 7 tests, including 5,000 deterministic randomized cases checked against an independent exact binary-rational distance oracle.
 - The result `disjoint` certifies separation; `contained` certifies the entire box is inside the sphere; `may-overlap` explicitly does not claim intersection.
 - Execution: Node `v22.16.0`, combined focused command over both experiment tests, **13/13 PASS** in scratch. No full PML package gate.
-- Capsule/AABB and actual stored-CAVE cell traversal remain the next geometric obligations. No product runtime path changed.
+- Capsule/AABB is now implemented as a third isolated numerical unit; actual stored-CAVE cell traversal, complete domain coverage and measured unresolved rate remain open. No product runtime path changed.
+
+
+## Third Presence numerical unit — capsule/AABB relation
+
+- `src/core/experiments/conservativeCapsuleAabb.js`: conservative relation for a finite segment swept by a sphere against an axis-aligned box.
+- `tests/conservative-capsule-aabb.test.js`: 7 tests, including 1,200 deterministic randomized geometries checked against an independent exact-rational point-to-segment oracle.
+- `disjoint` is proved only by a separating axis between the segment and an outward-expanded AABB. This broad phase is intentionally sufficient, not exact.
+- `contained` is proved by outward-rounded point-to-segment distance bounds at all eight AABB vertices; convexity of distance to a convex segment extends the bound across the box. Tangency, ambiguous projection and overflow remain `may-overlap`.
+- Execution: Node `v22.16.0`, combined focused command over trilinear, sphere/AABB and capsule/AABB tests, **20/20 PASS** in scratch. No full PML package gate.
+- No actual CAVE query, Play/Inspect consumer or product collision behaviour has changed. Review remains author self-review; no separate adversarial reviewer or Owner acceptance.
+- Next: adaptive per-cell traversal over actual stored `walkable-room-v1`, with complete grid coverage, explicit domain outcomes and unresolved-rate/cost measurements.

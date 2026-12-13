@@ -211,3 +211,17 @@ The second isolated numerical unit is implemented at `src/core/experiments/conse
 The focused suite contains seven sphere/AABB tests, including face/edge/corner/point tangency, zero-radius handling, overflow and 5,000 deterministic randomized cases checked by an independent exact binary-rational oracle. Combined with the trilinear sub-box tests, the isolated run is 13/13 PASS on Node.js 22.16.0.
 
 This is still not the finite-body query: there is no capsule predicate, no touched-cell traversal, no stored-domain coverage proof, no CAVE integration and no Play/Inspect consumer. It remains under `core/experiments` and does not change product runtime behavior. The full scope and limitations are recorded in [TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md](TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md).
+
+
+## 12. Conservative capsule/AABB relation — 2026-12-13
+
+The third isolated numerical unit is implemented at `src/core/experiments/conservativeCapsuleAabb.js`. A capsule is represented by a finite segment plus radius.
+
+- `disjoint` is certified only when the segment lies outside an outward-expanded AABB along at least one axis. This is a conservative broad phase and may return uncertainty for geometries that are actually separated.
+- `contained` is certified by an outward-rounded upper bound on point-to-segment squared distance at all eight AABB vertices. Since squared distance to a convex segment is convex, bounding all vertices bounds the whole AABB.
+- `may-overlap` means neither relation could be proved; it does not assert contact.
+- Zero-length segments delegate to the sphere/AABB relation. Ambiguous projection, very short segments, tangency and overflow retain uncertainty.
+
+The seven focused tests include 1,200 deterministic randomized configurations checked against an independent exact binary-rational point-to-segment oracle. The combined trilinear, sphere/AABB and capsule/AABB scratch suite is **20/20 PASS** on Node.js 22.16.0.
+
+This is not yet a finite-body query. There is no adaptive touched-cell traversal, proof of complete stored-grid domain coverage, explicit `clear` / `penetrating` / `unresolved` / `outside-domain` result, actual CAVE specimen integration or Play/Inspect consumer. No product runtime collision behaviour has changed. The code remains an isolated experiment pending a separate adversarial review.

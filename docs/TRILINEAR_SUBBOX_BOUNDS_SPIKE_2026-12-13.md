@@ -57,7 +57,23 @@ The farthest-distance argument uses convexity of squared distance over a box: th
 - 5,000 deterministic randomized geometry cases checked against an independent exact binary-rational oracle;
 - the oracle verifies every `disjoint` and `contained` claim, plus the reported nearest/farthest squared-distance bounds.
 
-This remains an isolated experiment. The sphere predicate is not yet used by a body query, and it is not evidence about the capsule-shaped player proxy or the actual CAVE route.
+This remains an isolated experiment. The sphere predicate is not yet used by a body query and is not evidence about the actual CAVE route.
+
+## Capsule/AABB relation — third isolated numerical unit
+
+Implemented `src/core/experiments/conservativeCapsuleAabb.js`. It returns:
+- `disjoint` only when the capsule segment is separated from an outward-expanded AABB along at least one axis. This broad phase is a conservative sufficient condition, not an exact segment-to-box distance test.
+- `contained` only when an outward-rounded upper bound on the point-to-segment squared distance at all eight AABB vertices is no greater than a lower bound on radius squared. Squared distance to a convex segment is convex, so its maximum over a box is attained at a vertex.
+- `may-overlap` whenever neither proof is established. It is not proof of contact.
+
+Zero-length segments reuse the sphere/AABB relation. Uncertifiable segment length/projection, tangency and overflow retain uncertainty.
+
+**Execution:** Node.js `v22.16.0`; combined command `node --test tests/trilinear-subbox-bounds.test.js tests/conservative-sphere-aabb.test.js tests/conservative-capsule-aabb.test.js`; **20/20 PASS**.
+- 7 capsule/AABB tests;
+- 1,200 deterministic randomized cases checked by an independent exact binary-rational point-to-segment oracle, which checks every `disjoint` and `contained` result and the farthest-corner upper bound;
+- explicit tangency, broad-phase false-positive, zero-length segment, overflow, very short segment and invalid-input cases.
+
+This remains an isolated experiment under `core/experiments`. It does not implement a finite-body query or change product collision behaviour.
 
 ## Review and limitations
 
@@ -66,7 +82,6 @@ A source-level self-review found and corrected two implementation hazards before
 This is still **self-review only**; no separate reviewer has challenged the candidate. The tests exercise exact reference values at many points but do not replace the multi-affine extrema argument or prove the complete finite-body query.
 
 Not yet implemented or established:
-- capsule/AABB conservative relation predicates;
 - adaptive traversal of all original cells touched by a body;
 - proof of complete stored-grid domain coverage;
 - `clear` / `penetrating` / `unresolved` / `outside-domain` classification;
@@ -78,8 +93,8 @@ No PML checkout was available in the execution container. This focused test ran 
 
 ## Next decisive experiment
 
-The next required geometry experiment is a conservative capsule/AABB relation. It must handle a finite segment plus radius, prove separation only when the capsule is certainly outside the box, prove box containment only with a conservative upper bound on the maximum point-to-segment distance, and preserve uncertainty for tangency or ill-conditioned cases. Falsifiers must include face/edge/corner grazing, zero-length segments, very short and long diagonal capsules, near-parallel configurations and extreme Float64 scales.
+Integrate the three isolated numerical pieces into an adaptive per-cell traversal over the actual stored `walkable-room-v1` specimen, still in the experiment path. Never use a local trilinear bound across original cell boundaries. Establish complete stored-grid coverage, preserve `outside-domain` separately from `unresolved`, and measure unresolved rate and query cost along the real bent route.
 
-After that, combine the trilinear sub-box range bound with sphere/capsule-to-box relations in a cell traversal over the actual stored `walkable-room-v1` specimen. The traversal must never cross an interpolation-cell boundary with one local polynomial bound, must prove complete stored-grid domain coverage, and must report `unresolved` rather than guessing when a cell, boundary or arithmetic result cannot be certified. Measure the unresolved rate and cost on the real bent route before integrating anything into World Query.
+Use sphere/capsule-to-box relations only as pruning and containment primitives. The finite-body query must account for every touched cell/sub-box before it can classify the body. Add explicit negative controls for holes, grid boundaries, cell seams and a route leaving the stored domain. Do not infer `clear` from absence of collision hits.
 
-Swept movement, support, contact, gravity policy and controller behaviour remain separate later proof obligations.
+Only after sound per-cell traversal, independent adversarial review and useful unresolved-rate measurements should this query be considered for World Query integration. Swept movement, support, contact, gravity policy and controller behaviour remain separate later proof obligations.
