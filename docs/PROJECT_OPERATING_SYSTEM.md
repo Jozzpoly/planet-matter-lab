@@ -121,7 +121,7 @@ A result can hold several labels, but each requires its own receipt. A test of a
 
 ## 8. Branch, browser and automation safety
 
-The target branch topology is three refs: `main` (read-only), `revival/boot-to-planet-v0` (sole writable synthesis), and `research/track-c-c0` (read-only donor). The [Branch Consolidation Ledger](BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) records the 18 redundant refs and exact ancestry checks. The guarded helper [prepare-branch-delete.ps1](../scripts/prepare-branch-delete.ps1) prepares the reversible `DELETE/` names, verifies them at exact SHAs, and removes only the old redundant refs after successful verification. The Owner then deletes the 18 `DELETE/` refs in GitHub. Until that is done, the repository still has 21 branches.
+The [Repository Housekeeping plan](REPOSITORY_HOUSEKEEPING_2026-12-13.md) defines the cleanup boundaries and remaining work. The target branch topology is three refs: `main` (read-only), `revival/boot-to-planet-v0` (sole writable synthesis), and `research/track-c-c0` (read-only donor). The [Branch Consolidation Ledger](BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) records the 18 redundant refs and exact ancestry checks. The guarded helper [prepare-branch-delete.ps1](../scripts/prepare-branch-delete.ps1) prepares the reversible `DELETE/` names, verifies them at exact SHAs, and removes only the old redundant refs after successful verification. The Owner then deletes the 18 `DELETE/` refs in GitHub. Until that is done, the repository still has 21 branches.
 
 - `main` is Owner-designated read-only. Never write to it, merge into it or use it as a scratchpad.
 - `revival/boot-to-planet-v0` is the only writable synthesis line. Do not create routine branches.
