@@ -41,8 +41,9 @@ The latest Owner package receipt and the current build correction are separate c
 | Item | Observed state |
 |---|---|
 | Working ref | `revival/boot-to-planet-v0` |
-| Current source/test checkpoint | `a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49` |
-| Current manifest | `pml-build.json` identifies the current source/test checkpoint |
+| Current source checkpoint | `a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49` |
+| Current test checkpoint | `0aa6f789f019125bc88283a13315c02f4fc0e132` |
+| Current manifest | `pml-build.json` identifies both exact checkpoints |
 | Latest completed Owner package | `3e83897425ebe74f80a942d455c6948376fbe1c9` |
 | Owner receipt scope | Source/test checkpoint `13d6d44d7ef3c967bc311bf712310490a8defada` |
 | Previous native result | `npm test` 442/442; `npm run check` 248 modules; `npm run build` PASS |

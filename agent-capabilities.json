@@ -550,11 +550,12 @@
       "ownerProductAcceptance": "not-assessed"
     },
     "currentCheckpoint": {
-      "sourceTestCommit": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
+      "sourceTestCommit": "0aa6f789f019125bc88283a13315c02f4fc0e132",
       "nativePackage": "pending",
       "browserOnCurrentCheckpoint": "not-run",
       "walkableRoomBrowser": "not-run",
-      "ownerProductAcceptance": "not-assessed"
+      "ownerProductAcceptance": "not-assessed",
+      "sourceCodeCommit": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49"
     }
   },
   "knownGaps": [
@@ -582,7 +583,7 @@
     "purpose": "Checks independent capability-map contracts, source-path integrity, evidence receipts, and the local static-server route.",
     "nativeExecutionNote": "The last Owner native PASS validates the prior executable checkpoint. The build-artifact correction and its new regression test have not yet been run through the full native package gate.",
     "authoredGroups": 10,
-    "testCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49"
+    "testCheckpoint": "0aa6f789f019125bc88283a13315c02f4fc0e132"
   },
   "latestOwnerObservation": {
     "date": "2026-12-06",
@@ -661,7 +662,7 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
-    "sourceTestCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
+    "sourceTestCheckpoint": "0aa6f789f019125bc88283a13315c02f4fc0e132",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
     "validation": "The current source/test checkpoint adds the capability map to dist and a regression test that runs the build and compares the packaged capability map and provenance manifest with source. The prior Owner receipt (442/442 tests, 248 modules, build PASS) belongs to package 3e838974 and checkpoint 13d6d44 only; it does not validate this changed checkpoint.",
@@ -787,12 +788,12 @@
     "date": "2026-12-13",
     "status": "current-live-state",
     "workingRef": "revival/boot-to-planet-v0",
-    "sourceTestCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
+    "sourceTestCheckpoint": "0aa6f789f019125bc88283a13315c02f4fc0e132",
     "sourceTestCheckpointIsExecutableAuthority": true,
-    "sourceTestCheckpointNote": "This is the first commit that changes executable build behavior and adds a build-artifact regression test after the Owner-tested package. The current native gate must be rerun on this checkpoint. The following control-plane commit updates documentation and metadata only.",
+    "sourceTestCheckpointNote": "Source checkpoint a4f5ea4 fixes build packaging; test checkpoint 0aa6f78 adds the corresponding build-artifact contract test and reconciles the capability-map tests/receipts. Current package validation is pending.",
     "nativePackageGate": {
       "status": "pending-after-build-artifact-fix",
-      "currentSourceTestCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
+      "currentSourceTestCheckpoint": "0aa6f789f019125bc88283a13315c02f4fc0e132",
       "requiredCommands": [
         "npm test",
         "npm run check",
@@ -801,7 +802,8 @@
       "lastCompletedOwnerReceipt": "evidence/native/2026-12-13-owner-gate.json",
       "lastCompletedPackageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
       "lastCompletedSourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
-      "interpretation": "The 442/442, 248-module and build PASS receipt is valid for the exact prior executable checkpoint only. The new build copy and regression test are not covered."
+      "interpretation": "The 442/442, 248-module and build PASS receipt is valid for the exact prior executable checkpoint only. The new build copy and regression test are not covered.",
+      "currentSourceCodeCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49"
     },
     "focusedEvidence": {
       "trilinearBoundaryNormalEvidence": {
@@ -843,7 +845,8 @@
       "cave": "CAVE-001 is Inspect-only; walkable-room-v1 remains experimental and Owner-unaccepted.",
       "material": "No accepted spatial material cut/lift/place path or durable edited-world persistence exists."
     },
-    "immediateNextGate": "Run the exact full native package gate on this checkpoint. Then continue the browser-runner/CAVE verification improvement and independent MCC-001 and Presence reviews."
+    "immediateNextGate": "Run the exact full native package gate on this checkpoint. Then continue the browser-runner/CAVE verification improvement and independent MCC-001 and Presence reviews.",
+    "sourceCodeCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49"
   },
   "latestDiagnosticInstrumentation": {
     "date": "2026-12-07",

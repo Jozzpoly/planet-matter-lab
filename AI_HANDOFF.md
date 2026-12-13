@@ -2,7 +2,7 @@
 
 Read [docs/PROJECT_OPERATING_SYSTEM.md](docs/PROJECT_OPERATING_SYSTEM.md) first. It is the compact authority for current operating state, reading order, workstreams, evidence labels, branch safety and the next gate.
 
-This file remains the detailed technical recovery record. Resolve the live branch HEAD and read `docs/PROJECT_OPERATING_SYSTEM.md` before continuing; dated blocks below preserve technical history and do not override the current control plane. The latest completed Owner native receipt is `evidence/native/2026-12-13-owner-gate.json`: package `3e838974` passed 442/442 tests, 248-module check and build, bound to source/test checkpoint `13d6d44`. The subsequent executable build-artifact correction and its new regression test are at `a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49`; that newer checkpoint still requires its own native gate. The previous receipt must not be inherited.
+This file remains the detailed technical recovery record. Resolve the live branch HEAD and read `docs/PROJECT_OPERATING_SYSTEM.md` before continuing; dated blocks below preserve technical history and do not override the current control plane. The latest completed Owner native receipt is `evidence/native/2026-12-13-owner-gate.json`: package `3e838974` passed 442/442 tests, 248-module check and build, bound to source/test checkpoint `13d6d44`. The executable build-artifact correction is at source checkpoint `a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49`; the updated regression/evidence tests are at test checkpoint `0aa6f789f019125bc88283a13315c02f4fc0e132`. These newer checkpoints still require their own native gate. The previous receipt must not be inherited.
 
 ---
 
