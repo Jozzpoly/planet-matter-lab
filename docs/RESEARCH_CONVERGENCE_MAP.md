@@ -1,5 +1,7 @@
 # Planet Matter Lab — Research Convergence Map
 
+> **Historical research synthesis — 2026-12-05.** Findings and source maps remain useful; old branch counts, sequencing and handoff instructions are not current. Start at [AGENT_ENTRY.md](../AGENT_ENTRY.md), then [Project Operating System](PROJECT_OPERATING_SYSTEM.md). The latest branch ancestry is in [Branch Consolidation Ledger](BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md).
+
 **Date:** 2026-12-05  
 **Working context:** `revival/boot-to-planet-v0`  
 **Purpose:** let a fresh agent recover the meaning and value of the divergent research lines without reading every branch or replaying whole conversations.
