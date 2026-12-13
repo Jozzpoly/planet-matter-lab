@@ -1,0 +1,57 @@
+{
+  "schema": "pml.owner-native-partial-receipt",
+  "schemaVersion": 1,
+  "evidenceKind": "owner-supplied-command-output",
+  "recordedOn": "2026-12-13",
+  "package": {
+    "repository": "Jozzpoly/planet-matter-lab",
+    "branch": "revival/boot-to-planet-v0",
+    "archiveCommit": "cdc17e49e1fd41c43963e69686c7f2c0999375ce",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/cdc17e49e1fd41c43963e69686c7f2c0999375ce.zip",
+    "sourceCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+    "testCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8"
+  },
+  "environment": {
+    "operatingSystemFamily": "Windows",
+    "shell": "Windows PowerShell 5.1",
+    "nodeVersion": "not included in supplied output",
+    "workingDirectory": "extracted archive directory containing package.json"
+  },
+  "commands": [
+    {
+      "command": "npm test",
+      "status": "passed",
+      "tests": 443,
+      "passed": 443,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "durationMs": 115243.1316
+    },
+    {
+      "command": "npm run check",
+      "status": "passed",
+      "javascriptModules": 249
+    },
+    {
+      "command": "npm run build",
+      "status": "invoked-result-not-present-in-supplied-output",
+      "finalCompletionLineObserved": false
+    }
+  ],
+  "buildArtifactContract": {
+    "status": "passed-as-part-of-npm-test",
+    "testFile": "tests/build-artifact-contract.test.js",
+    "detail": "The passing suite executed scripts/build.mjs and asserted the dist resource chain, capability map, provenance manifest and referenced Owner receipt. This does not substitute for the missing final output of the separate npm run build command."
+  },
+  "interpretation": {
+    "packageTests": "PASS",
+    "syntaxCheck": "PASS",
+    "standaloneBuild": "UNCONFIRMED_FROM_SUPPLIED_OUTPUT",
+    "fullNativeGate": "PARTIAL",
+    "productBrowserAcceptance": "NOT_ASSESSED",
+    "ownerProductAcceptance": "NOT_ASSESSED"
+  },
+  "provenanceNote": "This immutable partial receipt records only the exact archive and source/test checkpoints above. It does not inherit or replace the earlier complete receipt for package 3e838974 / source-test checkpoint 13d6d44."
+}
