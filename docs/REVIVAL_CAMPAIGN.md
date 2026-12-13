@@ -1,6 +1,8 @@
 # Planet Matter Lab — Revival Campaign
 
-**Status:** active; TOP-001..004 v2 plus TOP-005/006 and three-way section evidence are source-implemented; isolated V8 checks pass, but full npm test/check/build, browser rendering, and Owner review remain pending; an editable volumetric planet remains open  
+> **Historical campaign brief — 2026-12-04/06.** The broad mission and phase descriptions remain useful, but its status, test claims and immediate sequencing are superseded by [AGENT_ENTRY.md](../AGENT_ENTRY.md) and [Project Operating System](PROJECT_OPERATING_SYSTEM.md). Do not use this document as the live task queue.
+
+**Status (at creation):** active; TOP-001..004 v2 plus TOP-005/006 and three-way section evidence are source-implemented; isolated V8 checks pass, but full npm test/check/build, browser rendering, and Owner review remain pending; an editable volumetric planet remains open  
 **Campaign branch:** `revival/boot-to-planet-v0`  
 **Tracker:** https://github.com/Jozzpoly/planet-matter-lab/issues/18  
 **Created:** 2026-12-04  
