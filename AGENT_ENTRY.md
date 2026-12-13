@@ -53,22 +53,34 @@ They converge only when both can operate on the same committed world identity/re
 
 ## Operating contract for every agent
 
-1. Recover exact branch HEAD, parent, changed files, source/test checkpoints, manifest and relevant receipts. Inspect the local checkout only when it is actually available.
-2. Reconstruct the Owner's current intent from the latest direct instructions and [Owner Intent](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md). Do not turn “continue” into automatic execution of an old checklist.
-3. State one consequential unknown and a test that could reject the candidate. Build an independent reference before trusting candidate output.
+1. Recover exact branch HEAD, parent, changed files, source/test checkpoints, manifest and relevant receipts. Inspect a local checkout only when it is actually available.
+2. Reconstruct the Owner's current intent from the latest direct instructions. Latest Owner instruction outranks any remembered queue.
+3. Identify the consequential unknown and a falsifier. Build an independent reference before trusting candidate output.
 4. Preserve negative controls. Attack orientation, translation, scale, cell/chunk boundaries, degeneracy, stale work, retry, interruption, concurrency, recovery and persistence where relevant.
 5. Obtain independent adversarial review before Owner testing or promotion. A reviewer must be able to reject the design.
 6. Verify the exact artifact. Focused tests, native full suite, syntax check, build, browser rendering, controlled interaction, Owner observation and Owner acceptance are separate evidence dimensions.
-7. Commit the useful result, tests, raw evidence and a concise decision before changing workstreams. Never leave unique research only in chat, temporary files or a local package.
-8. Update this entry only when a live fact, important risk, decision or next decisive gate changes. Keep detailed methods/results in focused reports; do not duplicate the whole state in several files.
+7. Group related work into one reviewable unit. Commit useful implementation, tests and evidence together; avoid micro-commits and duplicate status documents.
+8. Keep this entry as the compact bootstrap. Keep stable policy in [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md), current execution state in [Active Run](docs/ACTIVE_RUN.md), and technical evidence in focused reports.
+
+## Continuation contract
+
+When the Owner says **“kontynuuj”** or gives an equivalent continuation instruction, resume the active run. Do not treat it as a receipt, answer only that a message arrived, ask for another prompt, repeat the destination or stop after writing a plan.
+
+Re-read the latest Owner message and [Active Run](docs/ACTIVE_RUN.md), refresh the live repository and tool state, then perform the next useful operation. Continue through investigation, implementation or falsification, verification, adversarial review and a durable checkpoint until one of these conditions is reached: a meaningful result, a genuine external capability boundary, a required Owner decision, or the response execution limit.
+
+A failed path is not a reason to abandon the task. Try another valid way to inspect, test or verify. If the limitation is real, state exactly what could not be done and record the smallest action needed to unblock it. Do not transfer routine technical decisions or known context back to the Owner.
+
+The baton is one mutable file. Update it at meaningful milestones with exact identities, evidence and limits, current blockers and one next decisive operation. Do not copy the same live status into README, AI_HANDOFF, AI_PROJECT_MEMORY and multiple dated reports.
 
 ## Browser and delivery reality
 
-Direct URLs already restore meaningful view state and are a valuable agent-inspection interface. The connected Chrome tab can read the Owner-local Planet Specimen accessibility tree, but it is read-only and does not provide controlled interaction or a source/package SHA. Opera can inspect public GitHub content but rejects Owner loopback URLs. Do not claim browser acceptance from a DOM/accessibility read.
+Direct URLs that expose validated state and readable diagnostics are valuable agent-inspection interfaces. Browser reachability is session-specific: re-enumerate available tabs and capabilities on every run, then test the exact route before claiming access.
 
-A further source-level asymmetry is known: `src/planetViewer.js` defines `attachBuildProvenance()`, and the CAVE boot path invokes it, but the Planet Specimen boot path does not. The connected Chrome tab was on Planet Specimen 001 and therefore exposed no source/test SHA. The next coherent delivery should invoke and test the same provenance path in both modes alongside a reusable cross-platform Chromium runner. Do not issue a one-line hotfix that forces a separate Owner package run.
+The connected Chrome Browser surface currently provides tab listing and read-only tab context; it is not a controlled input or arbitrary JavaScript-evaluation channel. The Opera connector provides tab listing, public navigation, accessibility-tree inspection and screenshots, but may reject loopback/private-network addresses. Previous local-browser success or an old environment report is not proof of current access. Record the exact result in [Active Run](docs/ACTIVE_RUN.md). Never claim browser acceptance from an accessibility read alone.
 
-The current browser harnesses are fragmented and Linux-centric: they duplicate CDP/browser/server setup, use fixed ports and Python's static server, force software rendering, and have Unix-biased cleanup. The useful target is one reusable runner built on the existing Node server, ephemeral ports, isolated profiles, explicit software/hardware modes, console/network/runtime diagnostics, screenshots and a machine-readable exact-build receipt.
+A source-level asymmetry remains: `src/planetViewer.js` defines `attachBuildProvenance()`, and the CAVE boot path invokes it, but the Planet Specimen boot path does not. This needs a tested, source-bound correction in both modes; do not issue a one-line hotfix that forces a separate Owner package run.
+
+The current browser harnesses are fragmented and Linux-centric: they duplicate CDP/browser/server setup, use fixed ports and Python's static server, force software rendering, and have Unix-biased cleanup. The eventual reusable runner should use the existing Node server, ephemeral ports, isolated profiles, explicit software/hardware modes, console/network/runtime diagnostics, screenshots and a machine-readable exact-build receipt. This is a tooling target, not a reason to stop useful direct-link inspection.
 
 ## Repository safety
 
@@ -87,12 +99,13 @@ Repository branch policy has been simplified: `main` is canonical and receives a
 ## Reading order
 
 1. Latest direct Owner instruction.
-2. [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md) — current controls, evidence, workstreams and priorities.
-3. [Owner Intent](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) — the destination and broad exploration runway.
-4. [Campaign Wave 001](docs/CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md) — shared world-truth and material-continuity strategy.
-5. Only the focused design, source, tests and reports relevant to the chosen question.
-6. [Vision Contract](docs/01_VISION_CONTRACT.md) and [Matter Ontology](docs/02_TERMS_AND_ONTOLOGY.md) for invariant requirements and terminology.
-7. `AI_HANDOFF.md` is a large historical recovery record with superseded dated blocks. Use it only to retrieve a specific historical investigation; do not use its old “current override” sections as the live task queue.
-8. `AI_PROJECT_MEMORY.md` and older roadmaps are historical orientation, not live authority.
+2. This `AGENT_ENTRY.md` — compact bootstrap and authority boundaries.
+3. [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md) — stable execution policy, evidence model and safety rules.
+4. [Active Run](docs/ACTIVE_RUN.md) — the one mutable baton for current progress and the next decisive operation.
+5. [Owner Intent](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) — long-horizon intent and exploration principles.
+6. [Campaign Wave 001](docs/CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md) — strategic workstreams and dependencies.
+7. Only the focused design, source, tests and reports relevant to the chosen question.
+8. [Vision Contract](docs/01_VISION_CONTRACT.md) and [Matter Ontology](docs/02_TERMS_AND_ONTOLOGY.md) for invariant requirements and terminology.
+9. `AI_HANDOFF.md` and `AI_PROJECT_MEMORY.md` are historical recovery/orientation sources. Use them only for targeted historical retrieval, never as the live task queue.
 
 **Authority rule:** direct Owner instructions set intent and acceptance. Owner-observed product behavior overrides internal PASS and documentation until the Owner retests and accepts the corrected behavior. Distinguish fact, Owner observation, inference and hypothesis. Never claim access, review, execution or verification that did not occur.

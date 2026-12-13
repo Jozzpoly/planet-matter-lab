@@ -5,11 +5,12 @@ This directory contains current controls, strategy and historical evidence. Do n
 ## Current project control
 
 1. [Agent Entry](../AGENT_ENTRY.md) — first document for every fresh or resumed agent session.
-2. [Project Operating System](PROJECT_OPERATING_SYSTEM.md) — live priorities, evidence rules, boundaries and next gate.
-3. [Owner Intent](OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) — long-horizon destination and the deliberate exploration runway.
-4. [Campaign Wave 001](CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md) — the current strategic model: Presence and Material Continuity converging on one world identity/revision.
-5. [Vision Contract](01_VISION_CONTRACT.md) and [Terms and Ontology](02_TERMS_AND_ONTOLOGY.md) — requirements and meanings that must survive implementation changes.
-6. [Recovery Baseline](RECOVERY_BASELINE_2026-12-13.md) — verified branch, package, history and current integrity facts. [Repository Housekeeping](REPOSITORY_HOUSEKEEPING_2026-12-13.md) is a historical audit, not a current cleanup queue.
+2. [Project Operating System](PROJECT_OPERATING_SYSTEM.md) — stable execution policy, evidence model, boundaries and safety.
+3. [Active Run](ACTIVE_RUN.md) — the sole mutable baton for current progress, exact blockers and the next decisive operation.
+4. [Owner Intent](OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) — long-horizon destination and deliberate exploration runway.
+5. [Campaign Wave 001](CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md) — Presence and Material Continuity converging on one world identity/revision.
+6. [Vision Contract](01_VISION_CONTRACT.md) and [Terms and Ontology](02_TERMS_AND_ONTOLOGY.md) — requirements and meanings that must survive implementation changes.
+7. [Recovery Baseline](RECOVERY_BASELINE_2026-12-13.md) — branch, package, history and integrity evidence. [Repository Housekeeping](REPOSITORY_HOUSEKEEPING_2026-12-13.md) is historical, not a cleanup queue.
 
 ## Active technical evidence
 
@@ -44,6 +45,7 @@ The numbered foundation set establishes the project's language and falsification
 The following dated strategy documents preserve useful context, but their old package status, “current” labels and next-action sequences are superseded by the Project Operating System:
 
 - `ACTIVE_DIRECTION_AND_CONTINUATION_PROTOCOL_2026-12-06.md`
+- `AGENT_VERIFICATION_ENVIRONMENT_GAPS_2026-12-07.md` — historical environment snapshot; branch and browser-reachability claims are date- and session-specific, not current tool truth.
 - `CURRENT_STATE_AND_BRANCH_CONSOLIDATION_2026-12-07.md`
 - `EXECUTION_CAMPAIGNS_AND_ROADMAP_2026-12-07.md`
 - `REVIVAL_CAMPAIGN_PLAN_V2_2026-12-06.md`

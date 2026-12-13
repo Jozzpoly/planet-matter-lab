@@ -1,3 +1,5 @@
+> **HISTORICAL ENVIRONMENT SNAPSHOT — 2026-12-07.** This report records capabilities and a writable branch from that date. Its `revival/boot-to-planet-v0` branch, browser access claims and local-runtime assumptions are superseded or session-specific. Do not use it as a live tool inventory or task queue. Re-discover current connections and local reachability; read [Active Run](ACTIVE_RUN.md), [Agent Entry](../AGENT_ENTRY.md) and [Project Operating System](PROJECT_OPERATING_SYSTEM.md) before relying on any environment claim.
+
 # Agent verification environment — current gaps and target contract
 
 **Date:** 2026-12-07 (Europe/Warsaw)  
