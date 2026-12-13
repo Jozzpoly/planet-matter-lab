@@ -138,3 +138,32 @@ Track C must follow the same rule. Commit ancestry is a recovery source, not a c
 - The older Owner 443/443 + 249-module report is bound to source/test checkpoint `980628d` and does not include these two repairs. Current main still needs `npm test`, `npm run check` and `npm run build`.
 - Still open: concurrent OwnershipLedger recovery, spatially local material composition/identity, FNV-1a 32-bit collision safety, and the absence of spatial identity in binary occupancy.
 
+
+
+---
+
+## Latest publication-grid identity extension — 2026-12-13
+
+**Current main HEAD/source/test checkpoint:** `2368fd55f0fe915f84b8de50ed10bbb10eeba542`.
+
+This addendum supersedes any earlier implication that matching integer chunk dimensions and origin fully establish grid identity.
+
+### New contract
+
+- `ChunkSnapshot` now records an immutable `gridIdentity` containing global and chunk cell resolutions, cell size, offset fractions and coordinate drift.
+- Full publication, partial publication and revision-aware partial publication now require an explicit expected grid identity and compare it with every relevant snapshot.
+- The publication experiment suites pass the declared grid identity explicitly.
+- The new regression injects three same-origin/same-dimension foreign-grid variants: different cell size, grid phase and coordinate drift. It checks all three publication coordinators.
+- Commit: `2368fd55f0fe915f84b8de50ed10bbb10eeba542`.
+
+### Evidence boundary
+
+The earlier 4/4 exact-blob isolated harness covered the atomic revision and integer-domain fixes before this extension. The added grid-identity regression has not yet been executed. No full `npm test`, `npm run check` or `npm run build` has been run on current `2368fd5`. A full checkout attempt failed because the execution environment could not resolve `github.com`; this is an environment limitation, not a test failure or pass.
+
+### Remaining integrity gaps
+
+- Concurrent `OwnershipLedger` recovery still has the reproduced lost-fragment defect; the safer delta/replay redesign remains an unmerged local candidate only.
+- The aggregate ledger still cannot preserve spatially local composition of an extracted region.
+- FNV-1a 32-bit still collides and must not serve as durable authoritative identity.
+- Binary occupancy still lacks spatial material and feature identity.
+

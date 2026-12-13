@@ -37,33 +37,33 @@ When records conflict, compare dates, exact commit/checkpoint and scope. Preserv
 
 ## 3. Live baseline — 2026-12-13
 
-Current canonical branch is `main`. The last Owner package is a historical baseline, not evidence for the two source/test repairs now present on main.
+Current canonical branch is `main`. The last Owner package is a historical baseline, not evidence for the three source/test repair commits now present on main.
 
 | Item | Observed state |
 |---|---|
 | Working ref | `main` (only live branch ref) |
-| Current main HEAD | `92951d6ac67be9b39a3163f0aa4b5edfa6d0db38` |
-| Current source/test checkpoint | `92951d6ac67be9b39a3163f0aa4b5edfa6d0db38` |
+| Current main HEAD | `2368fd55f0fe915f84b8de50ed10bbb10eeba542` |
+| Current source/test checkpoint | `2368fd55f0fe915f84b8de50ed10bbb10eeba542` |
 | Last Owner-tested source/test checkpoint | `980628d7a0bb54b294ee89f307ec1ed0f4f487b8` |
 | Last Owner package | `cdc17e49e1fd41c43963e69686c7f2c0999375ce` (created before the old `revival` ref was deleted) |
 | Historical Owner test/check | 443/443 tests PASS; 249 JavaScript modules checked PASS at `980628d` |
-| Current focused regression evidence | 4/4 PASS on exact Git blobs in isolated Node.js v22.16.0 harness |
-| Current full native gate | Not run after source/test commits `880bfb6` and `92951d6` |
+| Earlier focused regression evidence | 4/4 PASS on exact Git blobs in isolated Node.js v22.16.0 harness for `880bfb6` and `92951d6` |
+| Latest grid-identity regression | Added in `2368fd5`; not yet executed |
+| Current full native gate | Not run after source/test commits `880bfb6`, `92951d6` and `2368fd5` |
 | Current standalone build | Not run / unconfirmed on current main |
 | GitHub Actions | Manual-only (`workflow_dispatch`); no workflow dispatched |
 | Product acceptance | No accepted playable planet |
 
-The old Owner receipt does not cover the current source/test checkpoint. The two focused fixes have a narrow exact-blob test receipt; do not promote that result to a full native gate.
+The old Owner receipt does not cover the current source/test checkpoint. The earlier two repairs have a narrow exact-blob test receipt; the newest grid-identity regression remains unexecuted. Do not promote either result to a full native gate.
 
 ### Existing evidence and limits
 
 - **Atomic revision commit:** `ChunkSemanticAuthority.commit()` now validates every affected origin before mutating revisions, accepted snapshots or tickets. Regression proves rejected commits leave the entire prior state untouched and a pending work ticket remains current.
-- **Publication domain:** `ChunkPublicationCoordinator` now rejects origins outside the expected domain and rejects grid-identity mismatches even when the foreign chunk has the same origin.
-- **Focused evidence:** the combined regression file passes 4/4 on exact Git-blob-matched copies of the six source/test files in an isolated local harness. This is not `npm test`, `npm run check`, `npm run build`, browser validation or Owner acceptance.
+- **Publication domain and grid transform:** commit `92951d6` rejects origins outside the declared domain and foreign grid dimensions. Commit `2368fd5` adds `gridIdentity` to `ChunkSnapshot` and requires an explicit expected grid identity in full, partial and revision-aware publication. The identity covers global/chunk dimensions, cell size, offset fractions and coordinate drift.
+- **Focused evidence:** the earlier revision/publication fixes passed 4/4 on exact Git blobs in an isolated local harness. The additional scale/phase/drift regressions added by `2368fd5` have not yet been executed. None of this is `npm test`, `npm run check`, `npm run build`, browser validation or Owner acceptance.
 - **Remaining negative controls:** concurrent OwnershipLedger recovery can lose a fragment; the aggregate ownership ledger cannot represent spatially local composition; FNV-1a 32-bit has demonstrated collisions; binary occupancy has no spatial material or feature identity.
 - **Presence:** the old Chrome accessibility-tree observation was read-only and not source-bound. No Play acceptance is recorded.
 
-## 4. Product and engineering boundaries
 ## 4. Product and engineering boundaries
 
 The pre-repair tree contains 410 tracked files: 134 under `src/`, 95 under `tests/`, 93 under `docs/`, and 27 under `scripts/`, plus root entrypoints, manifests, evidence and results. These are inventory counts, not a cleanup target. The large corpus preserves useful research; the risk is not file count by itself, but repeated and outdated status summaries. `AI_HANDOFF.md` is about 139 kB, has 95 headings and several dated sections still labelled “CURRENT OVERRIDE”. A short [Agent Entry](../AGENT_ENTRY.md) now defines the live reading order; the old handoff must be treated as historical evidence, not the current task queue.
@@ -73,7 +73,7 @@ Current limits:
 - Presence v0 is a historical comparator. Its spherical proxy, field-gradient/up coupling, approximate destination correction, absent swept finite-body query and weak braking/support policy must not become the permanent motor.
 - `OwnershipLedger` stores aggregate batch composition. A spatially heterogeneous cut cannot inherit the batch-average composition and remain materially correct. Its concurrent recovery semantics also reproduce a lost-fragment defect.
 - The current binary occupancy field and `PlanetWorldQuery` do not supply local material identity, composition or spatial custody.
-- The full publication coordinator has reproduced foreign-domain acceptance; multi-origin revision updates have reproduced non-atomic mutation; FNV-1a 32-bit has a demonstrated collision. Do not promote these as integrity or transaction guarantees.
+- Earlier negative controls reproduced foreign-domain acceptance and non-atomic multi-origin mutation; focused repairs now exist in `880bfb6`, `92951d6` and `2368fd5`. The newest grid-identity extension still needs regression execution and a full native gate. FNV-1a 32-bit retains a demonstrated collision and is not an integrity-grade content identity.
 - There is no accepted end-to-end spatial cut/lift/place path, durable material persistence/reload, construction system or shared persistent Play/Inspect authority.
 
 Do not solve these gaps by inventing one universal `Matter` object. Keep geometry, material measure/composition, topology/features, custody/lineage, physical regime, world revision and derived projections distinct. Assign one authoritative owner per fact and domain, not one class for every fact.
@@ -133,17 +133,16 @@ The live GitHub branch inventory contains exactly one ref: `main`. The `revival/
 
 ## 9. Current priority queue
 
-**Current native gate:** the Owner's prior 443/443 + 249-module result belongs to source/test checkpoint `980628d`. The current `main` source/test checkpoint is `92951d6` after two code/test repairs. Exact-blob isolated regression evidence is 4/4 PASS; the full native suite, syntax check and standalone build have not been run on this tree.
+**Current native gate:** the Owner's prior 443/443 + 249-module result belongs to source/test checkpoint `980628d`. The current `main` source/test checkpoint is `2368fd5` after three code/test repair commits. The earlier 4/4 exact-blob isolated regression result covers only the first two repairs; the grid-identity regression added in `2368fd5` remains unexecuted. Full native tests, syntax check and standalone build have not been run on this tree.
 
 **Immediate order:**
-1. **Verify current `main`:** run `npm test`, `npm run check` and `npm run build` on exact HEAD `92951d6`. Do not infer the result from either the old Owner run or the isolated focused harness.
+1. **Verify current `main`:** run `npm test`, `npm run check` and `npm run build` on exact HEAD `2368fd5`. Do not infer the result from the old Owner run or the earlier focused harness.
 2. **Ownership recovery:** audit the concurrent `OwnershipLedger` lost-fragment failure and define a replay-safe transaction contract. Do not retain full-ledger after-state snapshots as independent concurrent intents without proving conflict handling.
 3. **Spatial material meaning:** audit how composition, quantity, topology and lineage could be attached to a spatial cut. Do not extend the aggregate ledger beyond its model.
 4. **Donor recovery:** compare Tournament 0 and Track C claim-by-claim against current Workbench, registry, run identity, transform and evidence mechanisms. Do not bulk-restore either application.
 5. **Browser provenance:** repair exact build/source identity exposure in both Planet and CAVE viewer modes, then consolidate the browser harness without losing assertions.
 6. **Return to product:** design the smallest inhabited/edited planetary world slice that joins Presence and material continuity; Owner observation remains the acceptance gate.
 
-## 10. Documentation discipline
 ## 10. Documentation discipline
 
 - This is the single compact operating pointer. Change it when live branch, source/test checkpoint, active campaign gate, critical risk or operating policy changes.

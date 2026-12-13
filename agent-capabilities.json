@@ -818,12 +818,12 @@
     "date": "2026-12-13",
     "status": "current-mainline-state",
     "workingRef": "main",
-    "sourceTestCheckpoint": "92951d6ac67be9b39a3163f0aa4b5edfa6d0db38",
+    "sourceTestCheckpoint": "2368fd55f0fe915f84b8de50ed10bbb10eeba542",
     "sourceTestCheckpointIsExecutableAuthority": true,
-    "sourceTestCheckpointNote": "Current main source/test checkpoint 92951d6 contains two focused fixes after the Owner's 443/443 run at 980628. The old Owner receipt is historical baseline evidence only. Exact Git-blob-matched local regression harness passed 4/4 on Node.js v22.16.0; this is not the full native package gate.",
+    "sourceTestCheckpointNote": "Current main source/test checkpoint 2368fd5 includes three repair commits after the Owner's 443/443 run at 980628. Earlier exact-blob isolated harness passed 4/4 for atomic revision and integer-domain publication fixes; the additional scale/phase/coordinate-drift regression added in 2368fd5 has not yet been executed. Full native gate remains outstanding.",
     "nativePackageGate": {
       "status": "native-gate-required-after-source-test-changes",
-      "currentSourceTestCheckpoint": "92951d6ac67be9b39a3163f0aa4b5edfa6d0db38",
+      "currentSourceTestCheckpoint": "2368fd55f0fe915f84b8de50ed10bbb10eeba542",
       "requiredCommands": [
         "npm test",
         "npm run check",
@@ -832,13 +832,14 @@
       "lastCompletedOwnerReceipt": "evidence/native/2026-12-13-owner-gate.json",
       "lastCompletedPackageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
       "lastCompletedSourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
-      "interpretation": "The previous 443/443 tests and 249-module syntax check apply only to pre-repair checkpoint 980628. Source/test commits 880bfb6 and 92951d6 changed revision and publication logic plus regressions. The exact-blob isolated focused suite passed 4/4 on Node.js v22.16.0, but current main has not yet received npm test, npm run check or standalone npm run build. Earlier complete 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test 13d6d44.",
-      "currentSourceCodeCheckpoint": "92951d6ac67be9b39a3163f0aa4b5edfa6d0db38",
+      "interpretation": "The previous 443/443 tests and 249-module syntax check apply only to pre-repair checkpoint 980628. Source/test commits 880bfb6, 92951d6 and 2368fd5 changed revision and publication logic plus regressions. The exact-blob isolated focused suite passed 4/4 for the first two repairs before the grid-identity extension. The new scale/phase/drift regression added in 2368fd5 is not yet executed. Current main has not yet received npm test, npm run check or standalone npm run build. Earlier complete 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test 13d6d44.",
+      "currentSourceCodeCheckpoint": "2368fd55f0fe915f84b8de50ed10bbb10eeba542",
       "latestPartialOwnerReceipt": "evidence/native/2026-12-13-owner-partial-gate.json",
       "latestPartialPackageCommit": "cdc17e49e1fd41c43963e69686c7f2c0999375ce",
       "latestPartialTests": "443/443 PASS",
       "latestPartialSyntaxCheck": "249 JavaScript modules PASS",
-      "standaloneBuild": "invoked; final completion output not supplied; unconfirmed"
+      "standaloneBuild": "invoked; final completion output not supplied; unconfirmed",
+      "immediateNextGate": "Run npm test, npm run check and npm run build on exact current main HEAD 2368fd5. The local execution environment could not resolve github.com for a full checkout; do not label this an application failure. Do not transfer the previous Owner receipt or focused 4/4 into a full-native PASS."
     },
     "focusedEvidence": {
       "trilinearBoundaryNormalEvidence": {
@@ -858,8 +859,9 @@
         "status": "mixed-open-defects-and-repaired-contracts",
         "interpretation": "Passing these tests demonstrates reproduction of known defects, not product acceptance.",
         "repairedInMain": [
-          "ChunkSemanticAuthority multi-origin atomicity — 880bfb6, focused regression added.",
-          "ChunkPublicationCoordinator domain membership and grid identity — 92951d6, focused regression added."
+          "ChunkSemanticAuthority multi-origin atomicity — 880bfb6; earlier exact-blob focused regression 2/2.",
+          "ChunkPublicationCoordinator domain membership/integer grid dimensions — 92951d6; earlier combined exact-blob focused harness 4/4.",
+          "Physical grid identity across full/partial/revision-aware publication — 2368fd5; regression added, execution pending."
         ],
         "remainingOpen": [
           "OwnershipLedger concurrent recovery may lose a fragment while marking intents committed.",
@@ -881,6 +883,11 @@
         "runtime": "Node.js v22.16.0",
         "tests": "4/4 combined revision/publication/hash harness",
         "scope": "Rejects out-of-domain origins and same-origin foreign grid identity; retains FNV collision negative control."
+      },
+      "publicationGridIdentityExtension": {
+        "status": "regression-added-not-yet-executed",
+        "commit": "2368fd55f0fe915f84b8de50ed10bbb10eeba542",
+        "scope": "ChunkSnapshot records global/chunk dimensions, cellSize, offsetFractions and coordinateDrift; full, partial and revision-aware coordinators compare against explicit expected grid identity; regression variants alter scale, phase and drift while keeping origin/dimensions fixed."
       }
     },
     "browser": {
@@ -904,7 +911,7 @@
       "cave": "CAVE-001 is Inspect-only; walkable-room-v1 remains experimental and Owner-unaccepted.",
       "material": "No accepted spatial material cut/lift/place path or durable edited-world persistence exists."
     },
-    "immediateNextGate": "Run npm test, npm run check and npm run build on exact current main HEAD 92951d6. Do not transfer the old Owner 443/443 receipt or the isolated 4/4 focused result into a full-native PASS. Then continue the OwnershipLedger recovery and spatial-composition audit.",
+    "immediateNextGate": "Run the full native package gate on exact current main HEAD 2368fd5; then continue OwnershipLedger durable recovery, spatial composition, and donor recovery.",
     "sourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8"
   },
   "latestDiagnosticInstrumentation": {

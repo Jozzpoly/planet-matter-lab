@@ -1,5 +1,15 @@
 # PML — Existing Subsystem Donor Audit
 
+
+> ## Current correction — 2026-12-13
+> This dated audit retains the original negative-control findings as historical evidence. Three bounded repair commits have since landed on `main`:
+> - `880bfb6`: `ChunkSemanticAuthority.commit()` validates the complete affected-origin set before mutating revisions, accepted snapshots or work tickets.
+> - `92951d6`: full publication rejects out-of-domain origins and mismatched integer grid dimensions, including same-origin foreign grids.
+> - `2368fd5`: snapshots carry explicit world-space grid identity (global/chunk dimensions, cell size, offset fractions, coordinate drift); full, partial and revision-aware publication compare against an explicit expected identity.
+>
+> The earlier 4/4 exact-blob isolated harness covered the first two repairs only. The scale/phase/drift regression added by `2368fd5` is not yet executed, and the full native package gate has not run on the repaired tree. Do not read the original sections below as statements that those two earlier defects remain unchanged; read them as the original failure evidence. Concurrent OwnershipLedger recovery, spatially local composition, binary material identity and FNV-1a collision risk remain open.
+
+
 **Date:** 2026-12-11  
 **Working line:** `revival/boot-to-planet-v0`  
 **Scope:** source-grounded reuse audit; not a new architecture selection.
