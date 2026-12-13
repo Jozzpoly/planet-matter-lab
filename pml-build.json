@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "main",
-  "sourceCodeCheckpoint": "f28da567e8c0e476f5e6e9a30181b0e7bb38df2a",
-  "sourceTestCheckpoint": "f28da567e8c0e476f5e6e9a30181b0e7bb38df2a",
+  "sourceCodeCheckpoint": "775c43b903abf44b75e7f831502cb6df788323a7",
+  "sourceTestCheckpoint": "775c43b903abf44b75e7f831502cb6df788323a7",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
@@ -13,8 +13,8 @@
   },
   "semantics": {
     "sourceCodeCheckpoint": "The Inspect viewer exposes walkable-planetary-ramp-v2 as a separate CAVE-001 profile. Its analytic polyline tube is evaluated with an internal segment AABB hierarchy; consumers still access the world only through shared World Query.",
-    "sourceTestCheckpoint": "Dedicated tests cover profile isolation, room-floor continuity, path grade, six rotated placements, exact polyline-distance parity and 17 distributed stored-field finite-capsule clearances. Native exact-checkout execution remains required.",
+    "sourceTestCheckpoint": "Dedicated tests cover profile isolation, room-floor continuity, path grade, six rotated placements, exact polyline-distance parity, axis-gradient unresolved behavior and 17 distributed stored-field finite-capsule clearances. Tests are committed but have not been executed in a complete exact checkout.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Canonical branch: main. walkable-planetary-ramp-v2 is an experimental Inspect-only profile. The chamber-floor launch and far-side exit are represented by a 65-point polyline; its analytic tube uses a private AABB hierarchy to avoid testing all 64 segments for every stored-field sample. The current local-room motor is not a variable-up player controller. Production collision authority, matter editing and persistence are not supplied. Native npm test/check/build, browser runtime, independent interval-bound review and Owner acceptance remain open. No Actions workflow was dispatched."
+  "note": "Canonical branch: main. Source and test checkpoint: 775c43b903abf44b75e7f831502cb6df788323a7. walkable-planetary-ramp-v2 is an experimental Inspect-only profile. The chamber-floor launch and far-side exit are represented by a 65-point polyline; its analytic tube uses a private AABB hierarchy. The current local-room motor is not a variable-up player controller. Production collision authority, matter editing and persistence are not supplied. Native npm test/check/build, browser runtime, independent interval-bound review and Owner acceptance remain open. No Actions workflow was dispatched."
 }

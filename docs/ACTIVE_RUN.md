@@ -285,3 +285,10 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 - The analytic passage-tube sampler now builds a private AABB hierarchy over its 64 polyline segments. A separate local Node 22.16 synthetic benchmark over 300,763 sample points reduced exact segment evaluations from 64 per point to an average of approximately 12.45 and ran the simplified nearest-segment pass in about 198 ms, compared with about 4.22 s for the previous simplified sequential capsule/smooth-min pass. This is an algorithmic microbenchmark, not a full CAVE factory or browser-load benchmark.
 - Added tests for profile isolation, floor-tangent launch, spawn-position continuity, grade, six radial orientations, exact accelerated-vs-brute-force polyline distance, translated-grid domain rejection and 17 distributed stored-field static-capsule clearances. They are committed but have not been run on a complete exact checkout. No native npm test/check/build, browser runtime, independent floating-point certificate review or Owner acceptance is claimed.
 - Open next: execute the exact profile/tests in a real checkout; measure full specimen creation/render latency; then build variable-up contact and locomotion from revision-bound world-query evidence, not from an authored-path animation or a blindly trusted field gradient. Preserve unresolved contacts as unresolved.
+
+### Source/test provenance — 775c43b903abf44b75e7f831502cb6df788323a7
+
+- The source/test checkpoint for the planetary-ascent candidate is `775c43b903abf44b75e7f831502cb6df788323a7`.
+- The passage distance kernel uses a backend-private AABB hierarchy. Its scalar field is the minimum distance to the 64-segment centreline polyline minus passage radius; feature ties retain a valid scalar but withhold the gradient.
+- The hierarchy's local synthetic benchmark is not an end-to-end specimen-generation benchmark. No full test suite or runtime load time is claimed.
+- GitHub reports no push workflow runs and no commit status checks for this checkpoint. The focused tests remain committed but unexecuted in an exact checkout.
