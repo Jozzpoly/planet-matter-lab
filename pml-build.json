@@ -8,12 +8,13 @@
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
-    "caveWalkable": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL"
+    "caveWalkable": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL",
+    "caveRamp": "PML-CAVE-PLANETARY-RAMP-V2-EXPERIMENTAL"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "The production build includes the experimental CAVE-001 local-room capsule walker and swept-capsule runtime integration from this source checkpoint. The walker remains a bounded specimen prototype, not persistent world authority.",
-    "sourceTestCheckpoint": "The source/test checkpoint includes static and swept CAVE world-query tests plus eight committed local-room walking motor tests. Six earlier synthetic motor cases passed under Node 22.16.0 before the final wall-contact velocity regression was added. The new committed CAVE fixture tests and latest wall-contact test still require native exact-checkout execution.",
+    "sourceCodeCheckpoint": "The production viewer exposes an Inspect-only CAVE-001 planetary-ascent-v2 geometry candidate. It is separate from the legacy radial reference and the walkable-room-v1 local capsule walker.",
+    "sourceTestCheckpoint": "The test checkpoint includes geometric grade/floor-continuity assertions and stored-field static finite-capsule checks for the planetary-ascent-v2 route. Native exact-checkout execution remains required.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Canonical branch: main. Source and test checkpoint: f28da567e8c0e476f5e6e9a30181b0e7bb38df2a. The walkable-room-v1 viewer now has an experimental local-room capsule walker using revision-bound swept queries, reference gravity, floor-witness support and wall-braking. The normal Planet Specimen page still has its historical Presence implementation; the new CAVE walker does not call it. Full native npm test/check/build, committed CAVE fixture execution, browser runtime, independent interval-bound review and Owner acceptance remain open. No GitHub Actions workflow was dispatched."
+  "note": "Canonical branch: main. The new walkable-planetary-ramp-v2 is an experimental Inspect-only profile: a wide curved passage starts flush with the rounded chamber floor and gradually rises around the host shell. It does not yet have a variable-up player motor. The existing radial default and walkable-room-v1 remain separate. Full native npm test/check/build, browser runtime, independent interval-bound review and Owner acceptance remain open. No GitHub Actions workflow was dispatched."
 }

@@ -113,37 +113,96 @@ export const createCaveWalkablePlanetTruth = (options = {}) => {
     throw new Error('Cave radii and smooth-union blend must be positive and finite.');
   }
 
-  const passagePoints = [
-    add(center, add(scale(radial, 0.75), scale(tangentUp, 0.06))),
-    add(add(center, scale(radial, 1.15)), add(scale(right, 0.18), scale(tangentUp, 0.10))),
-    add(add(scale(radial, planetRadius + 0.58), scale(right, 0.62)), scale(tangentUp, 0.48)),
-  ];
+  const passagePathProfile = options.passagePathProfile ?? 'bent-entry-v1';
+  if (!['bent-entry-v1', 'planetary-ascent-v2'].includes(passagePathProfile)) {
+    throw new Error(`Unsupported cave passage path profile: ${passagePathProfile}`);
+  }
+  let passageSweepAngle = null;
+  let passagePoints;
+  if (passagePathProfile === 'planetary-ascent-v2') {
+    passageSweepAngle = options.passageSweepAngle ?? 4.8;
+    const pointCount = options.passagePointCount ?? 65;
+    const floorOffset = -(chamberHalfExtents[2] + chamberCornerRadius);
+    const startRadius = length(center) + floorOffset + passageRadius;
+    const endRadius = planetRadius + passageRadius + 0.5;
+    if (!(passageSweepAngle > Math.PI && passageSweepAngle < Math.PI * 2)
+      || !Number.isFinite(passageSweepAngle)
+      || !Number.isInteger(pointCount) || pointCount < 17 || pointCount > 129) {
+      throw new Error('Planetary ascent requires a sweep angle in (PI, 2PI) and 17–129 path points.');
+    }
+    if (!(startRadius > passageRadius) || !(endRadius > planetRadius + passageRadius)) {
+      throw new Error('Planetary ascent endpoints must leave the centre and clear the host shell.');
+    }
+    const startRadial = normalize(center, 'Planetary ascent start radial');
+    const startTangent = normalize(
+      sub(tangentUp, scale(startRadial, dot(tangentUp, startRadial))),
+      'Planetary ascent start tangent',
+    );
+    passagePoints = Array.from({ length: pointCount }, (_, index) => {
+      const t = index / (pointCount - 1);
+      const eased = 3 * t * t - 2 * t * t * t;
+      const theta = passageSweepAngle * t;
+      const radius = startRadius + (endRadius - startRadius) * eased;
+      const direction = add(scale(startRadial, Math.cos(theta)), scale(startTangent, Math.sin(theta)));
+      return scale(direction, radius);
+    });
+  } else {
+    passagePoints = [
+      add(center, add(scale(radial, 0.75), scale(tangentUp, 0.06))),
+      add(add(center, scale(radial, 1.15)), add(scale(right, 0.18), scale(tangentUp, 0.10))),
+      add(add(scale(radial, planetRadius + 0.58), scale(right, 0.62)), scale(tangentUp, 0.48)),
+    ];
+  }
   if (length(passagePoints[1]) >= planetRadius - passageRadius) {
     throw new Error('The interior passage control point must remain inside the host shell.');
   }
-  if (length(passagePoints[2]) <= planetRadius + passageRadius) {
-    throw new Error('The bent passage endpoint must clear the host shell by its radius.');
+  if (passagePathProfile === 'planetary-ascent-v2'
+    && length(passagePoints[Math.floor((passagePoints.length - 1) * 0.5)]) >= planetRadius) {
+    throw new Error('The middle of the planetary ascent must remain inside the host shell.');
+  }
+  if (length(passagePoints.at(-1)) <= planetRadius + passageRadius) {
+    throw new Error('The passage endpoint must clear the host shell by its radius.');
   }
 
   // The surface aperture is lateral to the room's radial axis. Compute its
   // actual shell crossing for camera targeting and later entrance tools.
-  const exitSegment = sub(passagePoints[2], passagePoints[1]);
-  const exitA = dot(exitSegment, exitSegment);
-  const exitB = 2 * dot(passagePoints[1], exitSegment);
-  const exitC = dot(passagePoints[1], passagePoints[1]) - planetRadius ** 2;
-  const exitDiscriminant = exitB ** 2 - 4 * exitA * exitC;
-  if (!(exitDiscriminant >= 0) || !Number.isFinite(exitDiscriminant)) {
-    throw new Error('The bent passage centreline must intersect the planetary shell.');
+  let entranceSurfaceCenter = null;
+  for (let index = 0; index < passagePoints.length - 1; index += 1) {
+    const segmentStart = passagePoints[index];
+    const segment = sub(passagePoints[index + 1], segmentStart);
+    if (length(segmentStart) > planetRadius || length(passagePoints[index + 1]) < planetRadius) continue;
+    const a = dot(segment, segment);
+    const b = 2 * dot(segmentStart, segment);
+    const c = dot(segmentStart, segmentStart) - planetRadius ** 2;
+    const discriminant = b * b - 4 * a * c;
+    if (!(discriminant >= 0) || !Number.isFinite(discriminant)) continue;
+    const root = Math.sqrt(discriminant);
+    const t = [(-b - root) / (2 * a), (-b + root) / (2 * a)]
+      .find((value) => value >= 0 && value <= 1);
+    if (t !== undefined) {
+      entranceSurfaceCenter = add(segmentStart, scale(segment, t));
+      break;
+    }
   }
-  const exitRoot = Math.sqrt(exitDiscriminant);
-  const exitParameters = [
-    (-exitB - exitRoot) / (2 * exitA),
-    (-exitB + exitRoot) / (2 * exitA),
-  ];
-  const exitT = exitParameters.find((value) => value >= 0 && value <= 1);
-  if (exitT === undefined) throw new Error('The bent passage centreline must cross the shell within its final segment.');
-  const entranceSurfaceCenter = add(passagePoints[1], scale(exitSegment, exitT));
+  if (!entranceSurfaceCenter) throw new Error('The passage centreline must cross the planetary shell.');
   const entranceDirection = normalize(entranceSurfaceCenter, 'Entrance surface direction');
+
+  let passagePathLength = 0;
+  for (let index = 0; index < passagePoints.length - 1; index += 1) {
+    passagePathLength += length(sub(passagePoints[index + 1], passagePoints[index]));
+  }
+  let passageMaximumGradeRadians = null;
+  if (passagePathProfile === 'planetary-ascent-v2') {
+    const startRadius = length(center) - (chamberHalfExtents[2] + chamberCornerRadius) + passageRadius;
+    const endRadius = planetRadius + passageRadius + 0.5;
+    passageMaximumGradeRadians = 0;
+    for (let index = 0; index <= 1024; index += 1) {
+      const t = index / 1024;
+      const radius = startRadius + (endRadius - startRadius) * (3 * t * t - 2 * t * t * t);
+      const radialRate = (endRadius - startRadius) * 6 * t * (1 - t) / passageSweepAngle;
+      passageMaximumGradeRadians = Math.max(passageMaximumGradeRadians, Math.atan2(radialRate, radius));
+    }
+  }
 
   const localCoordinates = (point) => {
     const relative = sub(point, center);
@@ -156,9 +215,12 @@ export const createCaveWalkablePlanetTruth = (options = {}) => {
   const sampleCaveVoid = (point) => {
     const local = roundedBox(localCoordinates(point), chamberHalfExtents, chamberCornerRadius);
     const localWorld = { ...local, gradient: local.gradient ? transformGradient(local.gradient) : null };
-    const first = capsule(point, passagePoints[0], passagePoints[1], passageRadius);
-    const second = capsule(point, passagePoints[1], passagePoints[2], passageRadius);
-    return smoothMinimum(localWorld, smoothMinimum(first, second, unionBlend), unionBlend);
+    let passage = capsule(point, passagePoints[0], passagePoints[1], passageRadius);
+    for (let index = 1; index < passagePoints.length - 1; index += 1) {
+      const segment = capsule(point, passagePoints[index], passagePoints[index + 1], passageRadius);
+      passage = smoothMinimum(passage, segment, unionBlend);
+    }
+    return smoothMinimum(localWorld, passage, unionBlend);
   };
 
   const sampleDetailed = (point) => {
@@ -193,14 +255,22 @@ export const createCaveWalkablePlanetTruth = (options = {}) => {
   };
 
   const metadata = Object.freeze({
-    truthId: 'sphere-with-rounded-walkable-cave-and-bent-passage-v1',
-    geometryProfile: 'rounded-room-bent-passage-experiment-v1',
+    truthId: passagePathProfile === 'planetary-ascent-v2'
+      ? 'sphere-with-rounded-room-and-planetary-ascent-v2'
+      : 'sphere-with-rounded-walkable-cave-and-bent-passage-v1',
+    geometryProfile: passagePathProfile === 'planetary-ascent-v2'
+      ? 'rounded-room-planetary-ascent-v2'
+      : 'rounded-room-bent-passage-experiment-v1',
     planetRadius,
     chamberCenter: frozenVector(center),
     chamberHalfExtents: frozenVector(chamberHalfExtents),
     chamberCornerRadius,
     chamberBoundingRadius,
     passagePoints: Object.freeze(passagePoints.map(frozenVector)),
+    passagePathProfile,
+    passageSweepAngle,
+    passagePathLength,
+    passageMaximumGradeRadians,
     entranceSurfaceCenter: frozenVector(entranceSurfaceCenter),
     entranceDirection: frozenVector(entranceDirection),
     passageRadius,
@@ -209,7 +279,9 @@ export const createCaveWalkablePlanetTruth = (options = {}) => {
     tangentUp: frozenVector(tangentUp),
     valueSemantics: 'signed-implicit-not-distance',
     signConvention: 'positive-air-negative-solid',
-    caveComposition: 'host-sphere-minus-smooth-union-of-rounded-room-and-two-bent-capsule-segments',
+    caveComposition: passagePathProfile === 'planetary-ascent-v2'
+      ? `host-sphere-minus-rounded-room-and-smooth-union-of-${passagePoints.length - 1}-curved-passage-capsule-segments`
+      : 'host-sphere-minus-smooth-union-of-rounded-room-and-two-bent-capsule-segments',
     gradientContract: 'analytic-on-resolved-active-features; explicit-unresolved-on-feature-ties',
     gravityCaveat: 'No gravity field is defined by this geometry function.',
   });

@@ -10,7 +10,7 @@ export const createCavePlanetViewerSpecimen = (specimen, projection) => {
     || !projection?.mesh?.positions || projection.authority !== 'disposable-projection-not-matter-authority') {
     throw new Error('A data-backed CAVE-001 specimen and its disposable projection are required.');
   }
-  const usesBentEntrance = specimen.metadata.geometryProfile === 'walkable-room-v1';
+  const usesBentEntrance = specimen.metadata.geometryProfile !== 'radial-chamber-v0';
   const initialDirection = usesBentEntrance
     ? specimen.metadata.entranceDirection ?? specimen.metadata.radialDirection
     : specimen.metadata.radialDirection;

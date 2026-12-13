@@ -134,9 +134,9 @@ test('CAVE Inspect exposes the alternate profile as a shareable route without ch
     readFile(new URL('../pml-build.json',import.meta.url),'utf8'),
     readFile(new URL('../scripts/build.mjs',import.meta.url),'utf8'),
   ]);
-  assert.match(viewer,/get\('profile'\)==='walkable-room-v1'/);
-  assert.match(viewer,/createCavePlanetSpecimen\(isWalkableCaveMode\?\{geometryProfile:'walkable-room-v1'\}:\{\}\)/);
-  assert.match(viewer,/url\.searchParams\.set\('profile','walkable-room-v1'\)/);
+  assert.match(viewer,/\['walkable-room-v1','walkable-planetary-ramp-v2'\]\.includes\(requestedCaveProfile\)/);
+  assert.match(viewer,/createCavePlanetSpecimen\(isRoundedCaveMode\?\{geometryProfile:caveProfile,halfExtent:12,cellResolution:62\}:\{\}\)/);
+  assert.match(viewer,/url\.searchParams\.set\('profile',caveProfile\)/);
   assert.ok(viewer.includes("isWalkableCaveMode&&manifest?.buildIds?.caveWalkable!=='PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL'"));
   assert.ok(viewer.includes("floorAir:offsetPoint(meta.chamberCenter,meta.radialDirection,-1.1)"));
   assert.ok(viewer.includes("belowFloor:offsetPoint(meta.chamberCenter,meta.radialDirection,-1.85)"));
@@ -145,5 +145,6 @@ test('CAVE Inspect exposes the alternate profile as a shareable route without ch
   const data=JSON.parse(manifest);
   assert.equal(data.buildIds.cave,'PML-CAVE-001-INSPECT-V0');
   assert.equal(data.buildIds.caveWalkable,'PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL');
+  assert.equal(data.buildIds.caveRamp,'PML-CAVE-PLANETARY-RAMP-V2-EXPERIMENTAL');
   assert.ok(build.includes("await cp('pml-build.json', 'dist/pml-build.json');"));
 });

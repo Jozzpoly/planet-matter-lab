@@ -1,0 +1,100 @@
+// @ts-check
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createCavePlanetSpecimen } from '../src/core/world/CavePlanetSpecimen.js';
+import { createCaveWalker, CAVE_WALKER_BODY } from '../src/core/world/CaveWalkingMotor.js';
+import { createTrilinearWorldQuery } from '../src/core/world/createTrilinearWorldQuery.js';
+
+const add=(a,b)=>a.map((value,index)=>value+b[index]);
+const subtract=(a,b)=>a.map((value,index)=>value-b[index]);
+const scale=(v,s)=>v.map(value=>value*s);
+const dot=(a,b)=>a.reduce((sum,value,index)=>sum+value*b[index],0);
+const length=v=>Math.hypot(...v);
+const normalize=v=>scale(v,1/length(v));
+const point=v=>({x:v[0],y:v[1],z:v[2]});
+const distance=(a,b)=>length(subtract(a,b));
+const floorClearance=CAVE_WALKER_BODY.spawnClearance;
+
+const createFrame=(points,index)=>{
+  const previous=points[Math.max(0,index-1)];
+  const next=points[Math.min(points.length-1,index+1)];
+  const tangent=normalize(subtract(next,previous));
+  const radial=normalize(points[index]);
+  const up=normalize(subtract(radial,scale(tangent,dot(radial,tangent))));
+  return {center:points[index],tangent,radial,up};
+};
+const createBodyPose=(frame,passageRadius)=>{
+  const halfHeight=CAVE_WALKER_BODY.halfSegmentLength+CAVE_WALKER_BODY.radius;
+  const centreOffset=halfHeight-passageRadius+floorClearance;
+  return {center:add(frame.center,scale(frame.up,centreOffset)),up:frame.up};
+};
+const gravityFor=radius=>position=>{
+  const distance=Math.hypot(position.x,position.y,position.z);
+  if(distance<=1e-10)return {status:'resolved',sourceId:'uniform-sphere-reference',quality:'approximate',acceleration:[0,0,0]};
+  const factor=distance<=radius?-9.81/radius:-9.81*radius*radius/(distance*distance*distance);
+  return {status:'resolved',sourceId:'uniform-sphere-reference',quality:'approximate',
+    acceleration:[position.x*factor,position.y*factor,position.z*factor]};
+};
+
+test('planetary-ascent-v2 preserves the old default and keeps its ascent separate from the room walker',()=>{
+  const baseline=createCavePlanetSpecimen();
+  const oldRoom=createCavePlanetSpecimen({geometryProfile:'walkable-room-v1'});
+  const ascent=createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2',halfExtent:12,cellResolution:62});
+  assert.equal(baseline.metadata.geometryProfile,'radial-chamber-v0');
+  assert.equal(oldRoom.metadata.geometryProfile,'walkable-room-v1');
+  assert.equal(ascent.metadata.geometryProfile,'walkable-planetary-ramp-v2');
+  assert.equal(ascent.metadata.specimenVersion,3);
+  assert.equal(ascent.metadata.passagePathProfile,'planetary-ascent-v2');
+  assert.equal(ascent.metadata.passagePoints.length,65);
+  assert.equal(ascent.metadata.passageRadius,1.15);
+  assert.equal(oldRoom.metadata.passageRadius,0.5);
+});
+
+test('the ramp leaves the chamber floor tangentially and has a bounded planetary ascent grade',()=>{
+  const specimen=createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2'});
+  const {metadata}=specimen;
+  const points=metadata.passagePoints;
+  const radial=normalize(metadata.radialDirection);
+  const floorLocalOffset=-(metadata.chamberHalfExtents[2]+metadata.chamberCornerRadius);
+  const expectedStartRadius=length(metadata.chamberCenter)+floorLocalOffset+metadata.passageRadius;
+  assert.ok(Math.abs(length(points[0])-expectedStartRadius)<1e-9);
+  assert.ok(distance(points[0],scale(radial,expectedStartRadius))<1e-8);
+  const firstStep=normalize(subtract(points[1],points[0]));
+  assert.ok(Math.abs(dot(firstStep,radial))<0.03,'initial passage direction should be tangent to the chamber floor');
+  const endRadius=length(points.at(-1));
+  assert.ok(endRadius>metadata.planetRadius+metadata.passageRadius);
+  assert.ok(Math.abs(length(metadata.entranceSurfaceCenter)-metadata.planetRadius)<1e-8);
+  assert.ok(dot(normalize(metadata.entranceDirection),radial)<-0.9,'the exit should emerge on the far side after the long ascent');
+  assert.ok(metadata.passageMaximumGradeRadians<Math.PI/12);
+  assert.ok(metadata.passagePathLength>35&&metadata.passagePathLength<50);
+
+  const firstWalker=createCaveWalker(metadata);
+  const firstFrame=createFrame(points,0);
+  const firstPose=createBodyPose(firstFrame,metadata.passageRadius);
+  assert.ok(distance(firstPose.center,firstWalker.position)<1e-7,'passage floor and room spawn must be position-continuous');
+});
+
+test('stored trilinear field certifies finite capsule clearance at distributed points along the ramp',()=>{
+  const specimen=createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2',halfExtent:12,cellResolution:62});
+  const query=createTrilinearWorldQuery({
+    specimen,worldId:'CAVE-001-planetary-ramp-test',worldRevision:specimen.metadata.specimenVersion,
+    sampleGravity:gravityFor(specimen.metadata.planetRadius),sweptCapsuleMaxDepth:8,sweptCapsuleMaxQueries:256,
+  });
+  const points=specimen.metadata.passagePoints;
+  const radius=specimen.metadata.passageRadius;
+  const sampleIndices=Array.from({length:17},(_,index)=>Math.round(index*(points.length-1)/16));
+  for(const index of sampleIndices){
+    const frame=createFrame(points,index);
+    const pose=createBodyPose(frame,radius);
+    const shape=query.queryStaticShape({
+      type:'capsule',radius:CAVE_WALKER_BODY.radius,
+      start:point(subtract(pose.center,scale(pose.up,CAVE_WALKER_BODY.halfSegmentLength))),
+      end:point(add(pose.center,scale(pose.up,CAVE_WALKER_BODY.halfSegmentLength))),
+    });
+    assert.equal(shape.status,'clear','finite capsule must have certified room at path sample '+index);
+    assert.equal(shape.world.id,query.world.id);
+    assert.equal(shape.world.revision,query.world.revision);
+  }
+  assert.equal(query.samplePoint(point(points[0])).classification,'air');
+  assert.equal(query.samplePoint(point(points.at(-1))).classification,'air');
+});

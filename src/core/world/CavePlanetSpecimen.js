@@ -23,13 +23,14 @@ const vector = (value, label) => {
  */
 export const createCavePlanetSpecimen = (options = {}) => {
   const geometryProfile = options.geometryProfile ?? 'radial-chamber-v0';
-  if (!['radial-chamber-v0', 'walkable-room-v1'].includes(geometryProfile)) {
+  if (!['radial-chamber-v0', 'walkable-room-v1', 'walkable-planetary-ramp-v2'].includes(geometryProfile)) {
     throw new Error(`Unsupported CAVE-001 geometry profile: ${geometryProfile}`);
   }
-  const walkable = geometryProfile === 'walkable-room-v1';
+  const walkable = geometryProfile !== 'radial-chamber-v0';
+  const planetaryRamp = geometryProfile === 'walkable-planetary-ramp-v2';
   const planetRadius = options.planetRadius ?? 10;
   const chamberRadius = options.chamberRadius ?? (walkable ? 1.53 : 1.4);
-  const passageRadius = options.passageRadius ?? 0.5;
+  const passageRadius = options.passageRadius ?? (planetaryRamp ? 1.15 : 0.5);
   const chamberDistance = options.chamberDistance ?? (walkable ? 6.6 : 7.8);
   const passageEndRadius = options.passageEndRadius ?? (walkable ? planetRadius + 0.7 : 10.7);
   const halfExtent = options.halfExtent ?? (walkable ? Math.max(11, planetRadius + 1) : 11);
@@ -68,7 +69,10 @@ export const createCavePlanetSpecimen = (options = {}) => {
       passageRadius,
       chamberHalfExtents: options.chamberHalfExtents,
       chamberCornerRadius: options.chamberCornerRadius,
-      unionBlend: options.unionBlend,
+      unionBlend: options.unionBlend ?? (planetaryRamp ? 0.08 : undefined),
+      passagePathProfile: planetaryRamp ? 'planetary-ascent-v2' : 'bent-entry-v1',
+      passageSweepAngle: options.passageSweepAngle,
+      passagePointCount: options.passagePointCount,
     });
     passagePoints = truth.metadata.passagePoints.map((point) => [...point]);
   } else {
@@ -97,7 +101,7 @@ export const createCavePlanetSpecimen = (options = {}) => {
 
   const metadata = Object.freeze({
     specimenId: 'CAVE-001',
-    specimenVersion: walkable ? 2 : 1,
+    specimenVersion: planetaryRamp ? 3 : walkable ? 2 : 1,
     geometryProfile,
     truthId: truth.metadata.truthId,
     planetRadius,
@@ -107,6 +111,10 @@ export const createCavePlanetSpecimen = (options = {}) => {
     passageStart: Object.freeze([...passageStart]),
     passageEnd: Object.freeze([...passageEnd]),
     passagePoints: Object.freeze(passagePoints.map((point) => Object.freeze([...point]))),
+    passagePathProfile: truth.metadata.passagePathProfile ?? 'radial-entry-v0',
+    passageSweepAngle: truth.metadata.passageSweepAngle ?? null,
+    passagePathLength: truth.metadata.passagePathLength ?? null,
+    passageMaximumGradeRadians: truth.metadata.passageMaximumGradeRadians ?? null,
     entranceSurfaceCenter: Object.freeze([...entranceSurfaceCenter]),
     entranceDirection: Object.freeze([...entranceDirection]),
     passageRadius,
