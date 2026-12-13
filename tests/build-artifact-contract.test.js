@@ -31,6 +31,15 @@ test('production build contains every root-level machine-readable resource adver
       await readJson(path.join(projectRoot, 'agent-capabilities.json')),
       'the built capability map must match the source capability map',
     );
+    const sourceCapabilities = await readJson(path.join(projectRoot, 'agent-capabilities.json'));
+    const receiptPath = sourceCapabilities.currentEvidenceOverride.nativePackageGate.lastCompletedOwnerReceipt;
+    assert.equal(typeof receiptPath, 'string');
+    assert.ok(!path.isAbsolute(receiptPath) && !receiptPath.split(/[\\/]/).includes('..'));
+    assert.deepEqual(
+      await readJson(path.join(distDirectory, receiptPath)),
+      await readJson(path.join(projectRoot, receiptPath)),
+      'every evidence receipt referenced by the capability map must be available and unchanged in dist',
+    );
     assert.deepEqual(
       await readJson(path.join(distDirectory, 'pml-build.json')),
       await readJson(path.join(projectRoot, 'pml-build.json')),

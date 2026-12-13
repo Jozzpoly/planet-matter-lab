@@ -5,6 +5,7 @@ await mkdir('dist', { recursive: true });
 await cp('index.html', 'dist/index.html');
 await cp('favicon.svg', 'dist/favicon.svg');
 await cp('agent-capabilities.json', 'dist/agent-capabilities.json');
+await cp('evidence', 'dist/evidence', { recursive: true });
 await cp('transition-slab.html', 'dist/transition-slab.html');
 await cp('transition-slab-control.html', 'dist/transition-slab-control.html');
 await cp('transition-stress.html', 'dist/transition-stress.html');
