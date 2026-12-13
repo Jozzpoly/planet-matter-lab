@@ -1,4 +1,7 @@
-# Current operating pointer — 2026-12-13
+# Detailed historical technical handoff — preserved 2026-12-13
+
+> **Historical reference only — not the live control plane.** Start with [AGENT_ENTRY.md](AGENT_ENTRY.md), then [docs/PROJECT_OPERATING_SYSTEM.md](docs/PROJECT_OPERATING_SYSTEM.md). This file preserves older technical findings, receipts and failed investigations. Its dated blocks — including headings labelled “CURRENT OVERRIDE” — describe the state at their recorded dates and must not be used as today's task queue. No evidence below is deleted; current facts and priorities live in the two documents above.
+
 
 Read [docs/PROJECT_OPERATING_SYSTEM.md](docs/PROJECT_OPERATING_SYSTEM.md) first. It is the compact authority for current operating state, reading order, workstreams, evidence labels, branch safety and the next gate.
 
