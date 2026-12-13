@@ -78,7 +78,7 @@ The current browser harnesses are fragmented and Linux-centric: they duplicate C
 
 ## Repository simplification
 
-The target branch topology is three refs: `main` (read-only), `revival/boot-to-planet-v0` (sole writable synthesis), and `research/track-c-c0` (read-only donor). The verified list of 18 redundant refs, exact head SHAs, `DELETE/` names and Owner execution procedure is in [Branch Consolidation Ledger](docs/BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md). Run only [prepare-branch-delete.ps1](scripts/prepare-branch-delete.ps1); it rechecks the exact live heads, creates and verifies all replacements, then removes old names. After its SUCCESS message, the Owner deletes the 18 `DELETE/` refs in GitHub. Until then, branch count remains 21.
+The broader cleanup boundaries and remaining targets are recorded in [Repository Housekeeping](docs/REPOSITORY_HOUSEKEEPING_2026-12-13.md). The target branch topology is three refs: `main` (read-only), `revival/boot-to-planet-v0` (sole writable synthesis), and `research/track-c-c0` (read-only donor). The verified list of 18 redundant refs, exact head SHAs, `DELETE/` names and Owner execution procedure is in [Branch Consolidation Ledger](docs/BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md). Run only [prepare-branch-delete.ps1](scripts/prepare-branch-delete.ps1); it rechecks the exact live heads, creates and verifies all replacements, then removes old names. After its SUCCESS message, the Owner deletes the 18 `DELETE/` refs in GitHub. Until then, branch count remains 21.
 
 ## Reading order
 
