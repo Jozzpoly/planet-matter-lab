@@ -41,8 +41,8 @@ The latest Owner package receipt and the current build correction are separate c
 | Item | Observed state |
 |---|---|
 | Working ref | `revival/boot-to-planet-v0` |
-| Current source checkpoint | `a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49` |
-| Current test checkpoint | `0aa6f789f019125bc88283a13315c02f4fc0e132` |
+| Current source checkpoint | `980628d7a0bb54b294ee89f307ec1ed0f4f487b8` |
+| Current test checkpoint | `980628d7a0bb54b294ee89f307ec1ed0f4f487b8` |
 | Current manifest | `pml-build.json` identifies both exact checkpoints |
 | Latest completed Owner package | `3e83897425ebe74f80a942d455c6948376fbe1c9` |
 | Owner receipt scope | Source/test checkpoint `13d6d44d7ef3c967bc311bf712310490a8defada` |
@@ -55,7 +55,7 @@ The receipt is stored at [`evidence/native/2026-12-13-owner-gate.json`](../evide
 
 ### Existing evidence and limits
 
-- **Current build correction:** `scripts/build.mjs` now copies `agent-capabilities.json` into `dist/`; `tests/build-artifact-contract.test.js` runs the build and checks the advertised resource plus the capability map and provenance manifest. This patch is source-present, not yet native-verified.
+- **Current build correction:** `scripts/build.mjs` copies `agent-capabilities.json` and the `evidence/` receipts it references into `dist/`; `tests/build-artifact-contract.test.js` runs the build and checks the advertised resource chain, capability map and provenance manifest. This patch is source-present, not yet native-verified.
 - **Latest Owner native receipt:** 442/442 tests, 248 JavaScript modules checked and build PASS on package `3e838974` / source-test checkpoint `13d6d44`, Node `v24.16.0`. It does not cover the later build correction.
 - **Boundary-normal evidence:** 11/11 focused tests on Node 22.16.0 in an isolated scratch project using exact Git-blob-matched files. The API returns incident stored-trilinear derivatives/normals (2/4/8 at face/edge/vertex); it does not decide contact, support, character-up or gravity.
 - **MCC-001 exact reference:** 12/12 cases in a V8 tool-isolate harness against recorded source. Not native `node --test`, a production candidate, a persistence test or independent external review.

@@ -6,7 +6,7 @@ Read [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md) first. It is t
 
 Then read [AI_HANDOFF.md](AI_HANDOFF.md) for detailed technical continuity. The handoff and older roadmaps preserve evidence and history; their dated next-action lists do not override the operating system or newer Owner instructions.
 
-**Current executable checkpoint (2026-12-13):** the writable campaign line is `revival/boot-to-planet-v0`. The latest completed Owner receipt is 442/442 tests, 248 modules checked and build PASS on package `3e838974`; it validates executable source/test checkpoint `13d6d44`. The current source checkpoint `a4f5ea4` fixes the build so it includes `agent-capabilities.json`; test checkpoint `0aa6f78` adds the packaged-resource regression and reconciles the capability receipt tests. The current checkpoint still requires its own `npm test`, `npm run check` and `npm run build` run; the earlier receipt is not inherited. No current Play acceptance is claimed.
+**Current executable checkpoint (2026-12-13):** the writable campaign line is `revival/boot-to-planet-v0`. The latest completed Owner receipt is 442/442 tests, 248 modules checked and build PASS on package `3e838974`; it validates executable source/test checkpoint `13d6d44`. The current source/test checkpoint `980628d` makes the build include both `agent-capabilities.json` and the `evidence/` receipts it references, and the regression test checks that complete packaged resource chain. The current checkpoint still requires its own `npm test`, `npm run check` and `npm run build` run; the earlier receipt is not inherited. No current Play acceptance is claimed.
 
 A web-first research laboratory for globally curved, adaptive, editable planetary matter.
 

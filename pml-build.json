@@ -3,17 +3,17 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
-  "sourceCodeCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
-  "sourceTestCheckpoint": "0aa6f789f019125bc88283a13315c02f4fc0e132",
+  "sourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+  "sourceTestCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
     "caveWalkable": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "Build contract correction: the production build now packages agent-capabilities.json beside index.html and pml-build.json, so the advertised machine-readable resource is available in dist. This changes delivery, not planetary runtime semantics.",
-    "sourceTestCheckpoint": "Source/test checkpoint containing the production-build correction, the build-artifact regression test, and the updated capability-map receipt/current-gate contract tests. The previous Owner receipt validates the preceding package only; this checkpoint still requires npm test, npm run check and npm run build.",
+    "sourceCodeCheckpoint": "The production build copies the machine-readable agent-capabilities.json and the evidence/ directory it references into dist. This fixes the previously incomplete build artifact; it does not change planetary runtime or matter semantics.",
+    "sourceTestCheckpoint": "The build-artifact contract test runs scripts/build.mjs and verifies index.html, agent-capabilities.json, pml-build.json and planet-viewer.html in dist. It resolves the Owner receipt path from the built capability map, validates that the path cannot escape dist, and confirms the packaged receipt, capability map and provenance manifest match their source versions.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Source and test checkpoints are separate because the build correction and the later evidence/control-plane contract tests were committed separately. Latest completed Owner gate: package 3e838974, source/test 13d6d44, 442/442 tests, check 248 modules, build PASS. This receipt does not validate the current source/test checkpoints; rerun the native package gate."
+  "note": "This source/test checkpoint contains the complete build-artifact chain for agent capabilities and their referenced evidence receipt. Native package validation is pending. The previous Owner receipt is bound to package 3e838974 / source-test checkpoint 13d6d44 and must not be inherited."
 }
