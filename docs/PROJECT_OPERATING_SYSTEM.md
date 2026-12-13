@@ -121,7 +121,7 @@ A result can hold several labels, but each requires its own receipt. A test of a
 
 ## 8. Branch, browser and automation safety
 
-The target branch topology is three refs: `main` (read-only), `revival/boot-to-planet-v0` (sole writable synthesis), and `research/track-c-c0` (read-only donor). The [Branch Consolidation Ledger](BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) records the 18 redundant refs and exact ancestry checks. Those refs have not yet been deleted. Revalidate live heads before any deletion; never rewrite history or merge donors wholesale.
+The target branch topology is three refs: `main` (read-only), `revival/boot-to-planet-v0` (sole writable synthesis), and `research/track-c-c0` (read-only donor). The [Branch Consolidation Ledger](BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) records the 18 redundant refs and exact ancestry checks. The guarded helper [prepare-branch-delete.ps1](../scripts/prepare-branch-delete.ps1) prepares the reversible `DELETE/` names, verifies them at exact SHAs, and removes only the old redundant refs after successful verification. The Owner then deletes the 18 `DELETE/` refs in GitHub. Until that is done, the repository still has 21 branches.
 
 - `main` is Owner-designated read-only. Never write to it, merge into it or use it as a scratchpad.
 - `revival/boot-to-planet-v0` is the only writable synthesis line. Do not create routine branches.
@@ -130,7 +130,7 @@ The target branch topology is three refs: `main` (read-only), `revival/boot-to-p
 - `revival` and `main` remain divergent from merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`; resolve the exact ahead/behind comparison against live HEAD immediately before any lineage decision. `research/track-c-c0` remains a separate read-only donor with 23 donor commits absent from the synthesis line at the audit comparison. Do not merge either lineage wholesale.
 - There was one open campaign issue (#18) and no open pull requests at audit time.
 - GitHub Actions remain `workflow_dispatch`-only. Do not dispatch a run or restore automatic triggers without explicit Owner approval.
-- Never force-push, rewrite history, delete branches, merge donor histories or modify repository permissions without explicit authorization.
+- Never force-push or rewrite history. The Owner has explicitly approved the exact 18-ref rename/delete workflow recorded in the ledger; do not expand it to any other branch. Never merge donor histories or modify repository permissions as part of this cleanup.
 - Make important application states addressable through validated URLs and expose runtime identity/diagnostics in accessible text. A cloud browser must not be assumed to reach Owner loopback. Opera can inspect public GitHub pages but rejects the Owner's `127.0.0.1` runtime. The connected Chrome surface can read the existing local Planet Specimen accessibility tree, but it is read-only, does not provide a controlled input matrix, and did not expose a source/package SHA. Treat that as a live observation, not a browser receipt.
 - The next reusable tooling improvement is one cross-platform browser runner using the existing Node server, ephemeral ports, isolated profiles, explicit software/GPU modes, safe Windows process cleanup, console/network/runtime diagnostics and a machine-readable report with exact source/build identities. It should enhance the direct-link path, not replace it.
 
