@@ -191,3 +191,10 @@ Source facts reviewed on `main` at executable source/test checkpoint `2368fd55f0
 - `tests/presence-v0-up-policy-negative-control.test.js` — `d2fdaf9a4d29fdb216705735b490edec7c849d4a`.
 
 **Not performed:** no source code changes, no PML tests, no native test/check/build, no browser run, no Owner observation, and no independent external review. The adaptive bound is a mathematical candidate and this document is a design/review target, not a verified feature.
+
+
+## 10. First numerical experiment — 2026-12-13
+
+The isolated sub-box range kernel proposed in section 4 has now been implemented at `src/core/experiments/trilinearSubboxBounds.js`. It evaluates the eight corners of a sub-box with outward-rounded Float64 interval arithmetic and relies on the multi-affine corner-extrema property. Its focused scratch test passed 9/9, including 6,912 exact binary-rational point checks across ordinary and extreme Float64 ranges, plus deterministic hostile evaluations.
+
+This does **not** implement the complete finite-body query described here. It does not classify spheres/capsules, traverse all touched cells, prove domain coverage, or produce `clear` / `penetrating` / `unresolved` / `outside-domain`. It has not been integrated into World Query and has received no separate adversarial review. The exact scope, command, receipt and limitations are recorded in [TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md](TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md).

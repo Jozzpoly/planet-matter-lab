@@ -1,6 +1,6 @@
 # PML — Active Run Baton
 
-**Status:** strategic control plane refreshed; next Presence falsifier identified; exact local checkout still unavailable in this execution environment  
+**Status:** first Presence numerical spike implemented and focused-tested in isolation; full local checkout and package gate remain unavailable  
 **Updated:** 2026-12-13 (Europe/Warsaw)  
 **Repository:** `Jozzpoly/planet-matter-lab`
 
@@ -27,8 +27,8 @@ The proposed first convergence target is **WORLD-001**: inhabit a continuous ext
 ## Live repository facts
 
 - Canonical branch: `main`; it was the only branch ref at the latest live read.
-- Last verified `main` HEAD: `61894bdde9058429d334d0a00e81f9fb97022e1f`; this documentation update is parented on that commit. Resolve the live SHA again before the next write.
-- Executable source/test checkpoint: `2368fd55f0fe915f84b8de50ed10bbb10eeba542`; `pml-build.json` identifies branch `main` and source/test checkpoint `2368fd5`.
+- Pre-experiment `main` HEAD for this work unit: `0dcdf4e497a78982c84298a9cb22a4a0a6aa7eb1`. This work advances the branch; resolve the live SHA again before any further write.
+- Product runtime source baseline: `2368fd55f0fe915f84b8de50ed10bbb10eeba542`; `pml-build.json` identifies branch `main` and source/test checkpoint `2368fd5`. The current work adds an isolated experiment and focused test, not a product runtime integration.
 - Package: `planet-matter-lab@0.0.16`; required Node: `>=22.12.0`.
 - GitHub reports `main` as `protected=false`. No force updates, routine branches, history rewrites or unapproved Actions dispatches.
 - There is no accepted playable planet. Presence v0 is not accepted movement; CAVE-001 and `walkable-room-v1` are Inspect research fixtures.
@@ -36,9 +36,10 @@ The proposed first convergence target is **WORLD-001**: inhabit a continuous ext
 ## Checkout and execution reality — this session
 
 **What succeeded**
-- Connected GitHub integration reads repository metadata, recursive trees, files/blobs, commits and branch refs. It reports push/admin permission. Repository writes in this run were committed through one expected-SHA lease.
-- The recursive tree at the last source snapshot contained 444 entries: 412 file blobs and 32 directories.
+- Connected GitHub integration reads repository metadata, recursive trees, files/blobs, commits and branch refs. It reports push/admin permission. Use an expected-SHA lease for every repository write; do not infer a local checkout from remote access.
+- The live recursive tree before this work contained 446 entries: 414 file blobs and 32 directories.
 - Local runtime exists: Node `v22.16.0`, npm `10.9.2`.
+- The isolated numerical spike was executed locally from a scratch workspace; this did not create a full PML checkout.
 
 **What did not succeed**
 - No PML checkout or `.git` directory exists in the local execution container.
@@ -59,7 +60,7 @@ Relevant exact source/test identities at executable checkpoint `2368fd5`:
 - Existing clearance tests use finite route steps and sampled sphere/capsule envelopes; they do not prove continuous volume clearance or swept motion.
 - The additive one-sided boundary-normal evidence API preserves incident derivatives but deliberately does not choose support, contact normal, gravity or character-up.
 
-The proposed next technical unit is recorded in [Presence v1 finite-body query design](PRESENCE_V1_FINITE_BODY_QUERY.md). Its candidate adaptive sub-box bound exploits the multi-affine property of a trilinear interpolant **within one original cell**. It is not implemented. Before production integration it needs an independent mathematical/shape oracle, outward-rounded Float64 bounds, domain-aware tri-state classification, boundary and CSG falsifiers, a useful unresolved rate and an adversarial review. Do not jump directly to swept movement or motor work.
+The design is recorded in [Presence v1 finite-body query design](PRESENCE_V1_FINITE_BODY_QUERY.md). The first isolated numerical unit now exists at `src/core/experiments/trilinearSubboxBounds.js`: an outward-rounded range enclosure for an axis-aligned sub-box wholly inside one original trilinear cell. Its focused scratch run passed 9/9 tests, including exact binary-rational checks. This is not yet a body query and is not integrated into World Query. Sphere/capsule-to-box predicates, complete domain coverage, adaptive cell traversal, actual-CAVE integration, useful unresolved-rate measurements and separate adversarial review remain open. See [the spike report](TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md). Do not jump directly to swept movement or motor work.
 
 **Material:** MCC-001 remains a bounded reference, not a selected architecture. Its exact oracle currently has 12/12 cases in a V8 tool-isolate, not native package validation. The second moment-integration cross-check explicitly shares vertex enumeration and face reconstruction with the primary geometry path; it checks integration independently, not the whole geometry oracle. The perfect-bond and kinematic rigid-body assumptions are fixture scope, not fracture/impact physics. No independent external review has occurred. The aggregate ledger's local-composition and concurrent-recovery defects remain negative controls.
 
@@ -87,3 +88,13 @@ At the end of a substantial work unit, update only what changed:
 - independent review and unresolved counterexamples;
 - Owner observation/acceptance, if any;
 - remaining blocker and one next decisive operation.
+
+
+## Implemented Presence experiment — 2026-12-13
+
+- `src/core/experiments/trilinearSubboxBounds.js`: conservative range enclosure of a trilinear interpolant over one axis-aligned sub-box inside one original cell.
+- `tests/trilinear-subbox-bounds.test.js`: 9 focused tests. The exact rational reference uses a weighted-sum formulation independent of the candidate's nested interpolation evaluation.
+- Execution: Node `v22.16.0`, `node --test tests/trilinear-subbox-bounds.test.js`, **9/9 PASS** in an isolated scratch workspace. This is not the repository's full package gate.
+- No product runtime path, World Query, collision policy, controller or manifest was changed. No actual CAVE specimen was integrated into this test yet.
+- Review class: author self-review only. The first implementation defects found during review were corrected; no separate reviewer, browser run or Owner acceptance exists.
+- Exact details and mathematical scope: [trilinear sub-box bounds spike](TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md).
