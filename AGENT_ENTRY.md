@@ -11,7 +11,7 @@ This is not a spherical Minecraft clone, a heightmap planet, a mesh-as-world, or
 ## Live repository state — 2026-12-13
 
 - Repository: `Jozzpoly/planet-matter-lab`
-- Only writable synthesis line: `revival/boot-to-planet-v0`
+- **Canonical working line: `main`** (current HEAD is the integration commit recorded in the repository history).
 - Package archive used for the latest Owner run: [`cdc17e49`](https://github.com/Jozzpoly/planet-matter-lab/archive/cdc17e49e1fd41c43963e69686c7f2c0999375ce.zip)
 - Package commit: `cdc17e49e1fd41c43963e69686c7f2c0999375ce`
 - Executable source **and** test checkpoint: `980628d7a0bb54b294ee89f307ec1ed0f4f487b8`
@@ -69,16 +69,16 @@ The current browser harnesses are fragmented and Linux-centric: they duplicate C
 
 ## Repository safety
 
-- `main` is read-only by explicit Owner instruction. Never write, merge, rebase, reset, cherry-pick or promote into it.
-- `revival/boot-to-planet-v0` is the only writable synthesis branch.
-- `research/track-c-c0` is a distinct read-only donor with 23 commits absent from the current synthesis line. Compare and recover valuable work by source/evidence, not by wholesale merge.
-- As checked on 2026-12-13, all 21 branch refs reported `protected=false`. The read-only policy is therefore process-enforced, not GitHub-enforced. Do not change settings without Owner authorization.
+- `main` is the **sole canonical development line**. All new PML work goes directly to `main`.
+- `revival/boot-to-planet-v0` is retained only as a historical/source snapshot after its full history was integrated into `main`; do not resume development there.
+- The deleted `research/track-c-c0` history is preserved as an ancestor of the active line through commit `bd413f90079f0ff274f9d47164aa819a73025b81`; its application shell was not copied into the current tree.
+- Current GitHub branch list was verified after integration: `main` and `revival/boot-to-planet-v0` only. No routine or experiment branches are to be created.
 - GitHub Actions remain manual-only (`workflow_dispatch`). Do not dispatch or change triggers without explicit approval.
-- Never force-push, rewrite history, delete branches, or remove research evidence without explicit authorization.
+- Do not force-push, rewrite history, or delete evidence. No new branch without explicit Owner approval.
 
 ## Repository simplification
 
-The broader cleanup boundaries and remaining targets are recorded in [Repository Housekeeping](docs/REPOSITORY_HOUSEKEEPING_2026-12-13.md). The target branch topology is three refs: `main` (read-only), `revival/boot-to-planet-v0` (sole writable synthesis), and `research/track-c-c0` (read-only donor). The verified list of 18 redundant refs, exact head SHAs, `DELETE/` names and Owner execution procedure is in [Branch Consolidation Ledger](docs/BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md). Run only [prepare-branch-delete.ps1](scripts/prepare-branch-delete.ps1); it rechecks the exact live heads, creates and verifies all replacements, then removes old names. After its SUCCESS message, the Owner deletes the 18 `DELETE/` refs in GitHub. Until then, branch count remains 21.
+Repository branch policy has been simplified: `main` is canonical and receives all new work. The previous branch-consolidation ledger and housekeeping branch inventory are historical records of a cleanup plan that was superseded by the Owner's explicit decision to use `main`. Do not run `prepare-branch-delete.ps1` or recreate deleted research branches.
 
 ## Reading order
 
