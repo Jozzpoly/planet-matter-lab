@@ -1,3 +1,5 @@
+> **Historical / superseded — 2026-12-13.** This ledger described a proposed three-branch topology and a user-run rename script. That plan was abandoned. `main` is now the canonical development line; `revival/boot-to-planet-v0` is retained only as a historical snapshot; Track C history is preserved in main's ancestry. Do not execute the script or use this ledger as current branch instructions.
+
 # Branch consolidation ledger — 2026-12-13
 
 **Purpose:** reduce visible branch refs without losing any unique project history.
