@@ -123,11 +123,11 @@ A result can hold several labels, but each requires its own receipt. A test of a
 
 The former branch-cleanup plan is historical and superseded. `main` is now the sole canonical development line. `revival/boot-to-planet-v0` remains only as a historical snapshot; the Track C donor history is preserved in the ancestry of `main`. Do not create replacement branches or run the old branch-delete helper.
 
-- `main` is Owner-designated read-only. Never write to it, merge into it or use it as a scratchpad.
-- `revival/boot-to-planet-v0` is the only writable synthesis line. Do not create routine branches.
-- `research/track-c-c0` is a distinct read-only donor. The live comparison showed 23 commits on the Track-C side absent from `revival`; Track C was 4 ahead / 4 behind `main`. Reconcile by source and evidence, not wholesale merge.
-- GitHub reported 21 branch refs and `protected=false` for all of them at audit time, including `main` and `revival`. The read-only rule is not GitHub-enforced. This is a material safety gap. Do not change repository protection settings automatically; decide separately whether to add a `main` ruleset.
-- `revival` and `main` remain divergent from merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`; resolve the exact ahead/behind comparison against live HEAD immediately before any lineage decision. `research/track-c-c0` remains a separate read-only donor with 23 donor commits absent from the synthesis line at the audit comparison. Do not merge either lineage wholesale.
+- `main` is the sole canonical writable development line. All new PML changes are made directly on `main`.
+- `revival/boot-to-planet-v0` is retained as a historical snapshot only; do not make new commits there.
+- The full Track C donor history (tip `bd413f90079f0ff274f9d47164aa819a73025b81`) is already an ancestor of `main`. Its separate donor application was not copied into the active project tree.
+- The live GitHub branch list after integration contains only `main` and the historical `revival/boot-to-planet-v0` snapshot. No other branches should be created without explicit Owner approval.
+- GitHub Actions remain manual-only (`workflow_dispatch`). Do not dispatch or change triggers without explicit approval.
 - There was one open campaign issue (#18) and no open pull requests at audit time.
 - GitHub Actions remain `workflow_dispatch`-only. Do not dispatch a run or restore automatic triggers without explicit Owner approval.
 - Never force-push or rewrite history. The Owner has explicitly approved the exact 18-ref rename/delete workflow recorded in the ledger; do not expand it to any other branch. Never merge donor histories or modify repository permissions as part of this cleanup.
