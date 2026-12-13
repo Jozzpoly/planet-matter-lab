@@ -34,30 +34,32 @@ Authority is claim-specific: Owner statements establish goals and acceptance cri
 
 When records conflict, compare dates, exact commit/checkpoint and scope. Preserve older records as history; never transfer their PASS to newer code.
 
-## 3. Live baseline at the start of this audit
+## 3. Live baseline — 2026-12-13
 
-The branch was resolved on 2026-12-13 before this control-plane update:
+The latest Owner package receipt and the current build correction are separate checkpoints. Never merge their statuses.
 
 | Item | Observed state |
 |---|---|
 | Working ref | `revival/boot-to-planet-v0` |
-| Branch HEAD before this docs-only update | `d9c152c6fd95828829d14600e5e2bb2d56e76b70` |
-| Executable source/test checkpoint | `13d6d44d7ef3c967bc311bf712310490a8defada` |
-| Manifest | `pml-build.json` identifies `13d6d44` for source and tests |
-| Full native gate on this checkpoint | No `npm test`, `npm run check` or `npm run build` receipt |
-| GitHub statuses / Actions | No current status checks or workflow run |
+| Current source/test checkpoint | `a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49` |
+| Current manifest | `pml-build.json` identifies the current source/test checkpoint |
+| Latest completed Owner package | `3e83897425ebe74f80a942d455c6948376fbe1c9` |
+| Owner receipt scope | Source/test checkpoint `13d6d44d7ef3c967bc311bf712310490a8defada` |
+| Previous native result | `npm test` 442/442; `npm run check` 248 modules; `npm run build` PASS |
+| Current checkpoint gate | Pending: build artifact fix + regression test postdate the Owner receipt |
+| GitHub Actions | Manual-only; no workflow dispatched |
 | Product acceptance | No accepted playable planet |
 
-This control-plane change is documentation/metadata only. It must not be interpreted as a new executable checkpoint. Resolve live HEAD at the start of every session.
+The receipt is stored at [`evidence/native/2026-12-13-owner-gate.json`](../evidence/native/2026-12-13-owner-gate.json) and links to the [Owner's exact report](https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7662803027). It is historical evidence for its exact package and source/test scope; it is not a gate on the newer checkpoint.
 
 ### Existing evidence and limits
 
-- **Boundary-normal evidence:** 11/11 focused tests on Node 22.16.0 in an isolated scratch project using exact Git-blob-matched files. Not the full package gate. The API returns incident stored-trilinear derivatives/normals (2/4/8 at face/edge/vertex); it does not decide contact, support, character-up or gravity.
+- **Current build correction:** `scripts/build.mjs` now copies `agent-capabilities.json` into `dist/`; `tests/build-artifact-contract.test.js` runs the build and checks the advertised resource plus the capability map and provenance manifest. This patch is source-present, not yet native-verified.
+- **Latest Owner native receipt:** 442/442 tests, 248 JavaScript modules checked and build PASS on package `3e838974` / source-test checkpoint `13d6d44`, Node `v24.16.0`. It does not cover the later build correction.
+- **Boundary-normal evidence:** 11/11 focused tests on Node 22.16.0 in an isolated scratch project using exact Git-blob-matched files. The API returns incident stored-trilinear derivatives/normals (2/4/8 at face/edge/vertex); it does not decide contact, support, character-up or gravity.
 - **MCC-001 exact reference:** 12/12 cases in a V8 tool-isolate harness against recorded source. Not native `node --test`, a production candidate, a persistence test or independent external review.
 - **Negative controls:** committed tests reproduce defects in aggregate material composition, concurrent ownership recovery, spatial publication atomicity/domain membership and 32-bit signatures. Passing a negative control means the detector reproduced the defect, not product acceptance.
-- **Last complete Owner native gate:** exact `dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e` archive on 2026-12-07: 385/385 tests, check of 233 modules and build passed. It applies only to that historical radial-profile archive.
-- **Latest recorded Owner attempt:** `b80b554fa138ec4ad2eee24d781a5ab36aa6ac21` on 2026-12-08: 390/391 tests, one capability-map metadata assertion failed; check of 235 modules passed; supplied excerpt omitted the build result. It predates the later self-check refactor and does not verify the current checkpoint.
-- **Browser:** last complete six-state Opera matrix belongs to the old `dd72` radial CAVE profile. It does not verify `walkable-room-v1` or the current source/test checkpoint. No current Play acceptance is recorded.
+- **Browser:** Chrome's connected read-only tab exposes the Owner-local Planet Specimen page: `PML-PLANET-001-PRESENCE-V0`, WebGL2 READY, pawn status AIRBORNE. The connector did not execute input, did not provide an exact served-package SHA and did not verify CAVE-001 or `walkable-room-v1`. Opera can inspect public GitHub pages but rejected the Owner loopback URL. No current Play acceptance is recorded.
 
 ## 4. Product and engineering boundaries
 
@@ -122,20 +124,19 @@ A result can hold several labels, but each requires its own receipt. A test of a
 - There was one open campaign issue (#18) and no open pull requests at audit time.
 - GitHub Actions remain `workflow_dispatch`-only. Do not dispatch a run or restore automatic triggers without explicit Owner approval.
 - Never force-push, rewrite history, delete branches, merge donor histories or modify repository permissions without explicit authorization.
-- Make important application states addressable through validated URLs and expose runtime identity/diagnostics in accessible text. A cloud browser must not be assumed to reach Owner loopback. In this audit Opera inspected public GitHub pages but rejected `127.0.0.1`; no local runtime was inspected. The generic Browser connector could not be confidently identified as Chrome and its attempted ChatGPT page read was blocked.
+- Make important application states addressable through validated URLs and expose runtime identity/diagnostics in accessible text. A cloud browser must not be assumed to reach Owner loopback. Opera can inspect public GitHub pages but rejects the Owner's `127.0.0.1` runtime. The connected Chrome surface can read the existing local Planet Specimen accessibility tree, but it is read-only, does not provide a controlled input matrix, and did not expose a source/package SHA. Treat that as a live observation, not a browser receipt.
 - The next reusable tooling improvement is one cross-platform browser runner using the existing Node server, ephemeral ports, isolated profiles, explicit software/GPU modes, safe Windows process cleanup, console/network/runtime diagnostics and a machine-readable report with exact source/build identities. It should enhance the direct-link path, not replace it.
 
 ## 9. Current priority queue
 
-**First gate — exact native baseline.** On the exact current branch archive, obtain `npm test`, `npm run check` and `npm run build` receipts with Node version, commit SHA and full summaries. Do not infer this from `pml-build.json`, an isolated harness or a capability map.
+**Immediate gate — verify the build-artifact correction.** Run `npm test`, `npm run check` and `npm run build` on the exact current package. The last Owner receipt (442/442; 248 modules; build PASS) belongs to the preceding package and must not be inherited.
 
-After that:
-1. independently challenge MCC-001's exact oracle and fixture assumptions before implementing a production material path;
-2. in parallel, continue bounded Presence boundary analysis with the one-sided evidence API, keeping source feature, geometry, gravity and support separate;
-3. select the smallest next implementation slice from whichever result most reduces uncertainty;
-4. later, build the shared cross-platform browser runner and exact CAVE matrix so software and hardware rendering cannot be confused.
+Then advance three bounded tracks without creating a broad framework:
+1. **Delivery infrastructure:** finish the cross-platform Chromium runner and six-state CAVE Inspect matrix. Use the existing Node server, isolated browser profiles, explicit software/GPU modes, renderer identity, console/network diagnostics and machine-readable receipts.
+2. **Material continuity:** obtain independent adversarial review of MCC-001's fixture and oracle, then compare at least two bounded spatial-material candidates against its exact reference and the current negative controls.
+3. **Presence:** design a rejecting v1 falsifier on the actual CAVE specimen. Keep geometry, gravity, contact, support, character-up and swept finite-body movement distinct; do not extend Presence v0 into the permanent motor.
 
-Do not begin with a universal Matter framework, global representation selection, history consolidation or a large new roadmap.
+Converge only when both Presence and material operations can act on the same world identity/revision. Do not select a global representation, build a universal Matter framework, consolidate history or add more research lanes merely to show activity.
 
 ## 10. Documentation discipline
 

@@ -430,7 +430,7 @@
         "cameraPresetTests": {
           "file": "tests/cave-camera-presets.test.js",
           "authoredCases": 9,
-          "status": "committed-awaiting-exact-package-gate",
+          "status": "native-package-test-pending-after-build-artifact-fix",
           "historicalCasesInLastFullGate": 8,
           "requiresFreshExactPackageGate": true
         }
@@ -534,31 +534,31 @@
     "observationScopeKind": "historical-link-control-v1-observation"
   },
   "releaseGates": {
-    "nativeTests": "Pending: no full npm test run is recorded for the current source/test checkpoint 13d6d44d7ef3c967bc311bf712310490a8defada.",
-    "nativeSyntaxCheck": "The last supplied Owner syntax-check PASS is on historical HEAD b80b554 (235 modules); no current-checkpoint syntax receipt is recorded.",
-    "staticBuild": "The supplied latest Owner attempt on b80b554 did not include a build result; no current-checkpoint build receipt is recorded.",
-    "fullBrowserVerification": "Historical only: the complete six-state Opera matrix belongs to exact dd72 radial CAVE. The current source/test checkpoint and walkable-room profile have no browser receipt.",
-    "ownerProductAcceptance": "Not assessed. CAVE Inspect and Presence v0 are not accepted as playable.",
+    "nativeTests": "Current checkpoint requires an exact rerun after the build-artifact correction. The previous Owner receipt applies only to package 3e838974 / source-test checkpoint 13d6d44.",
+    "nativeSyntaxCheck": "Pending on current checkpoint.",
+    "staticBuild": "Pending on current checkpoint.",
+    "fullBrowserVerification": "Historical six-state matrix exists for the older radial CAVE profile; current Chrome observation is read-only and not source-bound.",
+    "ownerProductAcceptance": "Not assessed for a playable planet.",
     "githubActions": "not-triggered; manual-only",
     "statuses": {
-      "nativeTests": "pending",
-      "syntaxCheck": "passed-on-latest-owner-attempted-head",
-      "staticBuild": "not-confirmed-in-latest-owner-excerpt",
+      "nativeTests": "pending-after-build-artifact-fix",
+      "syntaxCheck": "pending-after-build-artifact-fix",
+      "staticBuild": "pending-after-build-artifact-fix",
       "browser": "partial-historical-radial-profile-only",
       "walkableRoomBrowser": "not-run",
+      "currentChromeObservation": "read-only-unbound",
       "ownerProductAcceptance": "not-assessed"
     },
     "currentCheckpoint": {
-      "sourceTestCommit": "13d6d44d7ef3c967bc311bf712310490a8defada",
+      "sourceTestCommit": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
       "nativePackage": "pending",
       "browserOnCurrentCheckpoint": "not-run",
       "walkableRoomBrowser": "not-run",
-      "ownerProductAcceptance": "not-assessed",
-      "note": "The statuses in releaseGates.statuses retain their dated historical meaning. Use this currentCheckpoint and currentEvidenceOverride for the active package state."
+      "ownerProductAcceptance": "not-assessed"
     }
   },
   "knownGaps": [
-    "No full npm test, npm run check or npm run build receipt exists for the current executable source/test checkpoint 13d6d44d7ef3c967bc311bf712310490a8defada.",
+    "The last Owner native PASS (442/442, check 248 modules, build PASS) is bound to package 3e838974 and executable checkpoint 13d6d44. The later build-artifact correction at a4f5ea4 requires a new exact native package gate.",
     "No current-source browser verification or Owner acceptance exists for the walkable-room-v1 profile; the last complete six-state Opera matrix was the older dd72 radial CAVE archive.",
     "Presence v0 remains a rough spherical-proxy comparator: finite-body sweep, stable support/contact, declared character-up policy, physically justified cave gravity and reliable braking are not accepted.",
     "CAVE-001 remains an Inspect specimen, not a continuous natural cave route or Play-ready planetary environment.",
@@ -578,11 +578,11 @@
   },
   "selfValidation": {
     "testFile": "tests/agent-capabilities.test.js",
-    "nativeExecution": "pending-exact-package-rerun",
+    "nativeExecution": "pending-after-build-artifact-fix",
     "purpose": "Checks independent capability-map contracts, source-path integrity, evidence receipts, and the local static-server route.",
-    "nativeExecutionNote": "The metadata checks are split into named independent test groups so one failure does not hide later contract failures. The current source/test checkpoint still requires an exact native package rerun.",
+    "nativeExecutionNote": "The last Owner native PASS validates the prior executable checkpoint. The build-artifact correction and its new regression test have not yet been run through the full native package gate.",
     "authoredGroups": 10,
-    "testCheckpoint": "32aeaea13c942a7e7db247666b640830f601882f"
+    "testCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49"
   },
   "latestOwnerObservation": {
     "date": "2026-12-06",
@@ -660,12 +660,12 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
-    "sourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "sourceCodeCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
+    "sourceTestCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "Focused add-on: Node.js v22.16.0 isolated test run, 11/11 PASS with exact Git-blob-matched source and test files. The branch now exposes an additive one-sided trilinear boundary-normal evidence API and CAVE query method. Tests cover face/edge/vertex 2/4/8 incident-cell derivatives; kink, opposed, degenerate and non-finite sets; magnitude-only derivative jumps; positive field-scale invariance; 135 host-sphere grid-edge and 2,864 grid-vertex samples across N=40/48/56/64/80; domain/incomplete-neighbourhood statuses; immutability; and World Query integration. Existing samplePoint() behavior and Presence motor policy are unchanged. The returned enclosing cap applies only to adjacent normals of the stored trilinear interpolant; it is a normalized-mean-axis cap, not minimal, and does not guarantee enclosing the analytic/source normal. Focused run is not full npm test/check/build; no browser Play runtime, continuous sweep, external review or Owner acceptance.",
-    "validationStatus": "pending-exact-package-rerun"
+    "validation": "The current source/test checkpoint adds the capability map to dist and a regression test that runs the build and compares the packaged capability map and provenance manifest with source. The prior Owner receipt (442/442 tests, 248 modules, build PASS) belongs to package 3e838974 and checkpoint 13d6d44 only; it does not validate this changed checkpoint.",
+    "validationStatus": "pending-after-build-artifact-fix"
   },
   "latestBrowserObservation": {
     "date": "2026-12-07",
@@ -736,105 +736,101 @@
     "overallStatus": "All six named views render. Renderer packing correction is visible and diagnostics are clean. Entrance framing and chamber spatial legibility remain presentation work."
   },
   "latestNativeGate": {
-    "date": "2026-12-07",
-    "packageCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
-    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e.zip",
-    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
-    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
-    "npmTest": {
-      "status": "passed",
-      "total": 385,
-      "passed": 385,
-      "failed": 0,
-      "skipped": 0,
-      "cancelled": 0,
-      "todo": 0,
-      "durationMs": 86200
+    "schema": "pml.owner-native-gate-receipt",
+    "schemaVersion": 1,
+    "receiptId": "owner-native-gate-2026-12-13-3e838974",
+    "evidenceKind": "owner-supplied-command-receipt",
+    "observedAt": "2026-12-13T00:26:37Z",
+    "repository": "Jozzpoly/planet-matter-lab",
+    "branch": "revival/boot-to-planet-v0",
+    "package": {
+      "testedCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+      "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/3e83897425ebe74f80a942d455c6948376fbe1c9.zip",
+      "sourceCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+      "testCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada"
     },
-    "npmRunCheck": {
-      "status": "passed",
-      "javascriptModules": 233
+    "runtime": {
+      "node": "v24.16.0",
+      "platform": "Windows; exact OS release not included in the recorded receipt"
     },
-    "npmRunBuild": {
-      "status": "passed",
-      "description": "Built the research laboratory, existing instruments, and standalone Planet Specimen 001."
+    "commands": [
+      {
+        "command": "npm test",
+        "status": "passed",
+        "total": 442,
+        "passed": 442,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "command": "npm run check",
+        "status": "passed",
+        "javascriptModules": 248
+      },
+      {
+        "command": "npm run build",
+        "status": "passed"
+      }
+    ],
+    "sourceBinding": {
+      "status": "verified-by-commit-comparison",
+      "note": "The Owner-tested package commit is a documentation/metadata-only descendant of the exact source and test checkpoint recorded above. The receipt validates that executable source/test checkpoint, not later executable changes."
     },
-    "npmRunServe": {
-      "status": "started",
-      "url": "http://127.0.0.1:8123/"
-    },
-    "evidence": "Owner supplied complete Windows PowerShell 5.1 output for exact archive dd72. The local server was then inspected through Owner-connected Opera. This gate predates the subsequent oblique Entrance camera source/test commits."
+    "limits": [
+      "This receipt does not establish browser verification of CAVE-001 or walkable-room-v1.",
+      "This receipt does not establish Presence v1, spatial cut/lift/place, persistent world edits, save/load, or Owner acceptance of a playable planet.",
+      "The receipt does not apply to executable source or test changes committed after the tested package."
+    ],
+    "sourceUrl": "https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7662803027"
   },
   "currentEvidenceOverride": {
     "date": "2026-12-13",
     "status": "current-live-state",
     "workingRef": "revival/boot-to-planet-v0",
-    "branchHeadBeforeThisControlPlaneUpdate": "d9c152c6fd95828829d14600e5e2bb2d56e76b70",
-    "sourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "sourceTestCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
     "sourceTestCheckpointIsExecutableAuthority": true,
-    "sourceTestCheckpointNote": "pml-build.json identifies this exact commit for both current source and tests. The control-plane update is documentation/metadata only and does not change executable source or tests.",
+    "sourceTestCheckpointNote": "This is the first commit that changes executable build behavior and adds a build-artifact regression test after the Owner-tested package. The current native gate must be rerun on this checkpoint. The following control-plane commit updates documentation and metadata only.",
     "nativePackageGate": {
-      "status": "not-run-on-current-source-test-checkpoint",
+      "status": "pending-after-build-artifact-fix",
+      "currentSourceTestCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
       "requiredCommands": [
         "npm test",
         "npm run check",
         "npm run build"
       ],
-      "latestOwnerAttempt": {
-        "date": "2026-12-08",
-        "testedCommit": "b80b554fa138ec4ad2eee24d781a5ab36aa6ac21",
-        "npmTest": "390/391; one capability-map historical-phrase assertion failed before the later self-check refactor",
-        "npmRunCheck": "passed; 235 JavaScript modules",
-        "npmRunBuild": "result not present in the supplied Owner excerpt",
-        "scope": "historical attempt only; not a gate on the current source/test checkpoint"
-      },
-      "lastCompleteOwnerGate": {
-        "date": "2026-12-07",
-        "packageCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
-        "npmTest": "385/385 passed",
-        "npmRunCheck": "passed; 233 JavaScript modules",
-        "npmRunBuild": "passed",
-        "scope": "exact historical radial-profile archive only"
-      }
+      "lastCompletedOwnerReceipt": "evidence/native/2026-12-13-owner-gate.json",
+      "lastCompletedPackageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+      "lastCompletedSourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+      "interpretation": "The 442/442, 248-module and build PASS receipt is valid for the exact prior executable checkpoint only. The new build copy and regression test are not covered."
     },
     "focusedEvidence": {
       "trilinearBoundaryNormalEvidence": {
         "status": "passed-focused-isolated-not-full-package",
         "sourceTestCommit": "13d6d44d7ef3c967bc311bf712310490a8defada",
         "runtime": "Node.js v22.16.0",
-        "command": "node --test tests/trilinear-boundary-normal-evidence.test.js tests/trilinear-world-query-boundary-evidence.test.js",
-        "passed": 11,
-        "failed": 0,
-        "sourceMode": "exact Git-blob-matched files in an isolated scratch project"
+        "passed": 11
       },
       "mcc001ReferenceOracle": {
         "status": "passed-v8-tool-isolate-not-native-node",
         "sourceCommit": "a8b32bc3e8df30af67123e99cff2ad10a163f7ff",
         "passed": 12,
-        "failed": 0,
         "independentExternalReview": "not-performed",
         "productionCandidate": "not-implemented"
       },
       "negativeControls": {
         "status": "known-current-defects-reproduced",
-        "materialComposition": "aggregate ownership ledger assigns incorrect local composition to spatially extracted material",
-        "ownershipRecovery": "two recovered intents can both be marked committed while one fragment is lost",
-        "spatialPublication": "non-atomic revision mutation and foreign-domain snapshot acceptance reproduced",
-        "contentFingerprint": "FNV-1a 32-bit collision demonstrated",
-        "interpretation": "passing these tests proves reproduction of the defects, not product acceptance"
+        "interpretation": "Passing these tests demonstrates reproduction of known defects, not product acceptance."
       }
     },
     "browser": {
-      "status": "no-current-source-test-checkpoint-browser-verification",
-      "lastCompleteMatrix": {
-        "date": "2026-12-07",
-        "browser": "Owner-connected Opera",
-        "packageCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
-        "scope": "six named view/representation states of the older radial CAVE profile only"
-      },
-      "walkableRoomProfile": "not-browser-verified",
-      "ownerProductAcceptance": "not-assessed",
-      "currentAuditLimit": "Opera could inspect public GitHub pages but rejected the Owner loopback address; the generic Browser connector could not be confirmed as Chrome and its attempted ChatGPT page read was blocked."
+      "status": "live-read-only-observation-not-source-bound",
+      "browser": "Chrome connected browser tab",
+      "url": "http://127.0.0.1:8123/planet-viewer.html?pml=1&mode=field&view=custom&camera=1.554%2C0.08%2C25%2C0%2C0%2C0&clip=off&side=negative&samples=off&x=0.1154701",
+      "runtimeBuildId": "PML-PLANET-001-PRESENCE-V0",
+      "webgl2": "ready",
+      "pawnStatus": "AIRBORNE",
+      "pawnSpeed": "1.42 wu/s",
+      "scope": "Accessibility-tree text from an already-open Owner-local tab. This is not a controlled input test, screenshot receipt, CAVE-001 browser test, or exact source/package identity."
     },
     "githubActions": {
       "workflow": "workflow_dispatch-only",
@@ -847,7 +843,7 @@
       "cave": "CAVE-001 is Inspect-only; walkable-room-v1 remains experimental and Owner-unaccepted.",
       "material": "No accepted spatial material cut/lift/place path or durable edited-world persistence exists."
     },
-    "immediateNextGate": "Obtain the exact full native package baseline on the current branch archive. Then independently challenge MCC-001's reference/fixture assumptions while the bounded Presence boundary investigation continues in parallel."
+    "immediateNextGate": "Run the exact full native package gate on this checkpoint. Then continue the browser-runner/CAVE verification improvement and independent MCC-001 and Presence reviews."
   },
   "latestDiagnosticInstrumentation": {
     "date": "2026-12-07",
@@ -943,36 +939,102 @@
     "currentBranchHeadPolicy": "Resolve revival/boot-to-planet-v0 HEAD immediately before packaging; package that exact HEAD and keep source/test checkpoint identities from pml-build.json."
   },
   "latestOwnerNativeGate": {
-    "date": "2026-12-07",
-    "packageCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
-    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e.zip",
-    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
-    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
-    "npmTest": {
-      "status": "passed",
-      "total": 385,
-      "passed": 385,
-      "failed": 0,
-      "skipped": 0,
-      "cancelled": 0,
-      "todo": 0,
-      "durationMs": 86200
+    "schema": "pml.owner-native-gate-receipt",
+    "schemaVersion": 1,
+    "receiptId": "owner-native-gate-2026-12-13-3e838974",
+    "evidenceKind": "owner-supplied-command-receipt",
+    "observedAt": "2026-12-13T00:26:37Z",
+    "repository": "Jozzpoly/planet-matter-lab",
+    "branch": "revival/boot-to-planet-v0",
+    "package": {
+      "testedCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+      "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/3e83897425ebe74f80a942d455c6948376fbe1c9.zip",
+      "sourceCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+      "testCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada"
     },
-    "npmRunCheck": {
-      "status": "passed",
-      "javascriptModules": 233
+    "runtime": {
+      "node": "v24.16.0",
+      "platform": "Windows; exact OS release not included in the recorded receipt"
     },
-    "npmRunBuild": {
-      "status": "passed",
-      "description": "Built the research laboratory, existing instruments, and standalone Planet Specimen 001."
+    "commands": [
+      {
+        "command": "npm test",
+        "status": "passed",
+        "total": 442,
+        "passed": 442,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "command": "npm run check",
+        "status": "passed",
+        "javascriptModules": 248
+      },
+      {
+        "command": "npm run build",
+        "status": "passed"
+      }
+    ],
+    "sourceBinding": {
+      "status": "verified-by-commit-comparison",
+      "note": "The Owner-tested package commit is a documentation/metadata-only descendant of the exact source and test checkpoint recorded above. The receipt validates that executable source/test checkpoint, not later executable changes."
     },
-    "npmRunServe": {
-      "status": "started",
-      "url": "http://127.0.0.1:8123/"
-    },
-    "evidence": "Owner supplied complete Windows PowerShell 5.1 output for exact archive dd72. The local server was then inspected through Owner-connected Opera. This gate predates the subsequent oblique Entrance camera source/test commits."
+    "limits": [
+      "This receipt does not establish browser verification of CAVE-001 or walkable-room-v1.",
+      "This receipt does not establish Presence v1, spatial cut/lift/place, persistent world edits, save/load, or Owner acceptance of a playable planet.",
+      "The receipt does not apply to executable source or test changes committed after the tested package."
+    ],
+    "sourceUrl": "https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7662803027"
   },
   "latestOwnerNativeRun": {
+    "schema": "pml.owner-native-gate-receipt",
+    "schemaVersion": 1,
+    "receiptId": "owner-native-gate-2026-12-13-3e838974",
+    "evidenceKind": "owner-supplied-command-receipt",
+    "observedAt": "2026-12-13T00:26:37Z",
+    "repository": "Jozzpoly/planet-matter-lab",
+    "branch": "revival/boot-to-planet-v0",
+    "package": {
+      "testedCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+      "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/3e83897425ebe74f80a942d455c6948376fbe1c9.zip",
+      "sourceCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+      "testCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada"
+    },
+    "runtime": {
+      "node": "v24.16.0",
+      "platform": "Windows; exact OS release not included in the recorded receipt"
+    },
+    "commands": [
+      {
+        "command": "npm test",
+        "status": "passed",
+        "total": 442,
+        "passed": 442,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "command": "npm run check",
+        "status": "passed",
+        "javascriptModules": 248
+      },
+      {
+        "command": "npm run build",
+        "status": "passed"
+      }
+    ],
+    "sourceBinding": {
+      "status": "verified-by-commit-comparison",
+      "note": "The Owner-tested package commit is a documentation/metadata-only descendant of the exact source and test checkpoint recorded above. The receipt validates that executable source/test checkpoint, not later executable changes."
+    },
+    "limits": [
+      "This receipt does not establish browser verification of CAVE-001 or walkable-room-v1.",
+      "This receipt does not establish Presence v1, spatial cut/lift/place, persistent world edits, save/load, or Owner acceptance of a playable planet.",
+      "The receipt does not apply to executable source or test changes committed after the tested package."
+    ],
+    "sourceUrl": "https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7662803027"
+  },
+  "previousOwnerNativeRun": {
     "observedAt": "2026-12-08T18:46:15Z",
     "testedCommit": "b80b554fa138ec4ad2eee24d781a5ab36aa6ac21",
     "node": "v24.16.0",
@@ -1003,39 +1065,6 @@
     "status": "One capability-map metadata assertion failed on the phrase 'custom camera restore'.",
     "statusCode": "metadata-self-check-failure-summary-incomplete",
     "statusNote": "One metadata self-check failure was reported. The supplied excerpt does not contain the final aggregate summary or npm run build result."
-  },
-  "previousOwnerNativeRun": {
-    "observedAt": "2026-12-08T18:24:49Z",
-    "testedCommit": "b5faa6bdff5b9d14d2b081da426ec262c644e16d",
-    "node": "v24.16.0",
-    "npmTest": {
-      "total": 391,
-      "passed": 390,
-      "failed": 1,
-      "failures": [
-        {
-          "test": "agent capability map is consistent with the source tree and evidence ledger",
-          "file": "tests/agent-capabilities.test.js:150",
-          "assertion": "/385\\/385 passed/i",
-          "actual": "The historical run was described as 'passed 385/385', so the prose did not match the test's expected phrase '385/385 passed'.",
-          "finding": "Evidence wording mismatch only. The other 390 tests, including all CAVE radial camera, bent entrance, viewer adapter, route, geometry and projection cases, passed."
-        }
-      ]
-    },
-    "npmRunCheck": {
-      "status": "passed",
-      "javascriptModules": 235
-    },
-    "npmRunBuild": {
-      "status": "passed"
-    },
-    "npmRunServe": {
-      "status": "started",
-      "address": "http://127.0.0.1:8123/"
-    },
-    "status": "single-metadata-self-check-failure",
-    "statusNote": "390/391 tests passed. The one failure was an exact-phrase assertion on historical browser-observation prose, not a product behavior failure.",
-    "statusCode": "metadata-self-check-failure"
   },
   "historicalOwnerNativeRun": {
     "archiveCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
@@ -1593,5 +1622,38 @@
       "No contact/support, finite-body sweep, locomotion, gravity or character-up policy is implemented by this API.",
       "11/11 is a focused isolated Node test run, not full repository npm test/check/build."
     ]
+  },
+  "olderOwnerNativeRun": {
+    "observedAt": "2026-12-08T18:24:49Z",
+    "testedCommit": "b5faa6bdff5b9d14d2b081da426ec262c644e16d",
+    "node": "v24.16.0",
+    "npmTest": {
+      "total": 391,
+      "passed": 390,
+      "failed": 1,
+      "failures": [
+        {
+          "test": "agent capability map is consistent with the source tree and evidence ledger",
+          "file": "tests/agent-capabilities.test.js:150",
+          "assertion": "/385\\/385 passed/i",
+          "actual": "The historical run was described as 'passed 385/385', so the prose did not match the test's expected phrase '385/385 passed'.",
+          "finding": "Evidence wording mismatch only. The other 390 tests, including all CAVE radial camera, bent entrance, viewer adapter, route, geometry and projection cases, passed."
+        }
+      ]
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 235
+    },
+    "npmRunBuild": {
+      "status": "passed"
+    },
+    "npmRunServe": {
+      "status": "started",
+      "address": "http://127.0.0.1:8123/"
+    },
+    "status": "single-metadata-self-check-failure",
+    "statusNote": "390/391 tests passed. The one failure was an exact-phrase assertion on historical browser-observation prose, not a product behavior failure.",
+    "statusCode": "metadata-self-check-failure"
   }
 }

@@ -3,17 +3,17 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "revival/boot-to-planet-v0",
-  "sourceCodeCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
-  "sourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+  "sourceCodeCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
+  "sourceTestCheckpoint": "a4f5ea483f49ed5cf7e5b33a3745ae841bdb7c49",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
     "caveWalkable": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "Exact source commit adding sampleTrilinearBoundaryNormalEvidence() for exact same-point one-sided derivatives of all incident stored trilinear polynomials (2/4/8 at face/edge/vertex) and the additive CAVE World Query sampleBoundaryNormalEvidence() method. Existing samplePoint() and its unresolved boundary status are unchanged. This identifies source presence only; validation remains a separate gate.",
-    "sourceTestCheckpoint": "Exact source/test commit adding the one-sided trilinear boundary-normal evidence module, CAVE World Query adapter method and 11 focused tests. Tests cover 2/4/8 incident derivatives, kink/opposed/degenerate/invalid sets, magnitude vs normal direction, positive field-scale invariance, 135 host-sphere grid-edge and 2,864 grid-vertex samples across resolutions 40–80, domain boundaries, immutability and adapter integration. Test-source presence only; validation remains a separate claim.",
+    "sourceCodeCheckpoint": "Build contract correction: the production build now packages agent-capabilities.json beside index.html and pml-build.json, so the advertised machine-readable resource is available in dist. This changes delivery, not planetary runtime semantics.",
+    "sourceTestCheckpoint": "Adds tests/build-artifact-contract.test.js. The test executes scripts/build.mjs and verifies that index.html, agent-capabilities.json, pml-build.json and planet-viewer.html exist in dist, the advertised capability-map link resolves to a byte-equivalent JSON resource, and the packaged capability map and provenance manifest match their source versions.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Source and test checkpoints identify the exact commit containing this additive evidence API. The 11/11 focused Node.js run is not a full repository package receipt. samplePoint() remains conservatively unresolved at cell boundaries; the new method exposes evidence only and does not choose contact/controller policy. Native full-package validation and browser inspection remain separate gates."
+  "note": "This checkpoint identifies the build-artifact correction and its regression test. The latest completed Owner receipt is for the preceding package 3e838974 / checkpoint 13d6d44 and does not validate this change. Run npm test, npm run check and npm run build on the exact current package before promoting it."
 }
