@@ -1,7 +1,9 @@
+> **Branch-policy update — 2026-12-13.** `main` is now the canonical working line. The former revival line was integrated into main with both histories retained; the Track C donor history is also preserved in the ancestry. The old branch inventory and 18-branch cleanup procedure below are historical and must not be executed. No new branches without explicit Owner approval.
+
 # Repository housekeeping and reduction plan — 2026-12-13
 
 **Status:** the navigation/control-plane cleanup is committed; branch rename helper is prepared; branch refs are not yet renamed or deleted.  
-**Working line:** `revival/boot-to-planet-v0`  
+**Working line:** `main`  
 **Scope:** reduce navigation and maintenance burden without destroying unique research or weakening product verification.
 
 ## Decisions already applied
