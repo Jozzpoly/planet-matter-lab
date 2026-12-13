@@ -167,6 +167,7 @@ export const createCaveWalkablePlanetTruth = (options = {}) => {
   // The surface aperture is lateral to the room's radial axis. Compute its
   // actual shell crossing for camera targeting and later entrance tools.
   let entranceSurfaceCenter = null;
+  let entranceSegmentIndex = -1;
   for (let index = 0; index < passagePoints.length - 1; index += 1) {
     const segmentStart = passagePoints[index];
     const segment = sub(passagePoints[index + 1], segmentStart);
@@ -181,6 +182,7 @@ export const createCaveWalkablePlanetTruth = (options = {}) => {
       .find((value) => value >= 0 && value <= 1);
     if (t !== undefined) {
       entranceSurfaceCenter = add(segmentStart, scale(segment, t));
+      entranceSegmentIndex = index;
       break;
     }
   }
@@ -188,8 +190,11 @@ export const createCaveWalkablePlanetTruth = (options = {}) => {
   const entranceDirection = normalize(entranceSurfaceCenter, 'Entrance surface direction');
 
   let passagePathLength = 0;
-  for (let index = 0; index < passagePoints.length - 1; index += 1) {
+  for (let index = 0; index < entranceSegmentIndex; index += 1) {
     passagePathLength += length(sub(passagePoints[index + 1], passagePoints[index]));
+  }
+  if (entranceSegmentIndex >= 0) {
+    passagePathLength += length(sub(entranceSurfaceCenter, passagePoints[entranceSegmentIndex]));
   }
   let passageMaximumGradeRadians = null;
   if (passagePathProfile === 'planetary-ascent-v2') {

@@ -74,7 +74,7 @@ test('the ramp leaves the chamber floor tangentially and has a bounded planetary
   assert.ok(Math.abs(length(metadata.entranceSurfaceCenter)-metadata.planetRadius)<1e-8);
   assert.ok(dot(normalize(metadata.entranceDirection),radial)<-0.9,'the exit should emerge on the far side after the long ascent');
   assert.ok(metadata.passageMaximumGradeRadians<Math.PI/12);
-  assert.ok(metadata.passagePathLength>35&&metadata.passagePathLength<50);
+  assert.ok(metadata.passagePathLength>20&&metadata.passagePathLength<30,'only the underground centreline length counts as the passage');
 
   const firstWalker=createCaveWalker(metadata);
   const firstFrame=createFrame(points,0,metadata);
@@ -114,7 +114,7 @@ test('stored trilinear field certifies finite capsule clearance at distributed p
   const radius=specimen.metadata.passageRadius;
   const sampleIndices=Array.from({length:17},(_,index)=>Math.round(index*(points.length-1)/16));
   for(const index of sampleIndices){
-    const frame=createFrame(points,index,metadata);
+    const frame=createFrame(points,index,specimen.metadata);
     const pose=createBodyPose(frame,radius);
     const shape=query.queryStaticShape({
       type:'capsule',radius:CAVE_WALKER_BODY.radius,
