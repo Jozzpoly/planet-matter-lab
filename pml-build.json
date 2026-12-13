@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "main",
-  "sourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
-  "sourceTestCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+  "sourceCodeCheckpoint": "92951d6ac67be9b39a3163f0aa4b5edfa6d0db38",
+  "sourceTestCheckpoint": "92951d6ac67be9b39a3163f0aa4b5edfa6d0db38",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
@@ -15,5 +15,5 @@
     "sourceTestCheckpoint": "The build-artifact contract test runs scripts/build.mjs and verifies index.html, agent-capabilities.json, pml-build.json and planet-viewer.html in dist. It resolves the Owner receipt path from the built capability map, validates that the path cannot escape dist, and confirms the packaged receipt, capability map and provenance manifest match their source versions.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Current canonical branch: main. The source/test checkpoint 980628d7a0bb54b294ee89f307ec1ed0f4f487b8 is an ancestor of main. Owner reported 443/443 tests and 249-module syntax check PASS on archive cdc17e49e1fd41c43963e69686c7f2c0999375ce created before the former revival branch ref was deleted. No src/ or tests/ paths changed between that checkpoint and pre-repair main HEAD edaba841167c699c783f7d67de64eac237f6828b. The separate npm run build was invoked but its final completion output was not supplied; standalone build status is unconfirmed. Do not infer Owner Play acceptance."
+  "note": "Current canonical branch: main. Current source/test checkpoint: 92951d6ac67be9b39a3163f0aa4b5edfa6d0db38. This checkpoint includes focused fixes for atomic multi-origin revision commits (880bfb6) and publication rejection of out-of-domain or grid-mismatched snapshots (92951d6). An exact-Git-blob isolated regression harness passed 4/4 on Node.js v22.16.0. The earlier Owner 443/443 and 249-module result applies only to pre-repair checkpoint 980628 and must not be inherited. Current main still requires npm test, npm run check and standalone npm run build. Do not infer Owner Play acceptance."
 }

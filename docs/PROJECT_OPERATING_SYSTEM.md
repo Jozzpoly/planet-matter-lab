@@ -37,34 +37,33 @@ When records conflict, compare dates, exact commit/checkpoint and scope. Preserv
 
 ## 3. Live baseline — 2026-12-13
 
-The latest Owner package receipt and the build-artifact correction are separate checkpoints. The receipt was produced on the former `revival` ref; its executable source/test tree is now an ancestor of the single live `main` branch. Never merge receipt scopes.
+Current canonical branch is `main`. The last Owner package is a historical baseline, not evidence for the two source/test repairs now present on main.
 
 | Item | Observed state |
 |---|---|
 | Working ref | `main` (only live branch ref) |
-| Pre-repair `main` HEAD | `edaba841167c699c783f7d67de64eac237f6828b` |
-| Executable source checkpoint | `980628d7a0bb54b294ee89f307ec1ed0f4f487b8` |
-| Executable test checkpoint | `980628d7a0bb54b294ee89f307ec1ed0f4f487b8` |
-| Checkpoint relation | Source/test checkpoint is an ancestor of `main`; no `src/` or `tests/` paths changed after it through pre-repair HEAD |
-| Latest Owner-tested archive | `cdc17e49e1fd41c43963e69686c7f2c0999375ce` (created on the now-deleted `revival` ref before integration) |
-| Latest Owner partial result | 443/443 tests PASS; `npm run check` reports 249 modules PASS |
-| Separate build result | `npm run build` was invoked, but final completion output was not supplied; **unconfirmed** |
-| Previous complete Owner receipt | Package `3e838974`; 442/442 tests, 248 modules and build PASS (source/test `13d6d44`) — historical scope only |
-| GitHub Actions | Manual-only (`workflow_dispatch`); no workflow dispatched for this repair |
+| Current main HEAD | `92951d6ac67be9b39a3163f0aa4b5edfa6d0db38` |
+| Current source/test checkpoint | `92951d6ac67be9b39a3163f0aa4b5edfa6d0db38` |
+| Last Owner-tested source/test checkpoint | `980628d7a0bb54b294ee89f307ec1ed0f4f487b8` |
+| Last Owner package | `cdc17e49e1fd41c43963e69686c7f2c0999375ce` (created before the old `revival` ref was deleted) |
+| Historical Owner test/check | 443/443 tests PASS; 249 JavaScript modules checked PASS at `980628d` |
+| Current focused regression evidence | 4/4 PASS on exact Git blobs in isolated Node.js v22.16.0 harness |
+| Current full native gate | Not run after source/test commits `880bfb6` and `92951d6` |
+| Current standalone build | Not run / unconfirmed on current main |
+| GitHub Actions | Manual-only (`workflow_dispatch`); no workflow dispatched |
 | Product acceptance | No accepted playable planet |
 
-The partial receipt is stored at [`evidence/native/2026-12-13-owner-partial-gate.json`](../evidence/native/2026-12-13-owner-partial-gate.json) and links to the [Owner's exact report](https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7663217592). The previous complete receipt is [`evidence/native/2026-12-13-owner-gate.json`](../evidence/native/2026-12-13-owner-gate.json). Each remains bound to its exact package and source/test scope.
+The old Owner receipt does not cover the current source/test checkpoint. The two focused fixes have a narrow exact-blob test receipt; do not promote that result to a full native gate.
 
 ### Existing evidence and limits
 
-- **Latest Owner package run:** exact archive `cdc17e49` / source-test checkpoint `980628`; the Owner reported 443/443 tests PASS and `npm run check` PASS for 249 JavaScript modules. The archive was created on the former `revival` branch before integration. `980628` is an ancestor of current `main`, and `src/` plus `tests/` are unchanged between that checkpoint and pre-repair `main` HEAD. The result is applicable to the current executable source/test tree, but it is not a separately executed package on `main`. The immutable partial report is `evidence/native/2026-12-13-owner-partial-gate.json`. The separate `npm run build` completion remains unconfirmed.
-- **Build correction exercised inside the suite:** `tests/build-artifact-contract.test.js` invokes `scripts/build.mjs` and verifies `dist/index.html`, the agent capability map, build manifest, Planet Viewer and the receipt referenced by the map. This contract passed as part of 443/443. It is not a substitute for recording the separate build command's completion.
-- **Previous complete Owner receipt:** package `3e838974` / source-test `13d6d44`, Node `v24.16.0`, 442/442 tests, 248 modules and standalone build PASS. It is valid only for that earlier package.
-- **Boundary-normal evidence:** 11/11 focused tests on Node 22.16.0 in an isolated scratch project using exact Git-blob-matched files. The API returns incident stored-trilinear derivatives/normals (2/4/8 at face/edge/vertex); it does not decide contact, support, character-up or gravity.
-- **MCC-001 exact reference:** 12/12 cases in a V8 tool-isolate harness against recorded source. Not native `node --test`, a production candidate, a persistence test or independent external review.
-- **Negative controls:** committed tests reproduce defects in aggregate material composition, concurrent ownership recovery, spatial publication atomicity/domain membership and 32-bit signatures. Passing a negative control means the detector reproduced the defect, not product acceptance.
-- **Browser:** Chrome's connected read-only tab exposes the Owner-local Planet Specimen page: `PML-PLANET-001-PRESENCE-V0`, WebGL2 READY, pawn status AIRBORNE. The connector did not execute input, did not provide an exact served-package SHA and did not verify CAVE-001 or `walkable-room-v1`. Opera can inspect public GitHub pages but rejected the Owner loopback URL. No current Play acceptance is recorded.
+- **Atomic revision commit:** `ChunkSemanticAuthority.commit()` now validates every affected origin before mutating revisions, accepted snapshots or tickets. Regression proves rejected commits leave the entire prior state untouched and a pending work ticket remains current.
+- **Publication domain:** `ChunkPublicationCoordinator` now rejects origins outside the expected domain and rejects grid-identity mismatches even when the foreign chunk has the same origin.
+- **Focused evidence:** the combined regression file passes 4/4 on exact Git-blob-matched copies of the six source/test files in an isolated local harness. This is not `npm test`, `npm run check`, `npm run build`, browser validation or Owner acceptance.
+- **Remaining negative controls:** concurrent OwnershipLedger recovery can lose a fragment; the aggregate ownership ledger cannot represent spatially local composition; FNV-1a 32-bit has demonstrated collisions; binary occupancy has no spatial material or feature identity.
+- **Presence:** the old Chrome accessibility-tree observation was read-only and not source-bound. No Play acceptance is recorded.
 
+## 4. Product and engineering boundaries
 ## 4. Product and engineering boundaries
 
 The pre-repair tree contains 410 tracked files: 134 under `src/`, 95 under `tests/`, 93 under `docs/`, and 27 under `scripts/`, plus root entrypoints, manifests, evidence and results. These are inventory counts, not a cleanup target. The large corpus preserves useful research; the risk is not file count by itself, but repeated and outdated status summaries. `AI_HANDOFF.md` is about 139 kB, has 95 headings and several dated sections still labelled “CURRENT OVERRIDE”. A short [Agent Entry](../AGENT_ENTRY.md) now defines the live reading order; the old handoff must be treated as historical evidence, not the current task queue.
@@ -134,15 +133,17 @@ The live GitHub branch inventory contains exactly one ref: `main`. The `revival/
 
 ## 9. Current priority queue
 
-**Current package evidence:** the Owner has run exact archive `cdc17e49` / source-test checkpoint `980628`: 443/443 tests and 249-module syntax check passed. That source/test checkpoint is an ancestor of current `main`, and no `src/` or `tests/` files changed through pre-repair HEAD. The separate `npm run build` completion is unconfirmed. Do not repeat the full test/check suite just to refresh branch metadata; resolve the missing build receipt or run a new exact package gate when source/tests change.
+**Current native gate:** the Owner's prior 443/443 + 249-module result belongs to source/test checkpoint `980628d`. The current `main` source/test checkpoint is `92951d6` after two code/test repairs. Exact-blob isolated regression evidence is 4/4 PASS; the full native suite, syntax check and standalone build have not been run on this tree.
 
-The next source delivery should be one coherent batch, not a series of hotfix packages:
-1. **Agent/browser continuity:** actually invoke the existing build-provenance attachment in Planet Viewer; display and test exact source/test SHA for both Planet and CAVE views; consolidate the fragmented CDP scripts into a cross-platform Chromium runner using the existing Node server, ephemeral ports, isolated profiles, explicit software and hardware modes, diagnostics and exact-build receipts. Then run the six-state CAVE Inspect matrix.
-2. **Material continuity:** obtain independent adversarial review of MCC-001's fixture and oracle; then compare at least two bounded spatial-material candidates against the exact reference and the existing negative controls.
-3. **Presence:** design a rejecting v1 falsifier on the actual CAVE specimen. Keep geometry, gravity, contact, support, character-up and swept finite-body movement distinct; do not extend Presence v0 into the permanent motor.
+**Immediate order:**
+1. **Verify current `main`:** run `npm test`, `npm run check` and `npm run build` on exact HEAD `92951d6`. Do not infer the result from either the old Owner run or the isolated focused harness.
+2. **Ownership recovery:** audit the concurrent `OwnershipLedger` lost-fragment failure and define a replay-safe transaction contract. Do not retain full-ledger after-state snapshots as independent concurrent intents without proving conflict handling.
+3. **Spatial material meaning:** audit how composition, quantity, topology and lineage could be attached to a spatial cut. Do not extend the aggregate ledger beyond its model.
+4. **Donor recovery:** compare Tournament 0 and Track C claim-by-claim against current Workbench, registry, run identity, transform and evidence mechanisms. Do not bulk-restore either application.
+5. **Browser provenance:** repair exact build/source identity exposure in both Planet and CAVE viewer modes, then consolidate the browser harness without losing assertions.
+6. **Return to product:** design the smallest inhabited/edited planetary world slice that joins Presence and material continuity; Owner observation remains the acceptance gate.
 
-Converge only when Presence and material operations can act on the same world identity/revision. Do not select a global representation, build a universal Matter framework or add research lanes merely to show activity.
-
+## 10. Documentation discipline
 ## 10. Documentation discipline
 
 - This is the single compact operating pointer. Change it when live branch, source/test checkpoint, active campaign gate, critical risk or operating policy changes.

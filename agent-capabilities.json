@@ -818,12 +818,12 @@
     "date": "2026-12-13",
     "status": "current-mainline-state",
     "workingRef": "main",
-    "sourceTestCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+    "sourceTestCheckpoint": "92951d6ac67be9b39a3163f0aa4b5edfa6d0db38",
     "sourceTestCheckpointIsExecutableAuthority": true,
-    "sourceTestCheckpointNote": "This exact executable source/test checkpoint is an ancestor of main. GitHub comparison through pre-repair main HEAD edaba841167c699c783f7d67de64eac237f6828b showed no changed src/ or tests/ paths. Owner reported 443/443 tests and 249-module syntax check PASS on archive cdc17e49 created before the revival ref was deleted. The separate npm run build completion is unconfirmed.",
+    "sourceTestCheckpointNote": "Current main source/test checkpoint 92951d6 contains two focused fixes after the Owner's 443/443 run at 980628. The old Owner receipt is historical baseline evidence only. Exact Git-blob-matched local regression harness passed 4/4 on Node.js v22.16.0; this is not the full native package gate.",
     "nativePackageGate": {
-      "status": "owner-tests-and-check-pass; standalone-build-unconfirmed",
-      "currentSourceTestCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+      "status": "native-gate-required-after-source-test-changes",
+      "currentSourceTestCheckpoint": "92951d6ac67be9b39a3163f0aa4b5edfa6d0db38",
       "requiredCommands": [
         "npm test",
         "npm run check",
@@ -832,8 +832,8 @@
       "lastCompletedOwnerReceipt": "evidence/native/2026-12-13-owner-gate.json",
       "lastCompletedPackageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
       "lastCompletedSourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
-      "interpretation": "The 443/443 test result and 249-module syntax check are applicable to the current main executable source/test tree because checkpoint 980628 is an ancestor and no src/ or tests/ paths changed between it and pre-repair main HEAD. The run occurred on a ZIP created when the former revival ref existed; it was not a separately executed main ZIP. Standalone npm run build remains unconfirmed. The earlier complete 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test 13d6d44.",
-      "currentSourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+      "interpretation": "The previous 443/443 tests and 249-module syntax check apply only to pre-repair checkpoint 980628. Source/test commits 880bfb6 and 92951d6 changed revision and publication logic plus regressions. The exact-blob isolated focused suite passed 4/4 on Node.js v22.16.0, but current main has not yet received npm test, npm run check or standalone npm run build. Earlier complete 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test 13d6d44.",
+      "currentSourceCodeCheckpoint": "92951d6ac67be9b39a3163f0aa4b5edfa6d0db38",
       "latestPartialOwnerReceipt": "evidence/native/2026-12-13-owner-partial-gate.json",
       "latestPartialPackageCommit": "cdc17e49e1fd41c43963e69686c7f2c0999375ce",
       "latestPartialTests": "443/443 PASS",
@@ -855,8 +855,32 @@
         "productionCandidate": "not-implemented"
       },
       "negativeControls": {
-        "status": "known-current-defects-reproduced",
-        "interpretation": "Passing these tests demonstrates reproduction of known defects, not product acceptance."
+        "status": "mixed-open-defects-and-repaired-contracts",
+        "interpretation": "Passing these tests demonstrates reproduction of known defects, not product acceptance.",
+        "repairedInMain": [
+          "ChunkSemanticAuthority multi-origin atomicity — 880bfb6, focused regression added.",
+          "ChunkPublicationCoordinator domain membership and grid identity — 92951d6, focused regression added."
+        ],
+        "remainingOpen": [
+          "OwnershipLedger concurrent recovery may lose a fragment while marking intents committed.",
+          "Aggregate batch composition is not spatially local to an extracted fragment.",
+          "FNV-1a 32-bit signatures have demonstrated collisions.",
+          "Binary occupancy baseline has no spatial material or feature identity."
+        ]
+      },
+      "atomicRevisionCommitRepair": {
+        "status": "passed-isolated-focused-not-full-native",
+        "commit": "880bfb6dc08ef544fdbcccfc2530519ef58c312e",
+        "runtime": "Node.js v22.16.0",
+        "tests": "2/2",
+        "scope": "Invalid multi-origin commit rejects without changing any revision, commitId or pending work ticket; valid multi-origin commit advances targets under one id."
+      },
+      "publicationDomainRepair": {
+        "status": "passed-isolated-focused-not-full-native",
+        "commit": "92951d6ac67be9b39a3163f0aa4b5edfa6d0db38",
+        "runtime": "Node.js v22.16.0",
+        "tests": "4/4 combined revision/publication/hash harness",
+        "scope": "Rejects out-of-domain origins and same-origin foreign grid identity; retains FNV collision negative control."
       }
     },
     "browser": {
@@ -880,7 +904,7 @@
       "cave": "CAVE-001 is Inspect-only; walkable-room-v1 remains experimental and Owner-unaccepted.",
       "material": "No accepted spatial material cut/lift/place path or durable edited-world persistence exists."
     },
-    "immediateNextGate": "Do not repeat npm test/npm run check solely to refresh metadata while the source/test tree remains identical. First obtain a traceable standalone build result for the exact current main tree, or run a new exact-main package gate after any source/test changes. Then continue the browser provenance/runtime audit and the independent material and Presence reviews.",
+    "immediateNextGate": "Run npm test, npm run check and npm run build on exact current main HEAD 92951d6. Do not transfer the old Owner 443/443 receipt or the isolated 4/4 focused result into a full-native PASS. Then continue the OwnershipLedger recovery and spatial-composition audit.",
     "sourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8"
   },
   "latestDiagnosticInstrumentation": {

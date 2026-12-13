@@ -124,3 +124,17 @@ Track C must follow the same rule. Commit ancestry is a recovery source, not a c
 6. Resolve the standalone build receipt on the exact current main tree, then establish a reliable exact-build browser path.
 7. Only then select the next product-facing work unit. Do not let repository housekeeping become the product.
 
+
+---
+
+## Latest code checkpoint correction — 2026-12-13
+
+**This addendum supersedes the earlier statement in this file that atomic revision mutation and foreign-domain publication are still unfixed.**
+
+- Current main HEAD/source/test checkpoint: `92951d6ac67be9b39a3163f0aa4b5edfa6d0db38`.
+- Commit `880bfb6dc08ef544fdbcccfc2530519ef58c312e` validates the complete multi-origin target set before mutating chunk revision state, accepted snapshots, commit ID or work tickets.
+- Commit `92951d6ac67be9b39a3163f0aa4b5edfa6d0db38` rejects publication snapshots whose origin is outside the expected domain, and rejects mismatched global/chunk grid dimensions even when origins match.
+- The updated regression file passed 4/4 in an isolated Node.js v22.16.0 harness using exact GitHub blob contents for all six imported source/test files. This is focused evidence only.
+- The older Owner 443/443 + 249-module report is bound to source/test checkpoint `980628d` and does not include these two repairs. Current main still needs `npm test`, `npm run check` and `npm run build`.
+- Still open: concurrent OwnershipLedger recovery, spatially local material composition/identity, FNV-1a 32-bit collision safety, and the absence of spatial identity in binary occupancy.
+

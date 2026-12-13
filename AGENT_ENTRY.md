@@ -12,11 +12,11 @@ This is not a spherical Minecraft clone, a heightmap planet, a mesh-as-world, or
 
 - Repository: `Jozzpoly/planet-matter-lab`
 - **Canonical working line: `main`**; GitHub currently exposes exactly this one branch ref.
-- Latest Owner-tested archive: [`cdc17e49`](https://github.com/Jozzpoly/planet-matter-lab/archive/cdc17e49e1fd41c43963e69686c7f2c0999375ce.zip), created while `revival/boot-to-planet-v0` still existed. That branch ref has since been deleted; the archive commit remains an ancestor of `main`.
-- Executable source **and** test checkpoint: `980628d7a0bb54b294ee89f307ec1ed0f4f487b8`, also an ancestor of `main`.
-- The Owner reported `npm test` **443/443 PASS** and `npm run check` **249 modules PASS** on that exact archive. A live GitHub comparison confirms no `src/` or `tests/` paths changed between that checkpoint and pre-repair `main` HEAD `edaba841167c699c783f7d67de64eac237f6828b`; these results describe the same executable source/test tree now carried by `main`, not a newly run `main` archive.
-- The build-artifact contract test passed within that test suite; it executes `scripts/build.mjs` and verifies the packaged capability map, manifest and referenced evidence receipt.
-- The supplied output ends immediately after the separate `npm run build` command banner. Its standalone completion is therefore **unconfirmed**, not failed and not passed.
+- Current source/test repair checkpoint: `92951d6ac67be9b39a3163f0aa4b5edfa6d0db38`.
+- Two source/test repairs landed after the last Owner package: `880bfb6` makes invalid multi-origin revision commits atomic; `92951d6` rejects publication snapshots outside the expected domain or with mismatched grid identity.
+- Exact Git-blob-matched focused regression suite: **4/4 PASS** on Node.js `v22.16.0` in an isolated harness. It covers both repaired contracts and retains the FNV-1a collision negative control. This is not the full repository package gate.
+- The earlier Owner-tested archive [`cdc17e49`](https://github.com/Jozzpoly/planet-matter-lab/archive/cdc17e49e1fd41c43963e69686c7f2c0999375ce.zip) was created before the `revival/boot-to-planet-v0` branch ref was deleted. Its 443/443 tests and 249-module syntax-check PASS apply only to source/test checkpoint `980628d`; they do **not** cover commits `880bfb6` and `92951d6`.
+- The separate `npm run build` completion for that earlier archive was not supplied. Current standalone build status is unconfirmed.
 - The exact partial report is preserved at [`evidence/native/2026-12-13-owner-partial-gate.json`](evidence/native/2026-12-13-owner-partial-gate.json). The older complete receipt for package `3e838974` / source-test `13d6d44` applies only to that earlier package.
 - No current product Play acceptance is recorded.
 
@@ -30,11 +30,11 @@ Resolve live HEAD and these files before any implementation. Documentation commi
 
 **Material:** the current `OwnershipLedger` tracks aggregate composition, not the spatially selected composition of an extracted region. MCC-001 exposes this as a quantified negative control. No accepted spatial cut/lift/place path or durable edited-world save/reload exists.
 
-**Existing subsystem donors:** geometry, feature certificates, chunks, revision authority, publication and ownership mechanisms contain useful bounded ideas, but several have reproduced integrity defects: non-atomic multi-origin revision updates, foreign-domain full publication, unsafe concurrent ownership recovery, and a collision in the 32-bit diagnostic hash. Passing a negative-control test means the defect was reproduced, not repaired.
+**Existing subsystem donors:** geometry, feature certificates, chunks, revision authority, publication and ownership mechanisms contain useful bounded ideas. Two reproduced defects now have focused repairs on `main`: atomic multi-origin revision commit and rejection of foreign publication domains/grid identities. Their regression suite passes 4/4 on exact Git blobs in an isolated harness, but the full native package gate has not yet been rerun. Unsafe concurrent ownership recovery and the 32-bit hash collision remain open. Passing a negative-control test means the defect was reproduced, not repaired.
 
 **MCC-001:** the independent rational reference/oracle has 12/12 focused cases in a V8 tool-isolate. It is not a native full-package gate, a production candidate, a persistence result or an independent external review.
 
-See [Presence v0 source review](docs/PRESENCE_V0_SOURCE_REVIEW_2026-12-11.md), [MCC-001 reference design](docs/MCC_001_REFERENCE_DESIGN_2026-12-10.md), and [existing subsystem donor audit](docs/PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md).
+See [Recovery Baseline](docs/RECOVERY_BASELINE_2026-12-13.md), [Presence v0 source review](docs/PRESENCE_V0_SOURCE_REVIEW_2026-12-11.md), [MCC-001 reference design](docs/MCC_001_REFERENCE_DESIGN_2026-12-10.md), and [existing subsystem donor audit](docs/PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md).
 
 ## Current strategic shape
 
