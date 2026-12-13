@@ -24,11 +24,12 @@ Do not force a false choice between research-first and game-first. Every researc
 For a fresh or resumed session:
 1. Latest direct Owner instructions.
 2. This file: live operating state, workflow, risks and next gate.
-3. [AI_HANDOFF.md](../AI_HANDOFF.md): deep technical continuity and source-level recovery.
+3. [Agent Entry](../AGENT_ENTRY.md): concise live context, evidence boundaries and continuation protocol.
 4. [Owner Intent](OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md): destination and deliberate incubation runway.
-5. [Campaign Wave 001](CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md): workstreams and campaign dependencies.
+5. [Campaign Wave 001](CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md): workstreams and dependencies.
 6. Only the relevant design, source, tests, failure records and donor audit.
-7. [AI_PROJECT_MEMORY.md](../AI_PROJECT_MEMORY.md) and older roadmaps as historical orientation, not as the active task queue.
+7. [AI_HANDOFF.md](../AI_HANDOFF.md) and [AI_PROJECT_MEMORY.md](../AI_PROJECT_MEMORY.md) only as historical recovery material.
+
 
 Authority is claim-specific: Owner statements establish goals and acceptance criteria; exact source establishes implementation; exact test output establishes only its tested contract on its exact source/runtime; independent oracles establish only what they independently check; browser observation establishes what the exact served build did; Owner observation/acceptance establishes product experience and acceptance. Documents and capability maps are navigation and claims to verify, not execution receipts.
 
@@ -46,8 +47,10 @@ The latest Owner package receipt and the current build correction are separate c
 | Current manifest | `pml-build.json` identifies both exact checkpoints |
 | Latest completed Owner package | `3e83897425ebe74f80a942d455c6948376fbe1c9` |
 | Owner receipt scope | Source/test checkpoint `13d6d44d7ef3c967bc311bf712310490a8defada` |
-| Previous native result | `npm test` 442/442; `npm run check` 248 modules; `npm run build` PASS |
-| Current checkpoint gate | Pending: build artifact fix + regression test postdate the Owner receipt |
+| Previous complete native receipt | Package `3e838974`; 442/442 tests, 248 modules, build PASS (source/test `13d6d44`) |
+| Latest Owner partial run | Package `cdc17e49`; 443/443 tests PASS and 249 modules checked PASS (source/test `980628`) |
+| Build status on latest package | The build-artifact contract test executed `scripts/build.mjs` and passed inside `npm test`; the separate `npm run build` was invoked, but its final output was not supplied |
+| Current full native gate | Partial: tests and check PASS; separate build completion is unconfirmed from the supplied output |
 | GitHub Actions | Manual-only; no workflow dispatched |
 | Product acceptance | No accepted playable planet |
 
@@ -55,8 +58,9 @@ The receipt is stored at [`evidence/native/2026-12-13-owner-gate.json`](../evide
 
 ### Existing evidence and limits
 
-- **Current build correction:** `scripts/build.mjs` copies `agent-capabilities.json` and the `evidence/` receipts it references into `dist/`; `tests/build-artifact-contract.test.js` runs the build and checks the advertised resource chain, capability map and provenance manifest. This patch is source-present, not yet native-verified.
-- **Latest Owner native receipt:** 442/442 tests, 248 JavaScript modules checked and build PASS on package `3e838974` / source-test checkpoint `13d6d44`, Node `v24.16.0`. It does not cover the later build correction.
+- **Latest Owner package run:** on exact archive `cdc17e49` / source-test checkpoint `980628`, the Owner reported 443/443 tests PASS and `npm run check` PASS for 249 JavaScript modules. The immutable partial report is `evidence/native/2026-12-13-owner-partial-gate.json`. The separate `npm run build` command was invoked but its completion output is not present in the supplied excerpt.
+- **Build correction exercised inside the suite:** `tests/build-artifact-contract.test.js` invokes `scripts/build.mjs` and verifies `dist/index.html`, the agent capability map, build manifest, Planet Viewer and the receipt referenced by the map. This contract passed as part of 443/443. It is not a substitute for recording the separate build command's completion.
+- **Previous complete Owner receipt:** package `3e838974` / source-test `13d6d44`, Node `v24.16.0`, 442/442 tests, 248 modules and standalone build PASS. It is valid only for that earlier package.
 - **Boundary-normal evidence:** 11/11 focused tests on Node 22.16.0 in an isolated scratch project using exact Git-blob-matched files. The API returns incident stored-trilinear derivatives/normals (2/4/8 at face/edge/vertex); it does not decide contact, support, character-up or gravity.
 - **MCC-001 exact reference:** 12/12 cases in a V8 tool-isolate harness against recorded source. Not native `node --test`, a production candidate, a persistence test or independent external review.
 - **Negative controls:** committed tests reproduce defects in aggregate material composition, concurrent ownership recovery, spatial publication atomicity/domain membership and 32-bit signatures. Passing a negative control means the detector reproduced the defect, not product acceptance.
@@ -64,7 +68,7 @@ The receipt is stored at [`evidence/native/2026-12-13-owner-gate.json`](../evide
 
 ## 4. Product and engineering boundaries
 
-The audited tree contained 154 source files, 94 test files, 89 Markdown research documents and 48 files under `src/core/experiments`. This preserves useful research, but the cost of navigation and status reconciliation is now a delivery risk.
+The current tree contains 404 files: 134 under `src/` (128 JavaScript), 95 test files, 90 Markdown documents under `docs/`, and 47 JavaScript experiments under `src/core/experiments/`. The large corpus preserves useful research; the risk is not file count by itself, but repeated and outdated status summaries. The former 138.7-kB `AI_HANDOFF.md` has 95 headings and several dated sections still labelled “CURRENT OVERRIDE”. A short [Agent Entry](../AGENT_ENTRY.md) now defines the live reading order; the old handoff must be treated as historical evidence, not the current task queue.
 
 Current limits:
 - Default radial CAVE-001 is a small blind chamber with one entrance, not a natural cave network or through-planet passage. `walkable-room-v1` is experimental Inspect, not Play, collision authority or Owner-accepted.
@@ -121,7 +125,7 @@ A result can hold several labels, but each requires its own receipt. A test of a
 - `revival/boot-to-planet-v0` is the only writable synthesis line. Do not create routine branches.
 - `research/track-c-c0` is a distinct read-only donor. The live comparison showed 23 commits on the Track-C side absent from `revival`; Track C was 4 ahead / 4 behind `main`. Reconcile by source and evidence, not wholesale merge.
 - GitHub reported 21 branch refs and `protected=false` for all of them at audit time, including `main` and `revival`. The read-only rule is not GitHub-enforced. This is a material safety gap. Do not change repository protection settings automatically; decide separately whether to add a `main` ruleset.
-- `revival` and `main` were divergent at audit time: 1,234 ahead / 23 behind, merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`. These dated counts are not progress metrics or a merge recommendation.
+- Latest GitHub compare: `revival` is 1,242 commits ahead of `main` and 23 behind, with merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`. `research/track-c-c0` remains a separate read-only donor with 23 commits absent from the synthesis line. Do not merge either lineage wholesale.
 - There was one open campaign issue (#18) and no open pull requests at audit time.
 - GitHub Actions remain `workflow_dispatch`-only. Do not dispatch a run or restore automatic triggers without explicit Owner approval.
 - Never force-push, rewrite history, delete branches, merge donor histories or modify repository permissions without explicit authorization.
@@ -130,19 +134,21 @@ A result can hold several labels, but each requires its own receipt. A test of a
 
 ## 9. Current priority queue
 
-**Immediate gate — verify the build-artifact correction.** Run `npm test`, `npm run check` and `npm run build` on the exact current package. The last Owner receipt (442/442; 248 modules; build PASS) belongs to the preceding package and must not be inherited.
+**Current package evidence:** the Owner has already run the exact `cdc17e49` archive: 443/443 tests and 249-module syntax check passed. The full native gate remains partial only because the supplied transcript does not contain the separate build command's completion. Do not reflexively ask for another full test run just to refresh documentation.
 
-Then advance three bounded tracks without creating a broad framework:
-1. **Delivery infrastructure:** finish the cross-platform Chromium runner and six-state CAVE Inspect matrix. Use the existing Node server, isolated browser profiles, explicit software/GPU modes, renderer identity, console/network diagnostics and machine-readable receipts.
-2. **Material continuity:** obtain independent adversarial review of MCC-001's fixture and oracle, then compare at least two bounded spatial-material candidates against its exact reference and the current negative controls.
+The next source delivery should be one coherent batch, not a series of hotfix packages:
+1. **Agent/browser continuity:** actually invoke the existing build-provenance attachment in Planet Viewer; display and test exact source/test SHA for both Planet and CAVE views; consolidate the fragmented CDP scripts into a cross-platform Chromium runner using the existing Node server, ephemeral ports, isolated profiles, explicit software and hardware modes, diagnostics and exact-build receipts. Then run the six-state CAVE Inspect matrix.
+2. **Material continuity:** obtain independent adversarial review of MCC-001's fixture and oracle; then compare at least two bounded spatial-material candidates against the exact reference and the existing negative controls.
 3. **Presence:** design a rejecting v1 falsifier on the actual CAVE specimen. Keep geometry, gravity, contact, support, character-up and swept finite-body movement distinct; do not extend Presence v0 into the permanent motor.
+
+Converge only when Presence and material operations can act on the same world identity/revision. Do not select a global representation, build a universal Matter framework or add research lanes merely to show activity.
 
 Converge only when both Presence and material operations can act on the same world identity/revision. Do not select a global representation, build a universal Matter framework, consolidate history or add more research lanes merely to show activity.
 
 ## 10. Documentation discipline
 
 - This is the single compact operating pointer. Change it when live branch, source/test checkpoint, active campaign gate, critical risk or operating policy changes.
-- `AI_HANDOFF.md` holds detailed technical recovery evidence; do not duplicate this file's whole status block there.
+- [AGENT_ENTRY.md](../AGENT_ENTRY.md) is the default entry point for every fresh/resumed agent session. This file remains the compact live control plane. `AI_HANDOFF.md` and `AI_PROJECT_MEMORY.md` are historical recovery sources; do not treat their dated next-action blocks as live authority.
 - `AI_PROJECT_MEMORY.md` remains accumulated historical orientation. Campaign Wave 001 remains the campaign strategy. Focused reports keep their original scope, assumptions and dates; correct them with dated addenda, never by erasing negative evidence.
 - `agent-capabilities.json` is a machine-readable snapshot, not a live health check. Its current override must point to the exact source/test checkpoint; older receipts remain historical.
 - Older charter/vision documents retain scientific constraints, but their old sequencing prose must not outrank newer Owner intent and campaign direction.
