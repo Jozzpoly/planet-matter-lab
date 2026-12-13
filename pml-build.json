@@ -3,17 +3,17 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "main",
-  "sourceCodeCheckpoint": "2368fd55f0fe915f84b8de50ed10bbb10eeba542",
-  "sourceTestCheckpoint": "2368fd55f0fe915f84b8de50ed10bbb10eeba542",
+  "sourceCodeCheckpoint": "55b1f7f381918dfa1d9a739dac79664cedbab29f",
+  "sourceTestCheckpoint": "55b1f7f381918dfa1d9a739dac79664cedbab29f",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
     "caveWalkable": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "The production build copies the machine-readable agent-capabilities.json and the evidence/ directory it references into dist. This fixes the previously incomplete build artifact; it does not change planetary runtime or matter semantics.",
-    "sourceTestCheckpoint": "The build-artifact contract test runs scripts/build.mjs and verifies index.html, agent-capabilities.json, pml-build.json and planet-viewer.html in dist. It resolves the Owner receipt path from the built capability map, validates that the path cannot escape dist, and confirms the packaged receipt, capability map and provenance manifest match their source versions.",
+    "sourceCodeCheckpoint": "The production build includes the current experimental CAVE-001 local-room walker and its swept-capsule runtime integration. The walker remains a bounded specimen prototype, not persistent world authority.",
+    "sourceTestCheckpoint": "The source/test checkpoint includes static and swept CAVE world-query tests plus the first local-room walking motor tests. Focused synthetic motor tests passed 6/6 under Node 22.16.0; the committed CAVE fixture tests and full native package gate have not yet been executed.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Current canonical branch: main. Current source/test checkpoint: 2368fd55f0fe915f84b8de50ed10bbb10eeba542. This checkpoint includes focused fixes for atomic multi-origin revision commits (880bfb6), publication domain/integer-grid validation (92951d6), and explicit world-space grid identity across full, partial and revision-aware publication (2368fd5). The earlier exact-blob isolated regression harness passed 4/4 for the first two fixes; the new cell-size/phase/drift regression in 2368fd5 has not yet been executed. The Owner 443/443 and 249-module result applies only to pre-repair checkpoint 980628 and must not be inherited. Current main still requires npm test, npm run check and standalone npm run build. Do not infer Owner Play acceptance."
+  "note": "Canonical branch: main. Source and test checkpoint: 55b1f7f381918dfa1d9a739dac79664cedbab29f. This includes the revision-bound static and swept capsule query, CAVE-001 route sweep tests, and an experimental local-room capsule walker in the walkable-room-v1 viewer. The normal Planet Specimen page still has its historical Presence implementation; the new CAVE walker does not call it. Full native npm test/check/build, browser runtime, independent interval-bound review and Owner acceptance remain open. No GitHub Actions workflow was dispatched."
 }

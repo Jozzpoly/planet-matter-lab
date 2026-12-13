@@ -265,4 +265,4 @@ This is a **local chamber locomotion slice**, not a finished traversal from exte
 The focused Node tests are committed with the feature source. They must be executed in an exact local checkout before this can be promoted. No full `npm test`, `npm run check`, `npm run build`, browser runtime or Owner observation is claimed by this checkpoint.
 
 
-A separate local Node 22.16.0 synthetic motor harness passed 5/5 cases (spawn frame, gravity settling, tangential motion with support, jump/landing and unresolved fail-closed behaviour). This harness used a deliberately simple bounded room query model; it is not the committed CAVE fixture test, not the native PML package suite and not browser/Owner acceptance.
+A separate local Node 22.16.0 synthetic motor harness passed 6/6 cases (spawn frame, gravity settling, tangential motion with support, jump/landing and unresolved fail-closed behaviour). This harness used a deliberately simple bounded room query model; it is not the committed CAVE fixture test, not the native PML package suite and not browser/Owner acceptance.
