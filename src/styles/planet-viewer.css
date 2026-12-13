@@ -33,3 +33,9 @@
 .cave-profile-control .field-label{margin:0 0 6px}
 .cave-profile-control select{width:100%;min-height:32px;padding:6px 8px;border:1px solid #344955;border-radius:4px;background:#0b141c;color:var(--text);font-size:10px}
 .cave-profile-control .hint{margin:7px 0 0;line-height:1.45}
+
+/* CAVE-001 local walking prototype */
+#presence-control{margin:12px 16px;padding:11px;border:1px solid #36515b;border-radius:7px;background:#0b171d}
+#presence-control .control-note{margin-top:9px;color:#92aab5;font-size:9px;line-height:1.55}
+#presence-status[data-state=active]{border-color:#3a7767;color:#b8ead1}
+#presence-status[data-state=error]{border-color:#8a5048;color:#ffc0b7}

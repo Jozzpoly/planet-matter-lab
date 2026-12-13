@@ -242,3 +242,24 @@ This is meaningful evidence that the present finite-body query can certify a con
 The focused suite currently totals 20 API tests (12 static-shape, 8 swept-capsule) plus two CAVE integration tests. Exact test bodies and adapter source are committed; the temporary harness reconstructs the cave factory/truth modules and stubs an unused boundary-evidence import. Combined local result after the two additional rotational negative controls: **22/22 tests PASS** in Node 22.16.0, about 16.6 seconds. This is not a full exact PML checkout/package execution, not `npm test`, not `npm run check`, not `npm run build`, and not browser or Owner acceptance.
 
 **Next world capability:** use this proven prescribed-motion path as the collision/query foundation for an actual movement motor with explicit inputs, velocity, gravity, contact/support and fixed-step state. Do not revive Presence v0. The independent adversarial review of the interval range bound remains a prerequisite before treating these certificates as production collision authority.
+
+
+## CAVE-001 walkable room — first controlled Presence slice
+
+**Current feature direction:** the walkable-room-v1 profile is no longer Inspect-only. It exposes a bounded local-room walker in the actual viewer URL `planet-viewer.html?world=CAVE-001&profile=walkable-room-v1`. The normal Planet Specimen page still has its separate historical Presence path; this new walker does not import or call `stepPlanetaryPawn`.
+
+### Runtime integration
+
+- CAVE-001 uses the expanded `halfExtent: 12`, `cellResolution: 62` grid for this fixture. It preserves approximately the previous nominal cell spacing while covering the tested bent passage and exterior endpoint.
+- The world query supplies the uniform-sphere reference gravity channel. Its cave-mass omission is stated in the result limitation.
+- `CaveWalkingMotor.js` spawns a finite upright capsule at the rounded-room floor. WASD controls tangential room motion, Space requests a jump, R resets, Escape exits; mouse drag and wheel control the follow camera.
+- Horizontal movement, vertical motion and short support checks use `querySweptCapsule`. Unresolved results stop the affected movement; the motor does not read `grid.values` or infer character-up from a field gradient.
+- The renderer displays an oriented capsule mesh rather than the old spherical marker.
+
+### Scope and limits
+
+This is a **local chamber locomotion slice**, not a finished traversal from exterior through the radial tunnel. The chamber floor frame is authored and locally fixed; this is not yet a general curved-surface character controller. Gravity remains a uniform-density sphere reference that ignores the cave removed mass. There is no moving-body collision, terrain mutation, material interaction, save/reload or Owner acceptance. The stored trilinear field is approximate and its Float64 enclosure has not received independent review, so this remains an experimental reference-world controller.
+
+### Verification status
+
+The focused Node tests are committed with the feature source. They must be executed in an exact local checkout before this can be promoted. No full `npm test`, `npm run check`, `npm run build`, browser runtime or Owner observation is claimed by this checkpoint.

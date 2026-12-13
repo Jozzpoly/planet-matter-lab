@@ -8,6 +8,7 @@ import {
 import { createCavePlanetProjection } from './core/world/CavePlanetProjection.js';
 import { createCavePlanetViewerSpecimen } from './core/world/CavePlanetViewerSpecimen.js';
 import { createTrilinearWorldQuery } from './core/world/createTrilinearWorldQuery.js';
+import { createCaveWalker, stepCaveWalker } from './core/world/CaveWalkingMotor.js';
 import { probePlanetSpecimen } from './core/planetFieldProbe.js';
 import { parsePlanetViewerLink, serializePlanetViewerLink } from './core/planetViewerLinkState.js';
 import { PlanetVolumeViewport } from './render/PlanetVolumeViewport.js';
@@ -68,12 +69,31 @@ if(isCaveMode){const descriptionMeta=document.querySelector('meta[name="descript
 const canvas=/** @type {HTMLCanvasElement} */(byId('planet-canvas'));
 const status=byId('renderer-status');
 const state=byId('frame-info');
-const caveSource=isCaveMode?createCavePlanetSpecimen(isWalkableCaveMode?{geometryProfile:'walkable-room-v1'}:{}):null;
+const caveSource=isCaveMode?createCavePlanetSpecimen(isWalkableCaveMode?{geometryProfile:'walkable-room-v1',halfExtent:12,cellResolution:62}:{}):null;
 const caveProjection=isCaveMode?createCavePlanetProjection(caveSource):null;
 const specimen=isCaveMode
   ? createCavePlanetViewerSpecimen(caveSource,caveProjection)
   : createPlanetSpecimen({radius:10,cellResolution:40,paddingCells:5,tunnelRadiusCells:2,offsetFractions:[0,0,0]});
-const caveQuery=isCaveMode?createTrilinearWorldQuery({specimen:caveSource}):null;
+const caveGravity=(point)=>{
+  const distance=Math.hypot(point.x,point.y,point.z);
+  if(distance<=1e-10)return {
+    status:'resolved',sourceId:'uniform-sphere-reference',quality:'approximate',
+    acceleration:[0,0,0],limitation:'Gravity is zero at the planetary centre.',
+  };
+  const radius=caveSource.metadata.planetRadius;
+  const factor=distance<=radius?-9.81/radius:-9.81*radius*radius/(distance*distance*distance);
+  return {
+    status:'resolved',sourceId:'uniform-sphere-reference',quality:'approximate',
+    acceleration:[point.x*factor,point.y*factor,point.z*factor],
+    limitation:'Uniform-density spherical host approximation; removed cave mass is ignored.',
+  };
+};
+const caveQuery=isCaveMode?createTrilinearWorldQuery({
+  specimen:caveSource,
+  sampleGravity:caveGravity,
+  sweptCapsuleMaxDepth:8,
+  sweptCapsuleMaxQueries:256,
+}):null;
 const meta=specimen.metadata;
 let viewport;
 try{viewport=new PlanetVolumeViewport(canvas,specimen);}
@@ -198,7 +218,7 @@ const bootCaveViewer=()=>{
   profileControl.hidden=false;
   profileSelect.value=caveProfile;
   byId('cave-profile-hint').textContent=isWalkableCaveMode
-    ? 'Experimental rounded room + bent entrance. This profile is Inspect-only; the field and mesh are not player collision or editable matter.'
+    ? 'Experimental rounded room + bent entrance. Enter the room to test a swept-capsule walker against the same stored field shown by Inspect.'
     : 'Reference baseline: one radial blind chamber. Switch profiles to compare the separate walkable-room candidate.';
   profileSelect.addEventListener('change',()=>{
     const url=new URL(location.href);
@@ -220,7 +240,15 @@ const bootCaveViewer=()=>{
   syncCaveUrl();
   byId('show-samples').addEventListener('change',(event)=>viewport.setSamples(event.currentTarget.checked));
   hide('cut-control');
-  hide('presence-control');
+  if(isWalkableCaveMode){
+    byId('presence-control').hidden=false;
+    byId('presence-toggle').textContent='Enter the room';
+    byId('presence-status').textContent='Walkable room prototype · WASD move · Space jump · mouse drag orbit · R reset · Esc exit.';
+    byId('presence-position').textContent='—';
+    byId('presence-collision').textContent='NOT STARTED';
+  }else{
+    hide('presence-control');
+  }
   hide('section-evidence');
   hide('sample-probe-card');
   hide('link-control-card');
@@ -290,16 +318,131 @@ const bootCaveViewer=()=>{
   const openingRatio=100*openingDiameter/(meta.planetRadius*2);
   byId('cave-opening-size').textContent=`${format(openingDiameter,2)} wu · ${format(openingRatio,1)}% of diameter`;
   byId('warning-card')?.querySelector('p')?.replaceChildren(isWalkableCaveMode
-    ? 'Experimental geometry candidate: rounded room and bent entrance, inspected through the same stored-field pipeline. This is not a playable character controller, continuous collision system, gravity model, editable matter volume, or persistence layer.'
+    ? 'Local walkable slice: a finite capsule moves inside the rounded chamber using swept queries over the stored trilinear field. Gravity is a uniform-sphere reference. This prototype does not yet support terrain editing, dynamic bodies, matter operations or persistence.'
     : 'One blind chamber connects to the exterior through one small radial entrance. This is a bounded geometry specimen, not a playable or persistent world. Gravity is not supplied; material identity and edit ownership remain unavailable.');
   // The selected preset or custom camera was already restored above. Do not
   // apply requestedView again here: doing so would overwrite cameraVersion=1.
 
   canvas.addEventListener('pml:viewchange',()=>markCustomCaveCamera());
-  document.documentElement.dataset.pmlLinkContract='cave-inspect-v0';
+  document.documentElement.dataset.pmlLinkContract=isWalkableCaveMode?'cave-walk-v1':'cave-inspect-v0';
+  let caveWalkerState=null;
+  let caveWalkerActive=false;
+  let caveWalkerFrame=0;
+  let caveWalkerTimestamp=null;
+  let caveWalkerAccumulator=0;
+  let caveWalkerReadoutTimestamp=0;
+  let caveWalkerJumpQueued=false;
+  let caveWalkerCameraBefore=null;
+  const caveWalkerKeys=new Set();
+  const caveWalkerFixedStep=1/60;
+  const presenceToggle=byId('presence-toggle');
+  const presenceReset=/** @type {HTMLButtonElement} */(byId('presence-reset'));
+  const presenceStatus=byId('presence-status');
+  const presencePosition=byId('presence-position');
+  const presenceCollision=byId('presence-collision');
+  const setCaveWalkerReadout=(timestamp)=>{
+    if(!caveWalkerState)return;
+    presencePosition.textContent=caveWalkerState.position.map(value=>format(value,2)).join(', ')+' wu';
+    presenceCollision.textContent=caveWalkerState.collisionStatus;
+    if(timestamp-caveWalkerReadoutTimestamp>=100){
+      caveWalkerReadoutTimestamp=timestamp;
+      const speed=Math.hypot(...caveWalkerState.velocity);
+      presenceStatus.textContent=(caveWalkerState.grounded?'GROUNDED':'AIRBORNE')
+        +' · '+format(speed,2)+' wu/s · '+caveWalkerState.collisionStatus+' · swept capsule';
+      const unresolved=caveWalkerState.collisionStatus.startsWith('unresolved');
+      presenceStatus.dataset.state=unresolved?'error':caveWalkerState.grounded?'grounded':'active';
+    }
+  };
+  const resetCaveWalker=()=>{
+    caveWalkerState=createCaveWalker(meta);
+    caveWalkerKeys.clear();
+    caveWalkerJumpQueued=false;
+    caveWalkerAccumulator=0;
+    caveWalkerTimestamp=null;
+    viewport.setPawnState(caveWalkerState);
+    setCaveWalkerReadout(performance.now());
+  };
+  const caveWalkerTick=(timestamp)=>{
+    if(!caveWalkerActive)return;
+    if(caveWalkerTimestamp===null)caveWalkerTimestamp=timestamp;
+    caveWalkerAccumulator+=Math.min(0.05,Math.max(0,(timestamp-caveWalkerTimestamp)/1000));
+    caveWalkerTimestamp=timestamp;
+    let steps=0;
+    try{
+      while(caveWalkerAccumulator>=caveWalkerFixedStep&&steps<3){
+        caveWalkerState=stepCaveWalker(caveWalkerState,caveQuery,{
+          forward:(caveWalkerKeys.has('KeyW')?1:0)-(caveWalkerKeys.has('KeyS')?1:0),
+          strafe:(caveWalkerKeys.has('KeyD')?1:0)-(caveWalkerKeys.has('KeyA')?1:0),
+          jump:caveWalkerJumpQueued,
+        },caveWalkerFixedStep);
+        caveWalkerJumpQueued=false;
+        caveWalkerAccumulator-=caveWalkerFixedStep;
+        steps++;
+      }
+      viewport.setPawnState(caveWalkerState);
+      setCaveWalkerReadout(timestamp);
+    }catch(error){
+      presenceStatus.textContent='WALKER PAUSED · '+(error instanceof Error?error.message:String(error));
+      presenceStatus.dataset.state='error';
+      caveWalkerActive=false;
+      caveWalkerFrame=0;
+      presenceToggle.textContent='Resume room';
+      return;
+    }
+    caveWalkerFrame=requestAnimationFrame(caveWalkerTick);
+  };
+  const enterCaveWalker=()=>{
+    if(caveWalkerActive)return;
+    caveWalkerCameraBefore=viewport.getCameraState();
+    caveWalkerActive=true;
+    resetCaveWalker();
+    viewport.setPresenceMode(true);
+    viewport.setPawnState(caveWalkerState);
+    canvas.focus();
+    presenceToggle.textContent='Exit room';
+    presenceReset.disabled=false;
+    byId('camera-label').textContent='CAVE WALKER · FOLLOW CAMERA';
+    presenceStatus.textContent='WALKING · WASD move · Space jump · mouse drag orbit · R reset · Esc exit.';
+    presenceStatus.dataset.state='active';
+    caveWalkerFrame=requestAnimationFrame(caveWalkerTick);
+  };
+  const exitCaveWalker=()=>{
+    if(!caveWalkerActive)return;
+    caveWalkerActive=false;
+    if(caveWalkerFrame)cancelAnimationFrame(caveWalkerFrame);
+    caveWalkerFrame=0;
+    caveWalkerKeys.clear();
+    caveWalkerJumpQueued=false;
+    viewport.setPresenceMode(false);
+    viewport.setPawnState(null);
+    if(caveWalkerCameraBefore)viewport.setCameraState(caveWalkerCameraBefore);
+    caveWalkerCameraBefore=null;
+    presenceToggle.textContent='Enter the room';
+    presenceReset.disabled=true;
+    byId('camera-label').textContent='CAVE INTERIOR · WORLD SPACE';
+    presenceStatus.textContent='Room walk paused. Inspect camera restored.';
+    presenceStatus.dataset.state='idle';
+  };
+  if(isWalkableCaveMode){
+    presenceToggle.addEventListener('click',()=>caveWalkerActive?exitCaveWalker():enterCaveWalker());
+    presenceReset.addEventListener('click',()=>{resetCaveWalker();if(caveWalkerActive)canvas.focus();});
+    window.addEventListener('keydown',(event)=>{
+      if(!caveWalkerActive)return;
+      if(event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement||event.target instanceof HTMLButtonElement)return;
+      if(event.code==='Escape'){event.preventDefault();exitCaveWalker();return;}
+      if(event.code==='KeyR'){event.preventDefault();resetCaveWalker();return;}
+      if(['KeyW','KeyA','KeyS','KeyD','Space'].includes(event.code)){
+        event.preventDefault();
+        if(event.code==='Space'&&!event.repeat)caveWalkerJumpQueued=true;
+        else if(event.code!=='Space')caveWalkerKeys.add(event.code);
+      }
+    });
+    window.addEventListener('keyup',(event)=>caveWalkerKeys.delete(event.code));
+    window.addEventListener('blur',()=>{caveWalkerKeys.clear();caveWalkerJumpQueued=false;});
+  }
   window.__planetViewer={
     buildId:ACTIVE_BUILD_ID,
-    buildBranch:'revival/boot-to-planet-v0',
+    buildBranch:'main',
     worldId:'CAVE-001',
     geometryProfile:meta.geometryProfile,
     specimen,
@@ -310,6 +453,10 @@ const bootCaveViewer=()=>{
     stats,
     sampleWorldPoint:(point)=>caveQuery.samplePoint(point),
     sampleGravity:(point)=>caveQuery.sampleGravity(point),
+    getWalkerState:()=>caveWalkerState,
+    enterWalker:enterCaveWalker,
+    exitWalker:exitCaveWalker,
+    resetWalker:resetCaveWalker,
     setCameraPreset:(preset)=>setCaveView(preset),
     getCameraDiagnostics:()=>({
       preset:activeCaveView,

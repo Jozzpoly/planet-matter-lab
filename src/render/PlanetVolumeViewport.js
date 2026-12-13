@@ -364,6 +364,39 @@ export const buildMeshData = (positions) => {
 };
 
 
+const buildUnitCapsuleData = (longitudeSegments=16,hemisphereSegments=8,halfSegmentRatio=0.68/0.22) => {
+  const rings=[];
+  for(let index=0;index<=hemisphereSegments;index++){
+    const angle=-Math.PI/2+(Math.PI/2)*index/hemisphereSegments;
+    rings.push({centerY:-halfSegmentRatio,angle});
+  }
+  for(let index=0;index<=hemisphereSegments;index++){
+    const angle=(Math.PI/2)*index/hemisphereSegments;
+    rings.push({centerY:halfSegmentRatio,angle});
+  }
+  const output=[];
+  const vertex=(ring,longitude)=>{
+    const theta=2*Math.PI*longitude/longitudeSegments;
+    const radial=Math.cos(ring.angle);
+    const nx=radial*Math.cos(theta),ny=Math.sin(ring.angle),nz=radial*Math.sin(theta);
+    return {position:[nx,ring.centerY+ny,nz],normal:[nx,ny,nz]};
+  };
+  const emit=(a,b,c)=>{
+    for(const entry of [a,b,c])output.push(...entry.position,...entry.normal);
+  };
+  for(let ring=0;ring<rings.length-1;ring++){
+    for(let longitude=0;longitude<longitudeSegments;longitude++){
+      const next=(longitude+1)%longitudeSegments;
+      const a=vertex(rings[ring],longitude);
+      const b=vertex(rings[ring+1],longitude);
+      const c=vertex(rings[ring+1],next);
+      const d=vertex(rings[ring],next);
+      emit(a,b,c);emit(a,c,d);
+    }
+  }
+  return new Float32Array(output);
+};
+
 const buildUnitSphereData = (longitudeSegments=16,latitudeSegments=10) => {
   const output=[];
   const point=(latitude,longitude)=>{
@@ -460,6 +493,7 @@ export class PlanetVolumeViewport {
   createGeometry(){
     const gl=this.gl;const {mesh,grid}=this.specimen;
     this.pawnUnitData=buildUnitSphereData(16,10);
+    this.pawnCapsuleUnitData=buildUnitCapsuleData(16,8,0.68/0.22);
     this.meshData=buildMeshData(mesh.positions);this.meshVertexCount=this.meshData.length/6;
     gl.bindBuffer(gl.ARRAY_BUFFER,this.meshBuffer);gl.bufferData(gl.ARRAY_BUFFER,this.meshData,gl.STATIC_DRAW);
     this.meshBoundaryPoints=createBoundaryPoints(grid);this.samplePointCount=this.meshBoundaryPoints.length/3;
@@ -837,14 +871,31 @@ export class PlanetVolumeViewport {
   drawPawn(matrix){
     if(!this.presenceView||!this.pawnState||!this.pawnUnitData)return;
     const pawn=this.pawnState;
-    const worldData=new Float32Array(this.pawnUnitData.length);
-    for(let i=0;i<this.pawnUnitData.length;i+=6){
-      worldData[i]=pawn.position[0]+this.pawnUnitData[i]*pawn.radius;
-      worldData[i+1]=pawn.position[1]+this.pawnUnitData[i+1]*pawn.radius;
-      worldData[i+2]=pawn.position[2]+this.pawnUnitData[i+2]*pawn.radius;
-      worldData[i+3]=this.pawnUnitData[i+3];
-      worldData[i+4]=this.pawnUnitData[i+4];
-      worldData[i+5]=this.pawnUnitData[i+5];
+    const isCapsule=Number.isFinite(pawn.halfSegmentLength)&&pawn.halfSegmentLength>0;
+    const localData=isCapsule?this.pawnCapsuleUnitData:this.pawnUnitData;
+    const worldData=new Float32Array(localData.length);
+    if(isCapsule){
+      const up=normalize(pawn.up);
+      const forward=normalize(sub(pawn.forward,scale(up,dot(pawn.forward,up))));
+      const right=normalize(cross(forward,up));
+      for(let i=0;i<localData.length;i+=6){
+        const x=localData[i],y=localData[i+1],z=localData[i+2];
+        const nx=localData[i+3],ny=localData[i+4],nz=localData[i+5];
+        worldData[i]=pawn.position[0]+(right[0]*x+up[0]*y+forward[0]*z)*pawn.radius;
+        worldData[i+1]=pawn.position[1]+(right[1]*x+up[1]*y+forward[1]*z)*pawn.radius;
+        worldData[i+2]=pawn.position[2]+(right[2]*x+up[2]*y+forward[2]*z)*pawn.radius;
+        const normal=normalize(add(add(scale(right,nx),scale(up,ny)),scale(forward,nz)));
+        worldData[i+3]=normal[0];worldData[i+4]=normal[1];worldData[i+5]=normal[2];
+      }
+    }else{
+      for(let i=0;i<localData.length;i+=6){
+        worldData[i]=pawn.position[0]+localData[i]*pawn.radius;
+        worldData[i+1]=pawn.position[1]+localData[i+1]*pawn.radius;
+        worldData[i+2]=pawn.position[2]+localData[i+2]*pawn.radius;
+        worldData[i+3]=localData[i+3];
+        worldData[i+4]=localData[i+4];
+        worldData[i+5]=localData[i+5];
+      }
     }
     const gl=this.gl;const p=this.useProgram(this.geometryProgram);
     this.setMatrix(p,matrix);this.setClipUniforms(p);
