@@ -121,6 +121,8 @@ A result can hold several labels, but each requires its own receipt. A test of a
 
 ## 8. Branch, browser and automation safety
 
+The target branch topology is three refs: `main` (read-only), `revival/boot-to-planet-v0` (sole writable synthesis), and `research/track-c-c0` (read-only donor). The [Branch Consolidation Ledger](BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) records the 18 redundant refs and exact ancestry checks. Those refs have not yet been deleted. Revalidate live heads before any deletion; never rewrite history or merge donors wholesale.
+
 - `main` is Owner-designated read-only. Never write to it, merge into it or use it as a scratchpad.
 - `revival/boot-to-planet-v0` is the only writable synthesis line. Do not create routine branches.
 - `research/track-c-c0` is a distinct read-only donor. The live comparison showed 23 commits on the Track-C side absent from `revival`; Track C was 4 ahead / 4 behind `main`. Reconcile by source and evidence, not wholesale merge.
