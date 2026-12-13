@@ -1,91 +1,88 @@
 # PML — Active Run Baton
 
-**Status:** product roadmap and continuation contract refreshed; exact local checkout still unavailable in this execution environment  
+**Status:** strategic control plane refreshed; next Presence falsifier identified; exact local checkout still unavailable in this execution environment  
 **Updated:** 2026-12-13 (Europe/Warsaw)  
 **Repository:** `Jozzpoly/planet-matter-lab`
 
-This is the sole mutable live baton. It records facts that change during execution, not the entire project philosophy. See [Product Roadmap](ROADMAP.md) for the product path and [Project Operating System](PROJECT_OPERATING_SYSTEM.md) for the continuation contract.
+This is the sole mutable live baton. Product direction and capability sequence live in [Product Roadmap](ROADMAP.md); stable collaboration and evidence rules live in [Project Operating System](PROJECT_OPERATING_SYSTEM.md).
 
 ## Resume rule
 
 When the Owner says **“kontynuuj”**:
 
 1. Read the latest Owner instruction, [Agent Entry](../AGENT_ENTRY.md), [Project Operating System](PROJECT_OPERATING_SYSTEM.md), [Product Roadmap](ROADMAP.md) and this baton.
-2. Resolve the live `main` HEAD, parent, changed paths, source/test checkpoints, manifest and exact receipts. Do not assume the previous SHA is still current.
-3. Rediscover the actual checkout, runtime, browser and connector capabilities. Session reports are not persistent capabilities.
-4. Reassess the highest-value next operation. The previous next step is not binding; continue it only if it remains the best path to the product.
-5. Execute, challenge, verify and checkpoint. Never reply with acknowledgement alone or ask the Owner to repeat known context.
+2. Resolve the live `main` HEAD, parent, changed paths, source/test checkpoints, manifest and exact receipts.
+3. Rediscover real checkout/runtime/browser/connector access; do not inherit capabilities from a previous session.
+4. Reassess the highest-value operation. The previous next step is a hypothesis, not a binding checklist.
+5. Execute, challenge, verify and checkpoint. Never acknowledge only or ask the Owner to repeat known context.
 
-The Owner's latest direct instruction always outranks this file and the roadmap.
+The Owner's latest direct instruction always outranks repository documents.
 
 ## Product direction
 
-The destination is one persistent, globally curved 3D planet with a playable exterior and interior, spatially meaningful volumetric matter, real material operations, exact engineered structures where required, and save/reload continuity. Play and Inspect observe one world identity and committed revision.
+Game-first, research-supporting: one persistent, globally curved 3D planet with a playable exterior and interior, spatially meaningful volumetric matter, real material operations, exact engineered structures where required, and save/reload continuity. Play and Inspect observe one world identity and committed revision.
 
 The proposed first convergence target is **WORLD-001**: inhabit a continuous exterior/interior region, manipulate one bounded spatial portion of matter, inspect the same committed result and preserve it across reload. This is a strategic proposal, not yet Owner-approved acceptance criteria. See [Product Roadmap](ROADMAP.md).
 
 ## Live repository facts
 
-- Canonical branch: `main`; live branch inventory at last read: exactly one branch.
-- **Last live HEAD read before the current documentation-only update:** `815e18eef4d3a8c717e0bb24e8f2ab82346bc470`.
-- Its parent was `c5bc7f3e7882e3ef85b2adb1f206c663eacbdb33`; that commit changed only `docs/ACTIVE_RUN.md`.
-- Current executable source/test checkpoint remains `2368fd55f0fe915f84b8de50ed10bbb10eeba542`; `pml-build.json` identifies `main` and `2368fd5`.
+- Canonical branch: `main`; it was the only branch ref at the latest live read.
+- Last verified `main` HEAD: `61894bdde9058429d334d0a00e81f9fb97022e1f`; this documentation update is parented on that commit. Resolve the live SHA again before the next write.
+- Executable source/test checkpoint: `2368fd55f0fe915f84b8de50ed10bbb10eeba542`; `pml-build.json` identifies branch `main` and source/test checkpoint `2368fd5`.
 - Package: `planet-matter-lab@0.0.16`; required Node: `>=22.12.0`.
 - GitHub reports `main` as `protected=false`. No force updates, routine branches, history rewrites or unapproved Actions dispatches.
 - There is no accepted playable planet. Presence v0 is not accepted movement; CAVE-001 and `walkable-room-v1` are Inspect research fixtures.
 
-Resolve the exact post-documentation HEAD from GitHub on the next run. Do not hardcode a self-referential commit SHA into this baton.
-
 ## Checkout and execution reality — this session
 
 **What succeeded**
-- Connected GitHub integration reads the public repository, recursive Git tree, file blobs, commits and branch refs. It reports repository push/admin permission; writes must still use an expected-SHA lease.
-- The recursive tree at the last live HEAD contained 444 entries: 412 file blobs and 32 directories. The relevant source, tests, manifests and documentation were readable through the repository API.
+- Connected GitHub integration reads repository metadata, recursive trees, files/blobs, commits and branch refs. It reports push/admin permission. Repository writes in this run were committed through one expected-SHA lease.
+- The recursive tree at the last source snapshot contained 444 entries: 412 file blobs and 32 directories.
 - Local runtime exists: Node `v22.16.0`, npm `10.9.2`.
 
 **What did not succeed**
 - No PML checkout or `.git` directory exists in the local execution container.
-- `git clone https://github.com/Jozzpoly/planet-matter-lab.git` failed because the container could not resolve `github.com`.
-- A direct-IP HTTPS retry also failed at the connection layer.
-- The connected GitHub fetch surface accepts repository/API text resources but did not accept the ZIP archive/zipball URLs. It therefore cannot place a full binary repository archive into the local filesystem in this session.
-- Consequently, `npm test`, `npm run check` and `npm run build` have **not** been run against the current tree. Do not report a native PASS.
+- `git clone` failed because the container could not resolve `github.com`; a direct-IP connection also failed.
+- The GitHub fetch connector rejected GitHub archive/zipball URLs, so it could not provide a binary archive to the local filesystem.
+- Therefore `npm test`, `npm run check` and `npm run build` have **not** been run against the current tree. Remote blob inspection is not a checkout and is not native execution.
 
-This is an observed session capability boundary, not a permanent property of the repository or a claim that GitHub access is absent. Re-test legitimate checkout paths on the next continuation. The connector can still support exact remote source inspection while the native gate remains open.
+This is a session capability boundary, not a permanent property of GitHub. Do not replay the exact same failed route as though it were a new attempt. Re-test a genuinely different available checkout path if tool capabilities change.
 
-The earlier Chrome/Opera reachability reports are session-specific and were not revalidated as part of this checkout attempt. Re-enumerate browser tabs and test the exact URL before relying on them.
+## Source-grounded next technical operation
 
-## Confirmed technical risks
+**Presence: static finite-body query first — not a new motor yet.**
 
-1. **Stale capability policy test:** `tests/agent-capabilities.test.js` still asserts `revival/boot-to-planet-v0`, `read-only`, and `Never write to main.`, while the current capability/build metadata uses `main` / `canonical-writable`. This is a source-inspected mismatch, not a native failure receipt. Preserve the separate policy that agents need explicit Owner authorization before writing to the canonical branch.
-2. **Unverified latest grid-identity repair:** the test added with `2368fd5` for grid scale/phase/drift has not been executed. Earlier 4/4 focused evidence covers only the first two repair commits.
-3. **No full current package gate:** the older Owner 443/443 and 249-module receipt belongs to `980628d`, not `2368fd5`.
-4. **Presence gap:** no accepted finite-body swept movement, stable support/contact, gravity/up separation or playable exterior-to-interior route.
-5. **Material gap:** no accepted spatially correct cut/lift/place path, local heterogeneous composition, safe custody recovery or durable edited-world reload.
-6. **Convergence gap:** Play and Inspect do not yet demonstrate one persistent editable world revision.
+Relevant exact source/test identities at executable checkpoint `2368fd5`:
+- `planetaryPresence.js` directly samples the trilinear grid and bypasses the shared World Query's unresolved-gradient contract.
+- The motor sets character-up from a field gradient before support, and can use a distant wall gradient while ungrounded; the committed negative controls reproduce both.
+- The stored field is piecewise trilinear Float64 and is not guaranteed to be an exact SDF.
+- Existing clearance tests use finite route steps and sampled sphere/capsule envelopes; they do not prove continuous volume clearance or swept motion.
+- The additive one-sided boundary-normal evidence API preserves incident derivatives but deliberately does not choose support, contact normal, gravity or character-up.
 
-These are product/engineering gaps, not invitations to create another documentation campaign. See the focused evidence reports linked from the roadmap.
+The proposed next technical unit is recorded in [Presence v1 finite-body query design](PRESENCE_V1_FINITE_BODY_QUERY.md). Its candidate adaptive sub-box bound exploits the multi-affine property of a trilinear interpolant **within one original cell**. It is not implemented. Before production integration it needs an independent mathematical/shape oracle, outward-rounded Float64 bounds, domain-aware tri-state classification, boundary and CSG falsifiers, a useful unresolved rate and an adversarial review. Do not jump directly to swept movement or motor work.
 
-## Next decisive operation
+**Material:** MCC-001 remains a bounded reference, not a selected architecture. Its exact oracle currently has 12/12 cases in a V8 tool-isolate, not native package validation. The second moment-integration cross-check explicitly shares vertex enumeration and face reconstruction with the primary geometry path; it checks integration independently, not the whole geometry oracle. The perfect-bond and kinematic rigid-body assumptions are fixture scope, not fracture/impact physics. No independent external review has occurred. The aggregate ledger's local-composition and concurrent-recovery defects remain negative controls.
 
-**Restore exact native execution, then return to the product path.**
+## Exact package gate still open
 
-1. Obtain a real local checkout or an equivalent verifiable local source package at the exact live `main` source/test checkpoint. Do not call remote file reads a checkout.
-2. Reconcile `tests/agent-capabilities.test.js` with the current canonical-main policy and metadata without weakening the explicit Owner-write authorization rule.
-3. Update source/test provenance once, with exact commit identities, then run `npm test`, `npm run check` and `npm run build` on that exact tree. Preserve full output and receipt.
-4. In parallel, continue the independent adversarial review of MCC-001 and the Presence finite-body/swept-query design using exact remote blobs and independent references. Do not implement a production architecture from an unverified candidate.
-5. Once code execution is available, choose the smallest source-backed falsifier that moves Presence or Material toward WORLD-001. Do not resume C0-S0b, broad MC33, generic LOD or browser-runner work without a concrete dependency.
+- `tests/agent-capabilities.test.js` still statically asserts the removed `revival/boot-to-planet-v0` working ref, `read-only` default branch policy and `Never write to main.`, while current metadata uses `main` / `canonical-writable`.
+- Preserve the separate rule that the canonical line is not permission for an agent to write without explicit Owner authorization.
+- The grid-identity regression in `2368fd5` was not executed in the previous focused harness; earlier 4/4 covers only the first two repairs.
+- The prior Owner 443/443 + 249-module receipt applies only to `980628d`.
+- No full current native test/check/build or current browser/Owner acceptance is recorded.
+
+Restore a real exact checkout and native execution path before changing product source. Do not mistake this hygiene gate for the product roadmap.
 
 ## Conversation-recovery boundary
 
-Previous context recovery examined the accessible PML-related ChatGPT threads and repository sources named in the earlier baton. It was not a complete account-wide transcript recovery: some threads were context-full/lazy-loaded, the full `Poznanie_perspektywy_AI` attachment was unavailable in the file library, Claude research/Code tabs were unreadable, and a readable Gemini tab concerned FrameMatter rather than PML. Do not claim complete transcript or attachment recovery. The Owner's direct instructions and the accessible durable evidence remain the authority.
+Previous work inspected the accessible PML-related ChatGPT threads and repository sources named in earlier continuity records. It was not a complete account-wide transcript recovery: some threads were context-full/lazy-loaded, the full `Poznanie_perspektywy_AI` attachment was unavailable, Claude research/Code tabs were unreadable, and a readable Gemini tab concerned FrameMatter rather than PML. Do not claim full transcript/attachment recovery.
 
 ## Checkpoint format
 
 At the end of a substantial work unit, update only what changed:
-
 - capability/decision served;
 - live branch HEAD and source/test checkpoint;
-- exact paths and commit identity;
+- exact paths/commit identity;
 - execution command/runtime/environment and evidence class;
 - independent review and unresolved counterexamples;
 - Owner observation/acceptance, if any;

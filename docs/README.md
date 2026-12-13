@@ -16,6 +16,7 @@ This directory contains the live project controls, product strategy and focused 
 
 Read only the report related to the current decision:
 
+- [Presence v1 Finite-Body Query Design](PRESENCE_V1_FINITE_BODY_QUERY.md) — next bounded query contract and its mathematical/shape falsifiers; candidate, not implemented.
 - [Presence v0 Source Review](PRESENCE_V0_SOURCE_REVIEW_2026-12-11.md) — what the current movement prototype does and why it must remain a comparator.
 - [MCC-001 Reference Design](MCC_001_REFERENCE_DESIGN_2026-12-10.md) — bounded material-cut semantics, oracle and negative controls.
 - [Existing Subsystem Donor Audit](PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md) — useful bounded source donors and known defects.

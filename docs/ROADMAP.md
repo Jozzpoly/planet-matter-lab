@@ -57,7 +57,7 @@ WORLD-001 does **not** require a full planet-scale climate model, general-purpos
 
 ### P0 — Establish trustworthy query semantics
 
-Use existing specimens as bounded falsification fixtures, not as the final level. Inspect the exact source path and distinguish analytic specimen truth from stored/interpolated field behaviour.
+Use existing specimens as bounded falsification fixtures, not as the final level. Inspect the exact source path and distinguish analytic specimen truth from stored/interpolated field behaviour. The source-grounded next design target is [Presence v1 finite-body query](PRESENCE_V1_FINITE_BODY_QUERY.md): certify a static finite shape against the stored interpolant before designing a controller or swept motion. This query must use the shared world-query boundary rather than bypass it with a raw sampler.
 
 The next finite-body query must not pretend that the sampled trilinear field is an exact signed-distance field. At minimum, its result needs to distinguish:
 
