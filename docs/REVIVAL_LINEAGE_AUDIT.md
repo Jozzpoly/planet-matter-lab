@@ -1,5 +1,7 @@
 # Planet Matter Lab — Branch Lineage and Evidence Audit
 
+> **Historical audit — 2026-12-05.** Branch counts and ancestry statements below are snapshots, not live facts. For the verified 2026-12-13 branch topology, use [Branch Consolidation Ledger](BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md). Start new sessions at [AGENT_ENTRY.md](../AGENT_ENTRY.md) and [Project Operating System](PROJECT_OPERATING_SYSTEM.md).
+
 **Audit date:** 2026-12-05  
 **Repository:** `Jozzpoly/planet-matter-lab` (private)  
 **Branch count observed:** 21  
