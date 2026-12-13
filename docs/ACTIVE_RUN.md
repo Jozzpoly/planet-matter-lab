@@ -273,3 +273,15 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 ### Final source/test provenance correction
 
 `pml-build.json` now points both source and test checkpoints to `f28da567e8c0e476f5e6e9a30181b0e7bb38df2a`, including the final wall-contact velocity correction and its regression test. The browser build has not been generated or deployed in this environment.
+
+
+## Planetary ascent profile and geometry sampling acceleration — 2026-12-13
+
+- Added `walkable-planetary-ramp-v2` as a separate CAVE-001 profile. The radial default and `walkable-room-v1` remain unchanged. The new profile is Inspect-only; the old fixed-frame walker is not enabled.
+- Default route: 65 centreline points and 64 segment capsules, with radius 1.15, smooth radial growth and a 4.8-radian great-circle sweep. The first point is on the rounded chamber floor and the initial tangent follows that floor. The initial upright capsule position is constructed to coincide with the chamber walker's existing spawn position.
+- The mathematical path model gives a maximum grade of approximately 11.64 degrees. The centreline first crosses the host sphere at approximately 23.80 world units from the chamber-side origin; the route's generated continuation outside the sphere is not counted as underground passage length. The opening is on the far hemisphere. These are geometric path calculations, not a physical movement test.
+- Passage radius is 1.15 (diameter 2.30), accommodating the current 1.80-high capsule with a small nominal clearance. This is a geometry-fit design, not yet a full swept-motion guarantee.
+- The new profile's default stored grid uses half-extent 13 and 67 cells per axis so the external opening and margin remain in-domain. The grid validation now also accounts for its translated origin when nonzero cell offsets are supplied.
+- The analytic passage-tube sampler now builds a private AABB hierarchy over its 64 polyline segments. A separate local Node 22.16 synthetic benchmark over 300,763 sample points reduced exact segment evaluations from 64 per point to an average of approximately 12.45 and ran the simplified nearest-segment pass in about 198 ms, compared with about 4.22 s for the previous simplified sequential capsule/smooth-min pass. This is an algorithmic microbenchmark, not a full CAVE factory or browser-load benchmark.
+- Added tests for profile isolation, floor-tangent launch, spawn-position continuity, grade, six radial orientations, exact accelerated-vs-brute-force polyline distance, translated-grid domain rejection and 17 distributed stored-field static-capsule clearances. They are committed but have not been run on a complete exact checkout. No native npm test/check/build, browser runtime, independent floating-point certificate review or Owner acceptance is claimed.
+- Open next: execute the exact profile/tests in a real checkout; measure full specimen creation/render latency; then build variable-up contact and locomotion from revision-bound world-query evidence, not from an authored-path animation or a blindly trusted field gradient. Preserve unresolved contacts as unresolved.

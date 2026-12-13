@@ -15,6 +15,146 @@ const normalize = (v, label) => {
 const frozenVector = (v) => Object.freeze([...v]);
 const unresolved = (value, reason) => ({ value, gradient: null, gradientStatus: reason });
 
+/**
+ * Build a small spatial hierarchy over the passage polyline. It belongs to
+ * the analytic geometry backend: callers still see only the field sampler.
+ * Every leaf contains at most four exact line segments.
+ */
+const buildPassageSegmentTree = (points) => {
+  const segments = [];
+  for (let index = 0; index < points.length - 1; index += 1) {
+    const start = points[index];
+    const end = points[index + 1];
+    segments.push({
+      start,
+      end,
+      min: start.map((value, axis) => Math.min(value, end[axis])),
+      max: start.map((value, axis) => Math.max(value, end[axis])),
+      centroid: start.map((value, axis) => (value + end[axis]) * 0.5),
+    });
+  }
+
+  const build = (items) => {
+    const min = [Infinity, Infinity, Infinity];
+    const max = [-Infinity, -Infinity, -Infinity];
+    for (const segment of items) {
+      for (let axis = 0; axis < 3; axis += 1) {
+        min[axis] = Math.min(min[axis], segment.min[axis]);
+        max[axis] = Math.max(max[axis], segment.max[axis]);
+      }
+    }
+    const node = { min, max, left: null, right: null, segments: null };
+    if (items.length <= 4) {
+      node.segments = items;
+      return node;
+    }
+    const extents = max.map((value, axis) => value - min[axis]);
+    const axis = extents.indexOf(Math.max(...extents));
+    items.sort((a, b) => a.centroid[axis] - b.centroid[axis]);
+    const middle = Math.floor(items.length / 2);
+    node.left = build(items.slice(0, middle));
+    node.right = build(items.slice(middle));
+    return node;
+  };
+
+  return build(segments);
+};
+
+const pointToBoundsDistanceSquared = (point, bounds) => {
+  let distanceSquared = 0;
+  for (let axis = 0; axis < 3; axis += 1) {
+    const coordinate = point[axis];
+    const delta = coordinate < bounds.min[axis]
+      ? bounds.min[axis] - coordinate
+      : coordinate > bounds.max[axis]
+        ? coordinate - bounds.max[axis]
+        : 0;
+    distanceSquared += delta * delta;
+  }
+  return distanceSquared;
+};
+
+/**
+ * Exact distance to the authored polyline's capsule union. Branch-and-bound
+ * skips segments whose bounds cannot beat the closest known segment. At an
+ * unresolved nearest-feature tie the scalar value stays valid, but the
+ * derivative is explicitly withheld.
+ */
+const samplePassageTube = (point, tree, radius) => {
+  const state = {
+    distanceSquared: Infinity,
+    gradientX: 0,
+    gradientY: 0,
+    gradientZ: 0,
+    gradientAmbiguous: false,
+  };
+  const px = point[0], py = point[1], pz = point[2];
+
+  const visit = (node) => {
+    const lowerBound = pointToBoundsDistanceSquared(point, node);
+    const tolerance = Number.isFinite(state.distanceSquared)
+      ? 64 * Number.EPSILON * Math.max(1, state.distanceSquared)
+      : 0;
+    if (lowerBound > state.distanceSquared + tolerance) return;
+
+    if (node.segments) {
+      for (const segment of node.segments) {
+        const ax = segment.start[0], ay = segment.start[1], az = segment.start[2];
+        const dx = segment.end[0] - ax;
+        const dy = segment.end[1] - ay;
+        const dz = segment.end[2] - az;
+        const denominator = dx * dx + dy * dy + dz * dz;
+        const amount = clamp(((px - ax) * dx + (py - ay) * dy + (pz - az) * dz) / denominator, 0, 1);
+        const vx = px - (ax + dx * amount);
+        const vy = py - (ay + dy * amount);
+        const vz = pz - (az + dz * amount);
+        const distanceSquared = vx * vx + vy * vy + vz * vz;
+        const tieTolerance = Number.isFinite(state.distanceSquared)
+          ? 64 * Number.EPSILON * Math.max(1, state.distanceSquared, distanceSquared)
+          : 0;
+
+        if (!Number.isFinite(state.distanceSquared) || distanceSquared < state.distanceSquared - tieTolerance) {
+          state.distanceSquared = distanceSquared;
+          state.gradientX = vx;
+          state.gradientY = vy;
+          state.gradientZ = vz;
+          state.gradientAmbiguous = false;
+        } else if (Math.abs(distanceSquared - state.distanceSquared) <= tieTolerance) {
+          const priorLength = Math.sqrt(state.distanceSquared);
+          const nextLength = Math.sqrt(distanceSquared);
+          if (priorLength > 1e-10 && nextLength > 1e-10) {
+            const alignment = (state.gradientX * vx + state.gradientY * vy + state.gradientZ * vz)
+              / (priorLength * nextLength);
+            if (alignment < 1 - 1e-8) state.gradientAmbiguous = true;
+          }
+        }
+      }
+      return;
+    }
+
+    const leftDistance = pointToBoundsDistanceSquared(point, node.left);
+    const rightDistance = pointToBoundsDistanceSquared(point, node.right);
+    if (leftDistance <= rightDistance) {
+      if (leftDistance <= state.distanceSquared + tolerance) visit(node.left);
+      if (rightDistance <= state.distanceSquared + tolerance) visit(node.right);
+    } else {
+      if (rightDistance <= state.distanceSquared + tolerance) visit(node.right);
+      if (leftDistance <= state.distanceSquared + tolerance) visit(node.left);
+    }
+  };
+
+  visit(tree);
+  const distance = Math.sqrt(state.distanceSquared);
+  const value = distance - radius;
+  if (distance <= 1e-10) return unresolved(value, 'unresolved-passage-axis');
+  if (state.gradientAmbiguous) return unresolved(value, 'unresolved-passage-feature-tie');
+  return {
+    value,
+    gradient: [state.gradientX / distance, state.gradientY / distance, state.gradientZ / distance],
+    gradientStatus: 'resolved',
+  };
+};
+
 const roundedBox = (point, halfExtents, radius) => {
   const q = point.map((value, index) => Math.abs(value) - halfExtents[index]);
   const outside = q.map((value) => Math.max(value, 0));
@@ -217,15 +357,19 @@ export const createCaveWalkablePlanetTruth = (options = {}) => {
     add(scale(right, gradient[0]), scale(tangentUp, gradient[1])),
     scale(radial, gradient[2]),
   );
+  const passageTree = passagePathProfile === 'planetary-ascent-v2'
+    ? buildPassageSegmentTree(passagePoints)
+    : null;
+
   const sampleCaveVoid = (point) => {
     const local = roundedBox(localCoordinates(point), chamberHalfExtents, chamberCornerRadius);
     const localWorld = { ...local, gradient: local.gradient ? transformGradient(local.gradient) : null };
-    let passage = capsule(point, passagePoints[0], passagePoints[1], passageRadius);
-    for (let index = 1; index < passagePoints.length - 1; index += 1) {
-      const segment = capsule(point, passagePoints[index], passagePoints[index + 1], passageRadius);
-      passage = smoothMinimum(passage, segment, unionBlend);
+    if (passageTree) {
+      return smoothMinimum(localWorld, samplePassageTube(point, passageTree, passageRadius), unionBlend);
     }
-    return smoothMinimum(localWorld, passage, unionBlend);
+    const first = capsule(point, passagePoints[0], passagePoints[1], passageRadius);
+    const second = capsule(point, passagePoints[2], passagePoints[1], passageRadius);
+    return smoothMinimum(localWorld, smoothMinimum(first, second, unionBlend), unionBlend);
   };
 
   const sampleDetailed = (point) => {
@@ -285,7 +429,7 @@ export const createCaveWalkablePlanetTruth = (options = {}) => {
     valueSemantics: 'signed-implicit-not-distance',
     signConvention: 'positive-air-negative-solid',
     caveComposition: passagePathProfile === 'planetary-ascent-v2'
-      ? `host-sphere-minus-rounded-room-and-smooth-union-of-${passagePoints.length - 1}-curved-passage-capsule-segments`
+      ? 'host-sphere-minus-rounded-room-and-bvh-accelerated-polyline-tube'
       : 'host-sphere-minus-smooth-union-of-rounded-room-and-two-bent-capsule-segments',
     gradientContract: 'analytic-on-resolved-active-features; explicit-unresolved-on-feature-ties',
     gravityCaveat: 'No gravity field is defined by this geometry function.',

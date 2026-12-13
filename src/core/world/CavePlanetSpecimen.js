@@ -59,9 +59,13 @@ export const createCavePlanetSpecimen = (options = {}) => {
   if (planetaryRamp && halfExtent < planetRadius + 2 * passageRadius + 0.5) {
     throw new Error('The planetary-ascent grid must contain the complete passage and its exterior margin.');
   }
+  const cellSize = (2 * halfExtent) / cellResolution;
+  const offsetMargin = Math.max(...offsetFractions.map((value) => Math.abs(value))) * cellSize;
+  if (planetaryRamp && halfExtent - offsetMargin < planetRadius + 2 * passageRadius + 0.5) {
+    throw new Error('The translated planetary-ascent grid would clip the passage or its exterior margin.');
+  }
   if (offsetFractions.some((value) => Math.abs(value) > 0.49)) throw new Error('Grid offsets must be within [-0.49, 0.49].');
 
-  const cellSize = (2 * halfExtent) / cellResolution;
   const chamberCenter = radial.map((component) => component * chamberDistance);
   let truth;
   let passagePoints;

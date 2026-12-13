@@ -12,9 +12,9 @@
     "caveRamp": "PML-CAVE-PLANETARY-RAMP-V2-EXPERIMENTAL"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "The production viewer exposes an Inspect-only CAVE-001 planetary-ascent-v2 geometry candidate. It is separate from the legacy radial reference and the walkable-room-v1 local capsule walker.",
-    "sourceTestCheckpoint": "The test checkpoint includes geometric grade/floor-continuity assertions and stored-field static finite-capsule checks for the planetary-ascent-v2 route. Native exact-checkout execution remains required.",
+    "sourceCodeCheckpoint": "The Inspect viewer exposes walkable-planetary-ramp-v2 as a separate CAVE-001 profile. Its analytic polyline tube is evaluated with an internal segment AABB hierarchy; consumers still access the world only through shared World Query.",
+    "sourceTestCheckpoint": "Dedicated tests cover profile isolation, room-floor continuity, path grade, six rotated placements, exact polyline-distance parity and 17 distributed stored-field finite-capsule clearances. Native exact-checkout execution remains required.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Canonical branch: main. The new walkable-planetary-ramp-v2 is an experimental Inspect-only profile: a wide curved passage starts flush with the rounded chamber floor and gradually rises around the host shell. It does not yet have a variable-up player motor. The existing radial default and walkable-room-v1 remain separate. Full native npm test/check/build, browser runtime, independent interval-bound review and Owner acceptance remain open. No GitHub Actions workflow was dispatched."
+  "note": "Canonical branch: main. walkable-planetary-ramp-v2 is an experimental Inspect-only profile. The chamber-floor launch and far-side exit are represented by a 65-point polyline; its analytic tube uses a private AABB hierarchy to avoid testing all 64 segments for every stored-field sample. The current local-room motor is not a variable-up player controller. Production collision authority, matter editing and persistence are not supplied. Native npm test/check/build, browser runtime, independent interval-bound review and Owner acceptance remain open. No Actions workflow was dispatched."
 }

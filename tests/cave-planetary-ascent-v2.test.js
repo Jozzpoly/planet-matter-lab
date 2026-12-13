@@ -56,6 +56,7 @@ test('planetary-ascent-v2 preserves the old default and keeps its ascent separat
   assert.equal(ascent.metadata.halfExtent,13);
   assert.equal(ascent.metadata.cellResolution,67);
   assert.equal(oldRoom.metadata.passageRadius,0.5);
+  assert.throws(()=>createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2',halfExtent:12.8,offsetFractions:[0,0.49,0]}),/translated/);
 });
 
 test('the ramp leaves the chamber floor tangentially and has a bounded planetary ascent grade',()=>{
@@ -101,6 +102,36 @@ test('planetary ascent keeps its floor-tangent launch and far-side exit under si
     }
     assert.ok(dot(normalize(truth.metadata.entranceDirection),radial)<-0.9);
     assert.ok(truth.metadata.passageMaximumGradeRadians<Math.PI/12);
+  }
+});
+
+test('the accelerated passage sampler agrees with brute-force polyline distance away from the chamber',()=>{
+  const specimen=createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2'});
+  const {metadata,analyticTruth}=specimen;
+  const points=metadata.passagePoints;
+  const segments=[11,19,27,34,38];
+  for(const index of segments){
+    const a=points[index],b=points[index+1];
+    const tangent=normalize(subtract(b,a));
+    const reference=Math.abs(tangent[1])<0.9?[0,1,0]:[1,0,0];
+    const side=normalize([
+      tangent[1]*reference[2]-tangent[2]*reference[1],
+      tangent[2]*reference[0]-tangent[0]*reference[2],
+      tangent[0]*reference[1]-tangent[1]*reference[0],
+    ]);
+    const probe=add(a.map((value,axis)=>(value+b[axis])*0.5),scale(side,0.37));
+    let nearest=Infinity;
+    for(let segment=0;segment<points.length-1;segment++){
+      const start=points[segment],end=points[segment+1];
+      const direction=subtract(end,start);
+      const amount=Math.max(0,Math.min(1,dot(subtract(probe,start),direction)/dot(direction,direction)));
+      const closest=add(start,scale(direction,amount));
+      nearest=Math.min(nearest,distance(probe,closest));
+    }
+    const expected=metadata.passageRadius-nearest;
+    const actual=analyticTruth.sample(point(probe));
+    assert.ok(Math.abs(actual-expected)<1e-8,
+      'accelerated polyline field differs from brute-force segment distance at segment '+index);
   }
 });
 
