@@ -3,17 +3,17 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "main",
-  "sourceCodeCheckpoint": "55b1f7f381918dfa1d9a739dac79664cedbab29f",
-  "sourceTestCheckpoint": "55b1f7f381918dfa1d9a739dac79664cedbab29f",
+  "sourceCodeCheckpoint": "f28da567e8c0e476f5e6e9a30181b0e7bb38df2a",
+  "sourceTestCheckpoint": "f28da567e8c0e476f5e6e9a30181b0e7bb38df2a",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
     "caveWalkable": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "The production build includes the current experimental CAVE-001 local-room walker and its swept-capsule runtime integration. The walker remains a bounded specimen prototype, not persistent world authority.",
-    "sourceTestCheckpoint": "The source/test checkpoint includes static and swept CAVE world-query tests plus the first local-room walking motor tests. Focused synthetic motor tests passed 6/6 under Node 22.16.0; the committed CAVE fixture tests and full native package gate have not yet been executed.",
+    "sourceCodeCheckpoint": "The production build includes the experimental CAVE-001 local-room capsule walker and swept-capsule runtime integration from this source checkpoint. The walker remains a bounded specimen prototype, not persistent world authority.",
+    "sourceTestCheckpoint": "The source/test checkpoint includes static and swept CAVE world-query tests plus eight committed local-room walking motor tests. Six earlier synthetic motor cases passed under Node 22.16.0 before the final wall-contact velocity regression was added. The new committed CAVE fixture tests and latest wall-contact test still require native exact-checkout execution.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Canonical branch: main. Source and test checkpoint: 55b1f7f381918dfa1d9a739dac79664cedbab29f. This includes the revision-bound static and swept capsule query, CAVE-001 route sweep tests, and an experimental local-room capsule walker in the walkable-room-v1 viewer. The normal Planet Specimen page still has its historical Presence implementation; the new CAVE walker does not call it. Full native npm test/check/build, browser runtime, independent interval-bound review and Owner acceptance remain open. No GitHub Actions workflow was dispatched."
+  "note": "Canonical branch: main. Source and test checkpoint: f28da567e8c0e476f5e6e9a30181b0e7bb38df2a. The walkable-room-v1 viewer now has an experimental local-room capsule walker using revision-bound swept queries, reference gravity, floor-witness support and wall-braking. The normal Planet Specimen page still has its historical Presence implementation; the new CAVE walker does not call it. Full native npm test/check/build, committed CAVE fixture execution, browser runtime, independent interval-bound review and Owner acceptance remain open. No GitHub Actions workflow was dispatched."
 }
