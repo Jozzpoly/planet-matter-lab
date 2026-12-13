@@ -20,7 +20,7 @@ Campaign tracker: https://github.com/Jozzpoly/planet-matter-lab/issues/18
 
 ## Repository structure and branch cleanup
 
-The branch target is three refs: `main`, `revival/boot-to-planet-v0`, and `research/track-c-c0`. The [Branch Consolidation Ledger](docs/BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) records which 18 historical refs are redundant and why the two divergent research lineages must remain preserved. The ledger does not mean deletion has already occurred.
+The branch target is three refs: `main`, `revival/boot-to-planet-v0`, and `research/track-c-c0`. The [Branch Consolidation Ledger](docs/BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) records the 18 redundant refs, exact `DELETE/` destinations, and the guarded [rename helper](scripts/prepare-branch-delete.ps1). After the helper's SUCCESS message, delete the 18 `DELETE/` refs in GitHub. Do not delete the three retained branches.
 
 ## Research workspace navigation
 
