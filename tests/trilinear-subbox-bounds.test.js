@@ -174,16 +174,20 @@ test('rejects invalid input and returns unbounded intervals on overflow', () => 
 });
 
 
-test('encloses the actual stored Float64 sampler across large and small magnitudes', () => {
+test('encloses the actual stored Float64 sampler across the complete exponent range', () => {
   const next = random(0x51a7c0de);
   let samples = 0;
 
-  for (let cell = 0; cell < 512; cell += 1) {
-    const exponent = Math.floor(next() * 2001) - 1000;
+  for (let cell = 0; cell < 1024; cell += 1) {
+    const exponent = cell === 0
+      ? -1074
+      : cell === 1023
+        ? 1023
+        : -1074 + Math.floor(next() * 2098);
     const scale = 2 ** exponent;
     const values = Float64Array.from({ length: 8 }, (_, index) => {
       const sign = (cell + index) % 2 === 0 ? 1 : -1;
-      return sign * (0.25 + next() * 1.75) * scale;
+      return sign * (0.25 + next() * 0.5) * scale;
     });
     const grid = {
       cellResolution: 1,
@@ -213,7 +217,7 @@ test('encloses the actual stored Float64 sampler across large and small magnitud
     }
   }
 
-  assert.equal(samples, 512 * 128);
+  assert.equal(samples, 1024 * 128);
 });
 
 test('adds an explicit Float64 nested-lerp roundoff enclosure', () => {

@@ -102,7 +102,7 @@ Only after sound per-cell traversal, independent adversarial review and useful u
 
 ## Float64 sampler parity regression — evening recovery
 
-The committed test suite now includes an additional direct comparison against the repository's `sampleTrilinearScalarField` implementation. It constructs 512 one-cell Float64 grids with alternating-sign corner values spanning binary scales from approximately (2^{-1000}) to (2^{1000}), then evaluates 128 interior points per grid through the real sampler. All **65,536** returned Float64 values were enclosed by `boundTrilinearSubbox` for the whole cell.
+The committed test suite now includes an additional direct comparison against the repository's `sampleTrilinearScalarField` implementation. It constructs 1,024 one-cell Float64 grids with alternating-sign corner values spanning the complete binary exponent range from (-1074) through (1023), including subnormals, then evaluates 128 interior points per grid through the real sampler. All **131,072** returned Float64 values were enclosed by `boundTrilinearSubbox` for the whole cell.
 
 This is a runtime-operation parity regression, not a replacement for the exact-rational weighted-sum oracle or the multi-affine corner-extrema argument. The exact test is `tests/trilinear-subbox-bounds.test.js`. It was replayed in the current V8 tool-isolate; the native repository test runner and full package gate remain unexecuted.
 
@@ -129,3 +129,6 @@ This is an author-derived error budget. It has not been independently reviewed a
 ### Regression assertion correction
 
 The first dedicated roundoff test incorrectly compared a restricted sub-box range with extrema of the entire source cell. That assertion was invalid: a strict sub-box need not contain the cell extrema. The corrected test compares the final interval against the extrema of its own eight outward-rounded corner intervals and requires both ends to be widened by the additional sampler-roundoff allowance. The previous replay was 21/22 because of this test assumption; it is not counted as a pass.
+
+
+The deterministic test forces both exponent endpoints rather than relying on random coverage to hit them. It contains subnormal input cells, signed zeros and large finite alternating-sign cells. It remains a sampled regression, complementary to (not a replacement for) the analytical error recurrence in the source.

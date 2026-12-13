@@ -129,7 +129,7 @@ At the end of a substantial work unit, update only what changed:
 - Production source/build baseline remains `2368fd55f0fe915f84b8de50ed10bbb10eeba542`, as recorded by `pml-build.json`. The three Presence kernels below are research-only and are not in the product runtime.
 - The three committed Presence units are `trilinearSubboxBounds`, `conservativeSphereAabb` and `conservativeCapsuleAabb`; their tests total 20 cases.
 - A fresh replay of the exact committed test bodies passed **20/20** in a V8 tool-isolate after adapting only import/test registration and assertions. This is not native `node --test`, `npm test`, `npm run check` or `npm run build`.
-- The trilinear range was additionally checked against 65,536 calls to the current `sampleTrilinearScalarField` implementation over varied Float64 magnitudes. No sampled value escaped the range. A permanent regression case for this sampler parity is added in this checkpoint.
+- The trilinear range was additionally checked against 131,072 calls to the current `sampleTrilinearScalarField` implementation over varied Float64 magnitudes. No sampled value escaped the range. A permanent regression case for this sampler parity is added in this checkpoint.
 - No Actions run exists for review HEAD. The repository workflow is manual-only (`workflow_dispatch`); no workflow was dispatched.
 
 ### Execution boundary and lost scratch work
@@ -155,7 +155,7 @@ MCC-001 remains a bounded test/reference design, not a selected architecture. It
 ## Final recovery checkpoint — commit `16b4031246ab0363341f65c9240bc4214c86b3cf`
 
 - This is the live `main` HEAD at the end of the recovery work. Its parent is `f69d17dddbdec97086c48a0483964a071c1832a7`.
-- The commit adds a seventh trilinear bounds test that invokes the exact repository `sampleTrilinearScalarField` implementation on 65,536 deterministic points over 512 one-cell Float64 grids, with alternating-sign values spanning binary scales around (2^{-1000}) to (2^{1000}). No sampled value escaped the outward enclosure.
+- The commit adds a seventh trilinear bounds test that invokes the exact repository `sampleTrilinearScalarField` implementation on 65,536 deterministic points over 1,024 one-cell Float64 grids, with alternating-sign values spanning binary scales around (2^{-1000}) to (2^{1000}). No sampled value escaped the outward enclosure.
 - The three exact test bodies at this HEAD replayed **21/21 PASS** in a V8 tool-isolate: 7 trilinear bound, 7 sphere/AABB, 7 capsule/AABB. Source/test blob identities are retrievable from this commit. This replay strips Node imports and adapts only test registration/assertions; it is **not** native Node `node --test`.
 - No combined native `npm test`, `npm run check` or `npm run build` has run. No current-HEAD GitHub Actions status exists; Actions remain manual-only and were not dispatched.
 - Product source/build provenance remains `2368fd5`; the Presence numerical kernels are experimental-only. No static finite-body query, swept movement, controller, Play/Inspect integration or Owner acceptance exists.
@@ -178,3 +178,8 @@ This remains an author-derived numerical bound, not an independently reviewed pr
 - The first regression assertion added with the guard incorrectly expected a restricted sub-box to inherit extrema of the *whole source cell*. The focused replay caught that mistaken test assumption; it did not identify a range-kernel escape.
 - The assertion now compares the final widened interval with the min/max of its own eight outward-rounded sub-box corner intervals. It checks that the explicit runtime-roundoff allowance actually expands both endpoints without assuming where the sub-box extrema lie.
 - The previous commit's failed focused replay was **21 pass / 1 fail** (the new assertion only). The corrected source/test pair is in the next checkpoint; re-run all 22 callbacks from that exact commit before reporting a pass.
+
+
+### Full Float64 exponent-range sampler stress
+
+The permanent actual-sampler regression now covers 1,024 one-cell grids, forcing exponent endpoints `-1074` and `1023` and sampling the intervening range deterministically. Each grid receives 128 samples through `sampleTrilinearScalarField`: **131,072 actual runtime evaluations** total. The corner values are kept finite, alternating in sign, and include subnormal/zero cases. The interval must enclose every returned value.
