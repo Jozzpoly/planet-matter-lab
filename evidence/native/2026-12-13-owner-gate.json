@@ -1,0 +1,48 @@
+{
+  "schema": "pml.owner-native-gate-receipt",
+  "schemaVersion": 1,
+  "receiptId": "owner-native-gate-2026-12-13-3e838974",
+  "evidenceKind": "owner-supplied-command-receipt",
+  "observedAt": "2026-12-13T00:26:37Z",
+  "repository": "Jozzpoly/planet-matter-lab",
+  "branch": "revival/boot-to-planet-v0",
+  "package": {
+    "testedCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/3e83897425ebe74f80a942d455c6948376fbe1c9.zip",
+    "sourceCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "testCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada"
+  },
+  "runtime": {
+    "node": "v24.16.0",
+    "platform": "Windows; exact OS release not included in the recorded receipt"
+  },
+  "commands": [
+    {
+      "command": "npm test",
+      "status": "passed",
+      "total": 442,
+      "passed": 442,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run check",
+      "status": "passed",
+      "javascriptModules": 248
+    },
+    {
+      "command": "npm run build",
+      "status": "passed"
+    }
+  ],
+  "sourceBinding": {
+    "status": "verified-by-commit-comparison",
+    "note": "The Owner-tested package commit is a documentation/metadata-only descendant of the exact source and test checkpoint recorded above. The receipt validates that executable source/test checkpoint, not later executable changes."
+  },
+  "limits": [
+    "This receipt does not establish browser verification of CAVE-001 or walkable-room-v1.",
+    "This receipt does not establish Presence v1, spatial cut/lift/place, persistent world edits, save/load, or Owner acceptance of a playable planet.",
+    "The receipt does not apply to executable source or test changes committed after the tested package."
+  ],
+  "sourceUrl": "https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7662803027"
+}
