@@ -210,7 +210,7 @@ The second isolated numerical unit is implemented at `src/core/experiments/conse
 
 The focused suite contains seven sphere/AABB tests, including face/edge/corner/point tangency, zero-radius handling, overflow and 5,000 deterministic randomized cases checked by an independent exact binary-rational oracle. Combined with the trilinear sub-box tests, the isolated run is 13/13 PASS on Node.js 22.16.0.
 
-This is still not the finite-body query: there is no capsule predicate, no touched-cell traversal, no stored-domain coverage proof, no CAVE integration and no Play/Inspect consumer. It remains under `core/experiments` and does not change product runtime behavior. The full scope and limitations are recorded in [TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md](TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md).
+A conservative capsule/AABB relation has since been added as a separate experiment, but this is still not the finite-body query: there is no touched-cell traversal, no stored-domain coverage proof, no CAVE integration and no Play/Inspect consumer. It remains under `core/experiments` and does not change product runtime behavior. The full scope and limitations are recorded in [TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md](TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md).
 
 
 ## 12. Conservative capsule/AABB relation — 2026-12-13
