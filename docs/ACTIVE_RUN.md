@@ -171,3 +171,10 @@ A source audit found that the earlier documentation overstated the implementatio
 The kernel now inflates the mathematical multi-affine range by `32 * Number.EPSILON * maxAbsCorner + 32 * Number.MIN_VALUE`, rounded outward. The bound is derived as a conservative propagation budget for subtraction, multiplication and addition at each of the three convex lerp stages; overflow degrades to an unbounded interval and therefore `finite: false`. A focused regression asserts the allowance is present; the 65,536 actual-sampler comparisons remain in the suite.
 
 This remains an author-derived numerical bound, not an independently reviewed proof. It must still be challenged under adversarial exponent/subnormal cases and by a separate reviewer before the interval can support a production `clear` classification.
+
+
+### Follow-up on the Float64 correction
+
+- The first regression assertion added with the guard incorrectly expected a restricted sub-box to inherit extrema of the *whole source cell*. The focused replay caught that mistaken test assumption; it did not identify a range-kernel escape.
+- The assertion now compares the final widened interval with the min/max of its own eight outward-rounded sub-box corner intervals. It checks that the explicit runtime-roundoff allowance actually expands both endpoints without assuming where the sub-box extrema lie.
+- The previous commit's failed focused replay was **21 pass / 1 fail** (the new assertion only). The corrected source/test pair is in the next checkpoint; re-run all 22 callbacks from that exact commit before reporting a pass.

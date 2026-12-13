@@ -222,8 +222,10 @@ test('adds an explicit Float64 nested-lerp roundoff enclosure', () => {
     min: [0.1, 0.2, 0.3],
     max: [0.9, 0.8, 0.7],
   });
+  const cornerLower = Math.min(...range.cornerIntervals.map((interval) => interval[0]));
+  const cornerUpper = Math.max(...range.cornerIntervals.map((interval) => interval[1]));
   assert.ok(range.roundoffGuard > 0);
-  assert.ok(range.lower < -64);
-  assert.ok(range.upper > 128);
+  assert.ok(range.lower < cornerLower);
+  assert.ok(range.upper > cornerUpper);
   assert.ok(range.finite);
 });

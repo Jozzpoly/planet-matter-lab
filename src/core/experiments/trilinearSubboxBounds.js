@@ -107,10 +107,13 @@ export const boundTrilinearSubbox = (cornerValues, subbox) => {
   const polynomialUpper = Math.max(...cornerIntervals.map((range) => range[1]));
 
   // The multi-affine theorem bounds the exact real polynomial at all points.
-  // The actual sampler evaluates three nested Float64 lerp stages. A conservative
-  // recurrence for subtraction/multiply/add rounding, propagated through those
-  // three convex mixes, is below 32*EPSILON*M + 32*MIN_VALUE, where M is the
-  // largest absolute source corner. Overflow makes the interval unbounded.
+  // The runtime evaluates three nested Float64 lerp stages. With unit roundoff
+  // u = EPSILON/2 and eta = MIN_VALUE, one lerp adds at most
+  // 7*u*(M + E) + 3*eta when its two endpoints already have error <= E.
+  // The exact lerp is convex, so endpoint error propagates by at most E.
+  // Applying that recurrence through x, y and z is below
+  // 21*u*M + 9*eta; 32*EPSILON*M + 32*eta is a deliberately wider bound.
+  // M is the largest absolute source corner. Overflow remains uncertified.
   const maxAbsCorner = Math.max(...Array.from(cornerValues, (value) => Math.abs(value)));
   const roundoffGuard = nextUp(
     32 * Number.EPSILON * maxAbsCorner + 32 * Number.MIN_VALUE,
