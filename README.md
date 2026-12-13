@@ -2,9 +2,9 @@
 
 ## Start here — Owner and new AI sessions
 
-Read [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md) first. It is the compact current control plane: live baseline, project authority, workstreams, evidence rules, safety boundaries and the next gate.
+Read [Agent Entry](AGENT_ENTRY.md) first. It is the compact continuation contract: project identity, verified state, risks, source-of-truth boundaries and reading order.
 
-Then read [Agent Entry](AGENT_ENTRY.md). It is the compact continuation contract: current project identity, verified state, risks, source-of-truth boundaries and reading order. [AI_HANDOFF.md](AI_HANDOFF.md) remains a historical recovery record; its dated “current override” sections are not live task authority.
+Then read [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md). It is the compact continuation contract: current project identity, verified state, risks, source-of-truth boundaries and reading order. [AI_HANDOFF.md](AI_HANDOFF.md) remains a historical recovery record; its dated “current override” sections are not live task authority.
 
 **Current executable checkpoint (2026-12-13):** exact package `cdc17e49` on `revival/boot-to-planet-v0`, source/test checkpoint `980628d`. The Owner reported 443/443 tests PASS and 249 JavaScript modules checked PASS. The build-artifact regression test also executed `scripts/build.mjs` and verified the packaged capability map, manifest and receipt. The separate `npm run build` was invoked, but its final output is absent from the supplied transcript; standalone build completion is unconfirmed. The immutable partial receipt is [`evidence/native/2026-12-13-owner-partial-gate.json`](evidence/native/2026-12-13-owner-partial-gate.json). No current Play acceptance is claimed.
 
