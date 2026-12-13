@@ -96,7 +96,7 @@ foreach ($item in $Plan) {
     } else {
         $revivalHeadAtStart
     }
-    $comparisonRaw = Invoke-Gh -Arguments @('api', "repos/$Repo/compare/$baseSha...$($item.Sha)")
+    $comparisonRaw = Invoke-Gh -Arguments @('api', "repos/$Repo/compare/${baseSha}...$($item.Sha)")
     $comparison = ConvertFrom-Json -InputObject ($comparisonRaw | Out-String)
     if ($comparison.ahead_by -ne 0 -or $comparison.status -notin @('behind', 'identical')) {
         throw "Ancestry check failed for '$($item.Old)' against '$($item.ReachableFrom)': status=$($comparison.status), ahead_by=$($comparison.ahead_by). No refs will be created or deleted."
