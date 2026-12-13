@@ -3,9 +3,9 @@
 > **Historical reference only — not the live control plane.** Start with [AGENT_ENTRY.md](AGENT_ENTRY.md), then [docs/PROJECT_OPERATING_SYSTEM.md](docs/PROJECT_OPERATING_SYSTEM.md). This file preserves older technical findings, receipts and failed investigations. Its dated blocks — including headings labelled “CURRENT OVERRIDE” — describe the state at their recorded dates and must not be used as today's task queue. No evidence below is deleted; current facts and priorities live in the two documents above.
 
 
-Read [docs/PROJECT_OPERATING_SYSTEM.md](docs/PROJECT_OPERATING_SYSTEM.md) first. It is the compact authority for current operating state, reading order, workstreams, evidence labels, branch safety and the next gate.
+The live operating order is [AGENT_ENTRY.md](AGENT_ENTRY.md) followed by [docs/PROJECT_OPERATING_SYSTEM.md](docs/PROJECT_OPERATING_SYSTEM.md). This file retains detailed technical recovery evidence for targeted historical lookup; it is not the current handoff pointer.
 
-This file remains the detailed technical recovery record. Resolve the live branch HEAD and read `docs/PROJECT_OPERATING_SYSTEM.md` before continuing; dated blocks below preserve technical history and do not override the current control plane. The latest completed Owner native receipt is `evidence/native/2026-12-13-owner-gate.json`: package `3e838974` passed 442/442 tests, 248-module check and build, bound to source/test checkpoint `13d6d44`. The complete build-artifact correction (capability map plus referenced evidence receipts) and its regression test are at source/test checkpoint `980628d7a0bb54b294ee89f307ec1ed0f4f487b8`. These newer checkpoints still require their own native gate. The previous receipt must not be inherited.
+The latest Owner package excerpt is recorded in `evidence/native/2026-12-13-owner-partial-gate.json`: package `cdc17e49` passed 443/443 tests and the 249-module syntax check. The build-artifact contract ran `scripts/build.mjs` and passed inside the test suite. The final output of the separate `npm run build` was not present in the supplied excerpt, so that standalone result remains unconfirmed. The earlier complete receipt `evidence/native/2026-12-13-owner-gate.json` applies only to package `3e838974` / source-test `13d6d44`. Neither receipt implies product Play acceptance.
 
 ---
 
