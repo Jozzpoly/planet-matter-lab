@@ -9,6 +9,7 @@ This directory contains different kinds of documents. Do not read all 90 files t
 3. [Owner Intent](OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) — long-horizon destination and the deliberate exploration runway.
 4. [Campaign Wave 001](CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md) — the current strategic model: Presence and Material Continuity converging on one world identity/revision.
 5. [Vision Contract](01_VISION_CONTRACT.md) and [Terms and Ontology](02_TERMS_AND_ONTOLOGY.md) — requirements and meanings that must survive implementation changes.
+6. [Repository Housekeeping](REPOSITORY_HOUSEKEEPING_2026-12-13.md) — cleanup decisions, safe deletion boundaries, and browser/test/documentation consolidation targets.
 
 ## Active technical evidence
 
