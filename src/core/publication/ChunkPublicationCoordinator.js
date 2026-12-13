@@ -19,12 +19,22 @@ export class ChunkPublicationCoordinator {
     this.requiredRevision = requiredRevision;
     this.requiredOperationSetHash = requiredOperationSetHash;
     this.expectedOrigins = enumerateChunkOrigins(globalCellResolution, chunkCellResolution);
+    this.expectedOriginKeys = new Set(this.expectedOrigins.map(originKey));
     this.snapshots = new Map();
     this.conflicts = [];
   }
 
   submit(snapshot) {
     const key = snapshotKey(snapshot);
+    if (!this.expectedOriginKeys.has(key)) {
+      this.conflicts.push({ key, reason: 'outside-domain' });
+      return false;
+    }
+    if (snapshot.globalCellResolution !== this.globalCellResolution
+      || snapshot.cellResolution !== this.chunkCellResolution) {
+      this.conflicts.push({ key, reason: 'grid-mismatch' });
+      return false;
+    }
     const previous = this.snapshots.get(key);
     if (previous && previous.snapshotHash !== snapshot.snapshotHash) {
       this.conflicts.push({ key, previous: previous.snapshotHash, incoming: snapshot.snapshotHash });
