@@ -1,3 +1,11 @@
+> **Recovery update — 2026-12-13 (current state).** The separate `research/track-c-c0` branch was deleted, but its complete history was preserved: commit `bd413f90079f0ff274f9d47164aa819a73025b81` is now the second parent of active `revival/boot-to-planet-v0` at `19afd2f5a27bf6666f267612f9785924f3409cab`. GitHub comparison confirms the donor tip is an ancestor of the active line. The merge commit reused the exact pre-merge revival tree (`e2dc01b05e82ffc77e49d3c1c26ea00214f70f45`): **no donor application, source files, tests, package files or workflows were copied or overwritten**. No branch was created; the repository has only `main` and `revival/boot-to-planet-v0`. The original 2026-12-07 branch-policy and “preserve donor ref” instructions below are historical and superseded by this recovery update.
+>
+> **What is already retained in the active tree:** the R1 fixtures, all eight R2 boundary fixtures, exact face/sweep/event work and this donor crosswalk. **What remains genuinely missing:** an independent, provenance-bearing 3D interior-component grouping oracle for the hard R1/R2 cells; the donor's full R0 sampling audit is not reproduced in the current CAVE path; and S0a's three-way P1 / cube-trilinear / analytic residual comparison is not yet exposed there. The 65³ refinement results remain numeric pressure evidence, not symbolic truth. The donor's R2 canonical JSON has a known kill-008 source/report contradiction and must not be trusted for that row.
+>
+> **Next useful scientific gate:** implement an independent bounded 3D grouping oracle and deliberately broken false-split/false-join controls against the existing R1/R2 fixtures. Do not duplicate their scalar arrays, import the donor app shell, or select MC33/TPMC as production truth merely because they exist in the recovered history.
+
+---
+
 # Track C C0 — donor reconciliation and scientific provenance
 
 **Date:** 2026-12-07 (Europe/Warsaw)  
