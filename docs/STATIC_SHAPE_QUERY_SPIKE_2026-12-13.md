@@ -1,0 +1,39 @@
+# Static finite-shape query spike — 2026-12-13
+
+## Capability
+
+The shared World Query now provides a revision-bound `queryStaticShape` operation. The first stored-trilinear adapter handles spheres and capsules over the CAVE-001 Float64 grid. It keeps backend storage private: callers provide a geometric shape and receive a classification tied to the same world identity/revision as point and gravity queries.
+
+This is a research capability, not a character controller or final collision authority.
+
+## Result contract
+
+- `clear`: every adaptively subdivided sub-box that intersects the queried shape is enclosed by a stored-field range whose lower bound is strictly positive.
+- `penetrating`: an actual trilinear sample is negative at a point strictly inside the actual queried shape.
+- `unresolved`: the interval still straddles the field boundary, the query budget is exhausted, or a conservative cover cannot separate true shape overlap from cover-only overlap.
+- `outside-domain`: the actual shape bounding box leaves the finite stored domain.
+- `unsupported` / `unavailable`: the requested shape type or backend capability is not implemented.
+
+The result carries world identity, world revision, the field contract and per-query diagnostics. It does not convert an implicit field value into a Euclidean distance.
+
+## Method
+
+The field range is obtained from the multi-affine eight-corner extrema of each trilinear sub-box, with outward-rounded interval arithmetic and the current nested-Float64-lerp allowance. Shape AABBs locate candidate interpolation cells; one neighboring cell is included on either side to avoid losing boundary coverage through rounded world-to-grid division. Sub-boxes not intersecting the sphere are pruned; remaining ambiguous ranges are split along their longest dimension until certified or unresolved.
+
+Capsules are partitioned into short axis spans. Each subsegment's radius-`r` capsule is covered by a sphere around its midpoint with radius `r + halfSpan`, justified by the triangle inequality. This covers the hemispherical endpoint regions as well as the cylindrical body. A negative witness from a cover sphere is accepted only when it is also strictly inside the original capsule. The extra cover can cause `unresolved`; it cannot by itself establish penetration or clear the actual capsule.
+
+## Falsification found during implementation
+
+An earlier midpoint cover used `sqrt(r² + halfSpan²)`. This does not cover the axial extent of a hemispherical endpoint cap. A permanent end-cap plane negative-control test was added: with the undersized cover, the query returned false `clear`; with `r + halfSpan`, the result is no longer clear. The test is intentionally retained.
+
+## Evidence and limits
+
+The focused suite has 12 tests and passed 12/12 under Node 22.16.0 in a temporary source harness. The end-cap test was separately run against the rejected formula and failed as expected. This is not a native PML package run: there is no local PML checkout in the execution container, no complete `npm test` / `npm run check` / `npm run build` receipt, no browser verification, no GitHub Actions run and no Owner acceptance.
+
+The stored trilinear field is marked approximate relative to CAVE analytic truth and is still only a bounded specimen reference. The floating-point range allowance is author-derived and has not received independent adversarial review. The certificate declares `rangeBoundReview: author-derived-unreviewed`; `clear` is therefore not yet Play collision authority.
+
+Not included: swept-volume movement, contact/support selection, gravity/up, controller motor, dynamic bodies, material identity, matter custody, persistence, rendering or Play/Inspect integration.
+
+## Next decisive test
+
+Exercise this query through the actual `createCavePlanetSpecimen({ geometryProfile: 'walkable-room-v1' })` factory over the complete bent route, three radial orientations and three grid phases. Record status rates, sub-box and cell counts, unresolved witnesses and worst-case cost. Preserve domain negative controls. Independently review the interval error recurrence, cell coverage and capsule-cover proof before any movement consumer uses `clear`.

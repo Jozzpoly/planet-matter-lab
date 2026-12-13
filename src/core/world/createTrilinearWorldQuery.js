@@ -2,6 +2,7 @@
 import { sampleTrilinearScalarField } from '../fields/trilinearScalarSampler.js';
 import { sampleTrilinearBoundaryNormalEvidence } from '../fields/trilinearBoundaryNormalEvidence.js';
 import { createPlanetWorldQuery } from './PlanetWorldQuery.js';
+import { createTrilinearStaticShapeQuery } from './createTrilinearStaticShapeQuery.js';
 
 const axes = ['x', 'y', 'z'];
 const EPSILON = 1e-10;
@@ -59,6 +60,11 @@ export const createTrilinearWorldQuery = (options) => {
     worldRevision,
     sampleField,
     sampleGravity: options.sampleGravity,
+    queryStaticShape: createTrilinearStaticShapeQuery({
+      grid,
+      maxDepth: options.staticShapeMaxDepth,
+      maxVisitedSubboxes: options.staticShapeMaxVisitedSubboxes,
+    }),
     fieldContract: {
       backendId: metadata.geometryProfile && metadata.geometryProfile !== 'radial-chamber-v0'
         ? `CAVE-001-stored-trilinear-f64-${metadata.geometryProfile}`

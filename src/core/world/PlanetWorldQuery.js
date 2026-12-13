@@ -15,6 +15,23 @@ const readVector = (value, label) => {
   return Object.freeze([...value]);
 };
 
+
+const readStaticShape = (input) => {
+  if (!input || typeof input !== 'object') throw new Error('Static shape query requires a shape object.');
+  if (input.type === 'sphere') {
+    const center = readPoint(input.center, 'Sphere center');
+    if (!(input.radius > 0) || !Number.isFinite(input.radius)) throw new Error('Sphere radius must be finite and positive.');
+    return Object.freeze({ type: 'sphere', center, radius: input.radius });
+  }
+  if (input.type === 'capsule') {
+    const start = readPoint(input.start, 'Capsule start');
+    const end = readPoint(input.end, 'Capsule end');
+    if (!(input.radius > 0) || !Number.isFinite(input.radius)) throw new Error('Capsule radius must be finite and positive.');
+    return Object.freeze({ type: 'capsule', start, end, radius: input.radius });
+  }
+  return null;
+};
+
 const validateFieldContract = (contract) => {
   const required = ['backendId', 'valueSemantics', 'signConvention', 'units', 'interpolation', 'derivativeContinuity'];
   for (const key of required) {
@@ -42,6 +59,7 @@ export const createPlanetWorldQuery = (options) => {
   const fieldContract = options?.fieldContract;
   const sampleField = options?.sampleField;
   const sampleGravitySource = options?.sampleGravity;
+  const queryStaticShapeSource = options?.queryStaticShape;
   const zeroTolerance = options?.zeroTolerance ?? 1e-10;
 
   if (typeof worldId !== 'string' || worldId.trim().length === 0) throw new Error('World query requires a non-empty worldId.');
@@ -52,6 +70,9 @@ export const createPlanetWorldQuery = (options) => {
   if (typeof sampleField !== 'function') throw new Error('World query requires a field sampler.');
   if (sampleGravitySource !== undefined && typeof sampleGravitySource !== 'function') {
     throw new Error('Gravity sampler must be a function when supplied.');
+  }
+  if (queryStaticShapeSource !== undefined && typeof queryStaticShapeSource !== 'function') {
+    throw new Error('Static shape query must be a function when supplied.');
   }
   if (!(zeroTolerance >= 0) || !Number.isFinite(zeroTolerance)) throw new Error('Zero tolerance must be finite and non-negative.');
   validateFieldContract(fieldContract);
@@ -131,5 +152,61 @@ export const createPlanetWorldQuery = (options) => {
     });
   };
 
-  return Object.freeze({ world: identity, fieldContract: field, samplePoint, sampleGravity });
+
+  const queryStaticShape = (inputShape) => {
+    const shape = readStaticShape(inputShape);
+    if (!shape) {
+      return Object.freeze({
+        status: 'unsupported',
+        world: identity,
+        fieldContract: field,
+        shapeType: inputShape?.type ?? null,
+        reason: 'This World Query API does not recognize the requested static shape type.',
+      });
+    }
+    if (!queryStaticShapeSource) {
+      return Object.freeze({
+        status: 'unavailable',
+        world: identity,
+        fieldContract: field,
+        shape,
+        reason: 'Static shape queries are not provided by this backend.',
+      });
+    }
+
+    const raw = queryStaticShapeSource(shape);
+    const allowedStatuses = new Set(['clear', 'penetrating', 'unresolved', 'outside-domain']);
+    if (!raw || !allowedStatuses.has(raw.status)) {
+      throw new Error('Static shape backend must return clear, penetrating, unresolved or outside-domain.');
+    }
+    if (raw.status === 'clear' && raw.certificate?.strictPositiveLowerBound !== true) {
+      throw new Error('A clear static-shape result requires a strict-positive field-range certificate.');
+    }
+    let witness;
+    if (raw.status === 'penetrating') {
+      if (!(Number.isFinite(raw.witness?.fieldValue) && raw.witness.fieldValue < 0)) {
+        throw new Error('A penetrating static-shape result requires a finite negative field witness.');
+      }
+      witness = Object.freeze({
+        ...raw.witness,
+        position: readPoint(raw.witness.position, 'Penetration witness'),
+        ...(Array.isArray(raw.witness.cellAddress)
+          ? { cellAddress: Object.freeze([...raw.witness.cellAddress]) }
+          : {}),
+      });
+    }
+    const diagnostics = raw.diagnostics ? Object.freeze({ ...raw.diagnostics }) : undefined;
+    const certificate = raw.certificate ? Object.freeze({ ...raw.certificate }) : undefined;
+    return Object.freeze({
+      ...raw,
+      ...(witness ? { witness } : {}),
+      ...(diagnostics ? { diagnostics } : {}),
+      ...(certificate ? { certificate } : {}),
+      world: identity,
+      fieldContract: field,
+      shape,
+    });
+  };
+
+  return Object.freeze({ world: identity, fieldContract: field, samplePoint, sampleGravity, queryStaticShape });
 };

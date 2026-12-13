@@ -1,6 +1,6 @@
 # PML — Active Run Baton
 
-**Status:** three Presence numerical kernels are source-present and focused-replayed (22/22 in a V8 tool-isolate, latest test commit `a76a095`); no finite-body query or full local PML package gate yet  
+**Status:** revision-bound static sphere/capsule query is source-present on `main`; 12/12 focused Node 22.16 tests pass in a temporary harness, not the native PML package gate. Experimental only: the trilinear range error bound still needs independent review.  
 **Updated:** 2026-12-13 (Europe/Warsaw)  
 **Repository:** `Jozzpoly/planet-matter-lab`
 
@@ -194,3 +194,24 @@ The permanent actual-sampler regression now covers 1,024 one-cell grids, forcing
 - The exact committed test bodies at this HEAD replayed **22/22 PASS** in the V8 tool-isolate (8 trilinear, 7 sphere/AABB, 7 capsule/AABB). This harness adapts test registration/import wiring; it is not native `node --test`.
 - The capsule/AABB separation certificate still uses only the axis-separated expanded-AABB broad phase; diagonal false positives may remain `may-overlap`. No later centre-sphere enhancement is committed.
 - No separate adversarial reviewer, native package gate, GitHub Actions run, browser run or Owner acceptance exists.
+
+
+## Static finite-shape query — implementation checkpoint
+
+The shared World Query now exposes `queryStaticShape`, bound to the same `world.id` and `world.revision` as point and gravity queries. The first stored-trilinear backend accepts spheres and capsules. General consumers call the query contract; only the backend adapter reads the stored grid.
+
+Statuses are deliberately fail-closed:
+
+- `clear`: every sub-box intersecting the queried shape has a strictly positive outward-enclosed stored-field range.
+- `penetrating`: an actual stored-field sample is negative and lies strictly inside the actual sphere/capsule, not merely inside a conservative cover.
+- `unresolved`: subdivision, numeric enclosure or conservative cover could not decide.
+- `outside-domain`: the queried shape's bounding box is not covered by the stored grid.
+- `unsupported` / `unavailable`: the shape type or backend capability is absent.
+
+Capsules are covered by short midpoint spheres of radius `r + halfSpan`. The triangle-inequality bound includes the hemispherical end caps; an earlier tighter `hypot(r, halfSpan)` cover was rejected by a dedicated end-cap negative control because it could report false `clear`. One-cell padding in grid traversal avoids omitting a boundary cell due to rounded world-to-grid division.
+
+The focused suite currently reports **12/12 PASS** under Node 22.16.0 in a temporary source harness. It includes a test that fails under the rejected end-cap cover. This is not a native PML checkout/package run, not a CAVE-001 3×3 orientation/phase matrix, not a browser run and not an independent review.
+
+The range kernel is now placed under `src/core/fields/`; the former experiments path remains as a compatibility re-export. The range bound still carries `rangeBoundReview: author-derived-unreviewed`. Therefore even a `clear` result is evidence about the approximate stored trilinear field only, not yet collision authority for Play.
+
+**Next capability step:** run this query against the real CAVE-001 walkable-room fixture over its full route/orientation/phase matrix, record unresolved rates and per-query costs, then independently attack the range enclosure and shape coverage. Only after that should swept-capsule queries be considered. Do not revive the old Presence controller.
