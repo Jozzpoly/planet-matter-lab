@@ -51,3 +51,20 @@ A temporary Node 22.16.0 harness reconstructed the repository's `createCavePlane
 Maximum observed subdivision counts were 2,534 for the chamber capsule and 912 for the inner-passage capsule. This indicates the static query is currently useful on this specimen at the existing grid resolution for these poses; it is not evidence that the whole route is traversable or that swept motion is safe.
 
 The permanent regression is now encoded in `tests/cave-static-shape-query.test.js` against the repository factory and adapter imports. The local execution used reconstructed fixture modules rather than a complete exact checkout, so that committed test still needs the native PML package run. The matrix does not cover the final exterior bend, complete route, domain-edge sweep, contact/support or dynamic movement.
+
+
+## Swept capsule capability — implementation and fixture result
+
+The shared World Query now also exposes `querySweptCapsule`. Inputs are start/end centre positions, start/end unit-up directions, radius and half-segment length. The motion contract is linear centre translation and shortest-arc spherical interpolation of the up direction.
+
+For one time interval, the backend forms a midpoint capsule. The radius is expanded by half the centre displacement and by the maximum endpoint displacement caused by rotation, `2h sin(theta/4)`, plus a Float64 guard. The complete interpolated capsule at every time in that interval lies inside this cover. A strict-positive stored-field range for the cover therefore certifies the entire motion interval. If it does not certify, the time interval is split recursively. A negative field witness is reported as `blocked` only after a separate time sample verifies that the witness is strictly inside the actual moving capsule. A negative sample that belongs only to the enlarged cover triggers subdivision; it is never promoted to a collision.
+
+### Falsification and limits
+
+A coarse global radius inflation was rejected because it generated many unresolved intervals near the cave exit. The adaptive interval method shrinks the extra cover only where needed. Near-antipodal up-axis interpolation is explicitly unresolved; query-budget exhaustion is unresolved; no uncertainty becomes `clear`.
+
+The CAVE integration test covers the complete authored bent passage with 603 consecutive intervals across three orientations and three grid phases. All 603 intervals returned `clear`; four required one extra temporal subdivision (607 cover queries in total). The body uses radius 0.22 and half-segment length 0.68. The test includes a default-domain exterior negative control and a half-extent-12 specimen that preserves the nominal grid spacing.
+
+The 6 new swept API tests cover translation clearance, actual blocking witness, cover-only witness rejection, rotational padding, antipodal ambiguity and budget exhaustion. Combined with the 12 static-shape API tests and two cave integration tests, the reconstructed Node 22.16 harness reports 20/20 PASS (~15.6s). This harness does not contain a complete byte-identical checkout: the cave factory/truth modules were reconstructed from their committed sources and an unused boundary-normal-evidence import was stubbed. The committed tests import the exact repository modules; they still require the native package run.
+
+This capability certifies only a prescribed capsule motion through the approximate stored CAVE-001 interpolant. It does not provide a player motor, gravity, support/contact selection, moving-body collision, collision after live edits, or product/Owner acceptance. The author-derived Float64 range guard still needs independent review.

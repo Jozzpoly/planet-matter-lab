@@ -3,6 +3,7 @@ import { sampleTrilinearScalarField } from '../fields/trilinearScalarSampler.js'
 import { sampleTrilinearBoundaryNormalEvidence } from '../fields/trilinearBoundaryNormalEvidence.js';
 import { createPlanetWorldQuery } from './PlanetWorldQuery.js';
 import { createTrilinearStaticShapeQuery } from './createTrilinearStaticShapeQuery.js';
+import { createTrilinearSweptCapsuleQuery } from './createTrilinearSweptCapsuleQuery.js';
 
 const axes = ['x', 'y', 'z'];
 const EPSILON = 1e-10;
@@ -55,15 +56,21 @@ export const createTrilinearWorldQuery = (options) => {
     };
   };
 
+  const staticShapeQuery = createTrilinearStaticShapeQuery({
+    grid,
+    maxDepth: options.staticShapeMaxDepth,
+    maxVisitedSubboxes: options.staticShapeMaxVisitedSubboxes,
+  });
   const baseQuery = createPlanetWorldQuery({
     worldId,
     worldRevision,
     sampleField,
     sampleGravity: options.sampleGravity,
-    queryStaticShape: createTrilinearStaticShapeQuery({
-      grid,
-      maxDepth: options.staticShapeMaxDepth,
-      maxVisitedSubboxes: options.staticShapeMaxVisitedSubboxes,
+    queryStaticShape: staticShapeQuery,
+    querySweptCapsule: createTrilinearSweptCapsuleQuery({
+      queryStaticShape: staticShapeQuery,
+      maxDepth: options.sweptCapsuleMaxDepth,
+      maxQueries: options.sweptCapsuleMaxQueries,
     }),
     fieldContract: {
       backendId: metadata.geometryProfile && metadata.geometryProfile !== 'radial-chamber-v0'

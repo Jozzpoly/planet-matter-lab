@@ -1,6 +1,6 @@
 # PML — Active Run Baton
 
-**Status:** revision-bound static sphere/capsule query is source-present on `main`; 12/12 focused Node 22.16 tests pass in a temporary harness, not the native PML package gate. Experimental only: the trilinear range error bound still needs independent review.  
+**Status:** revision-bound static and swept-capsule queries are source-present on `main`; 18 focused API tests and a 603-interval CAVE passage sweep pass in a reconstructed Node 22.16 harness, not the native PML package gate. Experimental only: the trilinear range error bound still needs independent review.  
 **Updated:** 2026-12-13 (Europe/Warsaw)  
 **Repository:** `Jozzpoly/planet-matter-lab`
 
@@ -215,3 +215,30 @@ The focused algorithm/API suite reports **12/12 PASS** under Node 22.16.0 in a t
 The range kernel is now placed under `src/core/fields/`; the former experiments path remains as a compatibility re-export. The range bound still carries `rangeBoundReview: author-derived-unreviewed`. Therefore even a `clear` result is evidence about the approximate stored trilinear field only, not yet collision authority for Play.
 
 **Next capability step:** extend the CAVE fixture matrix from the chamber and inner passage segment to the complete bent route with upright capsules and domain-edge controls; record unresolved rates and worst-case costs. Then independently attack the range enclosure and shape coverage. Only after that should swept-capsule queries be considered. Do not revive the old Presence controller.
+
+
+## Swept finite-body query — 2026-12-13
+
+The shared World Query now exposes `querySweptCapsule`, tied to the same world identity and revision as point/static-shape queries. Its declared motion model is linear centre translation plus shortest-arc interpolation of the capsule's up axis. The first stored-trilinear backend certifies this motion by enclosing each time interval in a midpoint capsule expanded by:
+
+- half the centre displacement over the interval;
+- the maximum axis-rotation displacement, `2 * halfSegmentLength * sin(totalAngle / 4)`;
+- a Float64 coordinate guard.
+
+If the cover cannot be certified, the interval is bisected adaptively. A negative sample in the enlarged cover is **not** automatically a collision: the witness must be verified strictly inside the actual moving capsule at an explicit time. Otherwise the interval is subdivided or remains unresolved. The query never turns uncertainty into `clear`.
+
+### CAVE-001 route evidence
+
+A local Node 22.16 harness exercised the entire bent passage for 3 radial orientations × 3 grid phases. Each fixture route was split into centreline intervals no longer than 0.05 world units; every interval carried a capsule of radius 0.22 and half-segment length 0.68, with the up axis interpolated between radial endpoint directions.
+
+- **603/603 swept intervals returned `clear`** across the 9 fixtures.
+- The adaptive cover performed **607 static cover queries**; four intervals required one additional subdivision.
+- No cover-only negative witness, blocked witness, unresolved interval or domain miss remained in this expanded-domain matrix.
+- Maximum observed static cover-query subdivision count was below 2,800 sub-boxes.
+- A separate default-domain negative control correctly returns `outside-domain` for the final exterior pose in the third orientation / third phase; the expanded specimen uses half-extent 12 while preserving nominal cell spacing.
+
+This is meaningful evidence that the present finite-body query can certify a continuous, prescribed traversal of this research cave fixture. It is not a playable motor, dynamic collision system, gravity/support model, production terrain authority, or proof against all field errors. The test traverses the authored CAVE centreline; it does not yet test arbitrary player input, stopping/turning in place, moving obstacles, or terrain edits while occupied.
+
+The focused suite currently totals 18 API tests (12 static-shape, 6 swept-capsule) plus two CAVE integration tests. Exact test bodies and adapter source are committed; the temporary harness reconstructs the cave factory/truth modules and stubs an unused boundary-evidence import. Combined local result: **20/20 tests PASS** in Node 22.16.0, about 15.6 seconds. This is not a full exact PML checkout/package execution, not `npm test`, not `npm run check`, not `npm run build`, and not browser or Owner acceptance.
+
+**Next world capability:** use this proven prescribed-motion path as the collision/query foundation for an actual movement motor with explicit inputs, velocity, gravity, contact/support and fixed-step state. Do not revive Presence v0. The independent adversarial review of the interval range bound remains a prerequisite before treating these certificates as production collision authority.

@@ -16,6 +16,29 @@ const readVector = (value, label) => {
 };
 
 
+const readUnitVector = (value, label) => {
+  const vector = readVector(value, label);
+  const magnitude = Math.hypot(...vector);
+  if (!(magnitude > 1e-12)) throw new Error(`${label} must be non-zero.`);
+  return Object.freeze(vector.map((component) => component / magnitude));
+};
+
+const readSweptCapsule = (input) => {
+  if (!input || typeof input !== 'object') throw new Error('Swept capsule query requires a motion object.');
+  if (!(input.radius > 0) || !Number.isFinite(input.radius)) throw new Error('Swept capsule radius must be finite and positive.');
+  if (!(input.halfSegmentLength >= 0) || !Number.isFinite(input.halfSegmentLength)) {
+    throw new Error('Swept capsule half-segment length must be finite and non-negative.');
+  }
+  return Object.freeze({
+    startCenter: readPoint(input.startCenter, 'Swept capsule start center'),
+    endCenter: readPoint(input.endCenter, 'Swept capsule end center'),
+    upStart: readUnitVector(input.upStart, 'Swept capsule start up'),
+    upEnd: readUnitVector(input.upEnd, 'Swept capsule end up'),
+    radius: input.radius,
+    halfSegmentLength: input.halfSegmentLength,
+  });
+};
+
 const readStaticShape = (input) => {
   if (!input || typeof input !== 'object') throw new Error('Static shape query requires a shape object.');
   if (input.type === 'sphere') {
@@ -60,6 +83,7 @@ export const createPlanetWorldQuery = (options) => {
   const sampleField = options?.sampleField;
   const sampleGravitySource = options?.sampleGravity;
   const queryStaticShapeSource = options?.queryStaticShape;
+  const querySweptCapsuleSource = options?.querySweptCapsule;
   const zeroTolerance = options?.zeroTolerance ?? 1e-10;
 
   if (typeof worldId !== 'string' || worldId.trim().length === 0) throw new Error('World query requires a non-empty worldId.');
@@ -73,6 +97,9 @@ export const createPlanetWorldQuery = (options) => {
   }
   if (queryStaticShapeSource !== undefined && typeof queryStaticShapeSource !== 'function') {
     throw new Error('Static shape query must be a function when supplied.');
+  }
+  if (querySweptCapsuleSource !== undefined && typeof querySweptCapsuleSource !== 'function') {
+    throw new Error('Swept capsule query must be a function when supplied.');
   }
   if (!(zeroTolerance >= 0) || !Number.isFinite(zeroTolerance)) throw new Error('Zero tolerance must be finite and non-negative.');
   validateFieldContract(fieldContract);
@@ -208,5 +235,46 @@ export const createPlanetWorldQuery = (options) => {
     });
   };
 
-  return Object.freeze({ world: identity, fieldContract: field, samplePoint, sampleGravity, queryStaticShape });
+  const querySweptCapsule = (inputMotion) => {
+    const motion = readSweptCapsule(inputMotion);
+    if (!querySweptCapsuleSource) {
+      return Object.freeze({
+        status: 'unavailable',
+        world: identity,
+        fieldContract: field,
+        motion,
+        reason: 'Swept capsule queries are not provided by this backend.',
+      });
+    }
+    const raw = querySweptCapsuleSource(motion);
+    const allowedStatuses = new Set(['clear', 'blocked', 'unresolved']);
+    if (!raw || !allowedStatuses.has(raw.status)) {
+      throw new Error('Swept capsule backend must return clear, blocked or unresolved.');
+    }
+    if (raw.status === 'clear' && raw.certificate?.strictPositiveLowerBound !== true) {
+      throw new Error('A clear swept capsule requires a strict-positive cover certificate.');
+    }
+    let witness;
+    if (raw.status === 'blocked') {
+      if (!(Number.isFinite(raw.witness?.fieldValue) && raw.witness.fieldValue < 0)
+        || !(raw.witness?.time >= 0 && raw.witness.time <= 1)) {
+        throw new Error('A blocked swept capsule requires an actual negative witness and a time in [0, 1].');
+      }
+      witness = Object.freeze({
+        ...raw.witness,
+        position: readPoint(raw.witness.position, 'Swept collision witness'),
+      });
+    }
+    return Object.freeze({
+      ...raw,
+      ...(witness ? { witness } : {}),
+      diagnostics: raw.diagnostics ? Object.freeze({ ...raw.diagnostics }) : undefined,
+      certificate: raw.certificate ? Object.freeze({ ...raw.certificate }) : undefined,
+      world: identity,
+      fieldContract: field,
+      motion,
+    });
+  };
+
+  return Object.freeze({ world: identity, fieldContract: field, samplePoint, sampleGravity, queryStaticShape, querySweptCapsule });
 };
