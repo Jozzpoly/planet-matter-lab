@@ -215,3 +215,15 @@ test('encloses the actual stored Float64 sampler across large and small magnitud
 
   assert.equal(samples, 512 * 128);
 });
+
+test('adds an explicit Float64 nested-lerp roundoff enclosure', () => {
+  const values = [1, -2, 4, -8, -16, 32, -64, 128];
+  const range = boundTrilinearSubbox(values, {
+    min: [0.1, 0.2, 0.3],
+    max: [0.9, 0.8, 0.7],
+  });
+  assert.ok(range.roundoffGuard > 0);
+  assert.ok(range.lower < -64);
+  assert.ok(range.upper > 128);
+  assert.ok(range.finite);
+});

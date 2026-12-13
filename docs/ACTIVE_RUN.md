@@ -162,3 +162,12 @@ MCC-001 remains a bounded test/reference design, not a selected architecture. It
 - The recorded capsule-grid traversal and 99-position depth-20 result from the interrupted conversation are not in Git and cannot be reproduced from the current container. They remain historical scratch claims, not accepted evidence.
 - **Next decision:** define a revision-bound region/range (or static-shape query) capability at the shared World Query boundary. Then implement the smallest stored-trilinear backend through that boundary, factory-backed against actual CAVE-001, and compare the complete existing 3-orientation × 3-phase route/domain matrix. Keep unresolved visible and collect per-query costs. Do not have a general consumer read `grid.values` directly.
 - Continue Material work in parallel at the decision level: independent adversarial review of MCC-001 and comparison of at least two bounded spatial-material candidates against the current aggregate-ledger negative control. Do not mistake MCC's 12/12 V8-isolate result for accepted architecture or native package validation.
+
+
+## Floating-point enclosure correction — current implementation
+
+A source audit found that the earlier documentation overstated the implementation: the range kernel outward-rounded evaluations of the eight sub-box corners, but did not yet add an explicit error allowance for the three nested Float64 lerp stages used by the runtime sampler. The 65,536-sample test had not found an escape, but sampling alone was not a certificate.
+
+The kernel now inflates the mathematical multi-affine range by `32 * Number.EPSILON * maxAbsCorner + 32 * Number.MIN_VALUE`, rounded outward. The bound is derived as a conservative propagation budget for subtraction, multiplication and addition at each of the three convex lerp stages; overflow degrades to an unbounded interval and therefore `finite: false`. A focused regression asserts the allowance is present; the 65,536 actual-sampler comparisons remain in the suite.
+
+This remains an author-derived numerical bound, not an independently reviewed proof. It must still be challenged under adversarial exponent/subnormal cases and by a separate reviewer before the interval can support a production `clear` classification.

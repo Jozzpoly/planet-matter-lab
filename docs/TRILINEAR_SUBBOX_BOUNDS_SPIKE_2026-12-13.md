@@ -115,3 +115,12 @@ The exact current experiment source and test blobs replayed **21/21 PASS** in a 
 - capsule/AABB relation: 7/7.
 
 The harness adapted import wiring and `node:test` registration/assertions only. It is not a native Node.js test-runner or PML package-gate result. The permanent 65,536-sample stored-sampler parity regression is in `tests/trilinear-subbox-bounds.test.js`. No separate reviewer has challenged these kernels.
+
+
+## Corrected Float64 nested-sampler enclosure
+
+A source audit corrected an earlier documentation/implementation mismatch. The previous kernel outward-rounded the eight sub-box corner evaluations, but did not yet include a separate allowance for rounding in the runtime sampler's three nested Float64 lerp stages. The 65,536-point parity test had passed, but that empirical result did not itself bound all interior evaluation error.
+
+The kernel now widens the mathematical multi-affine interval by `32 * Number.EPSILON * maxAbsCorner + 32 * Number.MIN_VALUE`, rounded outward. The allowance conservatively accumulates subtraction, multiplication and addition rounding through three convex interpolation stages; overflow returns an unbounded interval. A focused test checks that the allowance is present, while the actual sampler parity test remains as a complementary falsifier.
+
+This is an author-derived error budget. It has not been independently reviewed and is not yet a production collision certificate.
