@@ -1,5 +1,7 @@
 # Planet Matter Lab — active direction and continuation contract
 
+> **Historical direction snapshot — 2026-12-06.** The product intent and engineering distinctions remain useful; its immediate next action and exact checkpoint are historical. Resolve current work from [AGENT_ENTRY.md](../AGENT_ENTRY.md) and [Project Operating System](PROJECT_OPERATING_SYSTEM.md).
+
 **Date:** 2026-12-06 (Europe/Warsaw)  
 **Repository:** Jozzpoly/planet-matter-lab  
 **Active branch:** `revival/boot-to-planet-v0`  
