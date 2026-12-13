@@ -93,8 +93,8 @@ At the end of a substantial work unit, update only what changed:
 ## Implemented Presence experiment — 2026-12-13
 
 - `src/core/experiments/trilinearSubboxBounds.js`: conservative range enclosure of a trilinear interpolant over one axis-aligned sub-box inside one original cell.
-- `tests/trilinear-subbox-bounds.test.js`: 9 focused tests. The exact rational reference uses a weighted-sum formulation independent of the candidate's nested interpolation evaluation.
-- Execution: Node `v22.16.0`, `node --test tests/trilinear-subbox-bounds.test.js`, **9/9 PASS** in an isolated scratch workspace. This is not the repository's full package gate.
+- `tests/trilinear-subbox-bounds.test.js`: 6 focused tests. The exact rational reference uses a weighted-sum formulation independent of the candidate's nested interpolation evaluation.
+- Execution: Node `v22.16.0`, `node --test tests/trilinear-subbox-bounds.test.js`, **6/6 PASS** in an isolated scratch workspace. This is not the repository's full package gate.
 - No product runtime path, World Query, collision policy, controller or manifest was changed. No actual CAVE specimen was integrated into this test yet.
 - Review class: author self-review only. The first implementation defects found during review were corrected; no separate reviewer, browser run or Owner acceptance exists.
 - Exact details and mathematical scope: [trilinear sub-box bounds spike](TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md).

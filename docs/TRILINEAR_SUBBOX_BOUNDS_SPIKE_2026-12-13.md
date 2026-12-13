@@ -35,13 +35,13 @@ The result includes lower and upper bounds, a finite-certification flag and the 
 
 **Environment:** Node.js `v22.16.0`  
 **Command:** `node --test tests/trilinear-subbox-bounds.test.js`  
-**Result:** **9/9 PASS**, zero failures, approximately 0.26 seconds.
+**Result:** **6/6 PASS**, zero failures, approximately 0.20 seconds.
 
 The isolated test workspace ran the same source and test contents committed here. Coverage includes:
-- 160 deterministic hostile trilinear cells with 100 interior evaluations each;
-- 4,608 exact binary-rational polynomial checks using a weighted-sum oracle independent of the implementation's nested interpolation evaluation;
-- 2,304 further exact checks spanning the Float64 exponent range;
-- degenerate faces/edges/points, affine and saddle cases, positive field scaling, Float64Array input, subnormals, signed zero, invalid inputs and overflow behaviour.
+- 4,608 exact point checks over 96 seeded trilinear cells, using an independent weighted-sum oracle;
+- 2,304 exact point checks over 96 further cells spanning the Float64 exponent range;
+- 128 further exact point checks covering Float64Array input, subnormals and signed zero;
+- degenerate faces/edges/points, affine and saddle cases, positive field scaling, invalid inputs and overflow behaviour.
 
 ## Review and limitations
 
