@@ -60,7 +60,7 @@ Relevant exact source/test identities at executable checkpoint `2368fd5`:
 - Existing clearance tests use finite route steps and sampled sphere/capsule envelopes; they do not prove continuous volume clearance or swept motion.
 - The additive one-sided boundary-normal evidence API preserves incident derivatives but deliberately does not choose support, contact normal, gravity or character-up.
 
-The design is recorded in [Presence v1 finite-body query design](PRESENCE_V1_FINITE_BODY_QUERY.md). The first isolated numerical unit now exists at `src/core/experiments/trilinearSubboxBounds.js`: an outward-rounded range enclosure for an axis-aligned sub-box wholly inside one original trilinear cell. Its focused scratch run passed 9/9 tests, including exact binary-rational checks. This is not yet a body query and is not integrated into World Query. Sphere/capsule-to-box predicates, complete domain coverage, adaptive cell traversal, actual-CAVE integration, useful unresolved-rate measurements and separate adversarial review remain open. See [the spike report](TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md). Do not jump directly to swept movement or motor work.
+The design is recorded in [Presence v1 finite-body query design](PRESENCE_V1_FINITE_BODY_QUERY.md). The first isolated numerical unit now exists at `src/core/experiments/trilinearSubboxBounds.js`: an outward-rounded range enclosure for an axis-aligned sub-box wholly inside one original trilinear cell. Its focused scratch run passed 6/6 tests, including exact binary-rational checks. A separate experimental `classifySphereAabb()` now supplies conservative `disjoint`, `contained` or `may-overlap` relations using outward-rounded squared-distance intervals; its 7 focused tests include 5,000 randomized exact-rational oracle cases. The combined isolated suite passes 13/13. Neither experiment is integrated into World Query or is a complete body query. Capsule/AABB, complete domain coverage, adaptive cell traversal, actual-CAVE integration, useful unresolved-rate measurements and separate adversarial review remain open. See [the spike report](TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md). Do not jump directly to swept movement or motor work.
 
 **Material:** MCC-001 remains a bounded reference, not a selected architecture. Its exact oracle currently has 12/12 cases in a V8 tool-isolate, not native package validation. The second moment-integration cross-check explicitly shares vertex enumeration and face reconstruction with the primary geometry path; it checks integration independently, not the whole geometry oracle. The perfect-bond and kinematic rigid-body assumptions are fixture scope, not fracture/impact physics. No independent external review has occurred. The aggregate ledger's local-composition and concurrent-recovery defects remain negative controls.
 
@@ -98,3 +98,12 @@ At the end of a substantial work unit, update only what changed:
 - No product runtime path, World Query, collision policy, controller or manifest was changed. No actual CAVE specimen was integrated into this test yet.
 - Review class: author self-review only. The first implementation defects found during review were corrected; no separate reviewer, browser run or Owner acceptance exists.
 - Exact details and mathematical scope: [trilinear sub-box bounds spike](TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md).
+
+
+## Second Presence numerical unit — sphere/AABB relation
+
+- `src/core/experiments/conservativeSphereAabb.js`: conservative relation for a sphere against an axis-aligned box.
+- `tests/conservative-sphere-aabb.test.js`: 7 tests, including 5,000 deterministic randomized cases checked against an independent exact binary-rational distance oracle.
+- The result `disjoint` certifies separation; `contained` certifies the entire box is inside the sphere; `may-overlap` explicitly does not claim intersection.
+- Execution: Node `v22.16.0`, combined focused command over both experiment tests, **13/13 PASS** in scratch. No full PML package gate.
+- Capsule/AABB and actual stored-CAVE cell traversal remain the next geometric obligations. No product runtime path changed.

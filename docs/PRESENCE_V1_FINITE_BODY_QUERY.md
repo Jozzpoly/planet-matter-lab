@@ -195,6 +195,19 @@ Source facts reviewed on `main` at executable source/test checkpoint `2368fd55f0
 
 ## 10. First numerical experiment — 2026-12-13
 
-The isolated sub-box range kernel proposed in section 4 has now been implemented at `src/core/experiments/trilinearSubboxBounds.js`. It evaluates the eight corners of a sub-box with outward-rounded Float64 interval arithmetic and relies on the multi-affine corner-extrema property. Its focused scratch test passed 6/6, including 6,912 exact binary-rational point checks across ordinary and extreme Float64 ranges, plus deterministic hostile evaluations.
+The isolated sub-box range kernel proposed in section 4 has now been implemented at `src/core/experiments/trilinearSubboxBounds.js`. It evaluates the eight corners of a sub-box with outward-rounded Float64 interval arithmetic and relies on the multi-affine corner-extrema property. Its focused scratch test passed 6/6, including 6,912 exact binary-rational point checks across ordinary and extreme Float64 ranges, plus 128 exact Float64Array/subnormal/signed-zero checks.
 
 This does **not** implement the complete finite-body query described here. It does not classify spheres/capsules, traverse all touched cells, prove domain coverage, or produce `clear` / `penetrating` / `unresolved` / `outside-domain`. It has not been integrated into World Query and has received no separate adversarial review. The exact scope, command, receipt and limitations are recorded in [TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md](TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md).
+
+
+## 11. Conservative sphere/AABB relation — 2026-12-13
+
+The second isolated numerical unit is implemented at `src/core/experiments/conservativeSphereAabb.js`. It compares a sphere against an axis-aligned box using outward-rounded Float64 bounds on squared distances:
+
+- `disjoint` is returned only when a certified lower bound on the nearest point-to-box squared distance is strictly greater than a certified upper bound on the sphere radius squared.
+- `contained` is returned only when a certified upper bound on the farthest box-corner squared distance is no greater than a certified lower bound on the radius squared. The farthest squared distance over a box is attained at a vertex.
+- `may-overlap` means neither proof was obtained; it is not a claim that the shapes intersect.
+
+The focused suite contains seven sphere/AABB tests, including face/edge/corner/point tangency, zero-radius handling, overflow and 5,000 deterministic randomized cases checked by an independent exact binary-rational oracle. Combined with the trilinear sub-box tests, the isolated run is 13/13 PASS on Node.js 22.16.0.
+
+This is still not the finite-body query: there is no capsule predicate, no touched-cell traversal, no stored-domain coverage proof, no CAVE integration and no Play/Inspect consumer. It remains under `core/experiments` and does not change product runtime behavior. The full scope and limitations are recorded in [TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md](TRILINEAR_SUBBOX_BOUNDS_SPIKE_2026-12-13.md).

@@ -43,6 +43,22 @@ The isolated test workspace ran the same source and test contents committed here
 - 128 further exact point checks covering Float64Array input, subnormals and signed zero;
 - degenerate faces/edges/points, affine and saddle cases, positive field scaling, invalid inputs and overflow behaviour.
 
+## Sphere/AABB relation — second isolated numerical unit
+
+Implemented `src/core/experiments/conservativeSphereAabb.js`. It returns:
+- `disjoint` only when an outward-rounded lower bound on squared distance from sphere centre to AABB is strictly greater than an outward-rounded upper bound on radius squared;
+- `contained` only when an outward-rounded upper bound on the farthest AABB-corner distance squared is no greater than a lower bound on radius squared;
+- `may-overlap` whenever neither proof is established. This state is not evidence that the shapes intersect.
+
+The farthest-distance argument uses convexity of squared distance over a box: the maximum occurs at a vertex. Ambiguous tangency and overflow deliberately reduce certainty rather than creating a spatial claim.
+
+**Execution:** Node.js `v22.16.0`; combined command `node --test tests/trilinear-subbox-bounds.test.js tests/conservative-sphere-aabb.test.js`; **13/13 PASS**.
+- 7 sphere/AABB tests, including face/edge/corner/point tangency, zero-radius sphere and overflow;
+- 5,000 deterministic randomized geometry cases checked against an independent exact binary-rational oracle;
+- the oracle verifies every `disjoint` and `contained` claim, plus the reported nearest/farthest squared-distance bounds.
+
+This remains an isolated experiment. The sphere predicate is not yet used by a body query, and it is not evidence about the capsule-shaped player proxy or the actual CAVE route.
+
 ## Review and limitations
 
 A source-level self-review found and corrected two implementation hazards before this checkpoint: typed-array `.map()` coercion when turning corner values into intervals, and adjacent-float handling at negative infinity. The exact test oracle was also changed to an independent weighted-sum formulation rather than repeating the implementation's nested `lerp` structure.
@@ -50,7 +66,7 @@ A source-level self-review found and corrected two implementation hazards before
 This is still **self-review only**; no separate reviewer has challenged the candidate. The tests exercise exact reference values at many points but do not replace the multi-affine extrema argument or prove the complete finite-body query.
 
 Not yet implemented or established:
-- sphere/AABB and capsule/AABB conservative relation predicates;
+- capsule/AABB conservative relation predicates;
 - adaptive traversal of all original cells touched by a body;
 - proof of complete stored-grid domain coverage;
 - `clear` / `penetrating` / `unresolved` / `outside-domain` classification;
