@@ -68,7 +68,7 @@ The receipt is stored at [`evidence/native/2026-12-13-owner-gate.json`](../evide
 
 ## 4. Product and engineering boundaries
 
-The current tree contains 404 files: 134 under `src/` (128 JavaScript), 95 test files, 90 Markdown documents under `docs/`, and 47 JavaScript experiments under `src/core/experiments/`. The large corpus preserves useful research; the risk is not file count by itself, but repeated and outdated status summaries. The former 138.7-kB `AI_HANDOFF.md` has 95 headings and several dated sections still labelled “CURRENT OVERRIDE”. A short [Agent Entry](../AGENT_ENTRY.md) now defines the live reading order; the old handoff must be treated as historical evidence, not the current task queue.
+The current tree contains 406 files: 134 under `src/` (128 JavaScript), 95 test files, 90 Markdown documents under `docs/`, and 47 JavaScript experiments under `src/core/experiments/`. The large corpus preserves useful research; the risk is not file count by itself, but repeated and outdated status summaries. `AI_HANDOFF.md` is about 139 kB, has 95 headings and several dated sections still labelled “CURRENT OVERRIDE”. A short [Agent Entry](../AGENT_ENTRY.md) now defines the live reading order; the old handoff must be treated as historical evidence, not the current task queue.
 
 Current limits:
 - Default radial CAVE-001 is a small blind chamber with one entrance, not a natural cave network or through-planet passage. `walkable-room-v1` is experimental Inspect, not Play, collision authority or Owner-accepted.
@@ -125,7 +125,7 @@ A result can hold several labels, but each requires its own receipt. A test of a
 - `revival/boot-to-planet-v0` is the only writable synthesis line. Do not create routine branches.
 - `research/track-c-c0` is a distinct read-only donor. The live comparison showed 23 commits on the Track-C side absent from `revival`; Track C was 4 ahead / 4 behind `main`. Reconcile by source and evidence, not wholesale merge.
 - GitHub reported 21 branch refs and `protected=false` for all of them at audit time, including `main` and `revival`. The read-only rule is not GitHub-enforced. This is a material safety gap. Do not change repository protection settings automatically; decide separately whether to add a `main` ruleset.
-- Latest GitHub compare: `revival` is 1,242 commits ahead of `main` and 23 behind, with merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`. `research/track-c-c0` remains a separate read-only donor with 23 commits absent from the synthesis line. Do not merge either lineage wholesale.
+- `revival` and `main` remain divergent from merge base `3150013aa9def4dd6be966bdca4c1f5752e07b6a`; resolve the exact ahead/behind comparison against live HEAD immediately before any lineage decision. `research/track-c-c0` remains a separate read-only donor with 23 donor commits absent from the synthesis line at the audit comparison. Do not merge either lineage wholesale.
 - There was one open campaign issue (#18) and no open pull requests at audit time.
 - GitHub Actions remain `workflow_dispatch`-only. Do not dispatch a run or restore automatic triggers without explicit Owner approval.
 - Never force-push, rewrite history, delete branches, merge donor histories or modify repository permissions without explicit authorization.
