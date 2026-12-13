@@ -266,3 +266,5 @@ The focused Node tests are committed with the feature source. They must be execu
 
 
 A separate local Node 22.16.0 synthetic motor harness passed 6/6 cases (spawn frame, gravity settling, tangential motion with support, jump/landing and unresolved fail-closed behaviour). This harness used a deliberately simple bounded room query model; it is not the committed CAVE fixture test, not the native PML package suite and not browser/Owner acceptance.
+
+The motor also clears horizontal velocity after a confirmed wall block instead of retaining a push impulse into the obstacle. A dedicated regression is committed with the motor tests.

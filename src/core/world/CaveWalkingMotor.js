@@ -134,7 +134,7 @@ export const stepCaveWalker=(walker,query,input={},deltaSeconds=1/60)=>{
   const currentHorizontal=subtract(walker.velocity,scale(up,dot(walker.velocity,up)));
   const targetHorizontal=scale(direction,CAVE_WALKER_BODY.maxSpeed);
   const hasInput=length(direction)>1e-8;
-  const horizontalVelocity=moveTowards(
+  let horizontalVelocity=moveTowards(
     currentHorizontal,
     targetHorizontal,
     (hasInput?CAVE_WALKER_BODY.acceleration:CAVE_WALKER_BODY.braking)*deltaSeconds,
@@ -153,6 +153,7 @@ export const stepCaveWalker=(walker,query,input={},deltaSeconds=1/60)=>{
       horizontalMoved=true;
       collisionStatus='moving';
     }else if(result.status==='blocked'){
+      horizontalVelocity=[0,0,0];
       collisionStatus='wall-blocked';
     }else{
       return Object.freeze({...walker,velocity:Object.freeze([0,0,0]),grounded:walker.grounded,

@@ -128,6 +128,28 @@ test('a side-wall witness alone does not classify the walker as grounded',()=>{
   assert.equal(specimen.metadata.specimenId,'CAVE-001');
 });
 
+test('a confirmed wall block clears horizontal velocity instead of accumulating push into the obstacle',()=>{
+  const {walker:spawn}=fixture();
+  const groundedWalker=Object.freeze({...spawn,grounded:true});
+  const wall={
+    world:{id:'test-wall',revision:1},
+    sampleGravity:()=>({status:'resolved',sourceId:'test-gravity',quality:'approximate',acceleration:[0,-9,0]}),
+    querySweptCapsule:({startCenter,endCenter})=>({
+      status:'blocked',
+      world:{id:'test-wall',revision:1},
+      witness:{
+        fieldValue:-0.01,
+        time:1,
+        position:{x:endCenter.x,y:endCenter.y,z:endCenter.z},
+      },
+    }),
+  };
+  const next=stepCaveWalker(groundedWalker,wall,{forward:1},1/60);
+  assert.deepEqual(next.position,groundedWalker.position);
+  assert.deepEqual(next.velocity,[0,0,0]);
+  assert.equal(next.collisionStatus,'wall-blocked');
+});
+
 test('the motor consumes world queries and contains no direct grid access',()=>{
   assert.equal(stepCaveWalker.toString().includes('grid.values'),false);
   assert.equal(typeof CAVE_WALKER_BODY.supportProbeDistance,'number');
