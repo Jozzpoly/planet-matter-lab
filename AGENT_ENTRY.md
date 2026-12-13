@@ -73,6 +73,7 @@ The current browser harnesses are fragmented and Linux-centric: they duplicate C
 - `revival/boot-to-planet-v0` is retained only as a historical/source snapshot after its full history was integrated into `main`; do not resume development there.
 - The deleted `research/track-c-c0` history is preserved as an ancestor of the active line through commit `bd413f90079f0ff274f9d47164aa819a73025b81`; its application shell was not copied into the current tree.
 - Current GitHub branch list was verified after integration: `main` and `revival/boot-to-planet-v0` only. No routine or experiment branches are to be created.
+- GitHub returned no repository rulesets and both current refs reported `protected=false`; `main` is canonical by policy but is not protected by GitHub enforcement.
 - GitHub Actions remain manual-only (`workflow_dispatch`). Do not dispatch or change triggers without explicit approval.
 - Do not force-push, rewrite history, or delete evidence. No new branch without explicit Owner approval.
 
