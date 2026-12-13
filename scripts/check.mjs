@@ -1,24 +1,26 @@
 import { readdir } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
-import path from 'node:path';
+import { join } from 'node:path';
 
-async function walk(dir) {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const files = [];
-  for (const entry of entries) {
-    const p = path.join(dir, entry.name);
-    if (entry.isDirectory()) files.push(...await walk(p));
-    else if (p.endsWith('.js') || p.endsWith('.mjs')) files.push(p);
+const roots = ['src', 'tests', 'scripts'];
+const files = [];
+
+const collect = async (directory) => {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) await collect(path);
+    else if (entry.isFile() && (path.endsWith('.js') || path.endsWith('.mjs'))) files.push(path);
   }
-  return files;
-}
+};
 
-const files = [...await walk('src'), ...await walk('scripts'), ...await walk('tests')];
+for (const root of roots) await collect(root);
+
 for (const file of files) {
   const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
   if (result.status !== 0) {
-    process.stderr.write(result.stderr || result.stdout);
+    process.stderr.write(result.stderr);
     process.exit(result.status ?? 1);
   }
 }
-console.log(`syntax-ok ${files.length} modules`);
+
+console.log(`Syntax checked ${files.length} JavaScript modules.`);

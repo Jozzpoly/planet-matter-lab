@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "CARTESIAN-BASELINE-SWEEP",
+  "suiteVersion": 1,
+  "candidateScope": {
+    "retained": "uniform Cartesian cell-center occupancy as a correctness baseline and possible hidden substrate",
+    "rejected": "visible permanent cube boundary and exposed-face surface metric as final Euclidean geometry"
+  },
+  "sphere": [
+    {
+      "resolution": 16,
+      "paddingCells": 2,
+      "cellSize": 1.6666666666666667,
+      "relativeVolumeError": 0.007981306248670586,
+      "relativeSurfaceAreaError": 0.4854461355243567,
+      "relativeCartesianMetricError": 0.009702576317095474,
+      "phaseVolumeSpread": 0.012157669263964268,
+      "maxBoundaryDistanceCells": 0.8279597836057003,
+      "assessment": "warning",
+      "manifestHash": "3d6d5576"
+    },
+    {
+      "resolution": 20,
+      "paddingCells": 2,
+      "cellSize": 1.25,
+      "relativeVolumeError": 0.014612762210832795,
+      "relativeSurfaceAreaError": 0.5517606951459795,
+      "relativeCartesianMetricError": 0.03450713009731974,
+      "phaseVolumeSpread": 0.008859210699451206,
+      "maxBoundaryDistanceCells": 0.8760965756124961,
+      "assessment": "warning",
+      "manifestHash": "6f828010"
+    },
+    {
+      "resolution": 24,
+      "paddingCells": 2,
+      "cellSize": 1,
+      "relativeVolumeError": 0.008405719430248877,
+      "relativeSurfaceAreaError": 0.5087888605111678,
+      "relativeCartesianMetricError": 0.005859240340778576,
+      "phaseVolumeSpread": 0.007161972439135291,
+      "maxBoundaryDistanceCells": 0.7940236802390164,
+      "assessment": "warning",
+      "manifestHash": "db87760a"
+    },
+    {
+      "resolution": 28,
+      "paddingCells": 2,
+      "cellSize": 0.8333333333333334,
+      "relativeVolumeError": 0.004176363015293681,
+      "relativeSurfaceAreaError": 0.4854461355243567,
+      "relativeCartesianMetricError": 0.009702576317095474,
+      "phaseVolumeSpread": 0.0033157279810811045,
+      "maxBoundaryDistanceCells": 0.920740096919831,
+      "assessment": "warning",
+      "manifestHash": "e7aec344"
+    },
+    {
+      "resolution": 32,
+      "paddingCells": 2,
+      "cellSize": 0.7142857142857143,
+      "relativeVolumeError": 0.003650559497870612,
+      "relativeSurfaceAreaError": 0.5006037491521561,
+      "relativeCartesianMetricError": 0.0004024994347707705,
+      "phaseVolumeSpread": 0.0020880386119926935,
+      "maxBoundaryDistanceCells": 0.9328656546280186,
+      "assessment": "warning",
+      "manifestHash": "0b3f4f8f"
+    },
+    {
+      "resolution": 40,
+      "paddingCells": 3,
+      "cellSize": 0.5882352941176471,
+      "relativeVolumeError": 0.0044934816595748545,
+      "relativeSurfaceAreaError": 0.5067402224893622,
+      "relativeCartesianMetricError": 0.0044934816595748545,
+      "phaseVolumeSpread": 0.002478191155410206,
+      "maxBoundaryDistanceCells": 0.9142920578545902,
+      "assessment": "warning",
+      "manifestHash": "3e5dc8f0"
+    },
+    {
+      "resolution": 48,
+      "paddingCells": 4,
+      "cellSize": 0.5,
+      "relativeVolumeError": 0.0012437469911135873,
+      "relativeSurfaceAreaError": 0.5087888605111678,
+      "relativeCartesianMetricError": 0.005859240340778576,
+      "phaseVolumeSpread": 0.001193662073189215,
+      "maxBoundaryDistanceCells": 0.9540030452590926,
+      "assessment": "warning",
+      "manifestHash": "8956a4d7"
+    },
+    {
+      "resolution": 64,
+      "paddingCells": 5,
+      "cellSize": 0.37037037037037035,
+      "relativeVolumeError": 0.0032025341424205965,
+      "relativeSurfaceAreaError": 0.5011651422494816,
+      "relativeCartesianMetricError": 0.000776761499654491,
+      "phaseVolumeSpread": 0.0032869219309482082,
+      "maxBoundaryDistanceCells": 0.9088137487005062,
+      "assessment": "warning",
+      "manifestHash": "ca33c0df"
+    },
+    {
+      "resolution": 80,
+      "paddingCells": 6,
+      "cellSize": 0.29411764705882354,
+      "relativeVolumeError": 0.0020152905041646483,
+      "relativeSurfaceAreaError": 0.503435967615482,
+      "relativeCartesianMetricError": 0.002290645076988077,
+      "phaseVolumeSpread": 0.0019193833458568516,
+      "maxBoundaryDistanceCells": 0.9432306478688136,
+      "assessment": "warning",
+      "manifestHash": "357c7083"
+    }
+  ],
+  "rotatedCube": [
+    {
+      "resolution": 20,
+      "paddingCells": 3,
+      "maximumRelativeVolumeError": 0.030455524626167723,
+      "volumeOrientationSpread": 0.045447397283148346,
+      "maximumRelativeSurfaceAreaError": 0.41836734693877564,
+      "maximumRelativeCartesianMetricError": 0.03707578263063069,
+      "surfaceOrientationSpread": 0.4387755102040816,
+      "assessment": "fail",
+      "manifestHash": "cf516e5f"
+    },
+    {
+      "resolution": 24,
+      "paddingCells": 3,
+      "maximumRelativeVolumeError": 0.10902736236168888,
+      "volumeOrientationSpread": 0.1372097861963,
+      "maximumRelativeSurfaceAreaError": 0.42592592592592593,
+      "maximumRelativeCartesianMetricError": 0.07407407407407407,
+      "surfaceOrientationSpread": 0.5,
+      "assessment": "fail",
+      "manifestHash": "2fc7009b"
+    },
+    {
+      "resolution": 30,
+      "paddingCells": 3,
+      "maximumRelativeVolumeError": 0.031412199646050416,
+      "volumeOrientationSpread": 0.052623071410512735,
+      "maximumRelativeSurfaceAreaError": 0.4548611111111114,
+      "maximumRelativeCartesianMetricError": 0.029557909566199313,
+      "surfaceOrientationSpread": 0.4340277777777779,
+      "assessment": "fail",
+      "manifestHash": "85cb405c"
+    },
+    {
+      "resolution": 36,
+      "paddingCells": 3,
+      "maximumRelativeVolumeError": 0.12236892330463249,
+      "volumeOrientationSpread": 0.1335603622725335,
+      "maximumRelativeSurfaceAreaError": 0.4888888888888887,
+      "maximumRelativeCartesianMetricError": 0.08,
+      "surfaceOrientationSpread": 0.40888888888888875,
+      "assessment": "fail",
+      "manifestHash": "51628e8e"
+    },
+    {
+      "resolution": 48,
+      "paddingCells": 4,
+      "maximumRelativeVolumeError": 0.12236892330463275,
+      "volumeOrientationSpread": 0.12422051885533045,
+      "maximumRelativeSurfaceAreaError": 0.4550000000000004,
+      "maximumRelativeCartesianMetricError": 0.08000000000000027,
+      "surfaceOrientationSpread": 0.3750000000000001,
+      "assessment": "fail",
+      "manifestHash": "761ea13a"
+    },
+    {
+      "resolution": 64,
+      "paddingCells": 5,
+      "maximumRelativeVolumeError": 0.08131079222711816,
+      "volumeOrientationSpread": 0.08124350495798235,
+      "maximumRelativeSurfaceAreaError": 0.4698216735253774,
+      "maximumRelativeCartesianMetricError": 0.05349794238683148,
+      "surfaceOrientationSpread": 0.4163237311385459,
+      "assessment": "fail",
+      "manifestHash": "94b84f65"
+    },
+    {
+      "resolution": 80,
+      "paddingCells": 7,
+      "maximumRelativeVolumeError": 0.016241699474350817,
+      "volumeOrientationSpread": 0.015796523142741426,
+      "maximumRelativeSurfaceAreaError": 0.4517906336088157,
+      "maximumRelativeCartesianMetricError": 0.014384839957618311,
+      "surfaceOrientationSpread": 0.4573002754820938,
+      "assessment": "warning",
+      "manifestHash": "a0b6ee81"
+    }
+  ],
+  "summary": {
+    "minimumSphereSurfaceAreaError": 0.4854461355243567,
+    "minimumSphereCartesianMetricError": 0.0004024994347707705,
+    "maximumSphereCartesianMetricError": 0.03450713009731974,
+    "maximumSphereSurfaceAreaError": 0.5517606951459795,
+    "minimumCubeSurfaceOrientationSpread": 0.3750000000000001,
+    "maximumCubeSurfaceOrientationSpread": 0.5,
+    "minimumCubeSurfaceAreaError": 0.41836734693877564,
+    "maximumCubeSurfaceAreaError": 0.4888888888888887,
+    "minimumCubeCartesianMetricError": 0.014384839957618311,
+    "maximumCubeCartesianMetricError": 0.08000000000000027,
+    "sphereVolumeErrorIncreaseCount": 3,
+    "cubeVolumeErrorIncreaseCount": 3,
+    "sphereResolutionCount": 9,
+    "cubeResolutionCount": 7
+  },
+  "decision": {
+    "integrityStatus": "pass",
+    "candidateAssessment": "fail",
+    "interpretation": "Resolution alone does not remove exposed-face surface bias or Cartesian orientation dependence. The substrate remains useful only behind a non-block surface reconstruction and further boundary/LOD tests.",
+    "failureAtlasIds": [
+      "F-002",
+      "F-024"
+    ]
+  }
+}

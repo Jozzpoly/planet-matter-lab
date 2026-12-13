@@ -1,0 +1,1752 @@
+{
+  "schema": "pml.agent-capability-map",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-13",
+  "purpose": "Machine-readable entry map for agents inspecting or operating this laboratory. Verification fields distinguish source presence, browser reachability, actual execution, observed effect, and Owner acceptance.",
+  "source": {
+    "repository": "Jozzpoly/planet-matter-lab",
+    "workingRef": "revival/boot-to-planet-v0",
+    "defaultBranch": "main",
+    "defaultBranchPolicy": "read-only",
+    "releaseStatus": "research-branch; not a promoted or Owner-accepted build",
+    "snapshotPolicy": "This is a committed capability snapshot, not an execution-time probe. Resolve the current HEAD of workingRef and revalidate the referenced source/tests before acting; never infer execution, permission, or effect from source presence alone.",
+    "mainWritePolicy": "Never write to main.",
+    "snapshotPolicyKind": "committed-snapshot-requires-current-head-resolution"
+  },
+  "runtime": {
+    "node": ">=22.12.0",
+    "startCommand": "npm run serve",
+    "defaultAddress": "http://127.0.0.1:8123/",
+    "alternatePortCommand": "npm run serve -- --port 8000",
+    "dependencies": "No package installation required for the local static server.",
+    "serverContract": "Loopback-only CLI listener; GET and HEAD; JSON served as application/json; no write API.",
+    "addressScope": "127.0.0.1 is reachable only from the machine hosting the server and browser contexts attached to that machine; remote/cloud agents do not inherit this address automatically.",
+    "remoteAccess": "not provided by the local static server; a remote agent needs an explicitly shared browser session or separately authorized reachable endpoint.",
+    "addressScopeKind": "host-loopback-only",
+    "remoteAccessKind": "not-provided-by-local-static-server"
+  },
+  "entrypoints": [
+    {
+      "id": "workbench",
+      "path": "./",
+      "kind": "html",
+      "purpose": "Registered experiments, manifests, evidence layers, metrics, and reports."
+    },
+    {
+      "id": "planet-specimen-001",
+      "path": "./planet-viewer.html",
+      "kind": "html",
+      "buildId": "PML-PLANET-001-PRESENCE-V0",
+      "purpose": "Existing Planet Specimen 001 viewer with analytic/stored-field/mesh representations, sections and the experimental Presence v0 baseline."
+    },
+    {
+      "id": "cave-001-inspect",
+      "path": "./planet-viewer.html",
+      "routeQuery": "?world=CAVE-001&view=entrance&mode=mesh",
+      "kind": "html",
+      "buildId": "PML-CAVE-001-INSPECT-V0",
+      "purpose": "Open the existing Planet Viewer in Inspect mode for the data-backed CAVE-001 single-entry blind chamber. Named views, Field/Mesh representation and versioned custom camera state are directly addressable."
+    },
+    {
+      "id": "cave-walkable-room-v1",
+      "path": "./planet-viewer.html",
+      "routeQuery": "?world=CAVE-001&profile=walkable-room-v1&view=entrance&mode=mesh",
+      "kind": "html",
+      "buildId": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL",
+      "purpose": "Inspect the explicit alternate CAVE-001 rounded-room and laterally bent entrance candidate through the same stored-field and disposable-mesh viewer. This is not Play, collision authority or editable matter."
+    },
+    {
+      "id": "foundation-grounding",
+      "path": "./foundation-grounding.html",
+      "kind": "html",
+      "purpose": "Draft/validation/committed-run state ownership and evidence grounding."
+    },
+    {
+      "id": "transition-stress",
+      "path": "./transition-stress.html",
+      "kind": "html",
+      "purpose": "Finite 3D transition-slab and sharp-feature stress instrument."
+    },
+    {
+      "id": "feature-projection",
+      "path": "./feature-projection.html",
+      "kind": "html",
+      "purpose": "Scalar-only and feature-constrained projection comparisons."
+    }
+  ],
+  "reachabilityLadder": [
+    {
+      "id": "DOCUMENTED",
+      "meaning": "The capability and its limits are described in a durable source."
+    },
+    {
+      "id": "EXPOSED",
+      "meaning": "A stable page, endpoint, or navigation address exposes it."
+    },
+    {
+      "id": "PERMITTED",
+      "meaning": "The current session has the access required to use that address."
+    },
+    {
+      "id": "PATH_COMPLETE",
+      "meaning": "The agent can reach the needed control/state without an unavailable interaction."
+    },
+    {
+      "id": "EXECUTION_PASS",
+      "meaning": "The exact operation was actually executed in the target environment."
+    },
+    {
+      "id": "EFFECT_PASS",
+      "meaning": "The intended state change or output was observed after execution."
+    },
+    {
+      "id": "OWNER_PRODUCT_PASS",
+      "meaning": "The Owner has evaluated and accepted the actual product experience."
+    }
+  ],
+  "linkContracts": [
+    {
+      "id": "workbench-default-experiment",
+      "address": "/?experiment=<registry-key>",
+      "purpose": "Select a registered experiment and run its registered default manifest on page initialization.",
+      "sourcePaths": [
+        "src/app/LabApp.js",
+        "src/core/registry/catalog.js"
+      ],
+      "example": "/?experiment=TOP-006%402",
+      "verification": {
+        "reachability": {
+          "DOCUMENTED": "pass",
+          "EXPOSED": "pass",
+          "PERMITTED": "observed",
+          "PATH_COMPLETE": "pass",
+          "EXECUTION_PASS": "pass",
+          "EFFECT_PASS": "report-produced",
+          "OWNER_PRODUCT_PASS": "not-assessed"
+        },
+        "liveObservation": {
+          "date": "2026-12-06",
+          "browser": "Opera",
+          "registeredDefaultRuns": 15,
+          "runIntegrity": "15/15 Pass",
+          "candidateSignal": "kept separate from run integrity; may be Pass, Neutral, Warning, or Fail"
+        }
+      },
+      "boundaries": [
+        "Runs the registered default manifest only.",
+        "Does not restore arbitrary draft controls, selected evidence layers, section, or camera.",
+        "A correct run-integrity result does not imply a scientifically successful candidate."
+      ]
+    },
+    {
+      "id": "workbench-full-state",
+      "contractVersion": "pmlw=1",
+      "purpose": "Restore a registered experiment, full schema-validated manifest, evidence-layer selection, optional section coordinate, and EvidenceViewport yaw/pitch/zoom.",
+      "sourcePaths": [
+        "src/core/workbenchLinkState.js",
+        "src/app/LabApp.js",
+        "src/render/EvidenceViewport.js"
+      ],
+      "parameters": [
+        "experiment",
+        "manifest",
+        "layers",
+        "section",
+        "camera"
+      ],
+      "verification": {
+        "reachability": {
+          "DOCUMENTED": "pass",
+          "EXPOSED": "pass",
+          "PERMITTED": "observed",
+          "PATH_COMPLETE": "pass",
+          "EXECUTION_PASS": "pass",
+          "EFFECT_PASS": "manifest, evidence layers, section and report restored in Opera",
+          "OWNER_PRODUCT_PASS": "not-assessed",
+          "effectStatus": "report-produced"
+        },
+        "staticSourceAssertions": "24/24 passed",
+        "focusedUnitTests": {
+          "file": "tests/workbench-link-state.test.js",
+          "authoredCases": 12,
+          "status": "not-run-in-native-node"
+        },
+        "wiringTest": {
+          "file": "tests/workbench-link-wiring.test.js",
+          "status": "committed; not-run-in-native-node"
+        },
+        "browserObservation": {
+          "date": "2026-12-06",
+          "browser": "Opera",
+          "experiment": "TOP-004@2",
+          "manifestHash": "3d435d19",
+          "reportId": "top-004-3d435d19",
+          "manifestChange": {
+            "field": "parameters.radius",
+            "registeredDefault": 10,
+            "restoredValue": 11
+          },
+          "restoredLayers": [
+            "meshWireframe",
+            "sectionCandidate",
+            "sectionPartitions"
+          ],
+          "sectionCoordinate": 1.5,
+          "cameraLinkValue": "2.4,-0.65,1.25",
+          "linkLengthCharacters": 942,
+          "runIntegrity": "Pass",
+          "candidateSignal": "Pass",
+          "reportProduced": true,
+          "directLinkRegeneratedFromState": true,
+          "notes": [
+            "The URL restored the complete registered manifest, selected layers, section and camera tuple.",
+            "The browser showed the expected report identity and both independent status fields.",
+            "This proves the tested TOP-004 instance only; TOP-004 compares extraction partitions over one shared scalar grid."
+          ]
+        },
+        "invalidManifestObservation": {
+          "date": "2026-12-06",
+          "browser": "Opera",
+          "outcome": "rejected-atomically",
+          "reason": "Manifest shape or value types do not match the registered experiment schema.",
+          "fallback": "registered default manifest and default presentation state",
+          "partialPayloadApplied": false
+        }
+      },
+      "boundaries": [
+        "Opening a valid link initializes a new report from its manifest.",
+        "Editing a draft in an already-open Workbench updates the share link but does not silently rewrite the committed report.",
+        "Experiment and candidate identity fields are immutable in the link.",
+        "Camera is view state, not scientific run identity.",
+        "The link does not yet bind an exact source/build SHA or measurement-code version.",
+        "No URL-triggered export, material mutation, ownership transfer, or commit."
+      ]
+    },
+    {
+      "id": "planet-specimen-view-state",
+      "contractVersion": "pml=1",
+      "purpose": "Restore representation, outside/tunnel/custom camera, camera pose, section coordinate/wall preset, clipping visibility and side, sample overlay, and a read-only sample probe.",
+      "sourcePaths": [
+        "src/core/planetViewerLinkState.js",
+        "src/planetViewer.js",
+        "src/render/PlanetVolumeViewport.js",
+        "planet-viewer.html"
+      ],
+      "buildId": "PML-PLANET-001-PRESENCE-V0",
+      "verification": {
+        "reachability": {
+          "DOCUMENTED": "pass",
+          "EXPOSED": "pass",
+          "PERMITTED": "observed",
+          "PATH_COMPLETE": "pass",
+          "EXECUTION_PASS": "pass",
+          "EFFECT_PASS": "presentation and read-only probe state restored in Opera",
+          "OWNER_PRODUCT_PASS": "not-assessed",
+          "effectStatus": "restored-state-observed"
+        },
+        "focusedUnitTests": {
+          "file": "tests/planet-viewer-link-state.test.js",
+          "passed": 10,
+          "failed": 0,
+          "runtime": "Node 22.16.0"
+        },
+        "staticSourceAssertions": "18/18 passed",
+        "buildContractTest": {
+          "file": "tests/planet-viewer-build-contract.test.js",
+          "status": "updated in Gate 0 evidence-repair commit; native rerun pending"
+        },
+        "browserObservation": {
+          "date": "2026-12-06",
+          "browser": "Opera",
+          "buildId": "PML-PLANET-001-LINK-CONTROL-V1",
+          "restoredState": {
+            "representation": "mesh",
+            "cameraPreset": "tunnel",
+            "clipping": true,
+            "clippingSide": "positive",
+            "wallThicknessCells": 0.1,
+            "sampleOverlay": true,
+            "probe": {
+              "y": 1.5,
+              "z": 0,
+              "worldPoint": [
+                9.9015,
+                1.5,
+                0
+              ],
+              "cell": [
+                34,
+                22,
+                20
+              ],
+              "cellFraction": [
+                0.8523,
+                0.25,
+                0
+              ],
+              "storedTrilinearF64": 0.08196758,
+              "analyticTruth": 0.0144895,
+              "difference": 0.06747808,
+              "nearestVertex": [
+                35,
+                22,
+                20
+              ],
+              "nearestVertexValue": 0.0884973,
+              "nearestUploadF32": 0.0884973034,
+              "uploadDelta": 3.15e-9
+            }
+          },
+          "visibleRestorationStatus": "RESTORED FROM LINK",
+          "webgl2": "ready",
+          "screenshotCaptured": true,
+          "readOnly": "no matter mutation",
+          "scope": "Historical pml=1 restoration observation on LINK-CONTROL-V1; it does not verify Presence v0.",
+          "scopeKind": "historical-link-control-v1-observation"
+        }
+      },
+      "boundaries": [
+        "The pml=1 link restores read-only presentation and sample-inspection state; it does not restore or execute Presence movement state.",
+        "A probe requires clipping to be enabled.",
+        "The selected section coordinate and clipping visibility are independent.",
+        "The browserObservation below is historical evidence for LINK-CONTROL-V1, not a Presence v0 movement test."
+      ]
+    },
+    {
+      "id": "cave-001-inspect-world",
+      "contractVersion": "world=CAVE-001",
+      "address": "/planet-viewer.html?world=CAVE-001&view=<exterior|entrance|chamber>&mode=<field|mesh> or /planet-viewer.html?world=CAVE-001&cameraVersion=1&camera=<six-bounded-values>&mode=<field|mesh> or /planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=<exterior|entrance|chamber>&mode=<field|mesh> or /planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=<exterior|entrance|chamber>&mode=<field|mesh>",
+      "purpose": "Open CAVE-001 in the existing Planet Viewer. Restore a named Exterior/Entrance/Chamber preset or a validated custom orbit camera, together with the stored Field or disposable Mesh representation. The page exposes a visible link to the current complete state. The default remains radial-chamber-v0; profile=walkable-room-v1 selects the explicit experimental rounded-room/bent-entry candidate. The radial-chamber-v0 profile remains the default; profile=walkable-room-v1 selects the explicit experimental rounded-room/bent-entry candidate.",
+      "sourcePaths": [
+        "planet-viewer.html",
+        "src/planetViewer.js",
+        "src/render/PlanetVolumeViewport.js",
+        "src/core/world/CavePlanetSpecimen.js",
+        "src/core/world/CavePlanetViewerSpecimen.js",
+        "src/core/world/CavePlanetProjection.js",
+        "src/core/world/createTrilinearWorldQuery.js",
+        "src/core/fields/trilinearScalarSampler.js",
+        "src/core/world/CaveCameraPresets.js",
+        "pml-build.json"
+      ],
+      "parameters": [
+        "world",
+        "profile",
+        "view",
+        "mode",
+        "cameraVersion",
+        "camera"
+      ],
+      "verification": {
+        "reachability": {
+          "DOCUMENTED": "pass",
+          "EXPOSED": "pass",
+          "PERMITTED": "not-assessed",
+          "PATH_COMPLETE": "pass",
+          "EXECUTION_PASS": "partial",
+          "EFFECT_PASS": "The six named Exterior/Entrance/Chamber × Field/Mesh states were opened and visually inspected through direct Opera URLs on exact archive dd72; the oblique Entrance preset change is newer and awaits its own package/browser gate.",
+          "OWNER_PRODUCT_PASS": "not-assessed",
+          "effectStatus": "partial-historical-browser-observation"
+        },
+        "focusedUnitTests": {
+          "file": "tests/cave-planet-inspect-contract.test.js",
+          "authoredCases": 1,
+          "status": "The route/source contract was included in the 385/385 Owner native suite on dd72; the later oblique camera source/test commits require a fresh exact-package gate."
+        },
+        "focusedSourceTests": {
+          "cases": "32/32 PASS across CAVE truth, World Query, specimen sampling, projection, viewer adapter and Presence v0 regression",
+          "status": "local focused exact-blob fixture; not a current full-repository run"
+        },
+        "browserObservation": {
+          "date": "2026-12-07",
+          "packageCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
+          "browser": "Owner-connected Opera; direct URL navigation, accessibility-tree extraction and screenshots",
+          "server": "http://127.0.0.1:8123/",
+          "runtimeBuildId": "PML-CAVE-001-INSPECT-V0",
+          "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+          "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+          "webgl2": "ready",
+          "renderer": "ANGLE / NVIDIA GeForce GTX 1080 / Direct3D11",
+          "sixStateMatrixComplete": true,
+          "screenshotCaptured": true,
+          "screenshotReview": "All six named states were opened and screenshots visually inspected.",
+          "states": [
+            {
+              "view": "exterior",
+              "mode": "field",
+              "status": "rendered",
+              "observation": "Full planet is visible; the single opening is discoverable but small at overview scale."
+            },
+            {
+              "view": "exterior",
+              "mode": "mesh",
+              "status": "rendered",
+              "observation": "Planet mesh is visible; entrance remains a small faceted patch."
+            },
+            {
+              "view": "entrance",
+              "mode": "field",
+              "status": "rendered",
+              "observation": "Radial mouth and passage interior are visible; straight-on framing gives limited shell context."
+            },
+            {
+              "view": "entrance",
+              "mode": "mesh",
+              "status": "rendered-partial",
+              "observation": "Mouth is visible but the straight-on mesh view is strongly faceted and reads as separated local patches."
+            },
+            {
+              "view": "chamber",
+              "mode": "field",
+              "status": "rendered-partial",
+              "observation": "Interior wall and dark passage opening render, but the cavity still does not read clearly as a room."
+            },
+            {
+              "view": "chamber",
+              "mode": "mesh",
+              "status": "rendered-partial",
+              "observation": "Mesh around the opening is visible; close composition does not communicate the chamber volume."
+            }
+          ],
+          "diagnostic": {
+            "route": "/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1",
+            "meshTriangles": 74168,
+            "vertexCount": 222504,
+            "bufferBytes": 5340096,
+            "framebufferCentreRGBA": [
+              85,
+              63,
+              40,
+              255
+            ],
+            "shaderMatrixMatchesCpu": true,
+            "glErrors": [],
+            "hardwareRenderer": true
+          },
+          "ownerProductAcceptance": "not-assessed",
+          "scopeKind": "historical-radial-profile-only",
+          "statesInspected": 6
+        },
+        "cameraPresetTests": {
+          "file": "tests/cave-camera-presets.test.js",
+          "authoredCases": 9,
+          "status": "native-package-test-pending-after-build-artifact-fix",
+          "historicalCasesInLastFullGate": 8,
+          "requiresFreshExactPackageGate": true
+        }
+      },
+      "boundaries": [
+        "Inspect only; it is not a playable character controller or a Play mode.",
+        "CAVE-001 is a single blind chamber connected to the outside by one small radial entrance; the opposite shell remains solid.",
+        "The stored trilinear field and six-tetrahedron mesh are distinct representations; the mesh is disposable and not matter authority.",
+        "The current specimen is a deterministic geometry fixture, not a natural authored cave or a final cave architecture.",
+        "Gravity, material composition, feature ownership, persistence and save/load are not provided by this route.",
+        "Do not infer browser rendering of a new preset, path completion, effect or Owner acceptance from source presence or authored tests."
+      ],
+      "buildId": "PML-CAVE-001-INSPECT-V0",
+      "productMode": "inspect-only",
+      "collisionAuthority": false
+    },
+    {
+      "id": "cave-walkable-room-v1-inspect",
+      "contractVersion": "profile=walkable-room-v1",
+      "address": "/planet-viewer.html?world=CAVE-001&profile=walkable-room-v1&view=<exterior|entrance|chamber>&mode=<field|mesh> or the same route with a validated cameraVersion=1 custom camera",
+      "purpose": "Inspect the rounded walkable room and laterally bent entrance in the existing CAVE pipeline. It reuses the CAVE viewer, stored Float64 samples, trilinear World Query and disposable six-tetrahedron projection; the radial reference profile remains the default.",
+      "sourcePaths": [
+        "src/core/geometry/CaveWalkablePlanetTruth.js",
+        "src/core/world/CavePlanetSpecimen.js",
+        "src/core/world/CaveCameraPresets.js",
+        "src/core/world/CavePlanetViewerSpecimen.js",
+        "src/core/world/createTrilinearWorldQuery.js",
+        "src/planetViewer.js",
+        "planet-viewer.html",
+        "pml-build.json"
+      ],
+      "parameters": [
+        "world",
+        "profile",
+        "view",
+        "mode",
+        "cameraVersion",
+        "camera"
+      ],
+      "buildId": "PML-CAVE-WALKABLE-ROOM-V1-EXPERIMENTAL",
+      "verification": {
+        "reachability": {
+          "DOCUMENTED": "pass",
+          "EXPOSED": "pass",
+          "PERMITTED": "not-assessed",
+          "PATH_COMPLETE": "pass",
+          "EXECUTION_PASS": "partial",
+          "EFFECT_PASS": "The profile route, selector, actual entrance camera direction and profile-specific sample probes are implemented in source. Product browser execution is pending.",
+          "OWNER_PRODUCT_PASS": "not-assessed",
+          "effectStatus": "source-path-present-browser-not-run"
+        },
+        "focusedUnitTests": {
+          "file": "tests/cave-walkable-room-inspect.test.js",
+          "authoredCases": 5,
+          "status": "Committed with the candidate; exact current-branch npm test gate has not yet been run."
+        },
+        "localRecoveredWorkbench": {
+          "status": "5/5 focused smoke tests passed on the recovered Node 22.16.0 workbench snapshot; this is not the full repository gate or an Owner package result.",
+          "coverage": [
+            "legacy radial default unchanged",
+            "six radial orientations of rounded room and bent entrance",
+            "six-orientation actual-aperture camera targeting",
+            "stored trilinear room/floor/two-segment passage sampling",
+            "56-cell closed genus-zero disposable projection"
+          ]
+        },
+        "browserObservation": {
+          "status": "not-run-on-this-branch-profile",
+          "webgl2": "not-assessed",
+          "screenshotCaptured": false,
+          "notes": "Historical dd72 browser observations apply only to radial-chamber-v0."
+        }
+      },
+      "boundaries": [
+        "Explicit alternate Inspect profile only; default remains radial-chamber-v0.",
+        "Analytic geometry is a signed implicit reference, not an exact signed-distance field.",
+        "Stored trilinear samples are the reference query backend; the six-tetrahedron mesh is a disposable display projection.",
+        "No continuous swept-volume clearance, character controller, collision authority, gravity, material ownership, destructive editing or persistence is supplied.",
+        "Do not import the adaptive PL experiment or choose a production resolution based on its isolated numerical screens."
+      ],
+      "productMode": "inspect-only",
+      "collisionAuthority": false
+    }
+  ],
+  "lastObservedBrowserBuild": {
+    "date": "2026-12-06",
+    "localAddress": "http://127.0.0.1:8123/",
+    "browsersInspected": [
+      "Opera",
+      "secondary connected browser context"
+    ],
+    "planetViewerBuildId": "PML-PLANET-001-LINK-CONTROL-V1",
+    "webgl2": {
+      "opera": "ready",
+      "secondaryConnectedBrowserContext": "unavailable"
+    },
+    "newPlanetLinkControlLoaded": true,
+    "newWorkbenchPmlwLoaded": true,
+    "secondaryContextObservation": "The same build was present, but that browser context reported: WebGL2 is unavailable. It is not counted as a cross-browser render pass.",
+    "observationScope": "Historical observation of LINK-CONTROL-V1 and pml=1/pmlw=1 restoration; see latestOwnerObservation for Presence v0.",
+    "observationScopeKind": "historical-link-control-v1-observation"
+  },
+  "releaseGates": {
+    "nativeTests": "Current checkpoint requires an exact rerun after the build-artifact correction. The previous Owner receipt applies only to package 3e838974 / source-test checkpoint 13d6d44.",
+    "nativeSyntaxCheck": "Pending on current checkpoint.",
+    "staticBuild": "Pending on current checkpoint.",
+    "fullBrowserVerification": "Historical six-state matrix exists for the older radial CAVE profile; current Chrome observation is read-only and not source-bound.",
+    "ownerProductAcceptance": "Not assessed for a playable planet.",
+    "githubActions": "not-triggered; manual-only",
+    "statuses": {
+      "nativeTests": "pending-after-build-artifact-fix",
+      "syntaxCheck": "pending-after-build-artifact-fix",
+      "staticBuild": "pending-after-build-artifact-fix",
+      "browser": "partial-historical-radial-profile-only",
+      "walkableRoomBrowser": "not-run",
+      "currentChromeObservation": "read-only-unbound",
+      "ownerProductAcceptance": "not-assessed"
+    },
+    "currentCheckpoint": {
+      "sourceTestCommit": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+      "nativePackage": "pending",
+      "browserOnCurrentCheckpoint": "not-run",
+      "walkableRoomBrowser": "not-run",
+      "ownerProductAcceptance": "not-assessed",
+      "sourceCodeCommit": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8"
+    }
+  },
+  "knownGaps": [
+    "The last Owner native PASS (442/442, check 248 modules, build PASS) is bound to package 3e838974 and executable checkpoint 13d6d44. The complete build-artifact correction at source/test checkpoint 980628d packages both agent-capabilities.json and its referenced evidence receipts; this newer checkpoint requires a new exact native package gate.",
+    "No current-source browser verification or Owner acceptance exists for the walkable-room-v1 profile; the last complete six-state Opera matrix was the older dd72 radial CAVE archive.",
+    "Presence v0 remains a rough spherical-proxy comparator: finite-body sweep, stable support/contact, declared character-up policy, physically justified cave gravity and reliable braking are not accepted.",
+    "CAVE-001 remains an Inspect specimen, not a continuous natural cave route or Play-ready planetary environment.",
+    "The production path has no accepted spatially meaningful cut/lift/place operation, local material composition/quantity custody, durable edit persistence or reload recovery.",
+    "OwnershipLedger aggregate composition is not spatial material identity; its concurrent recovery negative control reproduces a lost-fragment defect.",
+    "Current spatial publication/revision mechanisms include reproduced atomicity and domain-membership defects; FNV-1a 32-bit is not an integrity-grade content identity.",
+    "No cross-platform browser runner or current walkable-room six-state browser matrix is implemented and verified.",
+    "Workbench share links do not yet bind complete source/build and measurement-implementation identity for cross-revision scientific reproduction.",
+    "GitHub Actions are manual-only and have no run/status receipt for the current source/test checkpoint."
+  ],
+  "safety": {
+    "linkContractsAreReadOnly": true,
+    "arbitraryCodeInUrls": false,
+    "worldMutationByUrl": false,
+    "defaultBranchWritesAllowed": false,
+    "note": "Use typed, validated URL parameters as reproducible state declarations, never as a generic command interpreter."
+  },
+  "selfValidation": {
+    "testFile": "tests/agent-capabilities.test.js",
+    "nativeExecution": "pending-after-build-artifact-fix",
+    "purpose": "Checks independent capability-map contracts, source-path integrity, evidence receipts, and the local static-server route.",
+    "nativeExecutionNote": "The last Owner native PASS validates the prior executable checkpoint. The build-artifact correction and its new regression test have not yet been run through the full native package gate.",
+    "authoredGroups": 10,
+    "testCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8"
+  },
+  "latestOwnerObservation": {
+    "date": "2026-12-06",
+    "buildId": "PML-PLANET-001-PRESENCE-V0",
+    "ownerReport": {
+      "presence": "The first minimal Presence mode responds and works as an initial step.",
+      "quality": "Movement, physics and gravity are rough, faulty and not accepted as finished or playable mechanics."
+    },
+    "browserInspection": {
+      "chrome": {
+        "buildId": "PML-PLANET-001-PRESENCE-V0",
+        "webgl2": "ready",
+        "presenceControls": "present",
+        "inputMatrix": "not independently executed by the browser connector"
+      },
+      "opera": {
+        "buildId": "PML-PLANET-001-PRESENCE-V0",
+        "presenceControls": "present in accessibility tree",
+        "webgl2": "not confirmed by the extracted accessibility tree",
+        "inputMatrix": "not independently executed by the browser connector"
+      }
+    },
+    "ownerLocalChecks": {
+      "npmTest": {
+        "status": "passed",
+        "passed": 352,
+        "failed": 0,
+        "total": 352,
+        "skipped": 0,
+        "cancelled": 0,
+        "sourceSnapshot": "84a7f023ab752701f0177c81c77bd92fd59a718f"
+      },
+      "npmRunCheck": {
+        "status": "passed",
+        "javascriptModules": 218
+      },
+      "npmRunBuild": {
+        "status": "passed"
+      },
+      "packageToCommitMapping": "The supplied branch ZIP was tested locally; the local checkout did not report a machine-attested source SHA in the supplied output."
+    },
+    "diagnosedFailures": [
+      {
+        "test": "tests/agent-capabilities.test.js",
+        "cause": "agent-capabilities.json still advertised LINK-CONTROL-V1 while the HTML exposes PRESENCE-V0."
+      },
+      {
+        "test": "tests/planet-viewer-build-contract.test.js",
+        "cause": "The test still hardcoded LINK-CONTROL-V1."
+      },
+      {
+        "test": "tests/workbench-link-state.test.js",
+        "cause": "A pmlw=1 URL with valid layers and section parameters was incorrectly included among invalid negative fixtures."
+      }
+    ],
+    "ownerProductAcceptance": "not-accepted",
+    "ownerProductAcceptanceNote": "Presence v0 was observed as a first step; its mechanics quality was explicitly not accepted as playable."
+  },
+  "historicalGate0Repairs": [
+    {
+      "test": "tests/agent-capabilities.test.js",
+      "cause": "The capability map used a stale LINK-CONTROL build identifier while the viewer had advanced to Presence v0.",
+      "repair": "Updated the capability map and retained stable PLANET-001 build identity; CAVE-001 uses a separate runtime build identity."
+    },
+    {
+      "test": "tests/planet-viewer-build-contract.test.js",
+      "cause": "The test still hardcoded the older LINK-CONTROL build identifier.",
+      "repair": "Kept the original PLANET-001 stable build ID in source and static HTML; CAVE-001 changes the active runtime identifier only when the CAVE route is selected."
+    },
+    {
+      "test": "tests/workbench-link-state.test.js",
+      "cause": "A valid pmlw=1 URL was incorrectly included among negative fixtures.",
+      "repair": "Gate 0 evidence-repair commit e68c08b1a7c97ad5c04c1fd690bf43573047a971 corrected the versionless negative case and added a positive assertion."
+    }
+  ],
+  "buildProvenance": {
+    "manifestPath": "pml-build.json",
+    "sourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+    "sourceTestCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+    "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
+    "packageArchiveIdentity": "separate exact ZIP ref in handoff",
+    "validation": "The current source/test checkpoint adds the capability map to dist and a regression test that runs the build and compares the packaged capability map and provenance manifest with source. The prior Owner receipt (442/442 tests, 248 modules, build PASS) belongs to package 3e838974 and checkpoint 13d6d44 only; it does not validate this changed checkpoint.",
+    "validationStatus": "pending-after-build-artifact-fix"
+  },
+  "latestBrowserObservation": {
+    "date": "2026-12-07",
+    "browser": "Owner-connected Opera",
+    "server": "http://127.0.0.1:8123/",
+    "packageCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
+    "runtimeBuildId": "PML-CAVE-001-INSPECT-V0",
+    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+    "webgl2": "ready",
+    "renderer": "ANGLE (NVIDIA GeForce GTX 1080, Direct3D11)",
+    "sixStateMatrixComplete": true,
+    "inspectedRoutes": [
+      {
+        "view": "exterior",
+        "mode": "field",
+        "status": "rendered",
+        "observation": "Full planet is visible; the single opening is discoverable but small at overview scale."
+      },
+      {
+        "view": "exterior",
+        "mode": "mesh",
+        "status": "rendered",
+        "observation": "Planet mesh is visible; entrance remains a small faceted patch."
+      },
+      {
+        "view": "entrance",
+        "mode": "field",
+        "status": "rendered",
+        "observation": "Radial mouth and passage interior are visible; straight-on framing gives limited shell context."
+      },
+      {
+        "view": "entrance",
+        "mode": "mesh",
+        "status": "rendered-partial",
+        "observation": "Mouth is visible but the straight-on mesh view is strongly faceted and reads as separated local patches."
+      },
+      {
+        "view": "chamber",
+        "mode": "field",
+        "status": "rendered-partial",
+        "observation": "Interior wall and dark passage opening render, but the cavity still does not read clearly as a room."
+      },
+      {
+        "view": "chamber",
+        "mode": "mesh",
+        "status": "rendered-partial",
+        "observation": "Mesh around the opening is visible; close composition does not communicate the chamber volume."
+      }
+    ],
+    "renderDiagnostics": {
+      "status": "captured-on-Chamber-Mesh",
+      "meshTriangles": 74168,
+      "meshVertexCount": 222504,
+      "expectedVertexCount": 222504,
+      "bufferBytes": 5340096,
+      "expectedBufferBytes": 5340096,
+      "shaderMatrixMatchesCpu": true,
+      "framebufferCentreRGBA": [
+        85,
+        63,
+        40,
+        255
+      ],
+      "glErrors": []
+    },
+    "ownerProductAcceptance": "not-assessed",
+    "overallStatus": "All six named views render. Renderer packing correction is visible and diagnostics are clean. Entrance framing and chamber spatial legibility remain presentation work."
+  },
+  "latestNativeGate": {
+    "schema": "pml.owner-native-gate-receipt",
+    "schemaVersion": 1,
+    "receiptId": "owner-native-gate-2026-12-13-3e838974",
+    "evidenceKind": "owner-supplied-command-receipt",
+    "observedAt": "2026-12-13T00:26:37Z",
+    "repository": "Jozzpoly/planet-matter-lab",
+    "branch": "revival/boot-to-planet-v0",
+    "package": {
+      "testedCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+      "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/3e83897425ebe74f80a942d455c6948376fbe1c9.zip",
+      "sourceCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+      "testCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada"
+    },
+    "runtime": {
+      "node": "v24.16.0",
+      "platform": "Windows; exact OS release not included in the recorded receipt"
+    },
+    "commands": [
+      {
+        "command": "npm test",
+        "status": "passed",
+        "total": 442,
+        "passed": 442,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "command": "npm run check",
+        "status": "passed",
+        "javascriptModules": 248
+      },
+      {
+        "command": "npm run build",
+        "status": "passed"
+      }
+    ],
+    "sourceBinding": {
+      "status": "verified-by-commit-comparison",
+      "note": "The Owner-tested package commit is a documentation/metadata-only descendant of the exact source and test checkpoint recorded above. The receipt validates that executable source/test checkpoint, not later executable changes."
+    },
+    "limits": [
+      "This receipt does not establish browser verification of CAVE-001 or walkable-room-v1.",
+      "This receipt does not establish Presence v1, spatial cut/lift/place, persistent world edits, save/load, or Owner acceptance of a playable planet.",
+      "The receipt does not apply to executable source or test changes committed after the tested package."
+    ],
+    "sourceUrl": "https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7662803027",
+    "testedCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+    "packageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/3e83897425ebe74f80a942d455c6948376fbe1c9.zip",
+    "sourceCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "testCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "node": "v24.16.0",
+    "npmTest": {
+      "status": "passed",
+      "total": 442,
+      "passed": 442,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 248
+    },
+    "npmRunBuild": {
+      "status": "passed",
+      "description": "Owner-confirmed production build completed successfully."
+    },
+    "npmRunServe": {
+      "status": "not-reported"
+    },
+    "statusCode": "owner-supplied-exact-package-pass",
+    "scopeKind": "exact-owner-tested-package-source-test-checkpoint",
+    "evidence": "Owner supplied the exact Windows command receipt in Issue #18. This evidence is limited to the recorded package/source/test checkpoint and does not imply browser or product acceptance.",
+    "date": "2026-12-13"
+  },
+  "currentEvidenceOverride": {
+    "date": "2026-12-13",
+    "status": "current-live-state",
+    "workingRef": "revival/boot-to-planet-v0",
+    "sourceTestCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+    "sourceTestCheckpointIsExecutableAuthority": true,
+    "sourceTestCheckpointNote": "Checkpoint 980628d packages both agent-capabilities.json and the evidence/ receipts it references, with a regression test that validates the full dist resource chain. The previous Owner native receipt predates this change; current gate pending.",
+    "nativePackageGate": {
+      "status": "pending-after-build-artifact-fix",
+      "currentSourceTestCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+      "requiredCommands": [
+        "npm test",
+        "npm run check",
+        "npm run build"
+      ],
+      "lastCompletedOwnerReceipt": "evidence/native/2026-12-13-owner-gate.json",
+      "lastCompletedPackageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+      "lastCompletedSourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+      "interpretation": "The 442/442, 248-module and build PASS receipt is valid for the exact prior executable checkpoint only. The new build copy and regression test are not covered.",
+      "currentSourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8"
+    },
+    "focusedEvidence": {
+      "trilinearBoundaryNormalEvidence": {
+        "status": "passed-focused-isolated-not-full-package",
+        "sourceTestCommit": "13d6d44d7ef3c967bc311bf712310490a8defada",
+        "runtime": "Node.js v22.16.0",
+        "passed": 11
+      },
+      "mcc001ReferenceOracle": {
+        "status": "passed-v8-tool-isolate-not-native-node",
+        "sourceCommit": "a8b32bc3e8df30af67123e99cff2ad10a163f7ff",
+        "passed": 12,
+        "independentExternalReview": "not-performed",
+        "productionCandidate": "not-implemented"
+      },
+      "negativeControls": {
+        "status": "known-current-defects-reproduced",
+        "interpretation": "Passing these tests demonstrates reproduction of known defects, not product acceptance."
+      }
+    },
+    "browser": {
+      "status": "live-read-only-observation-not-source-bound",
+      "browser": "Chrome connected browser tab",
+      "url": "http://127.0.0.1:8123/planet-viewer.html?pml=1&mode=field&view=custom&camera=1.554%2C0.08%2C25%2C0%2C0%2C0&clip=off&side=negative&samples=off&x=0.1154701",
+      "runtimeBuildId": "PML-PLANET-001-PRESENCE-V0",
+      "webgl2": "ready",
+      "pawnStatus": "AIRBORNE",
+      "pawnSpeed": "1.42 wu/s",
+      "scope": "Accessibility-tree text from an already-open Owner-local tab. This is not a controlled input test, screenshot receipt, CAVE-001 browser test, or exact source/package identity."
+    },
+    "githubActions": {
+      "workflow": "workflow_dispatch-only",
+      "currentCommitRuns": 0,
+      "currentCommitStatuses": 0,
+      "dispatchPolicy": "explicit Owner approval required"
+    },
+    "productBoundary": {
+      "presence": "Presence v0 is a rough comparator, not accepted Play movement/physics.",
+      "cave": "CAVE-001 is Inspect-only; walkable-room-v1 remains experimental and Owner-unaccepted.",
+      "material": "No accepted spatial material cut/lift/place path or durable edited-world persistence exists."
+    },
+    "immediateNextGate": "Run the exact full native package gate on this checkpoint. Then continue the browser-runner/CAVE verification improvement and independent MCC-001 and Presence reviews.",
+    "sourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8"
+  },
+  "latestDiagnosticInstrumentation": {
+    "date": "2026-12-07",
+    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+    "route": "/planet-viewer.html?world=CAVE-001&view=chamber&mode=mesh&renderDebug=1",
+    "activation": "The diagnostic surface is hidden by default. Only the renderDebug=1 query flag enables viewport GL queries/error drains and reveals the panel.",
+    "behavior": "The normal Mesh draw branch retains the original attribute and draw calls without additional GL polling. Enabling diagnostics triggers a fresh draw before the requested mode/preset restoration; later mode and camera draws update the visible panel.",
+    "captures": [
+      "actual camera position, target, forward/right/up and orbit values",
+      "CPU view-projection matrix and active shader uniform readback with equality comparison",
+      "canvas pixels, aspect, near/far and device pixel ratio",
+      "mesh triangle/vertex counts, expected vertex count, uploaded buffer bytes and expected CPU bytes",
+      "position and normal attribute locations, enabled state, type, stride, normalization, bound-buffer identity and pointer offsets",
+      "current program, VAO, depth test/function/write, culling, front-face, scissor, blend, color mask, viewport and framebuffer binding",
+      "application clipping settings and shader uniforms",
+      "GL error stages before frame, before draw, after draw setup/diagnostic queries, after drawArrays, after attribute cleanup and after frame",
+      "3x3 centre framebuffer RGBA patch readback immediately after the Mesh draw, with the centre pixel identified and a separate GL error stage after readPixels; this distinguishes fragments written by the GPU from the clear/background colour without depending on a single edge pixel."
+    ],
+    "commits": {
+      "viewportDrawDiagnostics": "fc313d056b9a8fef56e0568d625f84e130dc7728",
+      "viewportErrorStageLedger": "9d0c2abd387b7bdff9dad03c3a4bc4dc1706e108",
+      "optInViewportDiagnostics": "f789b1b10a1f0e4c363a337ea0f71c52b2cadfd3",
+      "browserDebugPanel": "a177fd930ae91c9267cd81975385281a421f2593",
+      "htmlPanel": "f42cfda2fdb3b9994b18197d9f80dca57a3cfc76",
+      "cssPanel": "bf59866167208ec76834e7e32bb5459770f0f2e1",
+      "viewerOptIn": "a12b6bfa9c3f3f7e17e9d7e7785ae03041f9a6bf",
+      "regressionTest": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+      "framebufferCentreReadback": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+      "framebufferReadbackRegressionTest": "2c04c6c19225b8db0416f585605a9910e91f13e8"
+    },
+    "verification": "The Owner's exact dd72 archive passed 385/385 tests, check (233 modules) and build. Opera confirmed WEBGL2 on NVIDIA GTX 1080; Chamber Mesh diagnostics recorded 74,168 triangles, 222,504 vertices, 5,340,096 bytes, matching CPU/shader matrix, framebuffer centre [85,63,40,255] and no GL errors. Six named view/representation URLs were opened and screenshots inspected. A later oblique Entrance preset patch is not part of this gate.",
+    "staticConsistencyAudit": {
+      "date": "2026-12-07",
+      "focusedTestLiteralIncludes": {
+        "checked": 74,
+        "matched": 74,
+        "failed": 0
+      },
+      "crossFileReleaseChecks": {
+        "checked": 27,
+        "passed": 27,
+        "failed": 0
+      },
+      "coverage": "source/test literal contract strings, camera boot-flow pattern, source/test SHA synchronization across pml-build.json and capability map, authored test counts, opt-in diagnostics ordering, hidden default panel, build manifest copy contract.",
+      "limitations": "Static source consistency only. Does not execute node:test, syntax validation, build, browser rendering, WebGL or GPU readback."
+    }
+  },
+  "latestOwnerNativeAttempt": {
+    "date": "2026-12-07",
+    "packageCommit": "e418f586a98121789b7f8ef5a902a9b581c410d4",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/e418f586a98121789b7f8ef5a902a9b581c410d4.zip",
+    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+    "npmTest": {
+      "status": "failed",
+      "total": 385,
+      "passed": 384,
+      "failed": 1,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "failingTest": "agent capability map is consistent with the source tree and evidence ledger",
+      "failingAssertion": "map.buildProvenance.validation must equal 'manifest present; native execution status remains separate'",
+      "actualValue": "The previous exact package 8f3352023b87a87e8fe59f52119de4516a6c98fa passed its Owner native gate and was inspected in Opera. A subsequent source/test patch fixes the identified mesh-buffer packing defect; that patch is committed but still requires its own native gate and post-fix browser observation.",
+      "cause": "The commit changed a deliberately stable capability-map validation literal. The test correctly caught this metadata contract drift; this is not a failure of the renderer correction.",
+      "packingRegression": "GPU mesh buffer packing preserves every source triangle and vertex in order — PASS"
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 233
+    },
+    "npmRunBuild": {
+      "status": "passed"
+    },
+    "npmRunServe": {
+      "status": "started",
+      "url": "http://127.0.0.1:8123/"
+    },
+    "acceptance": "The mesh-packing regression itself passed in the 385-test run, and the same exact package rendered Chamber Mesh in Opera. The overall native gate remains blocked by one capability-map literal assertion. Restore the invariant and rerun all three native commands on the resulting exact archive."
+  },
+  "currentRenderPackingCorrection": {
+    "status": "native-gate-passed; browser-effect-confirmed; visual-presentation-open",
+    "sourceFile": "src/render/PlanetVolumeViewport.js",
+    "sourceBlob": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testFile": "tests/cave-planet-inspect-contract.test.js",
+    "testBlob": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+    "test": "unpacks the interleaved buffer and compares every position with source order; checks triangle count, finite values and face-normal consistency",
+    "result": "The direct GPU mesh-buffer packing regression passed as part of the Owner's 385/385 native test run on exact archive dd72.",
+    "browserEffect": "Chamber Mesh rendered; all nine centre pixels were [85,63,40,255], with no GL errors",
+    "remainingGate": "The renderer packing correction passed the Owner's exact dd72 native gate and was confirmed in Opera. A separate oblique Entrance camera source/test patch is now committed (source bb94f9a, tests d07b679) and needs its own exact-package npm test/check/build gate and browser review.",
+    "metadataCorrectionCommit": "3dd6f018de12b0225bf73baa6a824df70c83b90d",
+    "currentBranchHeadPolicy": "Resolve revival/boot-to-planet-v0 HEAD immediately before packaging; package that exact HEAD and keep source/test checkpoint identities from pml-build.json."
+  },
+  "latestOwnerNativeGate": {
+    "schema": "pml.owner-native-gate-receipt",
+    "schemaVersion": 1,
+    "receiptId": "owner-native-gate-2026-12-13-3e838974",
+    "evidenceKind": "owner-supplied-command-receipt",
+    "observedAt": "2026-12-13T00:26:37Z",
+    "repository": "Jozzpoly/planet-matter-lab",
+    "branch": "revival/boot-to-planet-v0",
+    "package": {
+      "testedCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+      "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/3e83897425ebe74f80a942d455c6948376fbe1c9.zip",
+      "sourceCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+      "testCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada"
+    },
+    "runtime": {
+      "node": "v24.16.0",
+      "platform": "Windows; exact OS release not included in the recorded receipt"
+    },
+    "commands": [
+      {
+        "command": "npm test",
+        "status": "passed",
+        "total": 442,
+        "passed": 442,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "command": "npm run check",
+        "status": "passed",
+        "javascriptModules": 248
+      },
+      {
+        "command": "npm run build",
+        "status": "passed"
+      }
+    ],
+    "sourceBinding": {
+      "status": "verified-by-commit-comparison",
+      "note": "The Owner-tested package commit is a documentation/metadata-only descendant of the exact source and test checkpoint recorded above. The receipt validates that executable source/test checkpoint, not later executable changes."
+    },
+    "limits": [
+      "This receipt does not establish browser verification of CAVE-001 or walkable-room-v1.",
+      "This receipt does not establish Presence v1, spatial cut/lift/place, persistent world edits, save/load, or Owner acceptance of a playable planet.",
+      "The receipt does not apply to executable source or test changes committed after the tested package."
+    ],
+    "sourceUrl": "https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7662803027",
+    "testedCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+    "packageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/3e83897425ebe74f80a942d455c6948376fbe1c9.zip",
+    "sourceCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "testCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "node": "v24.16.0",
+    "npmTest": {
+      "status": "passed",
+      "total": 442,
+      "passed": 442,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 248
+    },
+    "npmRunBuild": {
+      "status": "passed",
+      "description": "Owner-confirmed production build completed successfully."
+    },
+    "npmRunServe": {
+      "status": "not-reported"
+    },
+    "statusCode": "owner-supplied-exact-package-pass",
+    "scopeKind": "exact-owner-tested-package-source-test-checkpoint",
+    "evidence": "Owner supplied the exact Windows command receipt in Issue #18. This evidence is limited to the recorded package/source/test checkpoint and does not imply browser or product acceptance.",
+    "date": "2026-12-13"
+  },
+  "latestOwnerNativeRun": {
+    "schema": "pml.owner-native-gate-receipt",
+    "schemaVersion": 1,
+    "receiptId": "owner-native-gate-2026-12-13-3e838974",
+    "evidenceKind": "owner-supplied-command-receipt",
+    "observedAt": "2026-12-13T00:26:37Z",
+    "repository": "Jozzpoly/planet-matter-lab",
+    "branch": "revival/boot-to-planet-v0",
+    "package": {
+      "testedCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+      "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/3e83897425ebe74f80a942d455c6948376fbe1c9.zip",
+      "sourceCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+      "testCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada"
+    },
+    "runtime": {
+      "node": "v24.16.0",
+      "platform": "Windows; exact OS release not included in the recorded receipt"
+    },
+    "commands": [
+      {
+        "command": "npm test",
+        "status": "passed",
+        "total": 442,
+        "passed": 442,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "command": "npm run check",
+        "status": "passed",
+        "javascriptModules": 248
+      },
+      {
+        "command": "npm run build",
+        "status": "passed"
+      }
+    ],
+    "sourceBinding": {
+      "status": "verified-by-commit-comparison",
+      "note": "The Owner-tested package commit is a documentation/metadata-only descendant of the exact source and test checkpoint recorded above. The receipt validates that executable source/test checkpoint, not later executable changes."
+    },
+    "limits": [
+      "This receipt does not establish browser verification of CAVE-001 or walkable-room-v1.",
+      "This receipt does not establish Presence v1, spatial cut/lift/place, persistent world edits, save/load, or Owner acceptance of a playable planet.",
+      "The receipt does not apply to executable source or test changes committed after the tested package."
+    ],
+    "sourceUrl": "https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7662803027",
+    "testedCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+    "packageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+    "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/3e83897425ebe74f80a942d455c6948376fbe1c9.zip",
+    "sourceCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "testCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "node": "v24.16.0",
+    "npmTest": {
+      "status": "passed",
+      "total": 442,
+      "passed": 442,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 248
+    },
+    "npmRunBuild": {
+      "status": "passed",
+      "description": "Owner-confirmed production build completed successfully."
+    },
+    "npmRunServe": {
+      "status": "not-reported"
+    },
+    "statusCode": "owner-supplied-exact-package-pass",
+    "scopeKind": "exact-owner-tested-package-source-test-checkpoint",
+    "evidence": "Owner supplied the exact Windows command receipt in Issue #18. This evidence is limited to the recorded package/source/test checkpoint and does not imply browser or product acceptance.",
+    "date": "2026-12-13"
+  },
+  "previousOwnerNativeRun": {
+    "observedAt": "2026-12-08T18:46:15Z",
+    "testedCommit": "b80b554fa138ec4ad2eee24d781a5ab36aa6ac21",
+    "node": "v24.16.0",
+    "npmTest": {
+      "total": 391,
+      "passed": 390,
+      "failed": 1,
+      "failures": [
+        {
+          "test": "agent capability map is consistent with the source tree and evidence ledger",
+          "file": "tests/agent-capabilities.test.js:174",
+          "assertion": "/custom camera restore/i",
+          "actual": "The historical browser QA paragraph describes a custom oblique Entrance URL and promotion to a source preset, but does not contain the exact words 'custom camera restore'.",
+          "finding": "The test still couples a machine-readable capability check to one human-readable historical QA phrase. The later assertions also contain historical free-text checks, so the self-validation test is being refactored to consume stable status fields instead."
+        }
+      ]
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 235
+    },
+    "npmRunBuild": {
+      "status": "result-not-included-in-owner-message"
+    },
+    "npmRunServe": {
+      "status": "not-reported"
+    },
+    "status": "One capability-map metadata assertion failed on the phrase 'custom camera restore'.",
+    "statusCode": "metadata-self-check-failure-summary-incomplete",
+    "statusNote": "One metadata self-check failure was reported. The supplied excerpt does not contain the final aggregate summary or npm run build result."
+  },
+  "historicalOwnerNativeRun": {
+    "archiveCommit": "dd72e624c305bd091523bdd3a4ff9e7c0b6aa93e",
+    "sourceCheckpoint": "de1626b6880064451cd46f6c1763708d74e0c5b3",
+    "testCheckpoint": "2c04c6c19225b8db0416f585605a9910e91f13e8",
+    "npmTest": {
+      "total": 385,
+      "passed": 385,
+      "failed": 0
+    },
+    "scope": "Exact historical Owner ZIP gate for the radial CAVE Inspect snapshot. This PASS does not validate later source commits or walkable-room-v1.",
+    "appliesOnlyToRecordedArchive": true,
+    "scopeKind": "exact-historical-archive-only"
+  },
+  "priorRegressionOwnerRun": {
+    "observedAt": "2026-12-08T05:59:49Z",
+    "testedCommit": "e2b257f9f9e2c4d9d3ea6b9f0270edea2929439e",
+    "node": "v24.16.0",
+    "npmTest": {
+      "total": 391,
+      "passed": 386,
+      "failed": 5,
+      "failures": [
+        {
+          "test": "agent capability map is consistent with the source tree and evidence ledger",
+          "finding": "The historical CAVE browser observation said screenshots were captured/reviewed, but the screenshotCaptured field was missing from the capability map."
+        },
+        {
+          "test": "oblique entrance approach remains valid across rotated cave placements",
+          "finding": "The radial reference preset reused an entrance direction and surface centre from the original placement instead of deriving them from the rotated radial axis."
+        },
+        {
+          "test": "exterior preset keeps the rotated cave entrance on the camera-facing hemisphere",
+          "finding": "The exterior preset used the same stale entrance frame when only the radial placement changed."
+        },
+        {
+          "test": "CAVE-001 Inspect is a view of the existing Planet Viewer and the same stored world specimen",
+          "finding": "The test required the old inline URLSearchParams expression although the viewer now correctly caches the query in initialUrlParams."
+        },
+        {
+          "test": "CAVE-001 viewer adapter preserves the world grid and passes its projection separately",
+          "finding": "The radial profile's initial target was reconstructed by subtraction from the entrance centre, producing harmless last-bit Float64 drift instead of preserving the reference radial multiplication."
+        }
+      ]
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 235
+    },
+    "npmRunBuild": {
+      "status": "passed"
+    },
+    "npmRunServe": {
+      "status": "started",
+      "address": "http://127.0.0.1:8123/"
+    },
+    "repairCommits": [
+      "abf266c93614291d3d2b844d0fe3f3b08053077f",
+      "50d3c05a08c01d7c1f0086fe359e43b643c15bb6",
+      "56d56f4fe65d3b5cf29e9f0ed5f5d6b7e0d6f85e",
+      "bd0afd2631d9b28f3e6fbda145e0f34c7fd5f92c"
+    ],
+    "status": "pre-fix receipt only; latest source/test checkpoint has not yet been rerun",
+    "statusCode": "five-native-test-failures",
+    "statusNote": "Five actual failures: two radial camera regressions, missing screenshot evidence field, brittle route-source assertion, and Float64 target exact-equality mismatch."
+  },
+  "mcc001ReferenceOracle": {
+    "file": "tests/mcc-001-reference-oracle.test.js",
+    "sourceCommit": "a8b32bc3e8df30af67123e99cff2ad10a163f7ff",
+    "execution": {
+      "runtime": "V8 tool isolate",
+      "status": "passed-in-v8-harness-not-native-node",
+      "authoredCases": 12,
+      "passed": 12,
+      "failed": 0,
+      "method": "Executed the exact source fetched from commit a8b32bc3e8df30af67123e99cff2ad10a163f7ff. Only node:test registration and node:assert/strict imports were adapted to a synchronous harness; oracle algorithms and assertions were unchanged. The committed affine stress case contains 64 deterministic exact rational upper-triangular shears/reflections with varied rational translations. For each transform, the tetrahedral-fan and surface-flux integrations independently matched analytically transformed volume, first moments and second moments: 128 exact method comparisons. This supplements analytic primitive, non-simple octahedron, single affine determinant +6/-2, partition and half-space cases.",
+      "nativeNodePackageGate": "pending-exact-package-rerun"
+    },
+    "scope": [
+      "Exact rational source and extracted material volumes and masses.",
+      "Spatial constituent composition versus the aggregate-ledger negative control, including extracted + remaining constituent-mass conservation.",
+      "Source-remainder conservation of volume, first moments and second moments.",
+      "Artificial partition invariance at x=0, x=1/4, x=-1/2 and x=1.",
+      "Fixture-specific connected remainder, bonded A/B interface and positive-volume decomposition pieces.",
+      "Orthonormal, positive-determinant cutter frame and exclusive intersection with the exposed y=3 source face.",
+      "Rigid destination transform invariance for mass, centre of mass and inertia.",
+      "Oriented half-space deduplication and zero-normal rejection.",
+      "Exact Fourier-Motzkin feasibility classification, recession-cone boundedness, rotated bounded cutter, infeasible empty region, non-empty unbounded regions with and without vertices, and zero-volume degeneracy.",
+      "Independent analytic unit-cube and standard-tetrahedron checks for exact volume, first and second spatial moments, centre of mass and inertia.",
+      "Independent surface-flux integration of volume and first/second moments against the interior tetrahedral-fan method for both source material regions, both extracted material regions and all twelve first-failed-halfspace remainder pieces.",
+      "Surface-flux versus tetrahedral-fan integration agreement for the unit cube, standard tetrahedron, source A/B, extracted A/B and all twelve remainder pieces, including partition invariance at x=0, x=1/4, x=-1/2 and x=1.",
+      "Positive, nonuniform scaling and reversed ordering of the oriented half-space constraints preserve exact volume and spatial moments in both integrators.",
+      "Non-simple octahedron |x|+|y|+|z|<=1 with four facets incident to each axial vertex, analytic volume/first/second moments and redundant supporting constraints.",
+      "Exact moment transformation under non-uniform affine scale, shear and translation with determinant 6.",
+      "Exact positive-measure handling under an orientation-reversing affine transform with determinant -2.",
+      "Deterministic 64-case exact affine stress sweep: upper-triangular integer shears with determinant +1 or -1 and rational translations; both integration methods match analytically transformed first/second moments across 128 comparisons."
+    ],
+    "limitations": [
+      "No native node --test or full npm test execution on this branch.",
+      "No npm run check or npm run build on this branch.",
+      "No independent external design review of the oracle.",
+      "No production candidate comparison, durable persistence, browser convergence or Owner product acceptance.",
+      "The current implementation negative control is a separate test artifact; it demonstrates why the scalar ledger and binary field cannot qualify as an authoritative spatial-material backend.",
+      "The surface-flux integrator shares exact vertex enumeration and planar face-hull reconstruction with the tetrahedral-fan integrator. It independently cross-checks moment integration, not the entire geometry kernel."
+    ]
+  },
+  "mcc001CurrentRepresentationNegativeControl": {
+    "file": "tests/mcc-001-current-baseline-negative-control.test.js",
+    "sourceCommit": "661150f02497b0b5aa26926688ddfce47cb652a7",
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-in-focused-local-scratch-reconstruction-not-blob-matched-not-full-package",
+      "authoredCases": 2,
+      "passed": 2,
+      "failed": 0,
+      "method": "A focused scratch project ran the two negative-control cases on Node.js v22.16.0. The corrected second case disables the construction-time analytic sampler after occupancy population, maps points to cell indices and reads only UniformCartesianField.get() over stored Uint8 occupancy. It checks solid, air and outside-domain samples. This follow-up run was not Git-blob-identity matched and is not a full-repository npm test/check/build gate."
+    },
+    "measuredNegativeControl": {
+      "sourceMass": 520.39453125,
+      "sourceSilicateMass": 312.53642578125,
+      "sourceIronMass": 207.85810546875,
+      "extractedMass": 17.998134699683014,
+      "referenceExtractedSilicateMass": 7.515335897432646,
+      "referenceExtractedIronMass": 10.48279880225037,
+      "ledgerAssignedSilicateMass": 10.809246354408955,
+      "ledgerAssignedIronMass": 7.188888345274058,
+      "silicateErrorMass": 3.2939104569763096,
+      "ironErrorMass": -3.2939104569763122,
+      "totalMassConserved": true
+    },
+    "currentSourceFindings": [
+      "OwnershipLedger stores scalar batch mass and whole-batch aggregate composition; a partial transfer copies the source composition to the detached batch.",
+      "UniformCartesianField stores Uint8 occupancy populated from the sign of a sampled scalar field; it has no per-cell material IDs or material fractions.",
+      "PlanetWorldQuery is explicitly specimen-reference and returns materialIdentity and featureIdentity as unavailable."
+    ],
+    "limitations": [
+      "This negative control exercises the current scalar ledger using the exact MCC-001 reference masses; it does not execute a production spatial cut because the current production path has no such material-aware cut operation.",
+      "The corrected field/query case reads only stored binary occupancy after disabling the original sampler; it proves the current query path can classify occupancy cells but still has no per-cell material IDs, fractions or local material identity.",
+      "Passing these tests means the known limitation was reproduced, not that the current product passes MCC-001.",
+      "The corrected follow-up was run in a focused local scratch reconstruction, not as a Git-blob-matched receipt and not as a native full-repository npm test, npm run check or npm run build."
+    ]
+  },
+  "ownershipRecoveryConcurrencyNegativeControl": {
+    "file": "tests/ownership-recovery-concurrency-negative-control.test.js",
+    "sourceCommit": "e2403619aa6a3df52a68d4f2bb86fc21980f011a",
+    "blob": "cb988309e62af0d48770a0ce45ce94cbdd562f94",
+    "productionSourceBlob": "c5bef9c31a57fc4405d598dcaefcb92794406c11",
+    "execution": {
+      "runtime": "V8 tool isolate",
+      "status": "passed-in-v8-harness-not-native-node",
+      "authoredCases": 1,
+      "passed": 1,
+      "failed": 0,
+      "method": "Executed exact committed negative-control test and exact OwnershipLedger.js source. Two after-journal transaction intents are recovered from full-ledger after-state snapshots; both journal entries become committed while the first fragment is absent and total scalar mass remains conserved."
+    },
+    "limitations": [
+      "This demonstrates the current in-memory export/import and recovery semantics; it is not an OS process crash or durable filesystem/database test.",
+      "The test intentionally passes by reproducing the current defect; it is not a desired transaction contract."
+    ]
+  },
+  "currentSpatialPublicationNegativeControls": {
+    "file": "tests/current-spatial-publication-negative-controls.test.js",
+    "sourceCommit": "6689bacb0658bca691005422b13c02119a2945cb",
+    "blob": "2fa69de3b553a5ed11e9b6fd45099479f2c63188",
+    "productionSourceBlobs": {
+      "independentScalarChunk": "c79b4b9f937bf6747d44c2e368afed37730de74c",
+      "chunkSnapshot": "cf77211ce050fd8595c582c05aeeeba32a6870bf",
+      "chunkPublicationCoordinator": "38c64e7c9caef7dc72afb180d4d1d07ae47530df",
+      "chunkSemanticAuthority": "7e123f99e28e85f7f49fc18b35776dee9b3c5970",
+      "stableHash": "598285e1df6cdaddeedf02b8d1e8ebb344f4fe0e"
+    },
+    "execution": {
+      "runtime": "V8 tool isolate",
+      "status": "passed-in-v8-harness-not-native-node",
+      "authoredCases": 3,
+      "passed": 3,
+      "failed": 0,
+      "method": "Executed the exact committed test and exact current source modules from the recorded blobs. The tests reproduce partial state mutation after a rejected multi-origin revision commit, acceptance/counting of an out-of-domain snapshot in the full publication coordinator, and two distinct strings with the same current FNV-1a 32-bit result."
+    },
+    "limitations": [
+      "These are negative-control receipts, not proof that all uses of chunk publication are incorrect.",
+      "The foreign snapshot is a valid snapshot from a different, larger grid; the coordinator currently does not enforce that its grid identity and chunk membership match the declared target domain.",
+      "The FNV collision establishes that the current signature is not collision-resistant; it does not claim cryptographic security analysis."
+    ]
+  },
+  "existingSubsystemDonorAudit": {
+    "file": "docs/PML_EXISTING_SUBSYSTEM_DONOR_AUDIT_2026-12-11.md",
+    "commit": "6c59d6f8f19d274266be06e684cc53ffa342b055",
+    "conclusion": "Feature certificates (including the experimental sphere/cylinder family and its patch projection), analytic primitives, global-lattice scalar chunks, revision tickets, partial publication and neighbor dependency checks are useful bounded donors. The partial revision-aware publisher is structurally stricter than the full publisher. None is current authoritative material truth. The ownership ledger, full publication coordinator, revision commit atomicity and 32-bit signatures have reproduced defects. No universal matter representation is selected."
+  },
+  "presenceV0UpPolicyNegativeControl": {
+    "file": "tests/presence-v0-up-policy-negative-control.test.js",
+    "sourceCommit": "68b14ac00face91fb0e0501a24c0297207c50604",
+    "testBlob": "d2fdaf9a4d29fdb216705735b490edec7c849d4a",
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "command": "node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js tests/cave-walkable-room-character-capsule-domain-negative-control.test.js tests/cave-walkable-room-boundary-gradient-conservatism.test.js",
+      "authoredCases": 3,
+      "existingPresenceCases": 11,
+      "totalCombinedCases": 17,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exactTestBlob": "d2fdaf9a4d29fdb216705735b490edec7c849d4a",
+      "findings": [
+        "At a derivative-discontinuous grid boundary, Presence v0 chooses the selected cell's one-sided gradient as character-up despite World Query reporting unresolved.",
+        "In a resolved cell, Presence v0 adopts a distant wall gradient as character-up while the body has no contact or support.",
+        "World Query marks a smooth linear boundary unresolved even though the one-sided gradients match [2,-3,4]."
+      ]
+    },
+    "limitations": [
+      "This is a focused isolated Node test run against exact Git-blob-matched source/test files, not a full repository npm test, npm run check or npm run build.",
+      "The kinked-plane fixture is synthetic; it establishes current motor behaviour but does not prove a specific failure in the actual CAVE-001 bent route or browser runtime.",
+      "No product source was changed and no Owner product acceptance or independent external review was performed."
+    ]
+  },
+  "caveWalkableRoomPresenceClearance": {
+    "file": "tests/cave-walkable-room-presence-clearance.test.js",
+    "sourceCommit": "089cc26fd0d77da403417251ff4d5c1b7244ef25",
+    "testBlob": "20ce4a8f33d82ecffc2070734820f02fb918bae3",
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "combinedCommand": "node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js",
+      "totalAuthoredCases": 14,
+      "existingPresenceCases": 11,
+      "upPolicyNegativeControls": 2,
+      "caveClearanceCases": 1,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "specimenVariants": 9,
+      "orientations": [
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          6,
+          1,
+          2
+        ]
+      ],
+      "gridPhases": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.25,
+          -0.2,
+          0.15
+        ],
+        [
+          -0.31,
+          0.27,
+          -0.18
+        ]
+      ],
+      "cellsPerAxis": 56,
+      "cellSize": 0.39285714285714285,
+      "routeCentreSpacingMax": 0.025,
+      "routeSamplesPerVariant": 223,
+      "pawnRadius": 0.22,
+      "sphereBoundaryDirections": 1024,
+      "checkedAgainst": [
+        "analytic CAVE truth",
+        "stored trilinear Float64 field"
+      ],
+      "exactSourceBlobs": {
+        "src/core/world/CavePlanetSpecimen.js": "ef1a43743c3d593a0c3a881c0982bb66cace7263",
+        "src/core/geometry/CaveWalkablePlanetTruth.js": "eb6ad5558bdf4c9ac4bbb9cf21e8935ed0014b1a",
+        "src/core/geometry/caveWorldTruth.js": "3226a807523ba25efd9a6b973d79ed0861b71515",
+        "src/core/surface/ScalarVertexGrid.js": "06d100a5540e5e9bc00680a669565c6aac1f18c5",
+        "src/core/fields/trilinearScalarSampler.js": "0eb2682d4b5ff89389e2ce362c213a08843bdf18",
+        "tests/cave-walkable-room-presence-clearance.test.js": "20ce4a8f33d82ecffc2070734820f02fb918bae3"
+      }
+    },
+    "limitations": [
+      "The sphere boundary is direction-sampled, not an exhaustive continuous body-volume test.",
+      "Route centres are sampled at up to 0.025 world-unit spacing; this is not a continuous swept-volume or collision proof.",
+      "No character motor, contact stability over time, braking, Play runtime, browser observation or Owner acceptance was exercised.",
+      "The field is signed implicit, not globally exact distance; the floor offset is a test parameter and radial gravity is only a reference direction.",
+      "The 14/14 result is a focused isolated Node test run with exact Git-blob-matched files, not a full repository npm test, npm run check or npm run build."
+    ]
+  },
+  "caveWalkableRoomCharacterCapsuleDomainNegativeControl": {
+    "file": "tests/cave-walkable-room-character-capsule-domain-negative-control.test.js",
+    "sourceCommit": "05f695493a9b68648149004d5a2814ea797d5f0b",
+    "testBlob": "a442e6f3889c46ba83b08f8bb745b7f6630df638",
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "combinedCommand": "node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js tests/cave-walkable-room-character-capsule-domain-negative-control.test.js",
+      "totalAuthoredCases": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "matrixVariants": 9,
+      "provisionalBody": {
+        "radius": 0.22,
+        "totalHeight": 1.8,
+        "axis": "normalize(worldPosition) uniform-sphere gravity-up reference"
+      },
+      "routeCentreSpacingMax": 0.05,
+      "routeSamplesPerVariant": 99,
+      "axialSphereCentres": 15,
+      "axialSpacing": 0.1,
+      "ringDirections": 256,
+      "defaultField": {
+        "halfExtent": 11,
+        "cellsPerAxis": 56,
+        "cellSize": 0.39285714285714285
+      },
+      "guardedCandidate": {
+        "halfExtent": 12,
+        "cellsPerAxis": 62,
+        "cellSize": 0.3870967741935484
+      },
+      "measuredDefaultOutOfDomainSamples": 14,
+      "measuredOutOfDomainInsidePlanetSamples": 0,
+      "expandedCandidateOutOfDomainSamples": 0,
+      "analyticNegativeSamples": 0,
+      "expandedStoredNegativeSamples": 0,
+      "upPolicyNegativeControls": 3
+    },
+    "limitations": [
+      "The 1.8-wu capsule is a provisional test shape, not an Owner-approved scale or controller body.",
+      "The body envelope is sampled as 15 sphere slices with 256 directions each; this is not an exact continuous capsule-volume test or swept query.",
+      "The local grid's outside-domain samples are only shown to lie beyond the host planet for this fixed CAVE fixture; future detached bodies/structures may occupy exterior space and require overlay queries.",
+      "The 12-wu/62-cell field is a bounded comparison candidate, not a selected production configuration.",
+      "The 15/15 result is a focused isolated Node run with exact Git-blob-matched files, not a full repository npm test, npm run check or npm run build."
+    ]
+  },
+  "trilinearBoundaryGradientConservatism": {
+    "file": "tests/presence-v0-up-policy-negative-control.test.js",
+    "sourceCommit": "05f695493a9b68648149004d5a2814ea797d5f0b",
+    "testBlob": "d2fdaf9a4d29fdb216705735b490edec7c849d4a",
+    "result": "World Query returns unresolved-cell-boundary-gradient for a globally linear field even though one-sided gradients across the exact boundary are identical.",
+    "candidateRequirement": "Compare derivatives from all adjacent cells at face/edge/vertex boundaries. Resolve only when they agree within an explicit scale-aware tolerance; otherwise retain unresolved or expose a normal cone. This is a proposed contract, not a production implementation."
+  },
+  "caveWalkableRoomBoundaryGradientConservatism": {
+    "file": "tests/cave-walkable-room-boundary-gradient-conservatism.test.js",
+    "sourceCommit": "68b14ac00face91fb0e0501a24c0297207c50604",
+    "testBlob": "850b42793defc29fdabdbc2fa63c6209a4fd31b6",
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "totalCombinedCases": 17,
+      "passed": 17,
+      "checkedBoundaries": 27,
+      "orientations": [
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          6,
+          1,
+          2
+        ]
+      ],
+      "gridPhases": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.25,
+          -0.2,
+          0.15
+        ],
+        [
+          -0.31,
+          0.27,
+          -0.18
+        ]
+      ],
+      "worldAxes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "maxRelativeOneSidedGradientJump": "< 1e-8 (observed below ~4.3e-15)",
+      "analyticFloorGradient": "resolved-and-radial",
+      "worldQueryGradient": "unresolved-cell-boundary-gradient-at-all-27-points",
+      "exactTestBlob": "850b42793defc29fdabdbc2fa63c6209a4fd31b6"
+    },
+    "limitations": [
+      "The 27 points test flat floor faces and single world-axis cell planes, not grid edges/vertices or non-smooth CSG junctions.",
+      "One-sided gradient equality does not prove a robust normal around a corner or feature tie.",
+      "The test is a focused isolated Node run with exact Git-blob-matched files, not a full repository package gate."
+    ],
+    "candidateRequirement": "Compare the one-sided gradients from all adjacent cells (2 at a face, 4 at an edge, 8 at a vertex). Resolve only when they agree within an explicit scale-aware tolerance; otherwise preserve an unresolved or set-valued normal result. This is a proposed contract, not production implementation."
+  },
+  "presenceBoundaryGradientCandidate": {
+    "file": "tests/presence-boundary-gradient-candidate.test.js",
+    "sourceCommit": "c12feda42a6c733bd9db95bb85a5338776e4b6be",
+    "testBlob": "d5fbdad8168987228e84540e696f4280de7f161e",
+    "priorExecution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "combinedResult": "20/20 PASS in the earlier focused batch",
+      "cases": "Exact cell-local trilinear derivatives; 27 actual CAVE floor faces; 9 actual CAVE floor edges; smooth eight-cell synthetic vertex; kinked vertex; local-domain boundary; zero gradient."
+    },
+    "role": "strict one-sided gradient-vector agreement reference; test-only, not production API",
+    "limitation": "Too conservative for curved sampled planetary surfaces where normal direction remains stable but gradient magnitudes differ."
+  },
+  "presenceBoundaryNormalCandidate": {
+    "file": "tests/presence-boundary-normal-candidate.test.js",
+    "sourceCommit": "c12feda42a6c733bd9db95bb85a5338776e4b6be",
+    "testBlob": "70ee31fd0157e42f00c92b1cc4c3c15b4ce9e24a",
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "combinedCommand": "node --test tests/planetary-presence.test.js tests/presence-v0-up-policy-negative-control.test.js tests/cave-walkable-room-presence-clearance.test.js tests/cave-walkable-room-character-capsule-domain-negative-control.test.js tests/cave-walkable-room-boundary-gradient-conservatism.test.js tests/presence-boundary-normal-candidate.test.js",
+      "normalCandidateCases": 5,
+      "totalCombinedCases": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "angularDeviationBudgetDegrees": 2,
+      "curvedShellSamples": 135,
+      "cellResolutions": [
+        40,
+        48,
+        56,
+        64,
+        80
+      ],
+      "orientations": [
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          6,
+          1,
+          2
+        ]
+      ],
+      "gridPhases": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.25,
+          -0.2,
+          0.15
+        ],
+        [
+          -0.31,
+          0.27,
+          -0.18
+        ]
+      ],
+      "worldAxes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "assertions": [
+        "All 135 curved host-shell boundary samples resolve within the 2-degree maximum-deviation budget and align with analytic truth.",
+        "Strong synthetic kink remains unresolved.",
+        "A magnitude-only derivative jump returns a normal but reports relative magnitude spread separately.",
+        "Positive field rescaling 1e-12, 1 and 1e12 leaves the returned normal unchanged.",
+        "A sub-threshold kink is intentionally accepted under the 2-degree budget.",
+        "Opposing one-sided normal directions remain unresolved."
+      ]
+    },
+    "limitations": [
+      "The 2-degree budget is empirical for the tested CAVE host shell and 40–80 cell resolutions, not a production-wide tolerance.",
+      "Sub-threshold geometric kinks are intentionally accepted; resolved means normal-stable within the declared angular budget, not differentiable or feature-smooth.",
+      "A stable normal does not imply continuity of gradient magnitude or of F/|grad(F)| distance estimates.",
+      "The test does not exercise grid edges/vertices on curved surfaces, CSG feature junctions, normal cones, material interfaces, moving bodies or physical contact/support.",
+      "The 22/22 result is a focused isolated Node test run, not the full repository npm test/check/build gate."
+    ],
+    "role": "test-only tolerance-bounded normal-direction query hypothesis; not a production API"
+  },
+  "trilinearBoundaryNormalEvidence": {
+    "file": "src/core/fields/trilinearBoundaryNormalEvidence.js",
+    "sourceCommit": "13d6d44d7ef3c967bc311bf712310490a8defada",
+    "blob": "9abfd039f79c412b492df31900443740aec4ab14",
+    "queryAdapterFile": "src/core/world/createTrilinearWorldQuery.js",
+    "queryAdapterBlob": "6ba48b71d5368e06702babef951e5bc7b28972d5",
+    "queryMethod": "createTrilinearWorldQuery().sampleBoundaryNormalEvidence(point, options)",
+    "role": "Additive geometric evidence channel. Preserves all incident stored-trilinear one-sided derivatives and normals at faces/edges/vertices; does not decide smoothness, contact normal, support, character-up or gravity.",
+    "tests": [
+      {
+        "file": "tests/trilinear-boundary-normal-evidence.test.js",
+        "blob": "80385f6c7f0f92d7ba20039744eabe872a532c1f"
+      },
+      {
+        "file": "tests/trilinear-world-query-boundary-evidence.test.js",
+        "blob": "6c522701c689a316d1be8a52f5a3cd8ab6795347"
+      }
+    ],
+    "execution": {
+      "runtime": "Node.js v22.16.0",
+      "status": "passed-focused-isolated-node-test-exact-git-blobs-not-full-repository-package",
+      "command": "node --test tests/trilinear-boundary-normal-evidence.test.js tests/trilinear-world-query-boundary-evidence.test.js",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "faceEdgeVertexIncidentCells": [
+        2,
+        4,
+        8
+      ],
+      "hostSphereGridEdgeSamples": 135,
+      "hostSphereGridVertexSamples": 2864,
+      "testedResolutions": [
+        40,
+        48,
+        56,
+        64,
+        80
+      ],
+      "edgeCapsOver2Degrees": 3,
+      "vertexCapsOver2Degrees": 217,
+      "allMeasuredCapsOver2DegreesAtResolution": 40
+    },
+    "limitations": [
+      "The enclosing cap is the normalized-mean-axis cap, not the minimum spherical cap.",
+      "It bounds only normals of incident stored-trilinear interpolant cells, not the analytic/source surface normal.",
+      "No fixed angular threshold is applied; available means evidence computed, not smoothness proven.",
+      "No contact/support, finite-body sweep, locomotion, gravity or character-up policy is implemented by this API.",
+      "11/11 is a focused isolated Node test run, not full repository npm test/check/build."
+    ]
+  },
+  "olderOwnerNativeRun": {
+    "observedAt": "2026-12-08T18:24:49Z",
+    "testedCommit": "b5faa6bdff5b9d14d2b081da426ec262c644e16d",
+    "node": "v24.16.0",
+    "npmTest": {
+      "total": 391,
+      "passed": 390,
+      "failed": 1,
+      "failures": [
+        {
+          "test": "agent capability map is consistent with the source tree and evidence ledger",
+          "file": "tests/agent-capabilities.test.js:150",
+          "assertion": "/385\\/385 passed/i",
+          "actual": "The historical run was described as 'passed 385/385', so the prose did not match the test's expected phrase '385/385 passed'.",
+          "finding": "Evidence wording mismatch only. The other 390 tests, including all CAVE radial camera, bent entrance, viewer adapter, route, geometry and projection cases, passed."
+        }
+      ]
+    },
+    "npmRunCheck": {
+      "status": "passed",
+      "javascriptModules": 235
+    },
+    "npmRunBuild": {
+      "status": "passed"
+    },
+    "npmRunServe": {
+      "status": "started",
+      "address": "http://127.0.0.1:8123/"
+    },
+    "status": "single-metadata-self-check-failure",
+    "statusNote": "390/391 tests passed. The one failure was an exact-phrase assertion on historical browser-observation prose, not a product behavior failure.",
+    "statusCode": "metadata-self-check-failure"
+  }
+}

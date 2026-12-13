@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "8e39ed1dd0490af275df763029d0188c5c34644d",
+  "backend": "node-cpu-reference",
+  "reports": [
+    {
+      "experimentId": "GEO-001",
+      "experimentVersion": 1,
+      "manifestHash": "f038bb19",
+      "status": "pass",
+      "metrics": {
+        "meanSignedDistanceError": {
+          "label": "Mean signed-distance error",
+          "value": 6.938893903907228e-16,
+          "unit": "world units"
+        },
+        "maxSignedDistanceError": {
+          "label": "Maximum signed-distance error",
+          "value": 3.552713678800501e-15,
+          "unit": "world units",
+          "tolerance": 1e-12,
+          "pass": true
+        },
+        "maxNormalAngleRadians": {
+          "label": "Maximum normal-angle error",
+          "value": 2.9802322387695312e-8,
+          "unit": "radians",
+          "tolerance": 1e-7,
+          "pass": true
+        },
+        "analyticVolume": {
+          "label": "Analytic sphere volume",
+          "value": 4188.790204786391,
+          "unit": "world units³"
+        },
+        "analyticSurfaceArea": {
+          "label": "Analytic sphere surface area",
+          "value": 1256.6370614359173,
+          "unit": "world units²"
+        },
+        "sampleCount": {
+          "label": "Sample count",
+          "value": 768,
+          "unit": "samples"
+        }
+      },
+      "invariantViolations": []
+    },
+    {
+      "experimentId": "GEO-002",
+      "experimentVersion": 1,
+      "manifestHash": "035ace18",
+      "status": "pass",
+      "metrics": {
+        "closureError": 1.0639230106100341e-13,
+        "maxRadialError": 1.0658141036401503e-13,
+        "polylineLength": 62.83105558829223,
+        "analyticLength": 62.83185307179586,
+        "relativeLengthError": 0.00001269234416373048,
+        "segmentCount": 360
+      },
+      "invariantViolations": []
+    },
+    {
+      "experimentId": "GEO-003",
+      "experimentVersion": 1,
+      "manifestHash": "52c00b60",
+      "status": "pass",
+      "metrics": {
+        "maxRoundTripError": 6.104685789147217e-10,
+        "maxOrthogonalityError": 1.1102230246251565e-16,
+        "maxDeterminantError": 6.661338147750939e-16,
+        "sampleCount": 512
+      },
+      "invariantViolations": []
+    },
+    {
+      "experimentId": "MAT-001",
+      "experimentVersion": 1,
+      "manifestHash": "89dfe2a7",
+      "status": "pass",
+      "metrics": {
+        "initialMass": 1000,
+        "finalMass": 1000,
+        "massError": 0,
+        "materialError": 1.1368683772161603e-13,
+        "ownershipViolations": 0,
+        "batchCount": 3
+      },
+      "invariantViolations": []
+    }
+  ]
+}
