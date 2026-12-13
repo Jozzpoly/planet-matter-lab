@@ -3,170 +3,182 @@
 **Status:** active operating contract  
 **Updated:** 2026-12-13 (Europe/Warsaw)  
 **Repository:** `Jozzpoly/planet-matter-lab`  
-**Canonical working line:** `main`
+**Canonical line:** `main`
 
-This is the compact control plane for orienting, deciding, implementing, verifying and handing work to the next agent. It is not a new world architecture, a universal Matter design or a replacement for technical evidence records.
+This file defines how work is chosen, carried out, challenged and handed forward. It is not a second roadmap or a world architecture. Product direction lives in [Product Roadmap](ROADMAP.md); live execution state lives in [Active Run](ACTIVE_RUN.md).
 
-## 1. Destination
+## 1. Product direction and authority
 
-Build one persistent, globally curved planet that can be inhabited and physically changed. Exterior and interior belong to the same world. Play and Inspect are views of the same committed world identity and revision.
+PML is moving from a research laboratory toward a **game-first, research-supporting planetary world**. The target is one persistent, globally curved 3D planet whose exterior and interior can be inhabited and whose volumetric matter can be spatially altered, moved, reused and preserved. Play and Inspect must observe the same committed world identity and revision.
 
-The meaningful convergence milestone is one continuous place where the Owner can stand and move, reach a real material region, detach a finite amount, move and place it, inspect the same committed change, leave, reload and find the consequences intact.
+The [Product Roadmap](ROADMAP.md) defines the proposed capability path toward WORLD-001. It is a strategy, not an Owner-approved fixed implementation specification. New direct Owner instructions or corrections override it.
 
-Two workstreams advance in parallel:
-- **Presence:** planetary exterior, continuous interior access, finite-body clearance, contact/support, honest gravity, controllable movement and braking.
-- **Material continuity:** spatial extraction, local composition and quantity, topology/lineage, safe custody transfer, movement/placement, persistence and recovery.
+### Authority order
 
-Do not force a false choice between research-first and game-first. Every research unit must unlock a world capability or protect the project from a consequential false assumption. The workstreams converge at a shared world identity/revision; their evidence is not interchangeable.
+1. **Latest direct Owner instruction:** highest authority for current intent, permission and requested outcome.
+2. **Owner-observed behaviour and explicit acceptance:** authoritative for product experience. If the Owner reports that something fails in actual use, product status remains failed until a later Owner test accepts the correction.
+3. **Exact repository source and artifact:** authority for what code, tests, routes and data actually exist at a given commit.
+4. **Exact execution receipts:** authority only for the command, source, test set, runtime and environment recorded in that receipt.
+5. **Independent references and reviews:** authority only for the assumptions and properties they actually examine.
+6. **Browser/runtime observations:** authority only for the exact build, URL, browser and interaction observed.
+7. **Roadmaps, status maps, handoffs and summaries:** navigation and claims to verify, never proof of implementation or execution.
 
-## 2. Reading order and authority
+When sources disagree, compare their dates, commit identities and scope. Preserve historical evidence; do not silently transfer an old PASS to newer code.
 
-For a fresh or resumed session:
+Always distinguish **fact**, **Owner observation**, **measured result**, **inference**, **hypothesis** and **unknown**. Do not claim to have read, downloaded, executed, inspected or verified something unless that actually happened.
+
+## 2. Reading order
+
+For every fresh or resumed run:
+
 1. Latest direct Owner instruction.
-2. [Agent Entry](../AGENT_ENTRY.md): compact bootstrap, authority boundaries and continuation semantics.
-3. This file: stable execution policy, evidence model, strategic workstreams and repository safety.
-4. [Active Run](ACTIVE_RUN.md): the one mutable baton for current execution state and next decisive operation.
-5. [Owner Intent](OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md): long-horizon intent and exploration principles.
-6. [Campaign Wave 001](CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md): workstreams and dependencies.
-7. Only the relevant design, source, tests, failure records and donor audit.
-8. [AI_HANDOFF.md](../AI_HANDOFF.md) and [AI_PROJECT_MEMORY.md](../AI_PROJECT_MEMORY.md) only as historical recovery material.
+2. [Agent Entry](../AGENT_ENTRY.md) — compact project orientation and authority boundaries.
+3. This file — stable operating rules and evidence model.
+4. [Product Roadmap](ROADMAP.md) — destination, workstreams and capability gates.
+5. [Active Run](ACTIVE_RUN.md) — current live state, blockers and next decision.
+6. [Owner Intent](OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) — long-horizon intent and deliberate exploration runway.
+7. Only the focused design, source, tests and reports relevant to the selected decision.
+8. [Campaign Wave 001](CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md), the Vision Contract and Matter Ontology when needed for deeper constraints.
+9. `AI_HANDOFF.md` and `AI_PROJECT_MEMORY.md` only for targeted historical recovery; never as the live task queue.
 
-Authority is claim-specific: Owner statements establish goals and acceptance criteria; exact source establishes implementation; exact test output establishes only its tested contract on its exact source/runtime; independent oracles establish only what they independently check; browser observation establishes what the exact served build did; Owner observation/acceptance establishes product experience and acceptance. Documents and capability maps are navigation and claims to verify, not execution receipts.
+Do not read the entire research archive on every continuation. Resolve the specific question, then inspect the smallest complete source/evidence set that can answer it.
 
-When records conflict, compare dates, exact commit/checkpoint and scope. Preserve older records as history; never transfer their PASS to newer code.
+## 3. Current technical baseline — resolve live HEAD each run
 
-## 3. Live baseline — 2026-12-13
+The canonical branch is `main`; it is the only live branch ref. Do not treat any remembered SHA as current without querying GitHub.
 
-Current canonical branch is `main`. The last Owner package is a historical baseline, not evidence for the three source/test repair commits now present on main.
-
-| Item | Observed state |
+| Item | Current known fact |
 |---|---|
-| Working ref | `main` (only live branch ref) |
-| Current main HEAD | `2368fd55f0fe915f84b8de50ed10bbb10eeba542` |
-| Current source/test checkpoint | `2368fd55f0fe915f84b8de50ed10bbb10eeba542` |
-| Last Owner-tested source/test checkpoint | `980628d7a0bb54b294ee89f307ec1ed0f4f487b8` |
-| Last Owner package | `cdc17e49e1fd41c43963e69686c7f2c0999375ce` (created before the old `revival` ref was deleted) |
-| Historical Owner test/check | 443/443 tests PASS; 249 JavaScript modules checked PASS at `980628d` |
-| Earlier focused regression evidence | 4/4 PASS on exact Git blobs in isolated Node.js v22.16.0 harness for `880bfb6` and `92951d6` |
-| Latest grid-identity regression | Added in `2368fd5`; not yet executed |
-| Current full native gate | Not run after source/test commits `880bfb6`, `92951d6` and `2368fd5` |
-| Current standalone build | Not run / unconfirmed on current main |
-| GitHub Actions | Manual-only (`workflow_dispatch`); no workflow dispatched |
-| Product acceptance | No accepted playable planet |
+| Repository package | `planet-matter-lab@0.0.16` |
+| Required Node | `>=22.12.0` |
+| Executable source/test checkpoint | `2368fd55f0fe915f84b8de50ed10bbb10eeba542` |
+| Build provenance | `pml-build.json` identifies `main` and source/test checkpoint `2368fd5` |
+| Later repository history | Documentation-only continuity commits may advance `main` without changing the executable checkpoint |
+| Focused repairs | `880bfb6` atomic multi-origin revision commit; `92951d6` domain/integer-grid publication validation; `2368fd5` physical world-grid identity |
+| Narrow focused evidence | 4/4 exact-blob isolated cases for the first two repairs; latest grid-identity regression has not been run |
+| Full native gate | `npm test`, `npm run check` and `npm run build` have not been run on the current executable checkpoint |
+| Stale test contract | `tests/agent-capabilities.test.js` still expects the removed revival ref and retired read-only-main policy; source/test mismatch confirmed by inspection, not by a native run |
+| Product state | No accepted playable planet; CAVE-001 and walkable-room-v1 are Inspect research, not accepted Play |
+| Branch safety | GitHub reports `main` as unprotected; use expected-SHA writes and never force-update it |
+| Automation | GitHub Actions are manual-only; do not dispatch or change triggers without explicit Owner permission |
 
-The old Owner receipt does not cover the current source/test checkpoint. The earlier two repairs have a narrow exact-blob test receipt; the newest grid-identity regression remains unexecuted. Do not promote either result to a full native gate.
+The Owner's earlier 443/443 and 249-module receipt applies only to source/test checkpoint `980628d`. It does not cover the three later repair commits. The two focused exact-blob cases do not replace the full package gate.
 
-### Existing evidence and limits
+## 4. Meaning of “kontynuuj”
 
-- **Atomic revision commit:** `ChunkSemanticAuthority.commit()` now validates every affected origin before mutating revisions, accepted snapshots or tickets. Regression proves rejected commits leave the entire prior state untouched and a pending work ticket remains current.
-- **Publication domain and grid transform:** commit `92951d6` rejects origins outside the declared domain and foreign grid dimensions. Commit `2368fd5` adds `gridIdentity` to `ChunkSnapshot` and requires an explicit expected grid identity in full, partial and revision-aware publication. The identity covers global/chunk dimensions, cell size, offset fractions and coordinate drift.
-- **Focused evidence:** the earlier revision/publication fixes passed 4/4 on exact Git blobs in an isolated local harness. The additional scale/phase/drift regressions added by `2368fd5` have not yet been executed. None of this is `npm test`, `npm run check`, `npm run build`, browser validation or Owner acceptance.
-- **Remaining negative controls:** concurrent OwnershipLedger recovery can lose a fragment; the aggregate ownership ledger cannot represent spatially local composition; FNV-1a 32-bit has demonstrated collisions; binary occupancy has no spatial material or feature identity.
-- **Presence:** the old Chrome accessibility-tree observation was read-only and not source-bound. No Play acceptance is recorded.
+A short **“kontynuuj”** is an instruction to resume responsibility for the project, not a receipt and not a command to repeat the previous plan.
 
-## 4. Product and engineering boundaries
+On each continuation:
 
-The pre-repair tree contains 410 tracked files: 134 under `src/`, 95 under `tests/`, 93 under `docs/`, and 27 under `scripts/`, plus root entrypoints, manifests, evidence and results. These are inventory counts, not a cleanup target. The large corpus preserves useful research; the risk is not file count by itself, but repeated and outdated status summaries. `AI_HANDOFF.md` is about 139 kB, has 95 headings and several dated sections still labelled “CURRENT OVERRIDE”. A short [Agent Entry](../AGENT_ENTRY.md) now defines the live reading order; the old handoff must be treated as historical evidence, not the current task queue.
+1. Re-read the latest Owner message. Resolve the live GitHub HEAD, parent, changed files, source/test checkpoint and relevant manifest/receipts.
+2. Read this operating contract, [Product Roadmap](ROADMAP.md) and [Active Run](ACTIVE_RUN.md). Re-discover the actual checkout, runtime, browser tabs and connector capabilities; session-specific access is never assumed to persist.
+3. Re-evaluate what is now most important. The previous “next operation” is a hypothesis, not a command. It may be continued, replaced, narrowed or rejected when new evidence or the Owner's direction makes another operation more valuable.
+4. Choose the next operation by this priority:
+   - direct Owner request or correction;
+   - a blocker that prevents safe progress on a critical product capability;
+   - the highest-consequence unresolved uncertainty on the P/M/W path;
+   - a small implementation or test that produces a real capability or changes a decision;
+   - process/documentation work only when it protects evidence or unblocks the above.
+5. Execute the work, including a reasonable alternative path when the first tool or environment path fails. Do not stop at another plan if a safe concrete action is available.
+6. Challenge the result, update only the necessary durable records and leave one precise next decision in the baton.
 
-Current limits:
-- Default radial CAVE-001 is a small blind chamber with one entrance, not a natural cave network or through-planet passage. `walkable-room-v1` is experimental Inspect, not Play, collision authority or Owner-accepted.
-- Presence v0 is a historical comparator. Its spherical proxy, field-gradient/up coupling, approximate destination correction, absent swept finite-body query and weak braking/support policy must not become the permanent motor.
-- `OwnershipLedger` stores aggregate batch composition. A spatially heterogeneous cut cannot inherit the batch-average composition and remain materially correct. Its concurrent recovery semantics also reproduce a lost-fragment defect.
-- The current binary occupancy field and `PlanetWorldQuery` do not supply local material identity, composition or spatial custody.
-- Earlier negative controls reproduced foreign-domain acceptance and non-atomic multi-origin mutation; focused repairs now exist in `880bfb6`, `92951d6` and `2368fd5`. The newest grid-identity extension still needs regression execution and a full native gate. FNV-1a 32-bit retains a demonstrated collision and is not an integrity-grade content identity.
-- There is no accepted end-to-end spatial cut/lift/place path, durable material persistence/reload, construction system or shared persistent Play/Inspect authority.
+Do not mechanically pursue a stale queue, overfit to the previous assistant message, restart context discovery from zero when the required records are already present, or ask the Owner to repeat known intent. Do not invent extra work merely to keep momentum.
 
-Do not solve these gaps by inventing one universal `Matter` object. Keep geometry, material measure/composition, topology/features, custody/lineage, physical regime, world revision and derived projections distinct. Assign one authoritative owner per fact and domain, not one class for every fact.
+Ask the Owner only for a decision, permission or value trade-off that genuinely belongs to them. Routine technical choices, source inspection, test design, failure analysis and work sequencing are the agent's responsibility.
 
-## 5. Iteration protocol
+A response is a synchronous work unit: execution does not continue after it ends. Do not imply background work. Before ending, leave the current state and the next decision in [Active Run](ACTIVE_RUN.md).
 
-Every substantial work unit follows this loop:
-1. **Recover:** resolve branch HEAD, parent, changed files, `pml-build.json`, exact source/test checkpoints and relevant evidence. Inspect local work only when a real checkout is available.
-2. **Choose one decision:** name the world capability at stake, blocking unknown, candidate and result that would reject it.
-3. **Build the reference first:** define analytic/exact truth or an independent implementation; record assumptions and non-goals. Do not use the candidate as its own oracle.
-4. **Preserve a negative control:** reproduce the current failure or information loss before claiming a repair. Label a passing defect detector as a negative control.
-5. **Implement the smallest useful slice:** add no general framework until a second real consumer requires it. Keep experiment fixtures and test oracles separate from production authority.
-6. **Attack it:** vary orientation, translation, grid phase and resolution; cross chunk/cell/feature boundaries; test degeneracy, stale work, retries, interruption, concurrency, domain edges and persistence where relevant.
-7. **Independent rejection pass:** a reviewer who did not author the candidate tries to break assumptions, oracle, test independence and interpretation. Consequential review must be allowed to reject the design.
-8. **Verify the exact artifact:** focused tests, full native tests, check, build, browser software rendering, hardware/GPU rendering, Owner observation and Owner acceptance are separate receipts. Bind each to exact source/test SHA, runtime, command, environment and result.
-9. **Promote carefully:** no old PASS is inherited by a new commit. Do not request Owner testing before obvious defects, adversarial review and the exact native package gate are addressed.
-10. **Leave a clean baton:** update the relevant technical record and this control plane only when live state or next gate changes. Record exact commit, changed paths, command/result, limits and next falsifiable question. Do not paste chat transcripts or duplicate a long status block into several documents.
+## 5. Work-unit design
 
-A meaningful iteration ends with a corrected capability, reproducible falsifier, measured result or decision that reduces uncertainty. More files, tests, abstractions or commits are not success criteria.
+Every substantial unit must be anchored to a real capability in the roadmap.
 
-## 6. Long-run continuation and checkpoint contract
+Before implementation, record or establish:
 
-A continuation instruction resumes the current run. It is not a request to acknowledge receipt, restate the goal or ask the Owner for another prompt. The active baton is `docs/ACTIVE_RUN.md`.
+- **Capability:** what will become possible in the world, or what consequential false assumption will be removed?
+- **Current truth:** exact source, fixture, commit and observations.
+- **Unknown:** the decision that cannot yet be made.
+- **Candidates:** at least one credible alternative where architecture is at stake.
+- **Falsifier:** what result would reject the preferred candidate?
+- **Reference:** an independent analytic, exact or separately implemented check.
+- **Scope:** explicit non-goals and known approximation.
+- **Consumer:** which world operation, runtime path or later decision uses the result.
 
-For each substantial run:
-1. Re-read the latest Owner instruction, the baton and the live repository HEAD. Re-discover the available tools, checkout, runtime and browser reachability; never inherit these from an old session report.
-2. Select the next highest-value operation that serves the current Owner intent. Roadmaps are candidate queues, not automatic commands. Keep the product direction intact while choosing one tractable work unit.
-3. Execute rather than stopping at a plan when a safe path exists. A blocked tool call should trigger another valid evidence path, not an automatic stop.
-4. Checkpoint after meaningful discovery, before a consequential write, after implementation and verification, and before ending a response. Avoid status chatter for every minor action.
-5. Each checkpoint records: repository HEAD and source/test checkpoint; changed paths; exact commands/runtime/environment; results and evidence class; independent review status; known failures; current blocker; and one next decisive operation.
-6. Keep every result bound to its exact artifact. Do not transfer a PASS from an earlier commit, browser build, platform or runtime. Source inspection, V8-isolate tests, native Node tests, syntax check, build, browser rendering, controlled interaction and Owner acceptance are separate.
-7. Group related work into one reviewable change. Avoid one-line commits and splitting related files merely because an editing tool makes it convenient. For GitHub data-API writes, re-read branch HEAD and use an expected-SHA lease; never force-update the canonical ref.
-8. Do not ask the Owner to repeat known intent or make routine technical decisions. Ask only when a real product-value trade-off or permission is uniquely theirs. Before Owner testing, complete agent-side review and the exact native gate where execution is available.
+Prefer a narrow, difficult falsifier over a large suite testing the wrong thing. Build the reference before trusting the candidate. Keep a negative control that demonstrates the failure the work is meant to prevent.
 
-A long run is a sequence of deliberate, synchronous work units across response turns. The assistant cannot keep executing after a response ends or promise background completion. When a response must end, the baton must make the next continuation unambiguous. The active baton is the sole mutable run-state record; technical reports preserve durable evidence, while dated session records are historical. Do not copy the same live status into several documents.
+A work unit may end in rejection. A rejected candidate with reproducible evidence is useful progress. A new abstraction, document, test count or commit is not progress by itself.
 
-## 7. Evidence labels — separate dimensions
+## 6. Adversarial review and verification
 
-| Label | Proves | Does not prove |
-|---|---|---|
-| `SOURCE_PRESENT` | Exact code or route exists at a commit | It executes correctly |
-| `FOCUSED_PASS` | Named tests passed on an exact subset/runtime | Whole-repository consistency |
-| `FULL_NATIVE_PASS` | Full tests + check + build passed on an exact package | Browser rendering or Owner experience |
-| `BROWSER_SOFTWARE_PASS` | Exact browser path rendered under software rendering | Hardware GPU correctness |
-| `BROWSER_GPU_PASS` | Exact browser path rendered on a named hardware renderer | Product acceptance |
-| `OWNER_OBSERVED` | Owner saw the exact behavior | Acceptance of broader product |
-| `OWNER_ACCEPTED` | Owner accepted the scoped behavior | Unrelated features or future revisions |
-| `INDEPENDENT_REVIEWED` | A non-author challenged scope and evidence | Future implementation correctness |
+Before promotion, attempt to reject the result.
 
-A result can hold several labels, but each requires its own receipt. A test of a known defect should say `NEGATIVE_CONTROL_REPRODUCED`, not product PASS.
+Relevant attack dimensions include orientation, translation, scale, grid phase/resolution, cell/chunk/feature boundaries, degeneracy, local/global coordinate transforms, thin geometry, stale revisions, retries, interruption, concurrency, persistence and recovery. Select the dimensions that can actually falsify the current operation.
 
-## 8. Workstream-specific next questions
+For important numerical or semantic claims:
+- do not let the candidate calculate its own expected answer;
+- do not call two code paths independent when they share the same critical kernel or assumptions;
+- compare against analytic or exact truth where available;
+- preserve failing fixtures and regression cases;
+- state the limits of each oracle and the scope where it is valid.
 
-**Presence:** keep geometry evidence, gravity model, contact normal, support classification, character-up policy and finite-body motion separate. The one-sided normal API is an input to boundary analysis, not a motor policy. Next high-information questions are CAVE rounded-box/union ties, passage capsule junctions, host/CAVE feature intersections and source-feature provenance there. Only after query semantics survive should work move to continuous finite-body sweep, stable support, gravity and braking. Do not begin by polishing Presence v0.
+A reviewer who did not author the candidate should be able to reject the approach. If no independent agent/tool is actually available, perform a separately reasoned hostile review and label it as self-review, not independent review.
 
-**Material continuity:** MCC-001 is the first bounded falsifier for a spatially selected heterogeneous cut. Its reference assumes a kinematic bonded composite; it does not prove fracture mechanics, dynamic lifting, granular behavior, planet-scale storage or persistence. Independently challenge its oracle and geometry/material/bonding assumptions before promoting a production candidate. Then compare a minimal candidate against exact measures, composition, topology, partition invariance and failure/recovery cases. Do not reuse the aggregate ledger as spatial custody authority.
+Verification levels are distinct. None implies another:
+- source inspection;
+- focused test on exact files/blobs;
+- complete native test suite;
+- static/syntax check;
+- production build;
+- browser rendering under software or hardware GPU;
+- controlled interaction and state restoration;
+- Owner observation;
+- Owner acceptance.
 
-**Convergence:** do not force either workstream to own a speculative universal kernel. Converge only when each can express the same world identity/revision and both can observe one committed operation. A render mesh, collision proxy or Inspect panel must not become a second world.
+Do not ask for Owner testing until the exact artifact has passed the available agent-side gates and the adversarial pass. Do not use Owner time to debug an artifact the agent can still verify.
 
-## 9. Branch, browser and automation safety
+## 7. Evidence vocabulary
 
-The live GitHub branch inventory contains exactly one ref: `main`. The `revival/boot-to-planet-v0` and `research/track-c-c0` refs have been deleted. Their reachable commit histories remain in `main` ancestry; do not recreate them merely to restore old names.
+| Label | Meaning |
+|---|---|
+| `SOURCE_PRESENT` | Exact code or route exists at a named commit. |
+| `SOURCE_INSPECTED` | Relevant source path and dependencies were read at exact blobs/commit. |
+| `FOCUSED_PASS` | Named tests passed on an exact subset and runtime. |
+| `NEGATIVE_CONTROL_REPRODUCED` | The known defect was reproduced; this does not accept the subsystem. |
+| `FULL_NATIVE_PASS` | Full tests, check and build passed on an exact package. |
+| `BROWSER_SOFTWARE_PASS` | Exact build rendered under software rendering. |
+| `BROWSER_GPU_PASS` | Exact build rendered on a named hardware renderer. |
+| `WORLD_STATE_RELOAD_PASS` | A committed world mutation survived save/reload with the named invariants intact. |
+| `OWNER_OBSERVED` | The Owner observed the scoped behaviour. |
+| `OWNER_ACCEPTED` | The Owner explicitly accepted the scoped behaviour. |
+| `INDEPENDENT_REVIEWED` | A reviewer other than the author challenged the scoped result. |
+| `UNRESOLVED` | Evidence is insufficient to classify the result safely. |
 
-- `main` is the sole canonical development line. New PML changes belong on `main`, unless the Owner explicitly changes this policy.
-- The former `revival/boot-to-planet-v0` synthesis line contains the Owner-tested archive commit `cdc17e49e1fd41c43963e69686c7f2c0999375ce` and source/test checkpoint `980628d7a0bb54b294ee89f307ec1ed0f4f487b8`, both reachable from `main`.
-- Track C tip `bd413f90079f0ff274f9d47164aa819a73025b81` is an ancestor of `main`. Its separate donor application was not copied wholesale into the active tree.
-- The former 18-ref DELETE/rename script and three-branch topology are historical. `scripts/prepare-branch-delete.ps1` must not be run.
-- GitHub reports `main` as `protected=false`; the previous live ruleset inventory was empty. The canonical-main policy is therefore **not technically enforced** by branch protection. This audit session has not changed repository settings.
-- GitHub Actions remain manual-only (`workflow_dispatch`). Do not dispatch or change triggers without explicit Owner approval.
-- The former campaign Issue #18 contains old branch and package state in its body and comments. Treat its dated records as historical wherever they conflict with this live control plane.
-- Make important application states addressable through validated URLs and expose runtime identity/diagnostics in accessible text. A cloud browser must not be assumed to reach Owner loopback. Opera can inspect public GitHub pages but rejects the Owner's `127.0.0.1` runtime. The connected Chrome surface can read the existing local Planet Specimen accessibility tree, but it is read-only, does not provide a controlled input matrix, and did not expose a source/package SHA. Treat this as a live observation, not a browser receipt.
-- The next reusable tooling improvement is one cross-platform browser runner using the existing Node server, ephemeral ports, isolated profiles, explicit software/GPU modes, safe Windows process cleanup, console/network/runtime diagnostics and a machine-readable report with exact source/build identities. It should enhance the direct-link path, not replace it.
+Every receipt names the source/test SHA, build/package, command or URL, runtime/browser/environment, result and limitations. A result can have multiple labels only when each has its own evidence.
 
-## 10. Current priority queue
+## 8. Repository, source and automation safety
 
-**Current native gate:** the Owner's prior 443/443 + 249-module result belongs to source/test checkpoint `980628d`. The current `main` source/test checkpoint is `2368fd5` after three code/test repair commits. The earlier 4/4 exact-blob isolated regression result covers only the first two repairs; the grid-identity regression added in `2368fd5` remains unexecuted. Full native tests, syntax check and standalone build have not been run on this tree.
+- `main` is the sole canonical development line. Do not create routine branches or recreate deleted refs.
+- Never force-push, rewrite history or delete commits/evidence.
+- The branch is currently unprotected. For GitHub data-API writes, re-read live HEAD, construct a reviewable change and update the ref with an expected-SHA lease. If the expected SHA changed, stop and reconcile; never overwrite blindly.
+- Group related source, tests and evidence into one reviewable change. Avoid one-file micro-commits and duplicate status documents.
+- Do not dispatch GitHub Actions or alter workflow triggers without explicit Owner permission.
+- Do not treat a GitHub connector's ability to read/write repository contents as proof that a local checkout, native Node runtime or browser runtime is available. Verify the actual execution path.
+- Source code must not be promoted on the strength of prose or an isolated tool harness alone. Run the exact native gate when available. If unavailable, keep the result explicitly unverified rather than claiming success.
+- A blocker must be investigated through other legitimate paths before asking the Owner for help. If a capability boundary genuinely remains, state the exact limitation and the smallest external action that would remove it.
 
-**Default order, subject to the latest Owner instruction and [Active Run](ACTIVE_RUN.md):**
-1. **Reconcile the capability-map test contract.** `tests/agent-capabilities.test.js` still expects the deleted `revival/boot-to-planet-v0` branch, `read-only` policy and `Never write to main.`, while `agent-capabilities.json` and `pml-build.json` identify `main` / `canonical-writable`. This is a statically confirmed source/test mismatch; the native test has not been run in the current environment.
-2. **Verify the repaired exact package:** run `npm test`, `npm run check` and `npm run build` on the exact new source/test checkpoint. Do not transfer a prior Owner PASS or the earlier focused harness.
-3. **Ownership recovery:** audit the concurrent `OwnershipLedger` lost-fragment failure and define a replay-safe transaction contract.
-4. **Spatial material meaning:** audit local composition, quantity, topology and lineage for spatial extraction. Do not extend the aggregate ledger beyond its model.
-5. **Donor recovery:** compare Tournament 0 and Track C claim-by-claim against current mechanisms; do not bulk-restore either application.
-6. **Browser provenance and product return:** repair exact source/build identity in both Planet and CAVE modes, improve reusable browser verification, then select the smallest inhabited/edited world slice joining Presence and material continuity.
+## 9. Documentation architecture
 
-This is a ranked default queue derived from current evidence, not an instruction to ignore a newer Owner priority or blindly execute an old checklist.
+Keep a small, non-competing control plane:
 
-## 11. Documentation discipline
+| File | Sole responsibility |
+|---|---|
+| `README.md` | Project landing page, key links and local start instructions. |
+| `AGENT_ENTRY.md` | Compact onboarding, destination, safety and reading order. |
+| `docs/PROJECT_OPERATING_SYSTEM.md` | Stable collaboration, authority, continuation, evidence and repository rules. |
+| `docs/ROADMAP.md` | Product capabilities, workstreams, gates and strategic non-decisions. |
+| `docs/ACTIVE_RUN.md` | The one mutable live baton: exact state, current blocker, work in progress and next decisive operation. |
+| Focused design/evidence reports | One technical question, its assumptions, fixtures, exact evidence, failures and limitations. |
+| `AI_HANDOFF.md`, `AI_PROJECT_MEMORY.md`, dated sessions | Historical recovery sources; not live authority or task queues. |
 
-- This is the single compact operating pointer. Change it when live branch, source/test checkpoint, active campaign gate, critical risk or operating policy changes.
-- [AGENT_ENTRY.md](../AGENT_ENTRY.md) is the default entry point for every fresh/resumed agent session. This file remains the compact live control plane. `AI_HANDOFF.md` and `AI_PROJECT_MEMORY.md` are historical recovery sources; do not treat their dated next-action blocks as live authority.
-- `AI_PROJECT_MEMORY.md` remains accumulated historical orientation. Campaign Wave 001 remains the campaign strategy. Focused reports keep their original scope, assumptions and dates; correct them with dated addenda, never by erasing negative evidence.
-- `agent-capabilities.json` is a machine-readable snapshot, not a live health check. Its current override must point to the exact source/test checkpoint; older receipts remain historical.
-- Older charter/vision documents retain scientific constraints, but their old sequencing prose must not outrank newer Owner intent and campaign direction.
+Update documentation only when it records a durable decision, reproducible result, meaningful correction, changed live state or an actual handoff requirement. Keep raw negative evidence. Do not copy the same status into README, Agent Entry, Operating System, Roadmap and Active Run.
 
-The repository should become easier to continue after every meaningful change: one current pointer, exact evidence provenance, preserved failures and fewer repeated status blocks.
+The repository should become easier to continue after every meaningful run: fewer contradictory claims, exact evidence provenance, clearer product capability and less dependence on inaccessible conversation history.

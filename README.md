@@ -2,29 +2,35 @@
 
 ## Start here — Owner and new AI sessions
 
-Read [Agent Entry](AGENT_ENTRY.md) first. It is the compact continuation contract: project identity, verified state, risks, source-of-truth boundaries and reading order.
+Read [Agent Entry](AGENT_ENTRY.md) first. It defines project identity, authority boundaries and the reading order.
 
-Then read [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md) for stable execution policy and evidence rules, followed by [Active Run](docs/ACTIVE_RUN.md) for the current baton and next decisive operation. [AI_HANDOFF.md](AI_HANDOFF.md) remains historical recovery material; its dated “current override” sections are not a live task queue. See the [documentation map](docs/README.md) for focused research navigation.
+Then read [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md) for stable work and evidence rules, [Product Roadmap](docs/ROADMAP.md) for the game-world capability path, and [Active Run](docs/ACTIVE_RUN.md) for the current execution state. [AI_HANDOFF.md](AI_HANDOFF.md) remains historical recovery material, not a live task queue. See the [documentation map](docs/README.md) for focused research navigation.
 
-**Current executable checkpoint:** `main` is at source/test checkpoint `2368fd5`. Three focused source repair commits followed the Owner's previous package run: atomic multi-origin revision commit, domain/integer-grid publication validation, and physical grid identity covering scale, phase and coordinate drift. The earlier exact-blob isolated regression suite passed 4/4 for the first two repairs; the new grid-identity regression in `2368fd5` is not yet executed. This is not a full native package gate. The previous Owner result (443/443 tests, 249 modules) applies only to pre-repair checkpoint `980628d`; current `main` still requires `npm test`, `npm run check` and `npm run build`. See [Recovery Baseline](docs/RECOVERY_BASELINE_2026-12-13.md) and the [historical partial receipt](evidence/native/2026-12-13-owner-partial-gate.json). No current Play acceptance is claimed.
+**Current executable checkpoint:** the canonical `main` line identifies `2368fd5` as its current source/test checkpoint. Three focused repairs follow the last Owner package: atomic multi-origin revision commit, publication domain/grid validation, and physical world-grid identity across scale, phase and coordinate drift. Focused exact-blob evidence covers only the first two repairs (4/4); the grid-identity regression and full `npm test` / `npm run check` / `npm run build` gate remain open. The earlier Owner 443/443 + 249-module result applies only to pre-repair checkpoint `980628d`. No current Play acceptance is claimed. Resolve live HEAD and package identity before using any receipt.
 
-A web-first research laboratory for globally curved, adaptive, editable planetary matter.
+A research-backed game/world project for one persistent, globally curved, editable planet. The laboratory exists to make the world possible and to expose when an implementation is wrong.
 
-The project is not a spherical Minecraft clone. It investigates one real three-dimensional planet whose matter may change geometry and computational representation without exposing seams or implementation partitions.
+The project is not a spherical Minecraft clone. It investigates one real three-dimensional planet whose matter can change geometry and computational representation without exposing seams or implementation partitions. The destination is an inhabitable, materially editable world — not a collection of isolated research instruments.
 
-## Revival campaign
+## Product direction
 
-`main` is now the canonical development line. The former `revival/boot-to-planet-v0` and `research/track-c-c0` branch refs have been deleted. Their commit histories remain reachable in `main` ancestry through the integration lineage. This does not mean every donor file is present in the current working tree. The old campaign and lineage documents remain historical research records, not live branch instructions.
+The product roadmap is [docs/ROADMAP.md](docs/ROADMAP.md). Its proposed first convergence target, WORLD-001, joins a continuous exterior/interior route, finite-body presence, one spatially correct material operation, shared Play/Inspect world revision and durable save/reload. This is a strategic proposal, not an Owner-approved acceptance test or a final architecture decision.
+
+Presence and Material Continuity proceed as connected workstreams. No universal cell, mesh, scalar field or Matter object has been selected as the planet's final authority.
+
+## Canonical development line
+
+`main` is the sole canonical working line. The former `revival/boot-to-planet-v0` and `research/track-c-c0` refs were deleted. Their commit histories remain reachable in `main` ancestry, but this does not mean every historical donor file is present in the current tree. Old campaign and lineage documents remain historical research records, not live branch instructions.
 
 Campaign tracker: https://github.com/Jozzpoly/planet-matter-lab/issues/18
 
-## Repository structure and branch cleanup
+## Repository structure
 
-The live branch policy is one working line: `main`; GitHub currently exposes no other branch ref. The old branch ledger and housekeeping plan are historical records, not active procedures. Do not run the old PowerShell helper or recreate deleted refs. Former branch names identify reachable historical commits, not live branches.
+The live branch policy is one working line: `main`. Do not run old branch-cleanup scripts or recreate deleted refs. Resolve live HEAD and the source/test checkpoint separately; a documentation commit may advance HEAD without changing the executable package.
 
 ## Research workspace navigation
 
-The main Workbench and the Grounding, Transition Stress, and Feature Projection instruments link to one another. Each remains a separate research instrument with independent state and explicit scope; the links are navigation, not a claim that the tools share one runtime or scientific authority.
+The Workbench and the Grounding, Transition Stress and Feature Projection instruments preserve useful, bounded research. They help inspect candidate representations and evidence; they do not themselves constitute an inhabited planet or material authority.
 
 ## Agent-operable research links
 
@@ -39,13 +45,11 @@ This selects a registered experiment and runs its default manifest.
 
 Full validated Workbench state uses `pmlw=1`: a URL can carry the registered experiment key, the complete schema-checked manifest, selected evidence layers, a movable section coordinate and the EvidenceViewport yaw/pitch/zoom pose. Editing a valid draft, changing layers, moving the section or rotating/zooming the viewport updates the shareable URL. The manifest identity fields are locked to the selected registry entry; unknown keys, prototype keys, duplicate parameters and invalid values are rejected.
 
-Planet Specimen 001 has a separate, versioned, read-only view contract. Use `pml=1` to restore the visible representation, section preset/coordinate, clipping state, sample overlay, read-only probe, and camera pose. The Direct Link Control card on the specimen page exposes example profiles; manual UI changes update the shareable address.
+Planet Specimen 001 has a separate, versioned, read-only view contract. Use `pml=1` to restore the visible representation, section preset/coordinate, clipping state, sample overlay, read-only probe and camera pose. The Direct Link Control card on the specimen page exposes example profiles; manual UI changes update the shareable address.
 
 These links reconstruct experiment/inspection state. They do not automatically export reports, edit matter, transfer ownership or commit world mutations. The Workbench link does not yet include an exact source/build SHA or measurement-code version; use the documented provenance boundary when comparing results across revisions.
 
-The full parameter and safety contract, example links, browser limitations and current verification boundary are documented in [LAB_LINK_CONTROL_CONTRACT_V1.md](docs/LAB_LINK_CONTROL_CONTRACT_V1.md).
-
-For agent/tool clients, the machine-readable [agent capability map](agent-capabilities.json) exposes entrypoints, link schemas, evidence boundaries and known gaps. The production build copies this map into `dist/`, and primary instrument pages advertise it with `rel="alternate"`. The map is a committed snapshot, not a live health probe; resolve the live HEAD and use [Agent Entry](AGENT_ENTRY.md), [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md) and [Active Run](docs/ACTIVE_RUN.md) for current state. The Owner's 442/442 receipt at [Issue #18](https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7662803027) is a historical exact-package result for source/test checkpoint `13d6d44`, not the later 443/443 partial receipt or current `2368fd5` gate. Browser observations are tied to their package, date and browser context; an old open tab is not evidence of present runtime access or product acceptance. The default `127.0.0.1` address is host-local and not automatically reachable by a remote/cloud agent.
+For agent/tool clients, the machine-readable [agent capability map](agent-capabilities.json) exposes entrypoints, link schemas, evidence boundaries and known gaps. The production build copies this map into `dist/`, and primary instrument pages advertise it with `rel="alternate"`. The map is a committed snapshot, not a live health probe; resolve the live HEAD and use [Agent Entry](AGENT_ENTRY.md), [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md), [Product Roadmap](docs/ROADMAP.md) and [Active Run](docs/ACTIVE_RUN.md) for current state. Historical browser observations are tied to their package, date and browser context; an old open tab is not evidence of present runtime access or product acceptance. The default `127.0.0.1` address is host-local and not automatically reachable by a remote/cloud agent.
 
 ## Start locally
 
@@ -64,6 +68,11 @@ python -m http.server 8000
 ```
 
 Then open `http://127.0.0.1:8000/`.
+
+## Research history and current instruments
+
+The PR history and research-result sections below preserve the scientific background and historical outcomes of the project. They are not a live task queue. Use the documentation map and Product Roadmap to select current work.
+
 
 ## First-run research chain (historical line; read the convergence map before extending it)
 
