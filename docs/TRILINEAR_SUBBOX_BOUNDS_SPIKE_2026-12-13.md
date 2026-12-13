@@ -78,4 +78,8 @@ No PML checkout was available in the execution container. This focused test ran 
 
 ## Next decisive experiment
 
-Implement and falsify conservative sphere/AABB
+The next required geometry experiment is a conservative capsule/AABB relation. It must handle a finite segment plus radius, prove separation only when the capsule is certainly outside the box, prove box containment only with a conservative upper bound on the maximum point-to-segment distance, and preserve uncertainty for tangency or ill-conditioned cases. Falsifiers must include face/edge/corner grazing, zero-length segments, very short and long diagonal capsules, near-parallel configurations and extreme Float64 scales.
+
+After that, combine the trilinear sub-box range bound with sphere/capsule-to-box relations in a cell traversal over the actual stored `walkable-room-v1` specimen. The traversal must never cross an interpolation-cell boundary with one local polynomial bound, must prove complete stored-grid domain coverage, and must report `unresolved` rather than guessing when a cell, boundary or arithmetic result cannot be certified. Measure the unresolved rate and cost on the real bent route before integrating anything into World Query.
+
+Swept movement, support, contact, gravity policy and controller behaviour remain separate later proof obligations.
