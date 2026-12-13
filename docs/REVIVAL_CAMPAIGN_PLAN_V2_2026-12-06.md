@@ -1,5 +1,7 @@
 # Planet Matter Lab — Strategic Research and Delivery Campaign Plan v2
 
+> **Historical sequencing proposal — 2026-12-06.** Retain this document for its research rationale and alternatives, not as today's work queue. Current priorities and evidence are in [AGENT_ENTRY.md](../AGENT_ENTRY.md) and [Project Operating System](PROJECT_OPERATING_SYSTEM.md).
+
 **Date:** 2026-12-06 (Europe/Warsaw)  
 **Status:** sequencing proposal; not a final representation decision or an Owner-approved architecture change  
 **Working branch:** `revival/boot-to-planet-v0`  
