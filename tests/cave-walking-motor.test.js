@@ -111,6 +111,23 @@ test('unresolved motion freezes the walker instead of treating uncertainty as fr
   assert.equal(specimen.metadata.specimenId,'CAVE-001');
 });
 
+test('a side-wall witness alone does not classify the walker as grounded',()=>{
+  const {specimen,walker}=fixture();
+  const wallOnly={
+    world:{id:'test-wall',revision:1},
+    sampleGravity:()=>({status:'resolved',sourceId:'test-gravity',quality:'approximate',acceleration:[0,-9,0]}),
+    querySweptCapsule:({endCenter})=>({
+      status:'blocked',
+      world:{id:'test-wall',revision:1},
+      witness:{fieldValue:-0.01,time:1,position:{x:endCenter.x,y:endCenter.y,z:endCenter.z}},
+    }),
+  };
+  const next=stepCaveWalker(walker,wallOnly,{},1/60);
+  assert.equal(next.grounded,false);
+  assert.equal(next.collisionStatus,'blocked-without-support');
+  assert.equal(specimen.metadata.specimenId,'CAVE-001');
+});
+
 test('the motor consumes world queries and contains no direct grid access',()=>{
   assert.equal(stepCaveWalker.toString().includes('grid.values'),false);
   assert.equal(typeof CAVE_WALKER_BODY.supportProbeDistance,'number');

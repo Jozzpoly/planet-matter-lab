@@ -253,7 +253,7 @@ The focused suite currently totals 20 API tests (12 static-shape, 8 swept-capsul
 - CAVE-001 uses the expanded `halfExtent: 12`, `cellResolution: 62` grid for this fixture. It preserves approximately the previous nominal cell spacing while covering the tested bent passage and exterior endpoint.
 - The world query supplies the uniform-sphere reference gravity channel. Its cave-mass omission is stated in the result limitation.
 - `CaveWalkingMotor.js` spawns a finite upright capsule at the rounded-room floor. WASD controls tangential room motion, Space requests a jump, R resets, Escape exits; mouse drag and wheel control the follow camera.
-- Horizontal movement, vertical motion and short support checks use `querySweptCapsule`. Unresolved results stop the affected movement; the motor does not read `grid.values` or infer character-up from a field gradient.
+- Horizontal movement, vertical motion and short support checks use `querySweptCapsule`. A blocked sweep only establishes floor support when its verified collision witness lies in the lower capsule cap; a side-wall witness is not accepted as grounding. Unresolved results stop the affected movement; the motor does not read `grid.values` or infer character-up from a field gradient.
 - The renderer displays an oriented capsule mesh rather than the old spherical marker.
 
 ### Scope and limits
@@ -263,3 +263,6 @@ This is a **local chamber locomotion slice**, not a finished traversal from exte
 ### Verification status
 
 The focused Node tests are committed with the feature source. They must be executed in an exact local checkout before this can be promoted. No full `npm test`, `npm run check`, `npm run build`, browser runtime or Owner observation is claimed by this checkpoint.
+
+
+A separate local Node 22.16.0 synthetic motor harness passed 5/5 cases (spawn frame, gravity settling, tangential motion with support, jump/landing and unresolved fail-closed behaviour). This harness used a deliberately simple bounded room query model; it is not the committed CAVE fixture test, not the native PML package suite and not browser/Owner acceptance.

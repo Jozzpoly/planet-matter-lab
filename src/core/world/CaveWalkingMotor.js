@@ -71,6 +71,18 @@ export const createCaveWalker=(metadata,options={})=>{
   });
 };
 
+const isFootSupportWitness=(result,startCenter,up,displacement,halfSegmentLength,radius)=>{
+  const witness=result?.witness;
+  if(!witness?.position||!Number.isFinite(witness.time))return false;
+  const centerAt=add(startCenter,scale(up,displacement*witness.time));
+  const relative=[
+    witness.position.x-centerAt[0],
+    witness.position.y-centerAt[1],
+    witness.position.z-centerAt[2],
+  ];
+  return dot(relative,up)<=-halfSegmentLength-radius*0.25;
+};
+
 const sweep=(query,walker,start,end)=>{
   const result=query.querySweptCapsule({
     startCenter:point(start),
@@ -106,7 +118,7 @@ export const stepCaveWalker=(walker,query,input={},deltaSeconds=1/60)=>{
   const gravity=query.sampleGravity(point(walker.position));
   if(gravity.status!=='resolved'||!Array.isArray(gravity.acceleration)||gravity.acceleration.length!==3
     ||!gravity.acceleration.every(Number.isFinite)){
-    return Object.freeze({...walker,grounded:false,collisionStatus:'unresolved-gravity',lastQueryStatus:gravity.status});
+    return Object.freeze({...walker,grounded:walker.grounded,collisionStatus:'unresolved-gravity',lastQueryStatus:gravity.status});
   }
 
   const up=normalize(walker.up);
@@ -143,7 +155,7 @@ export const stepCaveWalker=(walker,query,input={},deltaSeconds=1/60)=>{
     }else if(result.status==='blocked'){
       collisionStatus='wall-blocked';
     }else{
-      return Object.freeze({...walker,velocity:Object.freeze([0,0,0]),grounded:false,
+      return Object.freeze({...walker,velocity:Object.freeze([0,0,0]),grounded:walker.grounded,
         collisionStatus:'unresolved-horizontal',lastQueryStatus:result.status});
     }
   }
@@ -156,18 +168,29 @@ export const stepCaveWalker=(walker,query,input={},deltaSeconds=1/60)=>{
     grounded=false;
     verticalSpeed=CAVE_WALKER_BODY.jumpSpeed;
     collisionStatus='jumping';
-  }else if(grounded&&horizontalMoved){
-    const supportEnd=subtract(position,scale(up,CAVE_WALKER_BODY.supportProbeDistance));
+  }
+
+  if((grounded&&horizontalMoved)||(!grounded&&!jumpRequested&&verticalSpeed<=0)){
+    const probeDistance=CAVE_WALKER_BODY.supportProbeDistance;
+    const supportEnd=subtract(position,scale(up,probeDistance));
     const support=sweep(query,walker,position,supportEnd);
     lastQueryStatus=support.status;
     if(support.status==='blocked'){
-      grounded=true;
-      verticalSpeed=0;
-      if(collisionStatus==='moving')collisionStatus='grounded';
+      if(isFootSupportWitness(support,position,up,-probeDistance,walker.halfSegmentLength,walker.radius)){
+        grounded=true;
+        verticalSpeed=0;
+        if(collisionStatus==='moving'||collisionStatus==='spawned')collisionStatus='grounded';
+      }else if(walker.grounded&&horizontalMoved){
+        return Object.freeze({...walker,velocity:Object.freeze([0,0,0]),grounded:true,
+          collisionStatus:'unresolved-support',lastQueryStatus:'blocked-without-foot-witness'});
+      }else{
+        grounded=false;
+        collisionStatus='blocked-without-support';
+      }
     }else if(support.status==='clear'){
       grounded=false;
     }else{
-      return Object.freeze({...walker,velocity:Object.freeze([0,0,0]),grounded:false,
+      return Object.freeze({...walker,velocity:Object.freeze([0,0,0]),grounded:walker.grounded,
         collisionStatus:'unresolved-support',lastQueryStatus:support.status});
     }
   }
@@ -185,11 +208,12 @@ export const stepCaveWalker=(walker,query,input={},deltaSeconds=1/60)=>{
         position=add(position,verticalDelta);
         collisionStatus=verticalSpeed<0?'falling':'rising';
       }else if(verticalResult.status==='blocked'){
-        if(verticalSpeed<0){
+        if(verticalSpeed<0&&isFootSupportWitness(verticalResult,position,up,verticalSpeed*deltaSeconds,walker.halfSegmentLength,walker.radius)){
           grounded=true;
           collisionStatus='grounded';
         }else{
-          collisionStatus='ceiling-blocked';
+          grounded=false;
+          collisionStatus=verticalSpeed<0?'blocked-without-support':'ceiling-blocked';
         }
         verticalSpeed=0;
       }else{
