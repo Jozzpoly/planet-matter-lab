@@ -16,24 +16,24 @@ $Repo = 'Jozzpoly/planet-matter-lab'
 $DeletePrefix = 'DELETE/'
 
 $Plan = @(
-    @{ Old = 'archive/first-research-run-2026-08-03'; Sha = '3fae5b4a46189e5d36e42f5bcda6e07de20208d3' },
-    @{ Old = 'feature/plane-crease-certificate-v0'; Sha = '3fae5b4a46189e5d36e42f5bcda6e07de20208d3' },
-    @{ Old = 'foundation/grounding-v0'; Sha = 'f029b330b09a593356740d914fc769829dba40a2' },
-    @{ Old = 'lab/cartesian-baseline-v0'; Sha = 'dede6ac254e380216c9ba58658d9aada6d64a499' },
-    @{ Old = 'lab/chunk-publication-v0'; Sha = 'd4b89f61546ee97820e6a80a70c8eb8c7194400d' },
-    @{ Old = 'lab/chunk-revision-race-v0'; Sha = 'f421c7ff51ad62b1c5bce50aaf2a97c287723ba1' },
-    @{ Old = 'lab/coarse-fine-baseline-v0'; Sha = 'b6a9f38885cf43d72c64158199fd596dbe665811' },
-    @{ Old = 'lab/coarse-fine-strategies-v0'; Sha = 'e4fbbac7c693b447c805761243cb0839d782bda6' },
-    @{ Old = 'lab/independent-chunks-v0'; Sha = 'f5fd677e506dba0cb9bc8bd1069c62a621b45905' },
-    @{ Old = 'lab/partial-publication-v0'; Sha = 'be25c3f490c0346f579e37c72e9077b98b627461' },
-    @{ Old = 'lab/scaffold-v0'; Sha = 'ab89c2aae7b8c5df8c010a1565bfe9365c6abd7d' },
-    @{ Old = 'lab/sdf-locality-v0'; Sha = '6ac327561f19f4fb4b01ff8a69d5025d74f700e3' },
-    @{ Old = 'lab/surface-reconstruction-v0'; Sha = 'a514bd43bebae7a31a029127b012062be76798db' },
-    @{ Old = 'lab/topology-boundaries-v0'; Sha = '33b5d63b2e84d0212268dcb760140212cdb899fe' },
-    @{ Old = 'lab/transition-slab-v0'; Sha = 'c40fc18eaac9dd133e24bdd74fa6cc6421ecb330' },
-    @{ Old = 'lab/transition-stress-v0'; Sha = 'f47fbad32a8474d11e21d32d9c7ae893b05842da' },
-    @{ Old = 'research/foundation-v0'; Sha = 'df4ad586fbb1c9b4f3beb548620254770ecd160f' },
-    @{ Old = 'research/tournament-0-foundation'; Sha = '53001c19e55575f21f90e2a97c351185614414dc' }
+    @{ Old = 'archive/first-research-run-2026-08-03'; Sha = '3fae5b4a46189e5d36e42f5bcda6e07de20208d3'; ReachableFrom = 'revival' },
+    @{ Old = 'feature/plane-crease-certificate-v0'; Sha = '3fae5b4a46189e5d36e42f5bcda6e07de20208d3'; ReachableFrom = 'revival' },
+    @{ Old = 'foundation/grounding-v0'; Sha = 'f029b330b09a593356740d914fc769829dba40a2'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/cartesian-baseline-v0'; Sha = 'dede6ac254e380216c9ba58658d9aada6d64a499'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/chunk-publication-v0'; Sha = 'd4b89f61546ee97820e6a80a70c8eb8c7194400d'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/chunk-revision-race-v0'; Sha = 'f421c7ff51ad62b1c5bce50aaf2a97c287723ba1'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/coarse-fine-baseline-v0'; Sha = 'b6a9f38885cf43d72c64158199fd596dbe665811'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/coarse-fine-strategies-v0'; Sha = 'e4fbbac7c693b447c805761243cb0839d782bda6'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/independent-chunks-v0'; Sha = 'f5fd677e506dba0cb9bc8bd1069c62a621b45905'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/partial-publication-v0'; Sha = 'be25c3f490c0346f579e37c72e9077b98b627461'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/scaffold-v0'; Sha = 'ab89c2aae7b8c5df8c010a1565bfe9365c6abd7d'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/sdf-locality-v0'; Sha = '6ac327561f19f4fb4b01ff8a69d5025d74f700e3'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/surface-reconstruction-v0'; Sha = 'a514bd43bebae7a31a029127b012062be76798db'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/topology-boundaries-v0'; Sha = '33b5d63b2e84d0212268dcb760140212cdb899fe'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/transition-slab-v0'; Sha = 'c40fc18eaac9dd133e24bdd74fa6cc6421ecb330'; ReachableFrom = 'revival' },
+    @{ Old = 'lab/transition-stress-v0'; Sha = 'f47fbad32a8474d11e21d32d9c7ae893b05842da'; ReachableFrom = 'revival' },
+    @{ Old = 'research/foundation-v0'; Sha = 'df4ad586fbb1c9b4f3beb548620254770ecd160f'; ReachableFrom = 'revival' },
+    @{ Old = 'research/tournament-0-foundation'; Sha = '53001c19e55575f21f90e2a97c351185614414dc'; ReachableFrom = 'main' }
 )
 
 function Invoke-Gh {
@@ -87,6 +87,21 @@ if (-not $before.ContainsKey('revival/boot-to-planet-v0')) {
     throw 'The writable synthesis branch is missing. No changes made.'
 }
 $revivalHeadAtStart = $before['revival/boot-to-planet-v0'].Sha
+
+# Independently re-prove ancestry by commit SHA, not by branch-name route parsing.
+# The compare endpoint receives two SHAs, so branch names with slashes are irrelevant.
+foreach ($item in $Plan) {
+    $baseSha = if ($item.ReachableFrom -eq 'main') {
+        $requiredRetained['main']
+    } else {
+        $revivalHeadAtStart
+    }
+    $comparisonRaw = Invoke-Gh -Arguments @('api', "repos/$Repo/compare/$baseSha...$($item.Sha)")
+    $comparison = ConvertFrom-Json -InputObject ($comparisonRaw | Out-String)
+    if ($comparison.ahead_by -ne 0 -or $comparison.status -notin @('behind', 'identical')) {
+        throw "Ancestry check failed for '$($item.Old)' against '$($item.ReachableFrom)': status=$($comparison.status), ahead_by=$($comparison.ahead_by). No refs will be created or deleted."
+    }
+}
 
 # Only the audited branch set and its explicitly named DELETE replacements are allowed.
 # This also makes a partially completed run resumable without touching unrelated refs.
