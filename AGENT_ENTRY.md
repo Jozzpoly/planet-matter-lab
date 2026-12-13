@@ -76,6 +76,10 @@ The current browser harnesses are fragmented and Linux-centric: they duplicate C
 - GitHub Actions remain manual-only (`workflow_dispatch`). Do not dispatch or change triggers without explicit approval.
 - Never force-push, rewrite history, delete branches, or remove research evidence without explicit authorization.
 
+## Repository simplification
+
+The target branch topology is three refs: `main` (read-only), `revival/boot-to-planet-v0` (sole writable synthesis), and `research/track-c-c0` (read-only donor). The verified list of 18 redundant refs and exact head SHAs is in [Branch Consolidation Ledger](docs/BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md). The ledger is an execution manifest, not proof that deletion has occurred. Do not delete refs until the exact live heads are rechecked and each remains reachable from a retained ref.
+
 ## Reading order
 
 1. Latest direct Owner instruction.
