@@ -47,7 +47,7 @@ The first 17 branches are ancestors of revival (zero branch-only commits). The T
 
 The 18 redundant branches are **not yet renamed**. The guarded PowerShell helper is committed at [`scripts/prepare-branch-delete.ps1`](../scripts/prepare-branch-delete.ps1).
 
-This helper implements a rename using GitHub's refs API: it creates `DELETE/<old-name>` at the exact old SHA, verifies all 18 replacement refs and all three retained refs, then removes the original names. It aborts on a moved SHA, protected branch, existing conflicting destination, missing retained branch, or open PR using a candidate branch. It is designed to be safely re-run after a partial failure.
+This helper implements a rename using GitHub's refs API: it creates `DELETE/<old-name>` at the exact old SHA, verifies all 18 replacement refs and all three retained refs, then removes the original names. It aborts on a moved SHA, failed live ancestry comparison, protected branch, existing conflicting destination, missing retained branch, unexpected branch ref, or open PR using a candidate branch. It is designed to be safely re-run after a partial failure.
 
 **Owner procedure (Windows):**
 
