@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { boundTrilinearSubbox } from '../src/core/experiments/trilinearSubboxBounds.js';
+import { sampleTrilinearScalarField } from '../src/core/fields/trilinearScalarSampler.js';
 
 const bitsView = new DataView(new ArrayBuffer(8));
 const normalize = ({ numerator, exponent }) => {
@@ -170,4 +171,47 @@ test('rejects invalid input and returns unbounded intervals on overflow', () => 
   assert.equal(range.finite, false);
   assert.equal(range.lower, -Infinity);
   assert.equal(range.upper, Infinity);
+});
+
+
+test('encloses the actual stored Float64 sampler across large and small magnitudes', () => {
+  const next = random(0x51a7c0de);
+  let samples = 0;
+
+  for (let cell = 0; cell < 512; cell += 1) {
+    const exponent = Math.floor(next() * 2001) - 1000;
+    const scale = 2 ** exponent;
+    const values = Float64Array.from({ length: 8 }, (_, index) => {
+      const sign = (cell + index) % 2 === 0 ? 1 : -1;
+      return sign * (0.25 + next() * 1.75) * scale;
+    });
+    const grid = {
+      cellResolution: 1,
+      vertexResolution: 2,
+      cellSize: 1,
+      halfExtent: 0.5,
+      offsetFractions: [0, 0, 0],
+      values,
+    };
+    const range = boundTrilinearSubbox(values, {
+      min: [0, 0, 0],
+      max: [1, 1, 1],
+    });
+
+    for (let sample = 0; sample < 128; sample += 1) {
+      const position = {
+        x: next() - 0.5,
+        y: next() - 0.5,
+        z: next() - 0.5,
+      };
+      const actual = sampleTrilinearScalarField(grid, position).value;
+      assert.ok(
+        range.lower <= actual && actual <= range.upper,
+        'actual stored sampler value escaped the certified cell range',
+      );
+      samples += 1;
+    }
+  }
+
+  assert.equal(samples, 512 * 128);
 });

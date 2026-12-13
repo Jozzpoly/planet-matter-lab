@@ -98,3 +98,10 @@ Integrate the three isolated numerical pieces into an adaptive per-cell traversa
 Use sphere/capsule-to-box relations only as pruning and containment primitives. The finite-body query must account for every touched cell/sub-box before it can classify the body. Add explicit negative controls for holes, grid boundaries, cell seams and a route leaving the stored domain. Do not infer `clear` from absence of collision hits.
 
 Only after sound per-cell traversal, independent adversarial review and useful unresolved-rate measurements should this query be considered for World Query integration. Swept movement, support, contact, gravity policy and controller behaviour remain separate later proof obligations.
+
+
+## Float64 sampler parity regression — evening recovery
+
+The committed test suite now includes an additional direct comparison against the repository's `sampleTrilinearScalarField` implementation. It constructs 512 one-cell Float64 grids with alternating-sign corner values spanning binary scales from approximately (2^{-1000}) to (2^{1000}), then evaluates 128 interior points per grid through the real sampler. All **65,536** returned Float64 values were enclosed by `boundTrilinearSubbox` for the whole cell.
+
+This is a runtime-operation parity regression, not a replacement for the exact-rational weighted-sum oracle or the multi-affine corner-extrema argument. The exact test is `tests/trilinear-subbox-bounds.test.js`. It was replayed in the current V8 tool-isolate; the native repository test runner and full package gate remain unexecuted.

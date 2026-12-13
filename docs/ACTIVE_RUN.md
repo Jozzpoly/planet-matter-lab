@@ -118,3 +118,35 @@ At the end of a substantial work unit, update only what changed:
 - Execution: Node `v22.16.0`, combined focused command over trilinear, sphere/AABB and capsule/AABB tests, **20/20 PASS** in scratch. No full PML package gate.
 - No actual CAVE query, Play/Inspect consumer or product collision behaviour has changed. Review remains author self-review; no separate adversarial reviewer or Owner acceptance.
 - Next: adaptive per-cell traversal over actual stored `walkable-room-v1`, with complete grid coverage, explicit domain outcomes and unresolved-rate/cost measurements.
+
+
+## Evening recovery and verification — 2026-12-13
+
+### Exact repository state
+
+- Review HEAD: `f69d17dddbdec97086c48a0483964a071c1832a7`; `main` remains the only live branch.
+- Tree at review: 453 entries (421 file blobs, 32 directories).
+- Production source/build baseline remains `2368fd55f0fe915f84b8de50ed10bbb10eeba542`, as recorded by `pml-build.json`. The three Presence kernels below are research-only and are not in the product runtime.
+- The three committed Presence units are `trilinearSubboxBounds`, `conservativeSphereAabb` and `conservativeCapsuleAabb`; their tests total 20 cases.
+- A fresh replay of the exact committed test bodies passed **20/20** in a V8 tool-isolate after adapting only import/test registration and assertions. This is not native `node --test`, `npm test`, `npm run check` or `npm run build`.
+- The trilinear range was additionally checked against 65,536 calls to the current `sampleTrilinearScalarField` implementation over varied Float64 magnitudes. No sampled value escaped the range. A permanent regression case for this sampler parity is added in this checkpoint.
+- No Actions run exists for review HEAD. The repository workflow is manual-only (`workflow_dispatch`); no workflow was dispatched.
+
+### Execution boundary and lost scratch work
+
+- The current container has Node `v22.16.0` and npm `10.9.2`, but no PML checkout or `.git` directory. DNS resolution for `github.com` fails.
+- The previous scratch paths `/tmp/pml-presence-spike` and `/tmp/actual-cave-depth20.json` are absent in this execution session.
+- The prior conversation log reports an uncommitted `classifyCapsuleTrilinearGrid` prototype and a later depth-20 route benchmark (default grid: 99/99 clear; expanded grid: 98/99 clear, one unresolved). Those numbers are preserved as **reported scratch results only**; they cannot currently be reproduced from the exact code/data. An earlier scratch suite reported 31/32, so the prototype is not accepted.
+- The live Git tree contains no `classifyCapsuleTrilinearGrid.js` or corresponding test. Do not describe the per-cell finite-body traversal as committed or verified.
+
+### Architectural correction before continuing
+
+- The recorded finite-body prototype reads `ScalarVertexGrid.values` directly. That can be a low-level experiment, but it does not yet satisfy the roadmap's requirement that consumers use the shared World Query boundary.
+- Current `PlanetWorldQuery` exposes `samplePoint` and `sampleGravity`; `createTrilinearWorldQuery` additionally exposes one-sided boundary-normal evidence. There is no field-range/volume-query capability.
+- The next Presence design must add an explicit, revision-bound range/region capability to the shared query contract (or an equivalent backend-owned static-shape query). Backends that cannot certify a region must return `unresolved`; no generic consumer may reach around the query boundary into raw storage.
+- Only after that contract is clear should the stored-trilinear backend be exercised through the real `createCavePlanetSpecimen` factory across the existing 3-orientation × 3-phase matrix, the complete route and the existing domain negative controls. Measure clear/penetrating/unresolved/outside-domain counts, visited cells/sub-boxes, worst-case cost and unresolved witnesses.
+- Keep this static-pose query separate from swept movement, support/contact, gravity, orientation and motor response. Do not integrate it into Presence v0 or treat CAVE-001 as the final game world.
+
+### Material workstream remains active
+
+MCC-001 remains a bounded test/reference design, not a selected architecture. Its exact oracle is recorded as 12/12 in a V8 tool-isolate; there is no independent external review or native package gate. The source document still has a stale opening status line saying eight cases, so reconcile that wording when the oracle review is next touched. The aggregate-ledger spatial-composition defect and concurrent-recovery negative control remain valid reasons not to promote the current ledger as spatial custody authority.
