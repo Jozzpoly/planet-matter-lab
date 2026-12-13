@@ -1,6 +1,6 @@
 # PML — Active Run Baton
 
-**Status:** first Presence numerical spike implemented and focused-tested in isolation; full local checkout and package gate remain unavailable  
+**Status:** three Presence numerical kernels are source-present and focused-replayed (21/21 in a V8 tool-isolate); no finite-body query or full local PML package gate yet  
 **Updated:** 2026-12-13 (Europe/Warsaw)  
 **Repository:** `Jozzpoly/planet-matter-lab`
 
@@ -150,3 +150,15 @@ At the end of a substantial work unit, update only what changed:
 ### Material workstream remains active
 
 MCC-001 remains a bounded test/reference design, not a selected architecture. Its exact oracle is recorded as 12/12 in a V8 tool-isolate; there is no independent external review or native package gate. The source document still has a stale opening status line saying eight cases, so reconcile that wording when the oracle review is next touched. The aggregate-ledger spatial-composition defect and concurrent-recovery negative control remain valid reasons not to promote the current ledger as spatial custody authority.
+
+
+## Final recovery checkpoint — commit `16b4031246ab0363341f65c9240bc4214c86b3cf`
+
+- This is the live `main` HEAD at the end of the recovery work. Its parent is `f69d17dddbdec97086c48a0483964a071c1832a7`.
+- The commit adds a seventh trilinear bounds test that invokes the exact repository `sampleTrilinearScalarField` implementation on 65,536 deterministic points over 512 one-cell Float64 grids, with alternating-sign values spanning binary scales around (2^{-1000}) to (2^{1000}). No sampled value escaped the outward enclosure.
+- The three exact test bodies at this HEAD replayed **21/21 PASS** in a V8 tool-isolate: 7 trilinear bound, 7 sphere/AABB, 7 capsule/AABB. Source/test blob identities are retrievable from this commit. This replay strips Node imports and adapts only test registration/assertions; it is **not** native Node `node --test`.
+- No combined native `npm test`, `npm run check` or `npm run build` has run. No current-HEAD GitHub Actions status exists; Actions remain manual-only and were not dispatched.
+- Product source/build provenance remains `2368fd5`; the Presence numerical kernels are experimental-only. No static finite-body query, swept movement, controller, Play/Inspect integration or Owner acceptance exists.
+- The recorded capsule-grid traversal and 99-position depth-20 result from the interrupted conversation are not in Git and cannot be reproduced from the current container. They remain historical scratch claims, not accepted evidence.
+- **Next decision:** define a revision-bound region/range (or static-shape query) capability at the shared World Query boundary. Then implement the smallest stored-trilinear backend through that boundary, factory-backed against actual CAVE-001, and compare the complete existing 3-orientation × 3-phase route/domain matrix. Keep unresolved visible and collect per-query costs. Do not have a general consumer read `grid.values` directly.
+- Continue Material work in parallel at the decision level: independent adversarial review of MCC-001 and comparison of at least two bounded spatial-material candidates against the current aggregate-ledger negative control. Do not mistake MCC's 12/12 V8-isolate result for accepted architecture or native package validation.
