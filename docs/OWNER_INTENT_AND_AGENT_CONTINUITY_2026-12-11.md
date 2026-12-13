@@ -4,7 +4,7 @@
 **Status:** current Owner-intent clarification; supplements the Vision Contract and Campaign Wave 001.  
 **Purpose:** preserve why this project is being pursued and how future agents should continue it. This is not a storage, physics or engine architecture decision.
 
-> Read this after `AI_HANDOFF.md` and before following historical roadmaps. This document records the Owner's long-horizon intent; it does not replace source code, fixtures, tests or current execution evidence.
+> Read this after [AGENT_ENTRY.md](../AGENT_ENTRY.md). This document records the Owner's long-horizon intent; it does not replace source code, fixtures, tests or current execution evidence. `AI_HANDOFF.md` is historical recovery material, not the live entry point.
 
 ## 1. The destination
 
