@@ -132,3 +132,10 @@ The first dedicated roundoff test incorrectly compared a restricted sub-box rang
 
 
 The deterministic test forces both exponent endpoints rather than relying on random coverage to hit them. It contains subnormal input cells, signed zeros and large finite alternating-sign cells. It remains a sampled regression, complementary to (not a replacement for) the analytical error recurrence in the source.
+
+
+## Latest exact-source replay — `a76a09508c1ae68ee7db42a2a492988a0cf933f0`
+
+**22/22 PASS** in a V8 tool-isolate using the exact current committed source and test blobs: 8 trilinear, 7 sphere/AABB and 7 capsule/AABB callbacks. This is not a native Node.js or full repository gate.
+
+The trilinear actual-sampler regression performs 131,072 calls across 1,024 one-cell grids, forcing the binary exponent endpoints `-1074` and `1023`; all returned values were enclosed. The new `32*EPSILON*M + 32*MIN_VALUE` nested-lerp error guard is author-derived and has not received independent adversarial review.

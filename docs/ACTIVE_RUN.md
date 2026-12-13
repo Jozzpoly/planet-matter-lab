@@ -1,6 +1,6 @@
 # PML — Active Run Baton
 
-**Status:** three Presence numerical kernels are source-present and focused-replayed (21/21 in a V8 tool-isolate); no finite-body query or full local PML package gate yet  
+**Status:** three Presence numerical kernels are source-present and focused-replayed (22/22 in a V8 tool-isolate, latest test commit `a76a095`); no finite-body query or full local PML package gate yet  
 **Updated:** 2026-12-13 (Europe/Warsaw)  
 **Repository:** `Jozzpoly/planet-matter-lab`
 
@@ -183,3 +183,14 @@ This remains an author-derived numerical bound, not an independently reviewed pr
 ### Full Float64 exponent-range sampler stress
 
 The permanent actual-sampler regression now covers 1,024 one-cell grids, forcing exponent endpoints `-1074` and `1023` and sampling the intervening range deterministically. Each grid receives 128 samples through `sampleTrilinearScalarField`: **131,072 actual runtime evaluations** total. The corner values are kept finite, alternating in sign, and include subnormal/zero cases. The interval must enclose every returned value.
+
+
+## Latest verified checkpoint — `a76a09508c1ae68ee7db42a2a492988a0cf933f0`
+
+- Live `main` HEAD at this checkpoint: `a76a09508c1ae68ee7db42a2a492988a0cf933f0`.
+- The trilinear kernel now widens the exact multi-affine corner-extrema interval by `32 * Number.EPSILON * maxAbsCorner + 32 * Number.MIN_VALUE`, rounded outward. The source documents the recurrence: one lerp propagates endpoint error by convexity and adds a conservative three-operation Float64 error allowance; three nested stages remain below the selected guard.
+- This is an author-derived arithmetic bound, not an independently reviewed proof. It must not be described as externally validated.
+- The direct test of the actual `sampleTrilinearScalarField` now evaluates **131,072** deterministic positions across 1,024 one-cell grids. It forces the `-1074` and `1023` binary exponent endpoints and covers subnormal through large finite alternating-sign corner values. No runtime sample escaped the interval.
+- The exact committed test bodies at this HEAD replayed **22/22 PASS** in the V8 tool-isolate (8 trilinear, 7 sphere/AABB, 7 capsule/AABB). This harness adapts test registration/import wiring; it is not native `node --test`.
+- The capsule/AABB separation certificate still uses only the axis-separated expanded-AABB broad phase; diagonal false positives may remain `may-overlap`. No later centre-sphere enhancement is committed.
+- No separate adversarial reviewer, native package gate, GitHub Actions run, browser run or Owner acceptance exists.
