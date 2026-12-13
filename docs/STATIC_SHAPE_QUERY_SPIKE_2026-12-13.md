@@ -37,3 +37,17 @@ Not included: swept-volume movement, contact/support selection, gravity/up, cont
 ## Next decisive test
 
 Exercise this query through the actual `createCavePlanetSpecimen({ geometryProfile: 'walkable-room-v1' })` factory over the complete bent route, three radial orientations and three grid phases. Record status rates, sub-box and cell counts, unresolved witnesses and worst-case cost. Preserve domain negative controls. Independently review the interval error recurrence, cell coverage and capsule-cover proof before any movement consumer uses `clear`.
+
+
+## CAVE-001 fixture matrix — local harness result
+
+A temporary Node 22.16.0 harness reconstructed the repository's `createCavePlanetSpecimen` walkable-room path and evaluated 3 radial orientations × 3 grid phases. It ran 36 static queries:
+
+- 9/9 chamber spheres: `clear`.
+- 9/9 full-height chamber capsules: `clear`.
+- 9/9 capsules along the first interior passage segment: `clear`.
+- 9/9 spheres in the solid host shell: `penetrating`, each with a negative witness inside the queried sphere.
+
+Maximum observed subdivision counts were 2,534 for the chamber capsule and 912 for the inner-passage capsule. This indicates the static query is currently useful on this specimen at the existing grid resolution for these poses; it is not evidence that the whole route is traversable or that swept motion is safe.
+
+The permanent regression is now encoded in `tests/cave-static-shape-query.test.js` against the repository factory and adapter imports. The local execution used reconstructed fixture modules rather than a complete exact checkout, so that committed test still needs the native PML package run. The matrix does not cover the final exterior bend, complete route, domain-edge sweep, contact/support or dynamic movement.
