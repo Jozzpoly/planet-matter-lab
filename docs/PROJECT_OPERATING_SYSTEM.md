@@ -121,12 +121,12 @@ A result can hold several labels, but each requires its own receipt. A test of a
 
 ## 8. Branch, browser and automation safety
 
-The former branch-cleanup plan is historical and superseded. `main` is now the sole canonical development line. `revival/boot-to-planet-v0` remains only as a historical snapshot; the Track C donor history is preserved in the ancestry of `main`. Do not create replacement branches or run the old branch-delete helper.
+The former branch-cleanup plan is historical and superseded. `main` is now the sole canonical development line and the only branch ref. The `revival/boot-to-planet-v0` and `research/track-c-c0` refs are gone; their commit histories remain in `main` ancestry. Do not recreate them or run the old branch-delete helper.
 
 - `main` is the sole canonical writable development line. All new PML changes are made directly on `main`.
-- `revival/boot-to-planet-v0` is retained as a historical snapshot only; do not make new commits there.
+- The `revival/boot-to-planet-v0` ref was removed after integration; its commits remain ancestors of `main`.
 - The full Track C donor history (tip `bd413f90079f0ff274f9d47164aa819a73025b81`) is already an ancestor of `main`. Its separate donor application was not copied into the active project tree.
-- The live GitHub branch list after integration contains only `main` and the historical `revival/boot-to-planet-v0` snapshot. No other branches should be created without explicit Owner approval.
+- The latest live GitHub branch list contains exactly one ref: `main`. No other branches should be created without explicit Owner approval.
 - GitHub Actions remain manual-only (`workflow_dispatch`). Do not dispatch or change triggers without explicit approval.
 - There was one open campaign issue (#18) and no open pull requests at audit time.
 - GitHub Actions remain `workflow_dispatch`-only. Do not dispatch a run or restore automatic triggers without explicit Owner approval.

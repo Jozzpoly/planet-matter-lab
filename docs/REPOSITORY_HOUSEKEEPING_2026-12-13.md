@@ -5,11 +5,11 @@
 ## Current repository policy
 
 - `main` is the sole canonical development line.
-- `revival/boot-to-planet-v0` remains as a historical snapshot; no new work belongs there.
+- The `revival/boot-to-planet-v0` ref was removed after integration; its commits remain in `main` ancestry.
 - The deleted `research/track-c-c0` tip is preserved in `main`'s commit ancestry through `19afd2f5a27bf6666f267612f9785924f3409cab`. Its original files were not imported wholesale; see [Track C reconciliation](TRACK_C_DONOR_RECONCILIATION_2026-12-07.md).
-- The live GitHub branch list was checked on 2026-12-13 and contained exactly those two refs. The former 18 redundant refs were no longer present.
+- The latest live GitHub branch list was checked after integration and contained exactly one ref: `main`. The former 18 redundant refs and the revival ref were no longer present.
 - The assistant did not execute the old rename helper. The Owner removed the redundant refs manually. `scripts/prepare-branch-delete.ps1` is a historical artifact and **must not be run**.
-- GitHub returned an empty repository-rulesets list; both existing refs reported `protected=false`. The canonical-main policy is not enforced by a ruleset.
+- GitHub returned an empty repository-rulesets list; the sole `main` ref reports `protected=false`. The canonical-main policy is not enforced by a ruleset.
 
 ## Findings worth retaining
 
