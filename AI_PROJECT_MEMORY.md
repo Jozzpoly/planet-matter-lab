@@ -1,8 +1,8 @@
 # AI Project Memory — Planet Matter Lab
 
-> **Session entry point:** read the root [AI_HANDOFF.md](AI_HANDOFF.md) first. This file is accumulated project knowledge, not the live session pointer. The handoff records the current branch/HEAD, active state, Owner-facing delivery requirements and next action.
+> **Historical accumulated memory.** Start every fresh or resumed session at [AGENT_ENTRY.md](AGENT_ENTRY.md), then [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md). This file preserves first-line research knowledge; it is not the live session pointer.
 
-> **Scope and lineage warning:** this file preserves the first application/research line. It is not a complete or automatically current project truth, and its earlier candidate ranking is not a binding architecture decision. The Research Reset v2 and Track C materials are separate read-only research sources. The Owner has explicitly made `main` read-only. Read [AI_HANDOFF.md](AI_HANDOFF.md), [Branch Lineage Audit](docs/REVIVAL_LINEAGE_AUDIT.md), and [Research Convergence Map](docs/RESEARCH_CONVERGENCE_MAP.md) to understand the full context before continuing.
+> **Scope and lineage warning:** this file preserves the first application/research line. It is not a complete or automatically current project truth, and its earlier candidate ranking is not a binding architecture decision. The Research Reset v2 and Track C materials are separate read-only research sources. The Owner has explicitly made `main` read-only. Read [AGENT_ENTRY.md](AGENT_ENTRY.md) and [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md) first; consult [Branch Lineage Audit](docs/REVIVAL_LINEAGE_AUDIT.md), [Research Convergence Map](docs/RESEARCH_CONVERGENCE_MAP.md), and [Branch Consolidation Ledger](docs/BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) only for their specific historical/research questions.
 
 
 ## Current Owner intent and continuity pointer
