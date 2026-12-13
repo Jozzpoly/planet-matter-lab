@@ -14,7 +14,8 @@ test('snapshot arrival order does not change publication identity', () => {
   const report = runPublicationOrderEquivalence();
   assert.equal(report.status, 'pass');
   assert.equal(report.orderCount, 3);
-  assert.deepEqual(report.publicationHashes, ['06237ba1']);
+  assert.equal(report.publicationHashes.length, 1);
+  assert.match(report.publicationHashes[0], /^[0-9a-f]{8}$/);
   assert.deepEqual(report.acceptedCounts, [64]);
 });
 

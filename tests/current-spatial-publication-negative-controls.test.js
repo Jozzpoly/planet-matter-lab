@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 
 import { IndependentScalarChunk } from '../src/core/chunks/IndependentScalarChunk.js';
 import { ChunkPublicationCoordinator } from '../src/core/publication/ChunkPublicationCoordinator.js';
-import { createChunkSnapshot } from '../src/core/publication/ChunkSnapshot.js';
+import { createChunkSnapshot, createGridIdentity } from '../src/core/publication/ChunkSnapshot.js';
+import { PartialChunkPublicationCoordinator } from '../src/core/publication/PartialChunkPublicationCoordinator.js';
+import { RevisionAwarePartialChunkPublicationCoordinator } from '../src/core/publication/RevisionAwarePartialChunkPublicationCoordinator.js';
 import { ChunkSemanticAuthority } from '../src/core/revisions/ChunkSemanticAuthority.js';
 import { fnv1a32 } from '../src/core/reports/stableHash.js';
 
@@ -65,6 +67,7 @@ test('chunk publication rejects snapshots outside its domain or from a different
   });
   const coordinator = new ChunkPublicationCoordinator({
     globalCellResolution: 2, chunkCellResolution: 2, requiredRevision: 0, requiredOperationSetHash: 'seed',
+    requiredGridIdentity: createGridIdentity(expectedChunk),
   });
 
   assert.equal(coordinator.submit(expectedSnapshot), true);
@@ -88,4 +91,71 @@ test('current FNV-1a 32-bit content signature negative control: distinct values 
   assert.notEqual(first, second);
   assert.equal(fnv1a32(first), 'b496a6f8');
   assert.equal(fnv1a32(second), 'b496a6f8');
+});
+
+test('all publication coordinators reject same-index snapshots from a different world-space grid', () => {
+  const sample = () => -1;
+  const expectedChunk = new IndependentScalarChunk({
+    globalCellResolution: 2,
+    chunkCellResolution: 2,
+    cellOrigin: [0, 0, 0],
+    cellSize: 1,
+    offsetFractions: [0, 0, 0],
+    coordinateDrift: [0, 0, 0],
+    sampler: sample,
+  });
+  const expectedGridIdentity = createGridIdentity(expectedChunk);
+  const variants = [
+    { label: 'cell size', options: { cellSize: 2 } },
+    { label: 'grid phase', options: { offsetFractions: [0.25, 0, 0] } },
+    { label: 'coordinate drift', options: { coordinateDrift: [0.125, 0, 0] } },
+  ];
+
+  for (const variant of variants) {
+    const foreignChunk = new IndependentScalarChunk({
+      globalCellResolution: 2,
+      chunkCellResolution: 2,
+      cellOrigin: [0, 0, 0],
+      cellSize: variant.options.cellSize ?? 1,
+      offsetFractions: variant.options.offsetFractions ?? [0, 0, 0],
+      coordinateDrift: variant.options.coordinateDrift ?? [0, 0, 0],
+      sampler: sample,
+    });
+    const foreignSnapshot = createChunkSnapshot({
+      chunk: foreignChunk,
+      revision: 0,
+      operationSetHash: 'seed',
+    });
+
+    const full = new ChunkPublicationCoordinator({
+      globalCellResolution: 2,
+      chunkCellResolution: 2,
+      requiredRevision: 0,
+      requiredOperationSetHash: 'seed',
+      requiredGridIdentity: expectedGridIdentity,
+    });
+    assert.equal(full.submit(foreignSnapshot), false, `full publication rejects foreign ${variant.label}`);
+    assert.deepEqual(full.finalize().conflicts, [{ key: '0,0,0', reason: 'grid-mismatch' }]);
+
+    const partial = new PartialChunkPublicationCoordinator({
+      globalCellResolution: 2,
+      chunkCellResolution: 2,
+      requiredRevision: 0,
+      requiredOperationSetHash: 'seed',
+      requiredGridIdentity: expectedGridIdentity,
+      targetOrigins: [[0, 0, 0]],
+    });
+    assert.equal(partial.submit(foreignSnapshot), true);
+    assert.deepEqual(partial.finalize().structuralMismatches, ['0,0,0']);
+
+    const revisionAware = new RevisionAwarePartialChunkPublicationCoordinator({
+      globalCellResolution: 2,
+      chunkCellResolution: 2,
+      requiredGridIdentity: expectedGridIdentity,
+      targetOrigins: [[0, 0, 0]],
+      requiredStates: { '0,0,0': { revision: 0, operationSetHash: 'seed' } },
+    });
+    assert.equal(revisionAware.submit(foreignSnapshot), true);
+    assert.deepEqual(revisionAware.finalize().structuralMismatches, ['0,0,0']);
+  }
 });

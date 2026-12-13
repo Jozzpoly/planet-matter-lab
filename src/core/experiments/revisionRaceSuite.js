@@ -2,7 +2,7 @@
 
 import { IndependentScalarChunk, enumerateChunkOrigins } from '../chunks/IndependentScalarChunk.js';
 import { sphereSignedDistance, subtractSphere } from '../geometry/chunkTruth.js';
-import { createChunkSnapshot, operationSetHash } from '../publication/ChunkSnapshot.js';
+import { createChunkSnapshot, createGridIdentity, operationSetHash } from '../publication/ChunkSnapshot.js';
 import { createContentSignedChunkSnapshot } from '../publication/ContentSignedChunkSnapshot.js';
 import { RevisionAwarePartialChunkPublicationCoordinator } from '../publication/RevisionAwarePartialChunkPublicationCoordinator.js';
 import { ChunkSemanticAuthority } from '../revisions/ChunkSemanticAuthority.js';
@@ -18,6 +18,13 @@ const SETTINGS = Object.freeze({
   cavityCenter: Object.freeze([-10 / 3, -10 / 3, -10 / 3]),
 });
 const CELL_SIZE = (2 * SETTINGS.radius) / (SETTINGS.globalCellResolution - 2 * SETTINGS.paddingCells);
+const GRID_IDENTITY = createGridIdentity({
+  globalCellResolution: SETTINGS.globalCellResolution,
+  cellResolution: SETTINGS.chunkCellResolution,
+  cellSize: CELL_SIZE,
+  offsetFractions: [0, 0, 0],
+  coordinateDrift: [0, 0, 0],
+});
 const BAND_WIDTH = referenceTruncatedBandWidth(CELL_SIZE);
 const TARGET = Object.freeze([8, 8, 8]);
 const NEIGHBOR = Object.freeze([16, 8, 8]);
@@ -149,6 +156,7 @@ export const runMixedRevisionPublication = () => {
   const coordinator = new RevisionAwarePartialChunkPublicationCoordinator({
     globalCellResolution: SETTINGS.globalCellResolution,
     chunkCellResolution: SETTINGS.chunkCellResolution,
+    requiredGridIdentity: GRID_IDENTITY,
     targetOrigins: [TARGET],
     requiredStates: authority.requirementsFor(closure),
   });

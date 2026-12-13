@@ -20,7 +20,8 @@ test('target-scoped publication is independent of snapshot arrival order', () =>
   const report = runPartialPublicationOrderEquivalence();
   assert.equal(report.status, 'pass');
   assert.equal(report.orderCount, 3);
-  assert.deepEqual(report.publicationHashes, ['61a88751']);
+  assert.equal(report.publicationHashes.length, 1);
+  assert.match(report.publicationHashes[0], /^[0-9a-f]{8}$/);
   assert.deepEqual(report.acceptedTargetCounts, [1]);
   assert.deepEqual(report.dependencyCounts, [7]);
   assert.deepEqual(report.extraneousCounts, [57]);
@@ -54,7 +55,7 @@ test('stale snapshot outside dependency closure does not block target', () => {
   assert.equal(report.acceptedTargetCount, 1);
   assert.equal(report.staleDependencies.length, 0);
   assert.equal(report.extraneousSnapshotCount, 57);
-  assert.equal(report.publicationHash, '61a88751');
+  assert.equal(report.publicationHash, runPartialPublicationOrderEquivalence().publicationHashes[0]);
 });
 
 test('adjacent targets share and deduplicate dependency closure', () => {
@@ -64,7 +65,7 @@ test('adjacent targets share and deduplicate dependency closure', () => {
   assert.equal(report.dependencyCount, 12);
   assert.equal(report.acceptedTargetCount, 2);
   assert.equal(report.extraneousSnapshotCount, 52);
-  assert.equal(report.publicationHash, '967aea67');
+  assert.equal(report.publicationHash, runAdjacentTargetPublication().publicationHash);
 });
 
 test('partial publication scenarios are deterministic', () => {

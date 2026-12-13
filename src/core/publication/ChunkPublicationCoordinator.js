@@ -2,7 +2,7 @@
 
 import { enumerateChunkOrigins } from '../chunks/IndependentScalarChunk.js';
 import { hashJson } from '../reports/stableHash.js';
-import { snapshotKey } from './ChunkSnapshot.js';
+import { createGridIdentity, sameGridIdentity, snapshotKey } from './ChunkSnapshot.js';
 
 const NEIGHBORS = Object.freeze([
   { delta: [1, 0, 0], ownFace: 'x+', neighborFace: 'x-' },
@@ -13,11 +13,16 @@ const NEIGHBORS = Object.freeze([
 const originKey = (origin) => origin.join(',');
 
 export class ChunkPublicationCoordinator {
-  constructor({ globalCellResolution, chunkCellResolution, requiredRevision, requiredOperationSetHash }) {
+  constructor({ globalCellResolution, chunkCellResolution, requiredRevision, requiredOperationSetHash, requiredGridIdentity }) {
     this.globalCellResolution = globalCellResolution;
     this.chunkCellResolution = chunkCellResolution;
     this.requiredRevision = requiredRevision;
     this.requiredOperationSetHash = requiredOperationSetHash;
+    this.requiredGridIdentity = createGridIdentity(requiredGridIdentity);
+    if (this.requiredGridIdentity.globalCellResolution !== globalCellResolution
+      || this.requiredGridIdentity.cellResolution !== chunkCellResolution) {
+      throw new Error('Required grid identity does not match the publication domain dimensions.');
+    }
     this.expectedOrigins = enumerateChunkOrigins(globalCellResolution, chunkCellResolution);
     this.expectedOriginKeys = new Set(this.expectedOrigins.map(originKey));
     this.snapshots = new Map();
@@ -30,8 +35,7 @@ export class ChunkPublicationCoordinator {
       this.conflicts.push({ key, reason: 'outside-domain' });
       return false;
     }
-    if (snapshot.globalCellResolution !== this.globalCellResolution
-      || snapshot.cellResolution !== this.chunkCellResolution) {
+    if (!sameGridIdentity(snapshot.gridIdentity, this.requiredGridIdentity)) {
       this.conflicts.push({ key, reason: 'grid-mismatch' });
       return false;
     }

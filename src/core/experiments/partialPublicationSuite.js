@@ -2,11 +2,18 @@
 
 import { IndependentScalarChunk, enumerateChunkOrigins } from '../chunks/IndependentScalarChunk.js';
 import { sphereSignedDistance, subtractSphere } from '../geometry/chunkTruth.js';
-import { createChunkSnapshot, operationSetHash } from '../publication/ChunkSnapshot.js';
+import { createChunkSnapshot, createGridIdentity, operationSetHash } from '../publication/ChunkSnapshot.js';
 import { PartialChunkPublicationCoordinator } from '../publication/PartialChunkPublicationCoordinator.js';
 
 const SETTINGS = Object.freeze({ globalCellResolution: 32, chunkCellResolution: 8, radius: 10, paddingCells: 4, revision: 7 });
 const CELL_SIZE = (2 * SETTINGS.radius) / (SETTINGS.globalCellResolution - 2 * SETTINGS.paddingCells);
+const GRID_IDENTITY = createGridIdentity({
+  globalCellResolution: SETTINGS.globalCellResolution,
+  cellResolution: SETTINGS.chunkCellResolution,
+  cellSize: CELL_SIZE,
+  offsetFractions: [0, 0, 0],
+  coordinateDrift: [0, 0, 0],
+});
 const OPERATIONS = Object.freeze([
   { id: 'base:sphere', type: 'sphere', radius: SETTINGS.radius },
   { id: 'edit:center-cavity:1', type: 'subtract-sphere', center: [0, 0, 0], radius: 2.4 },
@@ -44,6 +51,7 @@ const publish = (snapshots, targetOrigins = [SINGLE_TARGET]) => {
     chunkCellResolution: SETTINGS.chunkCellResolution,
     requiredRevision: SETTINGS.revision,
     requiredOperationSetHash: CURRENT_OPERATION_HASH,
+    requiredGridIdentity: GRID_IDENTITY,
     targetOrigins,
   });
   snapshots.forEach((snapshot) => coordinator.submit(snapshot));

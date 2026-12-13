@@ -2,7 +2,7 @@
 
 import { enumerateChunkOrigins } from '../chunks/IndependentScalarChunk.js';
 import { hashJson } from '../reports/stableHash.js';
-import { snapshotKey } from './ChunkSnapshot.js';
+import { createGridIdentity, sameGridIdentity, snapshotKey } from './ChunkSnapshot.js';
 
 const FACE_NEIGHBORS = Object.freeze([
   { delta: [1, 0, 0], ownFace: 'x+', neighborFace: 'x-' },
@@ -16,10 +16,15 @@ const originKey = (origin) => origin.join(',');
 const parseOrigin = (key) => key.split(',').map(Number);
 
 export class RevisionAwarePartialChunkPublicationCoordinator {
-  constructor({ globalCellResolution, chunkCellResolution, targetOrigins, requiredStates }) {
+  constructor({ globalCellResolution, chunkCellResolution, requiredGridIdentity, targetOrigins, requiredStates }) {
     if (!Array.isArray(targetOrigins) || targetOrigins.length === 0) throw new Error('At least one target origin is required.');
     this.globalCellResolution = globalCellResolution;
     this.chunkCellResolution = chunkCellResolution;
+    this.requiredGridIdentity = createGridIdentity(requiredGridIdentity);
+    if (this.requiredGridIdentity.globalCellResolution !== globalCellResolution
+      || this.requiredGridIdentity.cellResolution !== chunkCellResolution) {
+      throw new Error('Required grid identity does not match the publication domain dimensions.');
+    }
     this.domainOrigins = new Set(enumerateChunkOrigins(globalCellResolution, chunkCellResolution).map(originKey));
     this.requiredStates = requiredStates instanceof Map ? new Map(requiredStates) : new Map(Object.entries(requiredStates));
     this.targetKeys = new Set();
@@ -69,7 +74,7 @@ export class RevisionAwarePartialChunkPublicationCoordinator {
       if (snapshot.revision !== expected.revision || snapshot.operationSetHash !== expected.operationSetHash) {
         stateMismatches.push({ key, expected, actual: { revision: snapshot.revision, operationSetHash: snapshot.operationSetHash } });
       }
-      if (snapshot.cellResolution !== this.chunkCellResolution || snapshot.globalCellResolution !== this.globalCellResolution) structuralMismatches.push(key);
+      if (!sameGridIdentity(snapshot.gridIdentity, this.requiredGridIdentity)) structuralMismatches.push(key);
     }
 
     for (const targetKey of this.targetKeys) {
