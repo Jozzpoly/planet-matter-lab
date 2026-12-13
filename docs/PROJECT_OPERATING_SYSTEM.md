@@ -143,8 +143,6 @@ The next source delivery should be one coherent batch, not a series of hotfix pa
 
 Converge only when Presence and material operations can act on the same world identity/revision. Do not select a global representation, build a universal Matter framework or add research lanes merely to show activity.
 
-Converge only when both Presence and material operations can act on the same world identity/revision. Do not select a global representation, build a universal Matter framework, consolidate history or add more research lanes merely to show activity.
-
 ## 10. Documentation discipline
 
 - This is the single compact operating pointer. Change it when live branch, source/test checkpoint, active campaign gate, critical risk or operating policy changes.
