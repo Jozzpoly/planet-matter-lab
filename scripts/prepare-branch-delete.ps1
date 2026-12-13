@@ -88,6 +88,22 @@ if (-not $before.ContainsKey('revival/boot-to-planet-v0')) {
 }
 $revivalHeadAtStart = $before['revival/boot-to-planet-v0'].Sha
 
+# Only the audited branch set and its explicitly named DELETE replacements are allowed.
+# This also makes a partially completed run resumable without touching unrelated refs.
+$allowedNames = @{
+    'main' = $true
+    'revival/boot-to-planet-v0' = $true
+    'research/track-c-c0' = $true
+}
+foreach ($item in $Plan) {
+    $allowedNames[$item.Old] = $true
+    $allowedNames[$DeletePrefix + $item.Old] = $true
+}
+$unexpected = @($before.Keys | Where-Object { -not $allowedNames.ContainsKey($_) })
+if ($unexpected.Count -gt 0) {
+    throw "Unexpected branch refs exist outside the audited cleanup set: $($unexpected -join ', '). Re-audit before proceeding."
+}
+
 # Stop if any open pull request uses a source or destination branch.
 $openPulls = Invoke-Gh -Arguments @('api', "repos/$Repo/pulls?state=open&per_page=100")
 $pullList = ConvertFrom-Json -InputObject ($openPulls | Out-String)
