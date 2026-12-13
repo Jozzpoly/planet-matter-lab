@@ -33,7 +33,9 @@ export const createCavePlanetSpecimen = (options = {}) => {
   const passageRadius = options.passageRadius ?? (planetaryRamp ? 1.15 : 0.5);
   const chamberDistance = options.chamberDistance ?? (walkable ? 6.6 : 7.8);
   const passageEndRadius = options.passageEndRadius ?? (walkable ? planetRadius + 0.7 : 10.7);
-  const halfExtent = options.halfExtent ?? (walkable ? Math.max(11, planetRadius + 1) : 11);
+  const halfExtent = options.halfExtent ?? (planetaryRamp
+    ? Math.max(13, planetRadius + 2 * passageRadius + 0.6)
+    : walkable ? Math.max(11, planetRadius + 1) : 11);
   const referenceCellSize = 22 / 56;
   const cellResolution = options.cellResolution ?? (walkable
     ? Math.max(56, Math.ceil((2 * halfExtent) / referenceCellSize))
@@ -53,6 +55,9 @@ export const createCavePlanetSpecimen = (options = {}) => {
   }
   if (!(halfExtent > planetRadius + 0.25) || !Number.isFinite(halfExtent)) {
     throw new Error('Grid half extent must contain the planet and a positive exterior margin.');
+  }
+  if (planetaryRamp && halfExtent < planetRadius + 2 * passageRadius + 0.5) {
+    throw new Error('The planetary-ascent grid must contain the complete passage and its exterior margin.');
   }
   if (offsetFractions.some((value) => Math.abs(value) > 0.49)) throw new Error('Grid offsets must be within [-0.49, 0.49].');
 

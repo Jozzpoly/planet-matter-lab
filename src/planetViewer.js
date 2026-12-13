@@ -74,7 +74,7 @@ if(isCaveMode){const descriptionMeta=document.querySelector('meta[name="descript
 const canvas=/** @type {HTMLCanvasElement} */(byId('planet-canvas'));
 const status=byId('renderer-status');
 const state=byId('frame-info');
-const caveSource=isCaveMode?createCavePlanetSpecimen(isRoundedCaveMode?{geometryProfile:caveProfile,halfExtent:12,cellResolution:62}:{}):null;
+const caveSource=isCaveMode?createCavePlanetSpecimen(isRoundedCaveMode?{geometryProfile:caveProfile,halfExtent:isPlanetaryRampMode?13:12,cellResolution:isPlanetaryRampMode?66:62}:{}):null;
 const caveProjection=isCaveMode?createCavePlanetProjection(caveSource):null;
 const specimen=isCaveMode
   ? createCavePlanetViewerSpecimen(caveSource,caveProjection)
@@ -114,7 +114,7 @@ const bootCaveViewer=()=>{
   hide('planet-view-buttons');
   byId('cave-view-buttons').hidden=false;
   const title=document.querySelector('.brand-lockup h1');
-  if(title)title.textContent=isWalkableCaveMode?'CAVE-001 · Walkable room candidate':'CAVE-001 · Planet interior';
+  if(title)title.textContent=isPlanetaryRampMode?'CAVE-001 · Planetary ascent candidate':isWalkableCaveMode?'CAVE-001 · Walkable room candidate':'CAVE-001 · Planet interior';
   const eyebrow=document.querySelector('.brand-lockup .eyebrow');
   if(eyebrow)eyebrow.textContent='PLANET MATTER LAB · WORLD INSPECT';
   byId('build-stamp').textContent=ACTIVE_BUILD_ID;

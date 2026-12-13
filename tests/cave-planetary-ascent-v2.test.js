@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createCavePlanetSpecimen } from '../src/core/world/CavePlanetSpecimen.js';
+import { createCaveWalkablePlanetTruth } from '../src/core/geometry/CaveWalkablePlanetTruth.js';
 import { createCaveWalker, CAVE_WALKER_BODY } from '../src/core/world/CaveWalkingMotor.js';
 import { createTrilinearWorldQuery } from '../src/core/world/createTrilinearWorldQuery.js';
 
@@ -39,7 +40,7 @@ const gravityFor=radius=>position=>{
 test('planetary-ascent-v2 preserves the old default and keeps its ascent separate from the room walker',()=>{
   const baseline=createCavePlanetSpecimen();
   const oldRoom=createCavePlanetSpecimen({geometryProfile:'walkable-room-v1'});
-  const ascent=createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2',halfExtent:12,cellResolution:62});
+  const ascent=createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2'});
   assert.equal(baseline.metadata.geometryProfile,'radial-chamber-v0');
   assert.equal(oldRoom.metadata.geometryProfile,'walkable-room-v1');
   assert.equal(ascent.metadata.geometryProfile,'walkable-planetary-ramp-v2');
@@ -47,6 +48,8 @@ test('planetary-ascent-v2 preserves the old default and keeps its ascent separat
   assert.equal(ascent.metadata.passagePathProfile,'planetary-ascent-v2');
   assert.equal(ascent.metadata.passagePoints.length,65);
   assert.equal(ascent.metadata.passageRadius,1.15);
+  assert.equal(ascent.metadata.halfExtent,13);
+  assert.equal(ascent.metadata.cellResolution,66);
   assert.equal(oldRoom.metadata.passageRadius,0.5);
 });
 
@@ -74,8 +77,30 @@ test('the ramp leaves the chamber floor tangentially and has a bounded planetary
   assert.ok(distance(firstPose.center,firstWalker.position)<1e-7,'passage floor and room spawn must be position-continuous');
 });
 
+test('planetary ascent keeps its floor-tangent launch and far-side exit under six world orientations',()=>{
+  const orientations=[[3,2,6],[1,0,0],[0,1,0],[0,0,-1],[-2,4,1],[1,-3,5]];
+  for(const radialDirection of orientations){
+    const truth=createCaveWalkablePlanetTruth({
+      radialDirection,passagePathProfile:'planetary-ascent-v2',
+      passageRadius:1.15,unionBlend:0.08,
+    });
+    const points=truth.metadata.passagePoints;
+    const radial=normalize(truth.metadata.radialDirection);
+    const firstStep=normalize(subtract(points[1],points[0]));
+    assert.ok(Math.abs(dot(firstStep,radial))<0.03);
+    let previousRadius=0;
+    for(const sample of points){
+      const radius=length(sample);
+      assert.ok(radius>previousRadius,'ascent radius must increase monotonically');
+      previousRadius=radius;
+    }
+    assert.ok(dot(normalize(truth.metadata.entranceDirection),radial)<-0.9);
+    assert.ok(truth.metadata.passageMaximumGradeRadians<Math.PI/12);
+  }
+});
+
 test('stored trilinear field certifies finite capsule clearance at distributed points along the ramp',()=>{
-  const specimen=createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2',halfExtent:12,cellResolution:62});
+  const specimen=createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2'});
   const query=createTrilinearWorldQuery({
     specimen,worldId:'CAVE-001-planetary-ramp-test',worldRevision:specimen.metadata.specimenVersion,
     sampleGravity:gravityFor(specimen.metadata.planetRadius),sweptCapsuleMaxDepth:8,sweptCapsuleMaxQueries:256,
