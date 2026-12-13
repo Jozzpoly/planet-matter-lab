@@ -18,6 +18,10 @@ The project has several divergent research lines. Do not treat the default branc
 
 Campaign tracker: https://github.com/Jozzpoly/planet-matter-lab/issues/18
 
+## Repository structure and branch cleanup
+
+The branch target is three refs: `main`, `revival/boot-to-planet-v0`, and `research/track-c-c0`. The [Branch Consolidation Ledger](docs/BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) records which 18 historical refs are redundant and why the two divergent research lineages must remain preserved. The ledger does not mean deletion has already occurred.
+
 ## Research workspace navigation
 
 The main Workbench and the Grounding, Transition Stress, and Feature Projection instruments link to one another. Each remains a separate research instrument with independent state and explicit scope; the links are navigation, not a claim that the tools share one runtime or scientific authority.
