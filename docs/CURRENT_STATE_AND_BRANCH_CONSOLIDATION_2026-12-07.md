@@ -1,5 +1,7 @@
 # Current recovery, evidence and branch-consolidation state
 
+> **Historical snapshot — 2026-12-07.** The package receipts, branch counts and next actions below apply to their recorded dates. The current native receipt is in `evidence/native/2026-12-13-owner-partial-gate.json`; the current branch inventory is in [Branch Consolidation Ledger](BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md). Start at [AGENT_ENTRY.md](../AGENT_ENTRY.md), not at this historical snapshot.
+
 **Date:** 2026-12-07 (Europe/Warsaw)  
 **Repository:** Jozzpoly/planet-matter-lab  
 **Writable campaign:** `revival/boot-to-planet-v0`  
