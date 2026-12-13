@@ -5,7 +5,7 @@
 **Implementation baseline before this charter:** 32aeaea13c942a7e7db247666b640830f601882f  
 **Status:** active campaign charter; hypotheses are deliberately not implementation decisions.
 
-This is the current operational direction for the first high-rigor campaign after the CAVE-001 recovery and audit. It supersedes conflicting next-action sequencing in older roadmaps, but does not erase their source findings, negative controls, Owner observations or the Vision Contract. Read it with AI_HANDOFF.md first.
+This is the current operational direction for the first high-rigor campaign after the CAVE-001 recovery and audit. It supersedes conflicting next-action sequencing in older roadmaps, but does not erase their source findings, negative controls, Owner observations or the Vision Contract. Start with [AGENT_ENTRY.md](../AGENT_ENTRY.md), then use the live Project Operating System to resolve current state before consulting this campaign record.
 
 ---
 
