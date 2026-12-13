@@ -14,13 +14,13 @@ The project is not a spherical Minecraft clone. It investigates one real three-d
 
 ## Revival campaign
 
-The project has several divergent research lines. Do not treat the default branch as the complete project history. The controlled convergence work is recorded in [`docs/REVIVAL_CAMPAIGN.md`](docs/REVIVAL_CAMPAIGN.md) and [`docs/REVIVAL_LINEAGE_AUDIT.md`](docs/REVIVAL_LINEAGE_AUDIT.md) on branch `revival/boot-to-planet-v0`. `main` is read-only by explicit Owner instruction. The campaign branch is the only writable synthesis line, not a promotion path into `main`. GitHub reported branch protection disabled on all 21 refs at the 2026-12-13 audit; the read-only policy is currently process-enforced, not server-enforced.
+`main` is now the canonical development line. The former `revival/boot-to-planet-v0` synthesis history, including the recovered Track C ancestry, has been integrated into `main` with a two-parent merge commit. The old campaign and lineage documents remain useful historical research records, but do not override the current mainline policy.
 
 Campaign tracker: https://github.com/Jozzpoly/planet-matter-lab/issues/18
 
 ## Repository structure and branch cleanup
 
-The branch target is three refs: `main`, `revival/boot-to-planet-v0`, and `research/track-c-c0`. The [Branch Consolidation Ledger](docs/BRANCH_CONSOLIDATION_LEDGER_2026-12-13.md) records the 18 redundant refs, exact `DELETE/` destinations, and the guarded [rename helper](scripts/prepare-branch-delete.ps1). The broader cleanup policy is in [Repository Housekeeping](docs/REPOSITORY_HOUSEKEEPING_2026-12-13.md). Download the script, run it with authenticated GitHub CLI, then delete the 18 `DELETE/` refs in GitHub. Do not delete the three retained branches.
+The live branch policy is one working line: `main`. The old branch ledger and housekeeping plan are historical snapshots of a superseded cleanup attempt. Do not run the old PowerShell helper or recreate deleted branches. `revival/boot-to-planet-v0` remains only as a historical snapshot; no development should continue there.
 
 ## Research workspace navigation
 
@@ -195,7 +195,7 @@ The revival Workbench registry now includes four pre-existing topology experimen
 - `TOP-003` — two enclosed cavities; the host remains one connected solid, while its boundary mesh has three connected components;
 - `TOP-004` — compares whole-grid extraction with aligned and shifted extraction regions on one shared scalar grid.
 
-These are scalar-field/topology experiments, not an authoritative editable matter volume, independent chunk ownership, LOD continuity, or a full planet viewer. The triangles are explicitly non-authoritative. On `revival/boot-to-planet-v0`, fixed diagnostic sections are now attached to the four TOP reports: shell, tunnel, cavities, and a whole/aligned/shifted partition comparison. They compare analytic contours with intersections from the same run's full-resolution triangle mesh and check closed-loop topology. See `docs/TOPOLOGY_SECTION_V0.md`. The Owner's 178/178 tests, 160 syntax-checked modules, build, and the four Opera TOP runs verify the preceding registry baseline, not this new section revision. The section changes still need local test/check/build and browser/Owner verification.
+These are scalar-field/topology experiments, not an authoritative editable matter volume, independent chunk ownership, LOD continuity, or a full planet viewer. The triangles are explicitly non-authoritative. On the integrated mainline, fixed diagnostic sections are now attached to the four TOP reports: shell, tunnel, cavities, and a whole/aligned/shifted partition comparison. They compare analytic contours with intersections from the same run's full-resolution triangle mesh and check closed-loop topology. See `docs/TOPOLOGY_SECTION_V0.md`. The Owner's 178/178 tests, 160 syntax-checked modules, build, and the four Opera TOP runs verify the preceding registry baseline, not this new section revision. The section changes still need local test/check/build and browser/Owner verification.
 
 Workbench entry points:
 
