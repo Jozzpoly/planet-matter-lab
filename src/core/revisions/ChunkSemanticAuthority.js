@@ -40,13 +40,20 @@ export class ChunkSemanticAuthority {
   commit({ affectedOrigins, operationSetHash }) {
     if (!Array.isArray(affectedOrigins) || affectedOrigins.length === 0) throw new Error('Affected origins are required.');
     if (typeof operationSetHash !== 'string' || operationSetHash.length === 0) throw new Error('Operation-set hash is required.');
-    this.commitId += 1;
     const affectedKeys = [...new Set(affectedOrigins.map(originKey))];
+
+    // Validate the entire target set before changing revisions, accepted snapshots or work tickets.
     for (const key of affectedKeys) {
       if (!this.states.has(key)) throw new Error(`Unknown chunk ${key}.`);
-      this.states.set(key, { revision: this.commitId, operationSetHash });
+    }
+
+    const nextCommitId = this.commitId + 1;
+    for (const key of affectedKeys) {
+      this.states.set(key, { revision: nextCommitId, operationSetHash });
       this.acceptedSnapshots.delete(key);
     }
+    this.commitId = nextCommitId;
+
     for (const ticket of this.tickets.values()) {
       if (ticket.status === 'active' && affectedKeys.includes(ticket.chunkKey)) ticket.status = 'superseded';
     }

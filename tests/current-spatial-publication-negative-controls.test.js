@@ -7,11 +7,12 @@ import { createChunkSnapshot } from '../src/core/publication/ChunkSnapshot.js';
 import { ChunkSemanticAuthority } from '../src/core/revisions/ChunkSemanticAuthority.js';
 import { fnv1a32 } from '../src/core/reports/stableHash.js';
 
-test('current chunk semantic authority negative control: a rejected multi-origin commit can mutate earlier valid origins', () => {
+test('chunk semantic authority rejects invalid multi-origin commits atomically', () => {
   const authority = new ChunkSemanticAuthority({
     origins: [[0, 0, 0], [1, 0, 0]],
     initialOperationSetHash: 'seed',
   });
+  const pending = authority.issueWork([0, 0, 0]);
 
   assert.throws(
     () => authority.commit({
@@ -22,14 +23,40 @@ test('current chunk semantic authority negative control: a rejected multi-origin
   );
 
   assert.deepEqual(authority.stateFor([0, 0, 0]), {
-    revision: 1,
-    operationSetHash: 'edit:invalid-target',
+    revision: 0,
+    operationSetHash: 'seed',
   });
   assert.deepEqual(authority.stateFor([1, 0, 0]), {
     revision: 0,
     operationSetHash: 'seed',
   });
-  assert.equal(authority.commitId, 1);
+  assert.equal(authority.commitId, 0);
+  assert.equal(authority.tickets.get(pending.ticketId).status, 'active');
+
+  const stillCurrent = authority.completeWork(pending.ticketId, {
+    cellOrigin: [0, 0, 0],
+    revision: 0,
+    operationSetHash: 'seed',
+    snapshotHash: 'valid-snapshot-after-rejected-commit',
+  });
+  assert.equal(stillCurrent.status, 'accepted', 'work from the unchanged revision remains valid');
+});
+
+test('chunk semantic authority commits all valid target revisions under one commit id', () => {
+  const authority = new ChunkSemanticAuthority({
+    origins: [[0, 0, 0], [1, 0, 0]],
+    initialOperationSetHash: 'seed',
+  });
+
+  const result = authority.commit({
+    affectedOrigins: [[0, 0, 0], [1, 0, 0]],
+    operationSetHash: 'edit:valid',
+  });
+
+  assert.equal(result.commitId, 1);
+  assert.deepEqual(result.affectedKeys, ['0,0,0', '1,0,0']);
+  assert.deepEqual(authority.stateFor([0, 0, 0]), { revision: 1, operationSetHash: 'edit:valid' });
+  assert.deepEqual(authority.stateFor([1, 0, 0]), { revision: 1, operationSetHash: 'edit:valid' });
 });
 
 test('current full chunk publication negative control: an out-of-domain snapshot can be counted as accepted', () => {
