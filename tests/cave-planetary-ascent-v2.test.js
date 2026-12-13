@@ -105,6 +105,15 @@ test('planetary ascent keeps its floor-tangent launch and far-side exit under si
   }
 });
 
+test('the passage-axis derivative is unresolved rather than fabricated',()=>{
+  const specimen=createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2'});
+  const axis=specimen.metadata.passagePoints[22];
+  const result=specimen.analyticTruth.sampleDetailed(point(axis));
+  assert.ok(result.value>0,'the centreline lies in cave air');
+  assert.equal(result.gradientStatus,'unresolved-passage-axis');
+  assert.equal(result.gradient,null);
+});
+
 test('the accelerated passage sampler agrees with brute-force polyline distance away from the chamber',()=>{
   const specimen=createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2'});
   const {metadata,analyticTruth}=specimen;

@@ -134,12 +134,16 @@ const samplePassageTube = (point, tree, radius) => {
 
     const leftDistance = pointToBoundsDistanceSquared(point, node.left);
     const rightDistance = pointToBoundsDistanceSquared(point, node.right);
+    const canVisit = (distance) => distance <= state.distanceSquared
+      + (Number.isFinite(state.distanceSquared)
+        ? 64 * Number.EPSILON * Math.max(1, state.distanceSquared)
+        : 0);
     if (leftDistance <= rightDistance) {
-      if (leftDistance <= state.distanceSquared + tolerance) visit(node.left);
-      if (rightDistance <= state.distanceSquared + tolerance) visit(node.right);
+      if (canVisit(leftDistance)) visit(node.left);
+      if (canVisit(rightDistance)) visit(node.right);
     } else {
-      if (rightDistance <= state.distanceSquared + tolerance) visit(node.right);
-      if (leftDistance <= state.distanceSquared + tolerance) visit(node.left);
+      if (canVisit(rightDistance)) visit(node.right);
+      if (canVisit(leftDistance)) visit(node.left);
     }
   };
 
