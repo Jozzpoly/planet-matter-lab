@@ -44,5 +44,34 @@
     "This receipt does not establish Presence v1, spatial cut/lift/place, persistent world edits, save/load, or Owner acceptance of a playable planet.",
     "The receipt does not apply to executable source or test changes committed after the tested package."
   ],
-  "sourceUrl": "https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7662803027"
+  "sourceUrl": "https://github.com/Jozzpoly/planet-matter-lab/issues/18#issuecomment-7662803027",
+  "testedCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+  "packageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
+  "archiveUrl": "https://github.com/Jozzpoly/planet-matter-lab/archive/3e83897425ebe74f80a942d455c6948376fbe1c9.zip",
+  "sourceCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+  "testCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
+  "node": "v24.16.0",
+  "npmTest": {
+    "status": "passed",
+    "total": 442,
+    "passed": 442,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "npmRunCheck": {
+    "status": "passed",
+    "javascriptModules": 248
+  },
+  "npmRunBuild": {
+    "status": "passed",
+    "description": "Owner-confirmed production build completed successfully."
+  },
+  "npmRunServe": {
+    "status": "not-reported"
+  },
+  "statusCode": "owner-supplied-exact-package-pass",
+  "scopeKind": "exact-owner-tested-package-source-test-checkpoint",
+  "evidence": "Owner supplied the exact Windows command receipt in Issue #18. This evidence is limited to the recorded package/source/test checkpoint and does not imply browser or product acceptance."
 }
