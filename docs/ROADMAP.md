@@ -88,7 +88,7 @@ A nearby wall must not turn the character's up direction merely because its fiel
 
 ### P3 — Turn the query into a place
 
-The product path must eventually include a readable exterior, meaningful planetary scale and horizon, a connected natural interior, reliable movement and useful environmental cues. CAVE-001 and `walkable-room-v1` remain Inspect research fixtures until a separate Play implementation is verified and accepted.
+The product path must eventually include a readable exterior, meaningful planetary scale and horizon, a connected natural interior, reliable movement and useful environmental cues. K6 has now source-wired a GravityAligned finite-capsule preview into the explicit `walkable-planetary-ramp-v2` Viewer profile, but it has not been run in the target browser or accepted by the Owner; surface bond is OFF and the canonical depth-9 default is unchanged. CAVE-001 and `walkable-room-v1` remain research fixtures, not accepted Play.
 
 **Presence exit gate:** a finite body traverses the actual connected exterior/interior route in a source-bound build; adversarial tests cover continuous motion and boundaries; support, gravity and orientation behave as declared; the result is browser-observed and then Owner-tested before any product acceptance claim.
 
