@@ -466,6 +466,10 @@ const bootCaveViewer=()=>{
   const gravityWalkerKeys=new Set();
   const gravityWalkerFixedStep=1/60;
   const gravityWalkerStepCosts=[];
+  let gravityWalkerTotalSteps=0;
+  let gravityWalkerGroundedSteps=0;
+  let gravityWalkerSupportTransitions=0;
+  let gravityWalkerPreviousGrounded=null;
   let gravityWalkerGapResult={status:'not-measured'};
   let gravityWalkerGapCost=0;
   let gravityWalkerLastStepCost=0;
@@ -500,17 +504,23 @@ const bootCaveViewer=()=>{
       const speed=Math.hypot(...walker.velocity);
       const average=gravityWalkerStepCosts.length
         ? gravityWalkerStepCosts.reduce((sum,value)=>sum+value,0)/gravityWalkerStepCosts.length : 0;
+      const sortedCosts=[...gravityWalkerStepCosts].sort((a,b)=>a-b);
+      const p95=sortedCosts.length?sortedCosts[Math.ceil(sortedCosts.length*0.95)-1]:0;
       const maximum=gravityWalkerStepCosts.length
         ? Math.max(...gravityWalkerStepCosts) : 0;
+      const groundedPercent=gravityWalkerTotalSteps
+        ? 100*gravityWalkerGroundedSteps/gravityWalkerTotalSteps : 0;
       presenceStatus.textContent=(walker.grounded?'GROUNDED':'AIRBORNE')
-        +' · '+format(speed,2)+' wu/s · gravity-aligned · surface bond OFF';
+        +' · '+format(speed,2)+' wu/s · '+format(groundedPercent,1)+'% grounded · '
+        +gravityWalkerSupportTransitions+' transitions · gravity-aligned · surface bond OFF';
       presenceStatus.dataset.state=walker.collisionStatus.startsWith('unresolved')
         ? 'error' : walker.grounded ? 'grounded' : 'active';
       presenceNormalGap.textContent=gravityWalkerGapResult.status==='resolved'
-        ? format(gravityWalkerGapResult.normalGap,4)+' wu · local support normal'
+        ? format(gravityWalkerGapResult.normalGap,4)+' wu · local support normal · '
+          +format(gravityWalkerGapCost,2)+' ms probe'
         : gravityWalkerGapResult.status+' · '+(gravityWalkerGapResult.reason??'');
       presenceStepCost.textContent=format(gravityWalkerLastStepCost,2)+' ms last · '
-        +format(average,2)+' avg · '+format(maximum,2)+' max';
+        +format(average,2)+' avg · '+format(p95,2)+' p95 · '+format(maximum,2)+' max';
       document.documentElement.dataset.pmlPresenceEngine='gravity-aligned-capsule';
       document.documentElement.dataset.pmlSurfaceBond='off';
       document.documentElement.dataset.pmlNormalGapStatus=gravityWalkerGapResult.status;
@@ -536,6 +546,10 @@ const bootCaveViewer=()=>{
     gravityWalkerReadoutTimestamp=0;
     gravityWalkerLastGapTimestamp=0;
     gravityWalkerStepCosts.length=0;
+    gravityWalkerTotalSteps=0;
+    gravityWalkerGroundedSteps=0;
+    gravityWalkerSupportTransitions=0;
+    gravityWalkerPreviousGrounded=null;
     gravityWalkerLastStepCost=0;
     gravityWalkerGapResult={status:'not-measured'};
     setGravityWalkerReadout(performance.now());
@@ -550,12 +564,18 @@ const bootCaveViewer=()=>{
     try{
       while(gravityWalkerAccumulator>=gravityWalkerFixedStep&&steps<3){
         const started=performance.now();
-        gravityWalkerController.step({
+        const stepped=gravityWalkerController.step({
           forward:(gravityWalkerKeys.has('KeyW')?1:0)-(gravityWalkerKeys.has('KeyS')?1:0),
           strafe:(gravityWalkerKeys.has('KeyD')?1:0)-(gravityWalkerKeys.has('KeyA')?1:0),
           jump:gravityWalkerJumpQueued,
         },gravityWalkerFixedStep);
         gravityWalkerLastStepCost=performance.now()-started;
+        gravityWalkerTotalSteps++;
+        if(stepped.grounded)gravityWalkerGroundedSteps++;
+        if(gravityWalkerPreviousGrounded!==null&&gravityWalkerPreviousGrounded!==stepped.grounded){
+          gravityWalkerSupportTransitions++;
+        }
+        gravityWalkerPreviousGrounded=stepped.grounded;
         gravityWalkerStepCosts.push(gravityWalkerLastStepCost);
         if(gravityWalkerStepCosts.length>60)gravityWalkerStepCosts.shift();
         gravityWalkerJumpQueued=false;
