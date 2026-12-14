@@ -4,7 +4,7 @@
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "main",
   "sourceCodeCheckpoint": "f4fa47ad7f114931b8a52242f8d17a2817ba44a7",
-  "sourceTestCheckpoint": "6555c015362b88ac9dd8c233c028eaa0e391593d",
+  "sourceTestCheckpoint": "b5c122082d1cc3118f5ebeaec17a6a384301f2e6",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
@@ -13,8 +13,8 @@
   },
   "semantics": {
     "sourceCodeCheckpoint": "The standard PLANET and CAVE Viewer runtime derive buildBranch from the built document's data-pml-build-branch metadata; the stale deleted-branch literal has been removed. The GravityAlignedPawnAdapter remains standalone and unused by planetViewer.js.",
-    "sourceTestCheckpoint": "Source/test checkpoint 6555c01 refreshes tests/agent-capabilities.test.js to the canonical main branch policy and current release checkpoints, and refreshes tests/cave-planet-inspect-contract.test.js for the current explicit planetary-ascent profile and query wiring. The tests have not been executed in this session. No full npm test/check/build, browser Play or Owner acceptance is claimed.",
+    "sourceTestCheckpoint": "Source/test checkpoint b5c1220 adds an exact-rational positive-span boundedness cross-check to the MCC-001 reference oracle. It compares a separate 1/2/3-normal conic representation criterion against the existing pairwise-cross-product criterion. The repository test is committed but has not been run through native node --test or the full package gate in this session. No full npm test/check/build, browser Play or Owner acceptance is claimed.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Canonical branch: main. Runtime source checkpoint: f4fa47ad7f114931b8a52242f8d17a2817ba44a7. Test checkpoint: 6555c015362b88ac9dd8c233c028eaa0e391593d. The standard PLANET and CAVE Viewer now read buildBranch from HTML build metadata. Updated contract tests track the current canonical main policy and current ramp profile/query wiring; they have not been executed here. The gravity-aligned pawn adapter remains standalone and unused by planetViewer.js. Muse's latest local report recommends maxDepth 14 after d13 failed 4/6 orientation/phase sets; the exact d14 patch/test and full package gate are still absent. Reported surface walking reaches the probe boundary (foot gap 0.036→0.0995) and the post-exit run is 93% grounded; this is reachability, not stable-contact acceptance. The full native package gate and browser Play remain unverified."
+  "note": "Canonical branch: main. Runtime source checkpoint: f4fa47ad7f114931b8a52242f8d17a2817ba44a7. Test checkpoint: b5c122082d1cc3118f5ebeaec17a6a384301f2e6. MCC-001 now includes a separate exact-rational positive-span boundedness cross-check, in addition to the original pairwise-cross-product test. The new test is committed but not native-executed in this session. The gravity-aligned pawn adapter remains standalone and unused by planetViewer.js. Muse's d14 depth candidate and raw matrix are still absent from GitHub main; main's static query default remains depth 9. Stable curved-surface contact, current native package gate, browser Play and Owner acceptance remain unverified."
 }
