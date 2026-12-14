@@ -18,7 +18,7 @@ const normalize = (v) => {
   if (!(magnitude > EPSILON) || !Number.isFinite(magnitude)) return null;
   return scale(v, 1 / magnitude);
 };
-const freezeVector = (v) => Object.freeze([...v]);
+const freezeVector = (v) => Object.freeze(v.map((value) => value === 0 ? 0 : value));
 const freezeFrame = (frame) => Object.freeze({
   right: freezeVector(frame.right),
   up: freezeVector(frame.up),
