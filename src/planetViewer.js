@@ -451,7 +451,7 @@ const bootCaveViewer=()=>{
   }
   window.__planetViewer={
     buildId:ACTIVE_BUILD_ID,
-    buildBranch:'main',
+    buildBranch:document.documentElement.dataset.pmlBuildBranch||null,
     worldId:'CAVE-001',
     geometryProfile:meta.geometryProfile,
     specimen,
@@ -842,7 +842,7 @@ restoreLinkProfile();
 document.documentElement.dataset.viewerState='ready';
 window.__planetViewer={
   buildId:BUILD_ID,
-  buildBranch:'revival/boot-to-planet-v0',
+  buildBranch:document.documentElement.dataset.pmlBuildBranch||null,
   specimen,
   viewport,
   stats,

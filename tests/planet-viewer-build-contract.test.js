@@ -21,7 +21,9 @@ test('PLANET-001 exposes a stable visible build identity and measurable section 
 
   assert.ok(viewer.includes("const BUILD_ID='" + buildId + "';"));
   assert.ok(viewer.includes('document.documentElement.dataset.pmlBuildId=BUILD_ID;'));
-  assert.ok(viewer.includes("buildBranch:'revival/boot-to-planet-v0'"));
+  assert.ok(html.includes('data-pml-build-branch="main"'));
+  assert.equal(viewer.split('buildBranch:document.documentElement.dataset.pmlBuildBranch||null').length - 1, 2);
+  assert.ok(!viewer.includes('revival/boot-to-planet-v0'));
   assert.ok(viewer.includes("byId('section-context').textContent="));
   assert.ok(viewer.includes('distancePair(s.fieldAgreement)'));
   assert.ok(viewer.includes('distancePair(s.meshAgreement)'));
