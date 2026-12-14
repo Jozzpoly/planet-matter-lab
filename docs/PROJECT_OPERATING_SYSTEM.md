@@ -39,8 +39,8 @@ For every fresh or resumed run:
 6. [Owner Intent](OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) — long-horizon intent and deliberate exploration runway.
 7. [Campaign Atlas](CAMPAIGN_ATLAS_2026-12-14.md) — cross-campaign execution sequence; use it for direction, not as the live queue.
 8. Only the focused design, source, tests and reports relevant to the selected decision.
-9. [Campaign Wave 001](CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md), the Vision Contract and Matter Ontology when needed for deeper constraints.
-9. `AI_HANDOFF.md` and `AI_PROJECT_MEMORY.md` only for targeted historical recovery; never as the live task queue.
+10. [Campaign Wave 001](CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md), the Vision Contract and Matter Ontology when needed for deeper constraints.
+11. `AI_HANDOFF.md` and `AI_PROJECT_MEMORY.md` only for targeted historical recovery; never as the live task queue.
 
 Do not read the entire research archive on every continuation. Resolve the specific question, then inspect the smallest complete source/evidence set that can answer it.
 
@@ -52,7 +52,7 @@ The canonical branch is `main`; it is the only live branch ref. Do not treat any
 |---|---|
 | Repository package | `planet-matter-lab@0.0.16` |
 | Required Node | `>=22.12.0` |
-| Live docs HEAD | Resolve `main` on every resume. Latest known documentation commits in this continuation: `29a4caf2` (Campaign Atlas), `ccc8e305` (Agent Entry), and the later active-run checkpoint recorded in `docs/ACTIVE_RUN.md`. |
+| Live docs HEAD | Resolve live `main` on every resume. Documentation-only commits can move HEAD without changing executable source/test checkpoints. |
 | Executable source checkpoint | `f4fa47ad7f114931b8a52242f8d17a2817ba44a7` |
 | Contract-test checkpoint | `6555c015362b88ac9dd8c233c028eaa0e391593d`; `agent-capabilities.json` and `pml-build.json` identify these distinct source/test checkpoints. |
 | Viewer adapter | `GravityAlignedPawnAdapter.js` remains standalone. Its focused test was independently rerun against exact GitHub contents under Node `v22.16.0`: 6/6 PASS plus a scratch 2,000-case frame/camera mapping check. This is not Viewer integration or browser Play. |
@@ -60,10 +60,11 @@ The canonical branch is `main`; it is the only live branch ref. Do not treat any
 | Static query on canonical `main` | `createTrilinearStaticShapeQuery.js` still defaults to `maxDepth=9` and capsule cover span `radius*0.2`. |
 | Muse d14 candidate | Muse reports 17/17 poses in six orientation/phase sets, worst 3,325/50,000 visited sub-boxes and no budget exhaustion; the d14 candidate package is reported as 530/534 tests, 272 check modules PASS and build PASS. This is not independently reproduced. Base commit, exact source/test blobs and raw matrix are unavailable on GitHub (the cited blob SHAs return 404); d14 is not promoted. |
 | Spatial query certificate | Full world-space `CLEAR` proof remains under review: outward shape-AABB bounds and world-to-cell/local-fraction coverage remain open; `rangeBoundReview` is still `author-derived-unreviewed`. |
-| Surface support | Muse reports clean exterior 97.6% grounded, reconstructed ramp 63.6%, post-exit surface 91.7%; p95 foot-gap metrics approach the 0.1 wu support probe, with 30/384/90 support transitions. These are local reported measurements, not independently reproduced; reachability is not stable contact. |
+| Surface support | Muse reports clean exterior 97.6% grounded, reconstructed ramp 63.6%, post-exit surface 91.7%; p95 diagnostic gravity-foot ray gaps approach the 0.1 wu probe, with 30/384/90 support transitions. These are not true capsule-normal gaps or independently reproduced measurements; reachability is not stable contact. |
 | Latest reported native gate | Muse's d14 candidate: `npm test` 530/534, `npm run check` 272 modules PASS, `npm run build` PASS. Four test failures reportedly remain; the report omits its base SHA, so inclusion of the corrected current-main test contracts is unknown. |
 | Current GPT execution | Remote GitHub reads/writes only in this work unit. No local PML checkout/.git; no current native package run, current-build browser Play, deployment or Actions run. |
 | Product state | No accepted playable planet, full current-build browser traversal, Owner product acceptance, spatial material edit or durable material save/reload. |
+| Material reference/custody baseline | MCC-001 has a 12-case exact rational test oracle (historical 12/12 V8 tool-isolate, not native package validation); its second integration path shares geometric reconstruction. The current ledger misassigns heterogeneous local composition and has a concurrent recovery lost-update negative control. Track [MAT-001 / Issue #22](https://github.com/Jozzpoly/planet-matter-lab/issues/22); no production spatial edit exists. |
 | Branch safety | `main` is the sole branch and is reported unprotected; use expected-SHA writes, never force-update or rewrite history. |
 | Automation | GitHub Actions are manual-only; do not dispatch or change triggers without explicit Owner permission. |
 
