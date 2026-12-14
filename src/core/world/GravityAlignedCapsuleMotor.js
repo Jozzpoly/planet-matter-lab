@@ -49,6 +49,7 @@ const readOptions = (options = {}) => {
     jumpSpeed: options.jumpSpeed ?? 4.4,
     maximumFallSpeed: options.maximumFallSpeed ?? 7.5,
     supportProbeDistance: options.supportProbeDistance ?? 0.1,
+    collisionSkinDistance: options.collisionSkinDistance ?? 0.06,
     minimumGravityMagnitude: options.minimumGravityMagnitude ?? 1e-8,
     maximumSlopeRadians: options.maximumSlopeRadians ?? 50 * Math.PI / 180,
     maximumNormalSpreadRadians: options.maximumNormalSpreadRadians ?? 15 * Math.PI / 180,
@@ -56,7 +57,7 @@ const readOptions = (options = {}) => {
     collisionSearchIterations: options.collisionSearchIterations ?? 10,
   };
   for (const key of ['radius', 'maxSpeed', 'acceleration', 'braking', 'jumpSpeed', 'maximumFallSpeed',
-    'supportProbeDistance']) {
+    'supportProbeDistance', 'collisionSkinDistance']) {
     if (!(config[key] > 0) || !Number.isFinite(config[key])) {
       throw new Error(`Gravity-aligned capsule ${key} must be finite and positive.`);
     }
@@ -245,8 +246,13 @@ const findLastClearPrefix = (query, walker, startCenter, endCenter, upStart, upE
     }
   }
 
-  const position = lerpVector(startCenter, endCenter, clearFraction);
-  const interpolatedUp = slerpUnit(upStart, upEnd, clearFraction);
+  const requestedDistance = length(subtract(endCenter, startCenter));
+  const skinFraction = requestedDistance > EPSILON
+    ? config.collisionSkinDistance / requestedDistance
+    : 0;
+  const safeFraction = Math.max(0, clearFraction - skinFraction);
+  const position = lerpVector(startCenter, endCenter, safeFraction);
+  const interpolatedUp = slerpUnit(upStart, upEnd, safeFraction);
   if (!interpolatedUp) return { status: 'unresolved', reason: 'safe-prefix-up-interpolation-is-antipodal' };
   const gravity = readGravity(query, position);
   if (gravity.status !== 'resolved') return gravity;
@@ -262,7 +268,9 @@ const findLastClearPrefix = (query, walker, startCenter, endCenter, upStart, upE
     status: 'clear-prefix',
     position,
     frame: frameResult.frame,
-    fraction: clearFraction,
+    fraction: safeFraction,
+    certifiedClearFraction: clearFraction,
+    retainedCollisionSkin: Math.min(config.collisionSkinDistance, requestedDistance * clearFraction),
     encounteredUnresolvedBound,
   };
 };

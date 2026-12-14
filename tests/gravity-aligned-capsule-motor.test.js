@@ -80,7 +80,7 @@ test('a foot witness with coherent upward normals grounds the capsule at the las
   const next=stepGravityAlignedCapsuleWalker(walker,query,{},1/60);
   assert.equal(next.grounded,true);
   assert.equal(next.collisionStatus,'grounded');
-  assert.ok(next.position[1]>=1-1e-5,'the last-clear prefix must not penetrate the floor');
+  assert.ok(next.position[1]>=1.06-1e-3,'the capsule must retain the configured 6 cm collision skin');
   assert.ok(next.position[1]<=walker.position[1]);
 });
 
@@ -125,6 +125,29 @@ test('ambiguous one-sided normals keep contact unresolved',()=>{
   const next=stepGravityAlignedCapsuleWalker(spawn(query),query,{},1/60);
   assert.equal(next.grounded,false);
   assert.equal(next.collisionStatus,'unresolved-support-evidence');
+});
+
+test('the collision skin preserves clear starting distance across repeated supported walking steps',()=>{
+  const {query}=makeQuery({
+    sweep:(motion)=>{
+      if(motion.endCenter.y<1){
+        const time=Math.max(0,Math.min(1,
+          (motion.startCenter.y-1)/(motion.startCenter.y-motion.endCenter.y)));
+        return {
+          status:'blocked',world,
+          witness:{fieldValue:-0.01,time,position:{x:0,y:0.09,z:0}},
+        };
+      }
+      return clear();
+    },
+  });
+  let walker=spawn(query);
+  for(let index=0;index<12;index++){
+    walker=stepGravityAlignedCapsuleWalker(walker,query,{forward:1},1/60);
+    assert.equal(walker.grounded,true);
+    assert.ok(walker.position[1]>=1.06-1e-3,'skin was lost at step '+index);
+  }
+  assert.ok(walker.position[2]>0,'the walker should continue moving tangentially');
 });
 
 test('an unresolved swept motion freezes position instead of treating uncertainty as free space',()=>{
