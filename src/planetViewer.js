@@ -511,7 +511,7 @@ const bootCaveViewer=()=>{
       const groundedPercent=gravityWalkerTotalSteps
         ? 100*gravityWalkerGroundedSteps/gravityWalkerTotalSteps : 0;
       presenceStatus.textContent=(walker.grounded?'GROUNDED':'AIRBORNE')
-        +' · '+format(speed,2)+' wu/s · '+format(groundedPercent,1)+'% grounded · '
+        +' · '+format(speed,2)+' wu/s · '+format(groundedPercent,1)+'% grounded / '
         +gravityWalkerSupportTransitions+' transitions · gravity-aligned · surface bond OFF';
       presenceStatus.dataset.state=walker.collisionStatus.startsWith('unresolved')
         ? 'error' : walker.grounded ? 'grounded' : 'active';
