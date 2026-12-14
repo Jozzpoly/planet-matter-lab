@@ -302,3 +302,10 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 - The spherical triangle experiment returns to its original up direction while the transported heading rotates by 90 degrees. This is geometric holonomy (spherical excess), not accumulated numerical drift. It is a useful property for planetary navigation: a closed route on a curved surface need not restore the original heading.
 - **Verification:** the exact helper and seven focused tests were copied into an isolated Node 22.16.0 module harness; result 7/7 PASS. This is not a full repository checkout and does not establish `npm test`, `npm run check`, `npm run build`, browser runtime or integration status.
 - The helper is not yet connected to either production walker. Next: use this frame transport with revision-bound swept-capsule rotation, and keep support classification dependent on contact evidence rather than treating gravity-up as a surface normal.
+
+
+### Gravity-frame path-continuity experiment — 2026-12-14
+
+- Extended the isolated frame tests from seven to eight. The new test compares a direct 180-degree gravity reversal (correctly unresolved because its rotation axis is ambiguous) with 180 incremental updates along a continuous great-circle path (all resolved, with an orthonormal frame throughout).
+- Verification: the exact helper module and current eight-test file were executed in an isolated Node 22.16.0 module harness: **8/8 PASS**. This does not substitute for the full PML test/check/build.
+- Code checkpoint: `7faa34da52203f86d68ebc4dc8d401244be34325`. Test checkpoint: `53a8ad14bf16ac73a079e31e0af2b5a2a498a6fe`.
