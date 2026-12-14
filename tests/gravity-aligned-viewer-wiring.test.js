@@ -47,7 +47,7 @@ test('ramp Presence remains a candidate, not an accepted surface-bond or Play mo
   assert.match(viewer, /documentElement\.dataset\.pmlSurfaceBond='off'/);
   assert.match(viewer, /surface bond OFF in canonical main/);
   assert.doesNotMatch(viewer, /surfaceBond\s*:\s*['"]snap['"]/);
-  assert.match(html, /The planetary-ramp Presence preview uses the gravity-aligned capsule/);
+  assert.match(html, /the planetary-ramp Presence preview uses the gravity-aligned capsule/);
   assert.ok(!map.linkContracts.some((contract) =>
     contract.id === 'cave-gravity-aligned-presence-preview'
     && contract.verification?.reachability?.OWNER_PRODUCT_PASS === 'pass'));
@@ -63,7 +63,7 @@ test('browser telemetry measures the controller step and local support-normal ga
   assert.match(viewer, /gravityWalkerStepCosts\.push\(gravityWalkerLastStepCost\)/);
   assert.match(viewer, /gravityWalkerSupportTransitions\+\+'?/);
   assert.match(viewer, /measureGravityAlignedNormalGap\(caveQuery,walker/);
-  assert.match(diagnostics, /walker\.grounded\s*\|\|\s*!walker\.supportNormal/);
+  assert.match(diagnostics, /!walker\.grounded\s*\|\|\s*!walker\.supportNormal/);
   assert.match(diagnostics, /walker\.halfSegmentLength/);
   assert.match(diagnostics, /normalGap:\s*axisToBoundary\s*-\s*walker\.radius/);
   assert.match(diagnostics, /local tangent-plane support gap/);
