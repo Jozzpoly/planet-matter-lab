@@ -1126,3 +1126,97 @@ test('MCC-001 total extraction volume matches independent local-box simplex clip
   assert.equal(qString(independentlyClippedVolume), '1029193/172800');
   assert.equal(qString(oracleExtractedVolume), qString(independentlyClippedVolume));
 });
+
+
+// Independently integrate the two material volumes in cutter-local coordinates.
+// The material plane cuts a rectangular box; its exact 3-D box-spline CDF is
+// an inclusion/exclusion sum of corner-simplex volumes. The planetary source
+// box removes a separate corner simplex, proven to lie wholly in material B.
+// No oracle vertex enumeration, face hull or face triangulation is used.
+test('MCC-001 material A/B extracted volumes match independent cutter-local box-spline clipping', () => {
+  const half = [Q(6, 5), Q(9, 10), Q(7, 10)];
+  const fullLengths = half.map((value) => qMul(Q(2), value));
+  const cutterVolume = fullLengths.reduce(qMul, ONE);
+
+  // The world cutter centre is (1/4, 9/5, 0), and its local axes yield
+  // world-plane coefficients (17, -14, 23) / 13 for x + 2y - z.
+  const sourceProjection = qAdd(Q(1, 4), qMul(Q(2), Q(9, 5)));
+  assert.equal(qString(sourceProjection), '77/20');
+  const materialWorldLimit = Q(15, 4);
+  const localPlaneLimit = qMul(Q(13), qSub(materialWorldLimit, sourceProjection));
+  assert.equal(qString(localPlaneLimit), '-13/10');
+
+  const xReach = qDiv(
+    qAdd(qAdd(qMul(Q(3), half[0]), qMul(Q(4), half[1])), qMul(Q(12), half[2])),
+    Q(13),
+  );
+  const yReach = qDiv(
+    qAdd(qAdd(qMul(Q(12), half[0]), qMul(Q(3), half[1])), qMul(Q(4), half[2])),
+    Q(13),
+  );
+  const zReach = qDiv(
+    qAdd(qAdd(qMul(Q(4), half[0]), qMul(Q(12), half[1])), qMul(Q(3), half[2])),
+    Q(13),
+  );
+  assert.ok(qCmp(qSub(Q(1, 4), xReach), Q(-4)) > 0);
+  assert.ok(qCmp(qAdd(Q(1, 4), xReach), Q(4)) < 0);
+  assert.ok(qCmp(qSub(Q(9, 5), yReach), Q(-3)) > 0);
+  assert.ok(qCmp(qAdd(Q(9, 5), yReach), Q(3)) > 0);
+  assert.ok(qCmp(zReach, Q(2)) < 0);
+  // Thus the cutter is clipped only by source face y<=3.
+
+  const capThreshold = Q(43, 10);
+  const capWeights = [Q(12), Q(3), Q(4)];
+  for (let axis = 0; axis < 3; axis += 1) {
+    assert.ok(qCmp(qDiv(capThreshold, capWeights[axis]), fullLengths[axis]) < 0);
+  }
+  const capVolume = qDiv(
+    qMul(qMul(capThreshold, capThreshold), capThreshold),
+    qMul(Q(6), capWeights.reduce(qMul, ONE)),
+  );
+  assert.equal(qString(capVolume), '79507/864000');
+
+  // On that excluded cap, define deficits from the maximum-y corner:
+  // 12a + 3b + 4c <= 43/10. The material-plane expression is
+  // 491/10 - 17a - 14b - 23c. Its minimum over the cap is at least
+  // 491/10 - (23/4)(43/10) = 195/8, which is > -13/10.
+  // Therefore the source-box cap lies entirely in material B.
+  const capMaterialLowerBound = qSub(Q(491, 10), qMul(Q(23, 4), capThreshold));
+  assert.equal(qString(capMaterialLowerBound), '195/8');
+  assert.ok(qCmp(capMaterialLowerBound, localPlaneLimit) > 0);
+
+  // Material A is the half-space 17u - 14v + 23w <= -13/10.
+  // Shift to its minimum corner. The three non-negative coordinates have
+  // lengths 204/5, 126/5 and 161/5; their sum must be <= 239/5.
+  const weights = [Q(17), Q(14), Q(23)];
+  const minimumProjection = Q(-491, 10);
+  const simplexThreshold = qSub(localPlaneLimit, minimumProjection);
+  assert.equal(qString(simplexThreshold), '239/5');
+  const simplexLengths = weights.map((weight, axis) => qMul(weight, fullLengths[axis]));
+  for (let axis = 0; axis < 3; axis += 1) {
+    assert.equal(qString(simplexLengths[axis]), ['204/5', '126/5', '161/5'][axis]);
+    assert.ok(qCmp(qSub(simplexThreshold, simplexLengths[axis]), ZERO) > 0);
+  }
+  for (let a = 0; a < 3; a += 1) {
+    for (let b = a + 1; b < 3; b += 1) {
+      assert.ok(qCmp(qAdd(simplexLengths[a], simplexLengths[b]), simplexThreshold) > 0);
+    }
+  }
+
+  const cube = (value) => qMul(qMul(value, value), value);
+  let inclusionExclusion = cube(simplexThreshold);
+  for (const length of simplexLengths) {
+    inclusionExclusion = qSub(inclusionExclusion, cube(qSub(simplexThreshold, length)));
+  }
+  const materialAWholeCutter = qDiv(
+    inclusionExclusion,
+    qMul(Q(6), weights.reduce(qMul, ONE)),
+  );
+  const materialBExtracted = qSub(qSub(cutterVolume, materialAWholeCutter), capVolume);
+
+  assert.equal(qString(cutterVolume), '756/125');
+  assert.equal(qString(materialAWholeCutter), '2338319/821100');
+  assert.equal(qString(materialBExtracted), '1470029497/472953600');
+  assert.equal(qString(materialAWholeCutter), qString(extractedA.volume));
+  assert.equal(qString(materialBExtracted), qString(extractedB.volume));
+});
