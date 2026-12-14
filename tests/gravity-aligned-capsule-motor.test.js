@@ -56,26 +56,14 @@ test('translation and gravity-frame rotation are verified by the same swept caps
   const walker=spawn(query);
   const next=stepGravityAlignedCapsuleWalker(walker,query,{forward:1},1/60);
   assert.ok(next.position[2]>walker.position[2]);
-  assert.ok(motions.length>=2,'movement and support sweeps should both be queried');
+  assert.equal(motions.length,1,'only character motion uses a swept-capsule query; support is a point-field ray');
   assert.notDeepEqual(motions[0].upStart,motions[0].upEnd);
   assert.ok(Math.abs(Math.hypot(...next.frame.up)-1)<1e-10);
   assert.ok(Math.abs(next.frame.up[0])>0);
 });
 
-test('a foot witness with coherent upward normals grounds the capsule at the last clear pose',()=>{
-  const {query}=makeQuery({
-    sweep:(motion)=>{
-      if(motion.endCenter.y<1){
-        const time=Math.max(0,Math.min(1,
-          (motion.startCenter.y-1)/(motion.startCenter.y-motion.endCenter.y)));
-        return {
-          status:'blocked',world,
-          witness:{fieldValue:-0.01,time,position:{x:0,y:0.09,z:0}},
-        };
-      }
-      return clear();
-    },
-  });
+test('a gravity ray from the capsule foot finds a nearby floor with coherent upward normals',()=>{
+  const {query}=makeQuery();
   const walker=spawn(query);
   const next=stepGravityAlignedCapsuleWalker(walker,query,{},1/60);
   assert.equal(next.grounded,true);
@@ -84,20 +72,9 @@ test('a foot witness with coherent upward normals grounds the capsule at the las
   assert.ok(next.position[1]<=walker.position[1]);
 });
 
-test('a side-wall witness cannot be mistaken for foot support',()=>{
+test('a vertical wall normal cannot be mistaken for foot support',()=>{
   const {query}=makeQuery({
-    sweep:(motion)=>{
-      if(motion.endCenter.y<1){
-        const time=Math.max(0,Math.min(1,
-          (motion.startCenter.y-1)/(motion.startCenter.y-motion.endCenter.y)));
-        const centerY=motion.startCenter.y+(motion.endCenter.y-motion.startCenter.y)*time;
-        return {
-          status:'blocked',world,
-          witness:{fieldValue:-0.01,time,position:{x:0.3,y:centerY,z:0}},
-        };
-      }
-      return clear();
-    },
+    normals:()=>[[1,0,0]],
   });
   const next=stepGravityAlignedCapsuleWalker(spawn(query),query,{},1/60);
   assert.equal(next.grounded,false);
@@ -106,17 +83,6 @@ test('a side-wall witness cannot be mistaken for foot support',()=>{
 
 test('ambiguous one-sided normals keep contact unresolved',()=>{
   const {query}=makeQuery({
-    sweep:(motion)=>{
-      if(motion.endCenter.y<1){
-        const time=Math.max(0,Math.min(1,
-          (motion.startCenter.y-1)/(motion.startCenter.y-motion.endCenter.y)));
-        return {
-          status:'blocked',world,
-          witness:{fieldValue:-0.01,time,position:{x:0,y:0.09,z:0}},
-        };
-      }
-      return clear();
-    },
     normals:()=>[
       normalize([Math.sin(Math.PI/4),Math.cos(Math.PI/4),0]),
       normalize([-Math.sin(Math.PI/4),Math.cos(Math.PI/4),0]),
@@ -148,6 +114,14 @@ test('the collision skin preserves clear starting distance across repeated suppo
     assert.ok(walker.position[1]>=1.06-1e-3,'skin was lost at step '+index);
   }
   assert.ok(walker.position[2]>0,'the walker should continue moving tangentially');
+});
+
+test('air with no solid boundary inside the probe distance is not grounded',()=>{
+  const {query}=makeQuery({field:position=>position.y+1});
+  const walker=spawn(query);
+  const next=stepGravityAlignedCapsuleWalker(walker,query,{},1/60);
+  assert.equal(next.grounded,false);
+  assert.equal(next.collisionStatus,'not-supporting-surface');
 });
 
 test('an unresolved swept motion freezes position instead of treating uncertainty as free space',()=>{
