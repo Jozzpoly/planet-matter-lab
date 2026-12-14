@@ -48,17 +48,21 @@ A is not simply “make the cave controller pass”. It has four nested gates.
 
 ### A0 — candidate evidence and query authority
 
-The reported d14 static-depth matrix is promising, not yet promoted. Before changing the canonical depth:
+The latest Muse d14 package is materially stronger and is now reviewable as a report, but its executable candidate is still not reproducible from GitHub. Issue #21 comment `7701125497` contains the exact base (`bd8fdf6`), candidate source/test blob SHAs and the raw 636-row CSV. The base is an ancestor of current main; the source at the base is the same depth-9 blob as current main. Muse reports 540/540 tests, 274 check modules and build PASS on that base plus a local depth-14 change. The candidate source/test blobs themselves remain unavailable, so their contents cannot yet be independently reviewed or rerun.
 
-- recover the exact candidate base commit, full source/test diff, scripts and raw per-pose CSV/JSON;
-- identify whether the d14 package run includes current `main` test corrections;
-- replay the same poses across depth 9–14, orientations and grid phases, preserving penetrating, unresolved and outside-domain controls;
-- independently review the entire spatial `CLEAR` proof: trilinear range bounds, sphere/capsule AABB construction, world-to-cell transforms, local-fraction coverage, cell enumeration and domain edges;
-- use directed/outward intervals or an independent high-precision oracle where ordinary Float64 rounding could omit a sliver of the queried body.
+The raw matrix reports 102/102 ramp poses CLEAR at d14 across six orientation/phase sets, with correct negative controls, no budget exhaustion and a worst 3,325/50,000 visited sub-boxes. This earns strong static-clearance candidate status, not global promotion. Reported Node latency is median 19.1 ms, p90 23 ms, max 27 ms per static-shape query; this is a serious possible 60 Hz frame-budget problem and has not been measured in the browser or for the complete swept path.
 
-Increasing depth can reduce `UNRESOLVED`; it cannot repair an unsound enclosure. `CLEAR` must stay fail-closed and mean that the entire finite shape is certified.
+Before changing the canonical depth:
 
-**Exit:** exact candidate and base are reviewable; independent coverage review finds no unbounded proof obligation or false-CLEAR counterexample; negative controls remain correct; exact native package evidence names the tested source, tests and runtime. Only then decide whether d14 becomes the canonical default.
+- make the exact candidate source and `tests/cave-static-depth-candidate.test.js` fetchable in GitHub;
+- run `npm test`, `npm run check` and `npm run build` against the exact current main source plus test checkpoint `597a579` and the reviewed candidate; do not transfer the base+candidate 540/540 receipt to newer main tests;
+- independently close the entire spatial `CLEAR` proof: trilinear range bounds, outward sphere/capsule AABB construction, world-to-cell transforms, local-fraction coverage, cell enumeration and domain edges. The local multi-affine bound is plausible; coordinate/AABB under-enclosure is still a proof gap, not a demonstrated false-CLEAR;
+- profile static and swept query latency, allocation and worst-case cost in the actual browser/target runtime, including a movement-step workload;
+- preserve the complete orientation/phase and penetrating, unresolved and outside-domain negative controls.
+
+Increasing depth can reduce `UNRESOLVED`; it cannot repair an unsound enclosure or make the movement/contact system stable. `CLEAR` must stay fail-closed and mean that the entire finite shape is certified.
+
+**Exit:** executable candidate and test are reviewable; independent end-to-end coverage review closes or bounds all proof obligations; negative controls remain correct; the current exact package gate passes; browser query cost is acceptable for movement; only then decide whether d14 becomes the canonical default.
 
 ### A1 — stable support on curvature
 
@@ -102,8 +106,9 @@ Do not wait idly for presence to finish before doing independent material scienc
 
 ### Current material-line facts already verified on `main`
 
-- The exact MCC-001 oracle is present in `tests/mcc-001-reference-oracle.test.js` (12 named cases; blob `f141016c153c1d84d00d7bb933c6b83aff4a3d43`). Its reference design uses rational half-spaces and exact `BigInt` arithmetic for volumes, material quantities and moments. The campaign document records 12/12 in a V8 tool-isolate. This is not a native package run or a production extractor.
-- The second integration path (`surface-flux`) cross-checks moment integration, but shares important vertex/face reconstruction with the tetrahedral-fan path. It increases confidence in integration, not in the entire geometric oracle. Preserve that qualification.
+- The exact MCC-001 oracle is present in `tests/mcc-001-reference-oracle.test.js` and uses rational half-spaces and exact `BigInt` arithmetic for volumes, material quantities and moments. The historical 12-case V8 tool-isolate result is not a native package run or a production extractor.
+- Test checkpoint `597a579` adds two checks with genuinely different formulations: (1) exact positive-span boundedness, compared with the current pairwise-cross-product criterion over adversarial fixtures and 512 deterministic normal sets; (2) total extraction volume derived independently in cutter-local coordinates as box volume minus a corner simplex, exactly `1029193/172800`, compared with the sum of the oracle's two material volumes. Both algorithms were replayed in separate V8 scratch calculations with matching results; the committed tests have not run through native Node or the full package gate.
+- The second integration path (`surface-flux`) cross-checks moment integration, but shares important feasibility/vertex/face reconstruction with the tetrahedral-fan path. The new positive-span check challenges only boundedness; the box-simplex check challenges only total extracted volume. Material-interface partition, source remainder geometry, first/second moments, centroid/inertia and the complete geometry oracle are still not independently validated.
 - `tests/mcc-001-current-baseline-negative-control.test.js` (blob `6ce49c52f746e163b35446c3741cf93583542c53`) demonstrates that the current scalar OwnershipLedger conserves total mass while misassigning about 3.293910456976 mass units of silicate and the opposite amount of iron to the extracted heterogeneous fragment. Binary occupancy exposes no spatial material identity.
 - `src/core/matter/OwnershipLedger.js` (blob `c5bef9c31a57fc4405d598dcaefcb92794406c11`) confirms the source of that error: a partial scalar transfer copies the aggregate source composition into the fragment; it has no spatial cut geometry.
 - `tests/ownership-recovery-concurrency-negative-control.test.js` (blob `cb988309e62af0d48770a0ce45ce94cbdd562f94`) reproduces a separate unsafe recovery case: two prepared transfers hold whole-ledger after-state snapshots; recovery marks both committed while the second snapshot overwrites the first fragment. The scalar total still looks conserved. This is a hard blocker to reusing the present recovery mechanism as production custody authority.
@@ -194,7 +199,7 @@ The emergence heuristic remains a selection process—seed, simple rule, iterati
 Sets destination, taste, trade-offs and product acceptance. Routine source research, technical choices, test design, failure analysis and sequencing belong to the agents. Ask only for decisions that genuinely depend on Owner values or permissions.
 
 ### Muse
-Owns the independent physics/geometry/collision line and native execution. Proactively publish exact artifacts and raw telemetry to the shared issue when a meaningful result is ready; do not wait for the Owner to relay a request. For the active A campaign, next outputs are the d14 base/source/test identity and reproducible matrix, a fresh package run against the current test contracts, the complete spatial-cover review, and a bounded contact-correction comparison. Preserve failed controls.
+Owns the independent physics/geometry/collision line and native execution. Proactively publish exact artifacts and raw telemetry to the shared issue when a meaningful result is ready; do not wait for the Owner to relay a request. For the active A campaign, the base and raw d14 matrix are already present in Issue #21 comment `7701125497`; do not ask for them again. Next outputs are fetchable candidate source/test blobs, a current-main native package gate at test checkpoint `597a579`, end-to-end outward spatial-coverage evidence, a static+swept/browser latency profile, and same-initial-normal-gap contact-correction comparisons. Preserve all failed controls.
 
 ### GPT
 Owns independent product/Viewer/browser integration, cross-domain campaign planning, exact-source review, adversarial checking of Muse's artifacts, and durable continuity records. Do not modify the same physics algorithm while Muse owns it. Do not treat remote GitHub reads as a local checkout or claim native tests/browser play without execution.
@@ -212,8 +217,8 @@ A conversation response is a synchronous work unit. No agent in this chat is sil
 
 ## 11. Immediate next decisions
 
-1. **Muse:** make d14 reviewable and run the corrected current-mainline native gate; continue the surface-contact correction experiment with exact normal-gap and sweep evidence.
-2. **GPT:** independently audit the d14 source once published, close or narrow the outward spatial-coverage proof obligations, and maintain the product/browser lane without touching the motor algorithm.
+1. **Muse:** publish the exact d14 source/test candidate as fetchable Git objects; run the current-main gate at test checkpoint `597a579`; deliver swept/browser performance and the bounded same-gap contact-correction comparison.
+2. **GPT:** continue independent end-to-end coverage analysis and Viewer integration review without editing the physics motor; challenge material reference geometry and custody boundaries on Issue #22.
 3. **Parallel preparation:** begin an adversarial MCC-001 reference review only where it can change the material-operation contract; do not start a universal matter implementation.
 4. **Next release point:** do not request Owner play testing until A0–A3 have a source-bound, independently reviewed, browser-tested exact build.
 
