@@ -228,9 +228,9 @@ const bootCaveViewer=()=>{
   profileControl.hidden=false;
   profileSelect.value=caveProfile;
   byId('cave-profile-hint').textContent=isPlanetaryRampMode
-    ? 'Planetary ascent candidate: a broad curved passage rises gradually around the host shell. Inspect only; the variable-up player motor is not implemented.'
+    ? 'Planetary ascent + experimental GravityAligned capsule Presence. Surface bond is OFF in canonical main; this is a preview, not accepted Play.'
     : isWalkableCaveMode
-      ? 'Experimental rounded room + bent entrance. Enter the room to test a swept-capsule walker against the same stored field shown by Inspect.'
+      ? 'Experimental rounded room + bent entrance. Enter the room to test the legacy CaveWalkingMotor against the same stored field shown by Inspect.'
       : 'Reference baseline: one radial blind chamber. Compare the separate room and planetary-ascent candidates.';
   profileSelect.addEventListener('change',()=>{
     const url=new URL(location.href);
@@ -255,9 +255,21 @@ const bootCaveViewer=()=>{
   if(isWalkableCaveMode){
     byId('presence-control').hidden=false;
     byId('presence-toggle').textContent='Enter the room';
-    byId('presence-status').textContent='Walkable room prototype · WASD move · Space jump · mouse drag orbit · R reset · Esc exit.';
+    byId('presence-status').textContent='Legacy chamber walker · WASD move · Space jump · mouse drag orbit · R reset · Esc exit.';
     byId('presence-position').textContent='—';
     byId('presence-collision').textContent='NOT STARTED';
+    byId('presence-normal-gap').textContent='not exposed by CaveWalkingMotor';
+    byId('presence-step-cost').textContent='not measured · legacy room motor';
+  }else if(isPlanetaryRampMode){
+    byId('presence-control').hidden=false;
+    byId('presence-toggle').textContent='Enter planetary presence';
+    byId('presence-status').textContent='GravityAligned capsule preview · surface bond OFF · WASD move · Space jump · R reset · Esc exit.';
+    byId('presence-position').textContent='—';
+    byId('presence-collision').textContent='NOT STARTED';
+    byId('presence-normal-gap').textContent='—';
+    byId('presence-step-cost').textContent='—';
+    document.documentElement.dataset.pmlPresenceEngine='inactive';
+    document.documentElement.dataset.pmlSurfaceBond='off';
   }else{
     hide('presence-control');
   }
