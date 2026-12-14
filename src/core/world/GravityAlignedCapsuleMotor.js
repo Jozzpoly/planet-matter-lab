@@ -455,14 +455,10 @@ export const stepGravityAlignedCapsuleWalker = (walker, query, input = {}, delta
         return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-support-evidence' });
       }
       if (contact.status === 'supported') {
-        const safe = findLastClearPrefix(
-          query, walker, position, supportEnd, frame.up, supportFrameResult.frame.up, frame, config,
-        );
-        if (safe.status !== 'clear-prefix') {
-          return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-support-prefix' });
-        }
-        position = safe.position;
-        frame = safe.frame;
+        // This is a probe, not a requested movement. Its blocked witness proves
+        // support within the probe distance; keep the already-certified clear
+        // body pose instead of marching it onto the zero-clearance boundary.
+        // The collision skin then remains available to certify the next step.
         nextVelocity = subtract(nextVelocity, scale(frame.up, dot(nextVelocity, frame.up)));
         grounded = true;
         collisionStatus = 'grounded';
