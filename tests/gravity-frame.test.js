@@ -62,6 +62,22 @@ test('minimal transport preserves orthonormality and rotates only as much as gra
   assert.ok(Math.abs(dot(result.frame.forward,result.frame.up))<1e-10);
 });
 
+test('incremental transport crosses the far side of a planet while a one-step antipodal jump stays unresolved',()=>{
+  const initial=createGravityFrame([0,-9.81,0],[0,0,1]);
+  const direct=transportGravityFrame(initial.frame,[0,9.81,0]);
+  assert.equal(direct.status,'unresolved');
+  let result=initial;
+  for(let index=1;index<=180;index++){
+    const theta=Math.PI*index/180;
+    const up=[Math.sin(theta),Math.cos(theta),0];
+    result=transportGravityFrame(result.frame,gravityForUp(up));
+    assert.equal(result.status,'resolved');
+    assertOrthonormal(result.frame);
+  }
+  assert.ok(angle(result.frame.up,[0,-1,0])<1e-10);
+  assert.ok(angle(result.frame.forward,initial.frame.forward)<1e-10);
+});
+
 test('parallel transport around a spherical triangle reveals geometric holonomy',()=>{
   // Three quarter-circle arcs enclose a spherical triangle with three right
   // angles. Its spherical excess is PI/2, so the transported heading rotates
