@@ -225,15 +225,24 @@ const evaluateSupportWitness = (query, walker, result, startCenter, endCenter, u
 const findLastClearPrefix = (query, walker, startCenter, endCenter, upStart, upEnd, startFrame, config) => {
   let clearFraction = 0;
   let blockedFraction = 1;
+  let encounteredUnresolvedBound = false;
   for (let iteration = 0; iteration < config.collisionSearchIterations; iteration += 1) {
     const fraction = (clearFraction + blockedFraction) * 0.5;
     const candidateCenter = lerpVector(startCenter, endCenter, fraction);
     const candidateUp = slerpUnit(upStart, upEnd, fraction);
     if (!candidateUp) return { status: 'unresolved', reason: 'collision-prefix-up-interpolation-is-antipodal' };
     const candidate = sweptCapsule(query, walker, startCenter, candidateCenter, upStart, candidateUp);
-    if (candidate.status === 'clear') clearFraction = fraction;
-    else if (candidate.status === 'blocked') blockedFraction = fraction;
-    else return { status: 'unresolved', reason: candidate.reason ?? 'collision-prefix-query-unresolved' };
+    if (candidate.status === 'clear') {
+      clearFraction = fraction;
+    } else if (candidate.status === 'blocked') {
+      blockedFraction = fraction;
+    } else {
+      // The lower endpoint remains a certified-clear prefix. An unresolved
+      // midpoint is therefore a conservative upper bound: narrow toward the
+      // last known clear pose instead of discarding all safe progress.
+      blockedFraction = fraction;
+      encounteredUnresolvedBound = true;
+    }
   }
 
   const position = lerpVector(startCenter, endCenter, clearFraction);
@@ -249,7 +258,13 @@ const findLastClearPrefix = (query, walker, startCenter, endCenter, upStart, upE
   if (rotation.status !== 'clear') {
     return { status: 'unresolved', reason: rotation.reason ?? 'safe-pose-gravity-alignment-could-not-be-certified' };
   }
-  return { status: 'clear-prefix', position, frame: frameResult.frame, fraction: clearFraction };
+  return {
+    status: 'clear-prefix',
+    position,
+    frame: frameResult.frame,
+    fraction: clearFraction,
+    encounteredUnresolvedBound,
+  };
 };
 
 /**
