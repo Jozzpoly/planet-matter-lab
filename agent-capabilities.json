@@ -630,7 +630,7 @@
       "planetaryRampPresencePreview": "source-wired-not-run"
     },
     "currentCheckpoint": {
-      "sourceTestCommit": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66",
+      "sourceTestCommit": "34ee0895dfe0b602259a9c77f72512a6ad8a7a9f",
       "nativePackage": "pending",
       "browserOnCurrentCheckpoint": "source-wired-not-run",
       "walkableRoomBrowser": "not-run",
@@ -662,9 +662,9 @@
     "testFile": "tests/agent-capabilities.test.js",
     "nativeExecution": "pending-after-build-artifact-fix",
     "purpose": "Checks independent capability-map contracts, source-path integrity, evidence receipts, and the local static-server route.",
-    "nativeExecutionNote": "The last Owner native PASS validates package 3e838974 / source-test checkpoint 13d6d44. The current source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 adds a GravityAligned motor-to-Viewer controller, support-normal gap diagnostics, and planetary-ramp Presence wiring. Test checkpoint 953e3be8ed5bba28ae278e597c5d61a4c11f2b66 contains the committed controller (3 cases), normal-gap diagnostic (4 cases), Viewer wiring (3 cases), MCC-001 independent exact-rational checks, and a capability-map validation assertion correction. These have not yet been run with native node --test or the full package gate. No current-browser Play receipt or Owner acceptance exists.",
+    "nativeExecutionNote": "The last Owner native PASS validates package 3e838974 / source-test checkpoint 13d6d44. The current source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 adds the GravityAligned motor-to-Viewer controller, support-normal gap diagnostics, and planetary-ramp Presence wiring. Test checkpoint 34ee0895dfe0b602259a9c77f72512a6ad8a7a9f contains the K6 controller (3 cases), normal-gap diagnostic (4), Viewer wiring (3), MCC-001 boundedness/volume/material tests plus one new exact box-spline first/second-moment source-remainder comparison, and the capability-map assertion correction. These new/current additions have not been run with native node --test or the full package gate. The earlier 12-case MCC-001 V8 receipt remains scoped to its exact historical source commit; it does not cover this test extension. No current-browser Play receipt or Owner acceptance exists.",
     "authoredGroups": 10,
-    "testCheckpoint": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66"
+    "testCheckpoint": "34ee0895dfe0b602259a9c77f72512a6ad8a7a9f"
   },
   "latestOwnerObservation": {
     "date": "2026-12-06",
@@ -899,12 +899,12 @@
     "date": "2026-12-14",
     "status": "current-mainline-state",
     "workingRef": "main",
-    "sourceTestCheckpoint": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66",
+    "sourceTestCheckpoint": "34ee0895dfe0b602259a9c77f72512a6ad8a7a9f",
     "sourceTestCheckpointIsExecutableAuthority": true,
-    "sourceTestCheckpointNote": "Latest runtime source checkpoint c62efca wires GravityAligned Presence into the planetary-ramp Viewer with local normal-gap and browser-step telemetry. Test checkpoint 953e3be8ed5bba28ae278e597c5d61a4c11f2b66 includes controller, diagnostics and Viewer wiring tests, MCC-001 exact-rational checks, and the capability-map validation assertion correction. These tests have not yet passed native node --test or the full package gate.",
+    "sourceTestCheckpointNote": "Latest runtime source checkpoint c62efca wires GravityAligned Presence into the planetary-ramp Viewer with local normal-gap and browser-step telemetry. Test checkpoint 34ee0895dfe0b602259a9c77f72512a6ad8a7a9f includes controller, diagnostics and Viewer wiring tests, the capability-map assertion correction, and the MCC-001 independent source-remainder box-spline first/second-moment comparison. The new comparison is committed but has not passed native node --test or the full package gate.",
     "nativePackageGate": {
       "status": "native-gate-required-after-source-test-changes",
-      "currentSourceTestCheckpoint": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66",
+      "currentSourceTestCheckpoint": "34ee0895dfe0b602259a9c77f72512a6ad8a7a9f",
       "requiredCommands": [
         "npm test",
         "npm run check",
@@ -913,7 +913,7 @@
       "lastCompletedOwnerReceipt": "evidence/native/2026-12-13-owner-gate.json",
       "lastCompletedPackageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
       "lastCompletedSourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
-      "interpretation": "The previous Owner 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test checkpoint 13d6d44. Muse separately reports 556/561 tests (5 failures), check 279 modules and build PASS on base e20996031f9d0d4917a98be024b7a0222b33fba1 plus a local bond candidate; four failures are attributed by Muse to depth-9 physics query fixtures and one to a capability-map validation mismatch. The mismatch has been corrected in test checkpoint 953e3be8ed5bba28ae278e597c5d61a4c11f2b66; no rerun has confirmed the correction. That receipt is not a full pass and does not apply to canonical main. Current main source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 wires GravityAligned motor to the planetary-ramp Viewer with telemetry. Test checkpoint 953e3be8ed5bba28ae278e597c5d61a4c11f2b66 adds the latest capability-map assertion correction to the committed controller, normal-gap and Viewer wiring tests. These have not been run natively. Surface bond is OFF in main. Browser execution and Owner acceptance remain unverified.",
+      "interpretation": "The previous Owner 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test checkpoint 13d6d44. Muse separately reports 556/561 tests (5 failures), check 279 modules and build PASS on base e20996031f9d0d4917a98be024b7a0222b33fba1 plus a local bond candidate; four failures are attributed by Muse to depth-9 physics query fixtures and one to a capability-map validation mismatch. The mismatch was corrected in the test source at 34ee0895dfe0b602259a9c77f72512a6ad8a7a9f, but no rerun confirms the correction. A new MCC-001 test was added to independently compare source/extracted/remainder first and second moments using exact box-spline integration; it is committed but unexecuted natively. That receipt is not a full pass and does not apply to canonical main. Current main source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 wires GravityAligned motor to the planetary-ramp Viewer with telemetry. Test checkpoint 34ee0895dfe0b602259a9c77f72512a6ad8a7a9f contains the latest test changes. These have not been run natively. Surface bond is OFF in main. Browser execution and Owner acceptance remain unverified.",
       "currentSourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4",
       "latestPartialOwnerReceipt": "evidence/native/2026-12-13-owner-partial-gate.json",
       "latestPartialPackageCommit": "cdc17e49e1fd41c43963e69686c7f2c0999375ce",
@@ -934,7 +934,27 @@
         "sourceCommit": "a8b32bc3e8df30af67123e99cff2ad10a163f7ff",
         "passed": 12,
         "independentExternalReview": "not-performed",
-        "productionCandidate": "not-implemented"
+        "productionCandidate": "not-implemented",
+        "latestTestExtension": {
+          "commit": "34ee0895dfe0b602259a9c77f72512a6ad8a7a9f",
+          "testBlob": "3daa0e508fa3ad6f7a8629401f3b402132e8da35",
+          "testName": "MCC-001 source remainder matches independent exact box-spline first and second moments",
+          "addedCases": 1,
+          "currentTestFileRegistrations": 16,
+          "status": "committed-not-native-executed",
+          "method": "Exact inclusion/exclusion integrates monomials through degree two over clipped boxes in source/cutter-local coordinates. The source A/B split, extracted A, the y=3 corner cap (proven wholly material B), extracted B, and both source remainders are pushed into world coordinates with exact rational affine transforms. The test compares volume, all first moments and all nine second-moment components for source A/B, extract A/B and remainder A/B against the existing vertex/face oracle. Its expectation path does not call vertex enumeration, face reconstruction, triangulation or remainderPieces().",
+          "scratchValidation": {
+            "status": "formula-prototype-checked-separately-not-test-execution",
+            "runtime": "Python fractions.Fraction scratch harness plus a separate 1,000,000-sample Monte Carlo geometry sanity check",
+            "checks": [
+              "Unit simplex exact moments: volume 1/6, first moments 1/24, diagonal second moments 1/60 and off-diagonal second moments 1/120.",
+              "Exact source, extracted A/B, exterior-cap and remainder volume identities reproduce the existing rational values.",
+              "Density-weighted extracted mass, centre of mass and inertia reproduce the reference values; centre of mass is (0.252723653572, 1.857084850422, -0.008194325136) and inertia entries agree to approximately 1e-12."
+            ],
+            "limitation": "The scratch calculation validated the formula and identities, not the committed JavaScript test body under node:test. The moment-by-moment comparison against the committed oracle remains pending native test execution."
+          },
+          "reviewStatus": "independent agent review not yet performed"
+        }
       },
       "negativeControls": {
         "status": "mixed-open-defects-and-repaired-contracts",
@@ -992,9 +1012,9 @@
       "cave": "CAVE-001 is Inspect-only; walkable-room-v1 remains experimental and Owner-unaccepted.",
       "material": "No accepted spatial material cut/lift/place path or durable edited-world persistence exists."
     },
-    "immediateNextGate": "Run npm test, npm run check and npm run build on exact current main source c62efcabb7c5bde26604540678dc0c738541bde4 / tests 953e3be8ed5bba28ae278e597c5d61a4c11f2b66. Then load the source-bound planetary-ramp Presence preview in the target browser and measure controller-step + pawn-publish latency, grounded fraction, support transitions and local support-normal gap. Obtain Muse's exact bond source/test artifacts and address the independent contact review before considering a bond ON path. Keep global depth9 and Viewer Play acceptance blocked until the complete spatial coverage proof and stable-contact falsifiers are closed.",
+    "immediateNextGate": "Run npm test, npm run check and npm run build on exact current main source c62efcabb7c5bde26604540678dc0c738541bde4 / tests 34ee0895dfe0b602259a9c77f72512a6ad8a7a9f. In particular, verify the newly added MCC-001 box-spline moment comparison and the corrected capability-map assertion. Then load the source-bound planetary-ramp Presence preview in the target browser and measure controller-step + pawn-publish latency, grounded fraction, support transitions and local support-normal gap. Obtain Muse's exact bond source/test artifacts and address the independent contact review before considering a bond ON path. Keep global depth9 and Viewer Play acceptance blocked until the complete spatial coverage proof and stable-contact falsifiers are closed.",
     "sourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4",
-    "currentSourceTestCheckpoint": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66",
+    "currentSourceTestCheckpoint": "34ee0895dfe0b602259a9c77f72512a6ad8a7a9f",
     "currentSourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4"
   },
   "latestDiagnosticInstrumentation": {
@@ -1372,7 +1392,8 @@
       "Non-simple octahedron |x|+|y|+|z|<=1 with four facets incident to each axial vertex, analytic volume/first/second moments and redundant supporting constraints.",
       "Exact moment transformation under non-uniform affine scale, shear and translation with determinant 6.",
       "Exact positive-measure handling under an orientation-reversing affine transform with determinant -2.",
-      "Deterministic 64-case exact affine stress sweep: upper-triangular integer shears with determinant +1 or -1 and rational translations; both integration methods match analytically transformed first/second moments across 128 comparisons."
+      "Deterministic 64-case exact affine stress sweep: upper-triangular integer shears with determinant +1 or -1 and rational translations; both integration methods match analytically transformed first/second moments across 128 comparisons.",
+      "Independent box-spline first/second-moment integration for source A/B, extracted A/B, the B-only source-boundary cap, and both source remainders; the committed test compares volume plus every first- and second-moment component against the vertex/face oracle."
     ],
     "limitations": [
       "No native node --test or full npm test execution on this branch.",
@@ -1380,8 +1401,29 @@
       "No independent external design review of the oracle.",
       "No production candidate comparison, durable persistence, browser convergence or Owner product acceptance.",
       "The current implementation negative control is a separate test artifact; it demonstrates why the scalar ledger and binary field cannot qualify as an authoritative spatial-material backend.",
-      "The surface-flux integrator shares exact vertex enumeration and planar face-hull reconstruction with the tetrahedral-fan integrator. It independently cross-checks moment integration, not the entire geometry kernel."
-    ]
+      "The surface-flux integrator shares exact vertex enumeration and planar face-hull reconstruction with the tetrahedral-fan integrator. It independently cross-checks moment integration, not the entire geometry kernel.",
+      "The latest source-remainder box-spline moment test is committed but not native-executed; the separate exact-rational scratch prototype is not a node:test receipt."
+    ],
+    "latestTestExtension": {
+      "commit": "34ee0895dfe0b602259a9c77f72512a6ad8a7a9f",
+      "testBlob": "3daa0e508fa3ad6f7a8629401f3b402132e8da35",
+      "testName": "MCC-001 source remainder matches independent exact box-spline first and second moments",
+      "addedCases": 1,
+      "currentTestFileRegistrations": 16,
+      "status": "committed-not-native-executed",
+      "method": "Exact inclusion/exclusion integrates monomials through degree two over clipped boxes in source/cutter-local coordinates. The source A/B split, extracted A, the y=3 corner cap (proven wholly material B), extracted B, and both source remainders are pushed into world coordinates with exact rational affine transforms. The test compares volume, all first moments and all nine second-moment components for source A/B, extract A/B and remainder A/B against the existing vertex/face oracle. Its expectation path does not call vertex enumeration, face reconstruction, triangulation or remainderPieces().",
+      "scratchValidation": {
+        "status": "formula-prototype-checked-separately-not-test-execution",
+        "runtime": "Python fractions.Fraction scratch harness plus a separate 1,000,000-sample Monte Carlo geometry sanity check",
+        "checks": [
+          "Unit simplex exact moments: volume 1/6, first moments 1/24, diagonal second moments 1/60 and off-diagonal second moments 1/120.",
+          "Exact source, extracted A/B, exterior-cap and remainder volume identities reproduce the existing rational values.",
+          "Density-weighted extracted mass, centre of mass and inertia reproduce the reference values; centre of mass is (0.252723653572, 1.857084850422, -0.008194325136) and inertia entries agree to approximately 1e-12."
+        ],
+        "limitation": "The scratch calculation validated the formula and identities, not the committed JavaScript test body under node:test. The moment-by-moment comparison against the committed oracle remains pending native test execution."
+      },
+      "reviewStatus": "independent agent review not yet performed"
+    }
   },
   "mcc001CurrentRepresentationNegativeControl": {
     "file": "tests/mcc-001-current-baseline-negative-control.test.js",
@@ -1868,5 +1910,5 @@
     "statusNote": "390/391 tests passed. The one failure was an exact-phrase assertion on historical browser-observation prose, not a product behavior failure.",
     "statusCode": "metadata-self-check-failure"
   },
-  "currentSourceTestCheckpoint": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66"
+  "currentSourceTestCheckpoint": "34ee0895dfe0b602259a9c77f72512a6ad8a7a9f"
 }

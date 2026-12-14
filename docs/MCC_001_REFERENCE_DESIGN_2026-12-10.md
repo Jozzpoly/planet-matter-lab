@@ -3,7 +3,7 @@
 **Date:** 2026-12-10 (Europe/Warsaw)  
 **Campaign:** Wave 001 — World Truth and Material Continuity  
 **Design baseline:** `9c7722cf4b4088eb51fb8eb170611dd4a38b7e90`  
-**Status:** exact reference fixture plus a test-only rational oracle. The original 12 oracle cases were historically replayed in a V8 tool-isolate; three further exact-rational checks now challenge (1) boundedness through positive spanning, (2) total extracted volume through an independent local-box simplex calculation, and (3) the material A/B split through independent cutter-local box-spline integration with a separate proof for the planetary boundary cap (test checkpoint `202fd49`). The committed additions have only been replayed in isolated V8 scratch calculations; they have not been run with native `node --test` or the full package gate. Geometry of the material interface and source remainder beyond these exact fixture-volume checks, shared feasibility/vertex/face reconstruction dependencies, full moment oracle and production custody remain unvalidated; no production matter architecture has been selected.
+**Status:** exact reference fixture plus a test-only rational oracle. The original 12 oracle cases were historically replayed in a V8 tool-isolate. Test checkpoint `202fd49` added three exact-rational checks for positive-span boundedness, independent local-box total extraction volume and cutter-local A/B material volumes. The latest test extension (commit `34ee089`) adds an independent exact box-spline comparison of source/extracted/remainder first and second moments. The new test is committed but has not been run with native `node --test` or the full package gate; its formula prototype was separately checked with Python `Fraction`, not by executing the committed test body. Shared feasibility/vertex/face reconstruction, general topology/interface assumptions and production custody remain unvalidated; no production matter architecture has been selected.
 
 This document makes the first material-continuity experiment concrete enough to implement and attack. It deliberately defines an exact, small local specimen. It does not claim that a polyhedral representation is the future planet representation.
 
@@ -733,7 +733,36 @@ The complete test-source checkpoint containing these controls and the twelve-cas
 
 ---
 
-## 13. Next step
+## 13. Independent box-spline first/second-moment cross-check — 2026-12-14
+
+A fourth independent formulation is now committed in `tests/mcc-001-reference-oracle.test.js`:
+
+- Test: `MCC-001 source remainder matches independent exact box-spline first and second moments`.
+- Source/test commit: `34ee0895dfe0b602259a9c77f72512a6ad8a7a9f`; test blob: `3daa0e508fa3ad6f7a8629401f3b402132e8da35`.
+- The test integrates monomials through degree two over clipped boxes by inclusion/exclusion over positive-orthant simplices. It uses source-box coordinates for material A/B and cutter-local coordinates for extraction.
+- The oriented cutter intersects the source only at the exposed `y=3` face. The excluded corner cap is parameterized by `12a + 3b + 4c <= 43/10`; an exact lower bound on the material-plane expression proves the cap is wholly material B.
+- Extracted A is integrated directly. Extracted B is independently formed as the full oriented cutter minus extracted A and the B-only boundary cap. Each source remainder is independently formed as source material minus its extracted portion.
+- The new test compares volume, all first moments and all nine second moments for source A/B, extracted A/B and remainder A/B with the existing vertex/face oracle. Its expectation path does not call plane-triple enumeration, face reconstruction, face triangulation or the first-failed-halfspace `remainderPieces()` decomposition.
+
+Exact scalar identities reproduced by the independent formula:
+
+| Quantity | Exact value |
+|---|---:|
+| Extracted A volume | `2338319/821100` |
+| Extracted B volume | `1470029497/472953600` |
+| B-only exterior cap | `79507/864000` |
+| Remainder A volume | `7817275609/52550400` |
+| Remainder B volume | `8817354739/236476800` |
+
+The density-weighted independent extracted moments reproduce the recorded centre of mass `(0.252723653572, 1.857084850422, -0.008194325136)` and inertia tensor to about 1e-12. A separate `Fraction` prototype also reproduces the analytic unit-simplex moments. This is a strong derivation cross-check, not an execution receipt for the committed JavaScript test.
+
+**Execution boundary:** test committed, not native-executed. There is no current `node --test`, `npm test`, `npm run check` or `npm run build` receipt for this test checkpoint. It also has not received an independent second-agent review. The previous 12-case V8 receipt remains historical and scoped to commit `a8b32bc`.
+
+**Decision:** this strengthens MCC-001 as an independent bounded reference for spatial quantity and mass properties. It does not implement a production cutter, prove arbitrary topology preservation, resolve custody recovery or select the planet's future matter representation.
+
+---
+
+## 14. Next step
 
 1. Resolve the exact current branch HEAD on the Owner's local checkout and run the complete native package gate: `npm test`, `npm run check`, and `npm run build`. Bind every result to that exact HEAD and Node version.
 2. Obtain an independent adversarial review of this reference design and `tests/mcc-001-reference-oracle.test.js`. In particular, challenge half-space boundedness, degeneracy handling, face reconstruction, moment integration, the adjacency test and the material-bond assumption.
