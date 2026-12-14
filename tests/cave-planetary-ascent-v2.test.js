@@ -5,6 +5,7 @@ import { createCavePlanetSpecimen } from '../src/core/world/CavePlanetSpecimen.j
 import { createCaveWalkablePlanetTruth } from '../src/core/geometry/CaveWalkablePlanetTruth.js';
 import { createCaveWalker, CAVE_WALKER_BODY } from '../src/core/world/CaveWalkingMotor.js';
 import { createTrilinearWorldQuery } from '../src/core/world/createTrilinearWorldQuery.js';
+import { createGravityFrame, transportGravityFrame } from '../src/core/world/GravityFrame.js';
 
 const add=(a,b)=>a.map((value,index)=>value+b[index]);
 const subtract=(a,b)=>a.map((value,index)=>value-b[index]);
@@ -103,6 +104,28 @@ test('planetary ascent keeps its floor-tangent launch and far-side exit under si
     assert.ok(dot(normalize(truth.metadata.entranceDirection),radial)<-0.9);
     assert.ok(truth.metadata.passageMaximumGradeRadians<Math.PI/12);
   }
+});
+
+test('gravity frame transports continuously from the chamber across the planetary ascent',()=>{
+  const specimen=createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2'});
+  const {metadata}=specimen;
+  const gravity=gravityFor(metadata.planetRadius);
+  const points=metadata.passagePoints;
+  const firstGravity=gravity(point(points[0]));
+  let result=createGravityFrame(firstGravity.acceleration,metadata.tangentUp);
+  assert.equal(result.status,'resolved');
+  let maximumTurn=0;
+  for(let index=1;index<points.length;index++){
+    const nextGravity=gravity(point(points[index]));
+    const next=transportGravityFrame(result.frame,nextGravity.acceleration);
+    assert.equal(next.status,'resolved','gravity frame must not flip at passage sample '+index);
+    maximumTurn=Math.max(maximumTurn,next.rotationAngleRadians);
+    assert.ok(Math.abs(length(next.frame.up)-1)<1e-10);
+    assert.ok(Math.abs(dot(next.frame.up,next.frame.forward))<1e-10);
+    assert.ok(dot(next.frame.up,normalize(points[index]))>1-1e-10);
+    result=next;
+  }
+  assert.ok(maximumTurn<0.1,'per-step gravity rotation must stay small along the authored route');
 });
 
 test('the passage-axis derivative is unresolved rather than fabricated',()=>{
