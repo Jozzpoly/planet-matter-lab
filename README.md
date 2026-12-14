@@ -6,7 +6,7 @@ Read [Agent Entry](AGENT_ENTRY.md) first. It defines project identity, authority
 
 Then read [Project Operating System](docs/PROJECT_OPERATING_SYSTEM.md) for stable work and evidence rules, [Product Roadmap](docs/ROADMAP.md) for the game-world capability path, and [Active Run](docs/ACTIVE_RUN.md) for the current execution state. [AI_HANDOFF.md](AI_HANDOFF.md) remains historical recovery material, not a live task queue. See the [documentation map](docs/README.md) for focused research navigation.
 
-**Current executable checkpoint:** the canonical `main` line identifies `2368fd5` as its current source/test checkpoint. Three focused repairs follow the last Owner package: atomic multi-origin revision commit, publication domain/grid validation, and physical world-grid identity across scale, phase and coordinate drift. Focused exact-blob evidence covers only the first two repairs (4/4); the grid-identity regression and full `npm test` / `npm run check` / `npm run build` gate remain open. The earlier Owner 443/443 + 249-module result applies only to pre-repair checkpoint `980628d`. No current Play acceptance is claimed. Resolve live HEAD and package identity before using any receipt.
+**Current executable checkpoints (2026-12-14):** canonical `main` runtime source checkpoint is `f4fa47a` (Viewer build-branch provenance fix); source/test checkpoint is `6555c01` (refreshed canonical-branch and CAVE Inspect source contracts). These exact checkpoints have not yet passed `npm test`, `npm run check` or `npm run build`. Muse's `maxDepth 14` physics candidate and surface-contact experiments remain local and uncommitted; the candidate is not on `main`. WORLD-001 is not yet a playable product: the gravity-aligned motor is not wired into the Viewer, there is no browser Play route receipt, and Owner acceptance has not occurred. Earlier Owner package receipts apply only to their recorded historical checkpoints. Resolve live HEAD and package identity before using any receipt.
 
 A research-backed game/world project for one persistent, globally curved, editable planet. The laboratory exists to make the world possible and to expose when an implementation is wrong.
 
@@ -22,7 +22,7 @@ Presence and Material Continuity proceed as connected workstreams. No universal 
 
 `main` is the sole canonical working line. The former `revival/boot-to-planet-v0` and `research/track-c-c0` refs were deleted. Their commit histories remain reachable in `main` ancestry, but this does not mean every historical donor file is present in the current tree. Old campaign and lineage documents remain historical research records, not live branch instructions.
 
-Campaign tracker: https://github.com/Jozzpoly/planet-matter-lab/issues/18
+Current playable-planet campaign: https://github.com/Jozzpoly/planet-matter-lab/issues/21 (the earlier issue #18 retains historical package/continuity evidence).
 
 ## Repository structure
 
@@ -33,6 +33,8 @@ The live branch policy is one working line: `main`. Do not run old branch-cleanu
 The Workbench and the Grounding, Transition Stress and Feature Projection instruments preserve useful, bounded research. They help inspect candidate representations and evidence; they do not themselves constitute an inhabited planet or material authority.
 
 ## Agent-operable research links
+
+The Workbench's versioned `pmlw=1` behavior is specified in the historical [Lab Link-Control Contract v1](docs/LAB_LINK_CONTROL_CONTRACT_V1.md); its browser observations are limited to the exact 2026-12-06 build and do not imply current runtime verification.
 
 The Workbench supports two levels of direct links.
 
