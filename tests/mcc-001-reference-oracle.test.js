@@ -1220,3 +1220,272 @@ test('MCC-001 material A/B extracted volumes match independent cutter-local box-
   assert.equal(qString(materialAWholeCutter), qString(extractedA.volume));
   assert.equal(qString(materialBExtracted), qString(extractedB.volume));
 });
+
+
+// Independent exact box-spline moments for the complete MCC-001 extraction
+// and its source remainder. This path integrates clipped boxes directly in
+// cutter/source-local coordinates. It does not use half-space vertex
+// enumeration, face reconstruction, face triangulation, or remainderPieces().
+const independentFactorial = (value) => {
+  let result = 1n;
+  for (let factor = 2; factor <= value; factor += 1) result *= BigInt(factor);
+  return result;
+};
+const independentBinomial = (n, k) => Q(
+  independentFactorial(n),
+  independentFactorial(k) * independentFactorial(n - k),
+);
+const independentPower = (value, exponent) => {
+  let result = ONE;
+  for (let index = 0; index < exponent; index += 1) result = qMul(result, value);
+  return result;
+};
+
+// Exact integral of q^p over q_i >= 0, q_i <= weightedLength_i / weight_i,
+// and sum(weight_i*q_i) <= threshold. Inclusion/exclusion shifts each active
+// upper bound; each resulting positive orthant simplex has a closed-form
+// monomial integral. Returned moments are in the original q coordinates.
+const independentBoxSplineMonomial = (weights, weightedLengths, threshold, exponents) => {
+  let total = ZERO;
+  for (let mask = 0; mask < 8; mask += 1) {
+    let remaining = threshold;
+    for (let axis = 0; axis < 3; axis += 1) {
+      if (mask & (1 << axis)) remaining = qSub(remaining, weightedLengths[axis]);
+    }
+    if (qCmp(remaining, ZERO) <= 0) continue;
+
+    const terms = [];
+    for (let axis = 0; axis < 3; axis += 1) {
+      const degree = exponents[axis];
+      if (mask & (1 << axis)) {
+        terms.push(Array.from({ length: degree + 1 }, (_, power) => ({
+          power,
+          coefficient: qMul(
+            independentBinomial(degree, power),
+            independentPower(weightedLengths[axis], degree - power),
+          ),
+        })));
+      } else {
+        terms.push([{ power: degree, coefficient: ONE }]);
+      }
+    }
+
+    for (const first of terms[0]) {
+      for (const second of terms[1]) {
+        for (const third of terms[2]) {
+          const powers = [first.power, second.power, third.power];
+          const order = powers.reduce((sum, power) => sum + power, 0);
+          const coefficient = qMul(qMul(first.coefficient, second.coefficient), third.coefficient);
+          const simplexCoefficient = Q(
+            independentFactorial(powers[0])
+              * independentFactorial(powers[1])
+              * independentFactorial(powers[2]),
+            independentFactorial(order + 3),
+          );
+          let term = qMul(coefficient, simplexCoefficient);
+          term = qMul(term, independentPower(remaining, order + 3));
+          const odd = ((mask & 1) ? 1 : 0) + ((mask & 2) ? 1 : 0) + ((mask & 4) ? 1 : 0);
+          total = qAdd(total, odd % 2 ? qNeg(term) : term);
+        }
+      }
+    }
+  }
+
+  let jacobian = ONE;
+  for (let axis = 0; axis < 3; axis += 1) {
+    jacobian = qMul(jacobian, independentPower(weights[axis], exponents[axis] + 1));
+  }
+  return qDiv(total, jacobian);
+};
+
+const independentBoxSplineMeasure = (weights, weightedLengths, threshold) => {
+  const integrate = (exponents) => independentBoxSplineMonomial(
+    weights, weightedLengths, threshold, exponents,
+  );
+  const volume = integrate([0, 0, 0]);
+  const firstMoment = Array.from({ length: 3 }, (_, axis) => (
+    integrate(Array.from({ length: 3 }, (_, index) => index === axis ? 1 : 0))
+  ));
+  const secondMoment = Array.from({ length: 3 }, (_, row) => (
+    Array.from({ length: 3 }, (_, column) => integrate(
+      Array.from({ length: 3 }, (_, axis) => (
+        (axis === row ? 1 : 0) + (axis === column ? 1 : 0)
+      )),
+    ))
+  ));
+  return { volume, firstMoment, secondMoment, vertices: [] };
+};
+
+const independentBoxMeasure = (lengths) => {
+  const volume = lengths.reduce(qMul, ONE);
+  const firstMoment = lengths.map((length) => qMul(volume, Q(1, 2)));
+  const secondMoment = Array.from({ length: 3 }, (_, row) => (
+    Array.from({ length: 3 }, (_, column) => row === column
+      ? qMul(volume, qDiv(independentPower(lengths[row], 2), Q(3)))
+      : qMul(volume, qMul(qDiv(lengths[row], Q(2)), qDiv(lengths[column], Q(2)))))
+  ));
+  return { volume, firstMoment, secondMoment, vertices: [] };
+};
+
+const independentCenteredBoxMeasure = (halfExtents) => {
+  const volume = halfExtents.map((value) => qMul(value, Q(2))).reduce(qMul, ONE);
+  const firstMoment = [ZERO, ZERO, ZERO];
+  const secondMoment = Array.from({ length: 3 }, (_, row) => (
+    Array.from({ length: 3 }, (_, column) => row === column
+      ? qMul(volume, qDiv(independentPower(halfExtents[row], 2), Q(3)))
+      : ZERO)
+  ));
+  return { volume, firstMoment, secondMoment, vertices: [] };
+};
+
+// Push raw moments through p = translation + columns*q. The Jacobian is
+// supplied explicitly because source coordinates include a scale of two,
+// whereas cutter-local coordinates are related by a rigid rotation.
+const independentAffineMeasure = (measure, translation, columns, jacobian) => {
+  const coefficient = (row, column) => columns[column][row];
+  const firstMoment = Array.from({ length: 3 }, (_, row) => {
+    let value = qMul(translation[row], measure.volume);
+    for (let axis = 0; axis < 3; axis += 1) {
+      value = qAdd(value, qMul(coefficient(row, axis), measure.firstMoment[axis]));
+    }
+    return qMul(value, jacobian);
+  });
+  const secondMoment = Array.from({ length: 3 }, (_, row) => (
+    Array.from({ length: 3 }, (_, column) => {
+      let value = qMul(qMul(translation[row], translation[column]), measure.volume);
+      for (let first = 0; first < 3; first += 1) {
+        value = qAdd(value, qMul(
+          qMul(translation[row], coefficient(column, first)),
+          measure.firstMoment[first],
+        ));
+        value = qAdd(value, qMul(
+          qMul(translation[column], coefficient(row, first)),
+          measure.firstMoment[first],
+        ));
+        for (let second = 0; second < 3; second += 1) {
+          value = qAdd(value, qMul(
+            qMul(coefficient(row, first), coefficient(column, second)),
+            measure.secondMoment[first][second],
+          ));
+        }
+      }
+      return qMul(value, jacobian);
+    })
+  ));
+  return {
+    volume: qMul(measure.volume, jacobian),
+    firstMoment,
+    secondMoment,
+    vertices: [],
+  };
+};
+
+const independentSubtractMeasure = (left, right) => ({
+  volume: qSub(left.volume, right.volume),
+  firstMoment: vSub(left.firstMoment, right.firstMoment),
+  secondMoment: left.secondMoment.map((row, i) => row.map(
+    (value, j) => qSub(value, right.secondMoment[i][j]),
+  )),
+  vertices: [],
+});
+
+test('MCC-001 source remainder matches independent exact box-spline first and second moments', () => {
+  const unitSimplex = independentBoxSplineMeasure(
+    [ONE, ONE, ONE], [ONE, ONE, ONE], ONE,
+  );
+  assert.equal(qString(unitSimplex.volume), '1/6');
+  assert.deepEqual(unitSimplex.firstMoment.map(qString), ['1/24', '1/24', '1/24']);
+  for (let row = 0; row < 3; row += 1) {
+    for (let column = 0; column < 3; column += 1) {
+      assert.equal(qString(unitSimplex.secondMoment[row][column]),
+        row === column ? '1/60' : '1/120');
+    }
+  }
+
+  // Source box: q=(x+4, y+3, 2-z), with material A given by
+  // q1 + 2*q2 + q3 <= 63/4. The integration uses a box-spline formula,
+  // not the oracle's plane-triple intersections or polygonal faces.
+  const sourceLocalA = independentBoxSplineMeasure(
+    [ONE, Q(2), ONE], [Q(8), Q(12), Q(4)], Q(63, 4),
+  );
+  const sourceTranslation = [Q(-4), Q(-3), Q(2)];
+  const sourceColumns = [[ONE, ZERO, ZERO], [ZERO, ONE, ZERO], [ZERO, ZERO, Q(-1)]];
+  const independentSourceA = independentAffineMeasure(
+    sourceLocalA, sourceTranslation, sourceColumns, ONE,
+  );
+  const independentSourceFull = independentAffineMeasure(
+    independentBoxMeasure([Q(8), Q(6), Q(4)]),
+    sourceTranslation, sourceColumns, ONE,
+  );
+  const independentSourceB = independentSubtractMeasure(
+    independentSourceFull, independentSourceA,
+  );
+
+  // The oriented cutter intersects the source only at y=3. In cutter-local
+  // coordinates, material A is 17*a + 14*b + 23*c <= 239/5, with
+  // u=(a-6/5, 9/10-b, c-7/10).
+  const independentExtractLocalA = independentBoxSplineMeasure(
+    [Q(17), Q(14), Q(23)],
+    [Q(204, 5), Q(126, 5), Q(161, 5)],
+    Q(239, 5),
+  );
+  const independentExtractTranslation = cutterCenter.map((value, row) => (
+    qAdd(value, qAdd(
+      qMul(cutterAxes[0][row], Q(-6, 5)),
+      qAdd(qMul(cutterAxes[1][row], Q(9, 10)), qMul(cutterAxes[2][row], Q(-7, 10))),
+    ))
+  ));
+  const independentExtractA = independentAffineMeasure(
+    independentExtractLocalA,
+    independentExtractTranslation,
+    [cutterAxes[0], vScale(cutterAxes[1], Q(-1)), cutterAxes[2]],
+    ONE,
+  );
+
+  // The only source-box exclusion is the y=3 corner cap. It lies wholly in
+  // material B. Deficits from the cutter's maximum-y corner satisfy
+  // 12*a + 3*b + 4*c <= 43/10.
+  const independentCapLocal = independentBoxSplineMeasure(
+    [Q(12), Q(3), Q(4)],
+    [Q(144, 5), Q(27, 5), Q(28, 5)],
+    Q(43, 10),
+  );
+  const independentCapTranslation = cutterCenter.map((value, row) => (
+    qAdd(value, qAdd(
+      qMul(cutterAxes[0][row], Q(6, 5)),
+      qAdd(qMul(cutterAxes[1][row], Q(-9, 10)), qMul(cutterAxes[2][row], Q(7, 10))),
+    ))
+  ));
+  const independentCap = independentAffineMeasure(
+    independentCapLocal,
+    independentCapTranslation,
+    [vScale(cutterAxes[0], Q(-1)), cutterAxes[1], vScale(cutterAxes[2], Q(-1))],
+    ONE,
+  );
+
+  const independentCutterFull = independentAffineMeasure(
+    independentCenteredBoxMeasure(cutterHalfExtents),
+    cutterCenter,
+    cutterAxes,
+    ONE,
+  );
+  const independentExtractB = independentSubtractMeasure(
+    independentSubtractMeasure(independentCutterFull, independentExtractA),
+    independentCap,
+  );
+  const independentRemainderA = independentSubtractMeasure(independentSourceA, independentExtractA);
+  const independentRemainderB = independentSubtractMeasure(independentSourceB, independentExtractB);
+
+  assert.equal(qString(independentExtractA.volume), '2338319/821100');
+  assert.equal(qString(independentExtractB.volume), '1470029497/472953600');
+  assert.equal(qString(independentCap.volume), '79507/864000');
+  assert.equal(qString(independentRemainderA.volume), '7817275609/52550400');
+  assert.equal(qString(independentRemainderB.volume), '8817354739/236476800');
+
+  assertMeasureEqual(independentSourceA, sourceA, 'independent material A source moments');
+  assertMeasureEqual(independentSourceB, sourceB, 'independent material B source moments');
+  assertMeasureEqual(independentExtractA, extractedA, 'independent material A extracted moments');
+  assertMeasureEqual(independentExtractB, extractedB, 'independent material B extracted moments');
+  assertMeasureEqual(independentRemainderA, remainderMeasureA, 'independent material A remainder moments');
+  assertMeasureEqual(independentRemainderB, remainderMeasureB, 'independent material B remainder moments');
+});
