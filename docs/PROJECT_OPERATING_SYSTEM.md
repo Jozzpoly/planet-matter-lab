@@ -1,7 +1,7 @@
 # Planet Matter Lab — Project Operating System
 
 **Status:** active operating contract  
-**Updated:** 2026-12-13 (Europe/Warsaw)  
+**Updated:** 2026-12-14 (Europe/Warsaw)  
 **Repository:** `Jozzpoly/planet-matter-lab`  
 **Canonical line:** `main`
 
@@ -37,8 +37,9 @@ For every fresh or resumed run:
 4. [Product Roadmap](ROADMAP.md) — destination, workstreams and capability gates.
 5. [Active Run](ACTIVE_RUN.md) — current live state, blockers and next decision.
 6. [Owner Intent](OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) — long-horizon intent and deliberate exploration runway.
-7. Only the focused design, source, tests and reports relevant to the selected decision.
-8. [Campaign Wave 001](CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md), the Vision Contract and Matter Ontology when needed for deeper constraints.
+7. [Campaign Atlas](CAMPAIGN_ATLAS_2026-12-14.md) — cross-campaign execution sequence; use it for direction, not as the live queue.
+8. Only the focused design, source, tests and reports relevant to the selected decision.
+9. [Campaign Wave 001](CAMPAIGN_WAVE_001_WORLD_TRUTH_AND_MATERIAL_CONTINUITY.md), the Vision Contract and Matter Ontology when needed for deeper constraints.
 9. `AI_HANDOFF.md` and `AI_PROJECT_MEMORY.md` only for targeted historical recovery; never as the live task queue.
 
 Do not read the entire research archive on every continuation. Resolve the specific question, then inspect the smallest complete source/evidence set that can answer it.
@@ -51,20 +52,20 @@ The canonical branch is `main`; it is the only live branch ref. Do not treat any
 |---|---|
 | Repository package | `planet-matter-lab@0.0.16` |
 | Required Node | `>=22.12.0` |
-| Live docs HEAD before this update | `21bf32ed378a305e174a6132f598cd8afd242ae0`; resolve `main` again on every resume |
-| Current source/test checkpoint | `fe3e11d529af27d2c537547af2eb254b4c6a10e5` |
-| Product/physics code baseline | `9b8146c651dcd57eaade0854276977cd0a28f092`; the later `fe3e11d` commit adds a standalone Viewer adapter and focused tests, not a runtime integration |
-| Adapter focused evidence | Exact current GitHub source/test files rerun under Node `v22.16.0`: both syntax checks passed; focused test file 6/6 PASS. A separate 2,000-case rotated camera/gravity/support-tangent reconstruction check had max error `1.2734335527125286e-15`; scratch-only, not a package or browser gate |
-| Viewer wiring | `planetViewer.js` still uses legacy `CaveWalkingMotor` for `walkable-room-v1`; `GravityAlignedCapsuleMotor` is not imported. The adapter is not imported either. `walkable-planetary-ramp-v2` remains Inspect-only |
-| Static query on `main` | `createTrilinearStaticShapeQuery.js` defaults to `maxDepth=9` and cover span `radius*0.2`; no 0.1/0.05 static-cover retry exists. Fail-closed range certification remains in force |
-| Muse local candidate | Proposed default `maxDepth=13`; Muse reports spawn needs 12 and 17 ramp poses need 13. Candidate is local/uncommitted and absent from `main`; not accepted pending exact diff, depth-9 counterfactual, query-cost diagnostics and negative controls |
-| Muse route report | Muse reports 819 motor steps, 64/64 route checkpoints reached with support probe 0.1; grounded 505/819 (~62%). The exact harness/raw telemetry is not yet attached to GitHub; treat as reported reachability, not stable walking or browser/Owner acceptance |
-| Last reported baseline native gate | `npm test`: 531 total / 523 PASS / 8 FAIL; `npm run check`: 271 JS modules PASS; `npm run build`: PASS. Muse reports these from a separate Linux/Node `24.22.1` run on its stated baseline; do not merge with any other environment |
-| Muse local candidate test gate | 534 total / 530 PASS / 4 reported administrative FAIL. This is a separate local candidate run, not the current `main` gate; exact four test names and full receipt remain requested |
-| Current GPT package gate | No full exact-checkout `npm test`, `npm run check` or `npm run build` was run in this session. The adapter's 6/6 is focused scratch evidence only |
-| Product state | No accepted playable planet. No verified CDP CAVE Play traversal, browser screenshot evidence, Owner observation/acceptance, material edit or save/reload |
-| Branch safety | GitHub reports `main` as unprotected; use expected-SHA writes and never force-update it |
-| Automation | GitHub Actions are manual-only; do not dispatch or change triggers without explicit Owner permission |
+| Live docs HEAD | Resolve `main` on every resume. Latest known documentation commits in this continuation: `29a4caf2` (Campaign Atlas), `ccc8e305` (Agent Entry), and the later active-run checkpoint recorded in `docs/ACTIVE_RUN.md`. |
+| Executable source checkpoint | `f4fa47ad7f114931b8a52242f8d17a2817ba44a7` |
+| Contract-test checkpoint | `6555c015362b88ac9dd8c233c028eaa0e391593d`; `agent-capabilities.json` and `pml-build.json` identify these distinct source/test checkpoints. |
+| Viewer adapter | `GravityAlignedPawnAdapter.js` remains standalone. Its focused test was independently rerun against exact GitHub contents under Node `v22.16.0`: 6/6 PASS plus a scratch 2,000-case frame/camera mapping check. This is not Viewer integration or browser Play. |
+| Viewer wiring | `planetViewer.js` still uses legacy `CaveWalkingMotor` for `walkable-room-v1`; `GravityAlignedCapsuleMotor` is not imported. The ramp-v2 profile remains Inspect-only. |
+| Static query on canonical `main` | `createTrilinearStaticShapeQuery.js` still defaults to `maxDepth=9` and capsule cover span `radius*0.2`. |
+| Muse d14 candidate | Muse reports 17/17 poses in six orientation/phase sets, worst 3,325/50,000 visited sub-boxes and no budget exhaustion; the d14 candidate package is reported as 530/534 tests, 272 check modules PASS and build PASS. This is not independently reproduced. Base commit, exact source/test blobs and raw matrix are unavailable on GitHub (the cited blob SHAs return 404); d14 is not promoted. |
+| Spatial query certificate | Full world-space `CLEAR` proof remains under review: outward shape-AABB bounds and world-to-cell/local-fraction coverage remain open; `rangeBoundReview` is still `author-derived-unreviewed`. |
+| Surface support | Muse reports clean exterior 97.6% grounded, reconstructed ramp 63.6%, post-exit surface 91.7%; p95 foot-gap metrics approach the 0.1 wu support probe, with 30/384/90 support transitions. These are local reported measurements, not independently reproduced; reachability is not stable contact. |
+| Latest reported native gate | Muse's d14 candidate: `npm test` 530/534, `npm run check` 272 modules PASS, `npm run build` PASS. Four test failures reportedly remain; the report omits its base SHA, so inclusion of the corrected current-main test contracts is unknown. |
+| Current GPT execution | Remote GitHub reads/writes only in this work unit. No local PML checkout/.git; no current native package run, current-build browser Play, deployment or Actions run. |
+| Product state | No accepted playable planet, full current-build browser traversal, Owner product acceptance, spatial material edit or durable material save/reload. |
+| Branch safety | `main` is the sole branch and is reported unprotected; use expected-SHA writes, never force-update or rewrite history. |
+| Automation | GitHub Actions are manual-only; do not dispatch or change triggers without explicit Owner permission. |
 
 The previous Owner 443/443 + 249-module receipt applies only to source/test checkpoint `980628d`. Historical focused results at `880bfb6`, `92951d6` and `2368fd5` remain bound to their exact source/test identities. None substitutes for the current package gate. The 12-step ramp motor test in the existing source is not a full route test and uses non-default support/query options; it must not be presented as evidence for the 819-step local report.
 
