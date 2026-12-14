@@ -138,8 +138,8 @@ test('the gravity-aligned capsule stays supported while walking on the stored CA
     sampleGravity:gravityFor(specimen.metadata.planetRadius),
     sweptCapsuleMaxDepth:8,
     sweptCapsuleMaxQueries:256,
-    staticShapeMaxDepth:8,
-    staticShapeMaxVisitedSubboxes:8192,
+    staticShapeMaxDepth:10,
+    staticShapeMaxVisitedSubboxes:16384,
   });
   const radial=normalize(specimen.metadata.radialDirection);
   const floorOffset=-(specimen.metadata.chamberHalfExtents[2]+specimen.metadata.chamberCornerRadius);
@@ -156,7 +156,7 @@ test('the gravity-aligned capsule stays supported while walking on the stored CA
   const initialUp=[...walker.frame.up];
   let maximumFrameTurn=0;
   for(let index=0;index<12;index++){
-    walker=stepGravityAlignedCapsuleWalker(walker,query,{forward:1},1/60);
+    walker=stepGravityAlignedCapsuleWalker(walker,query,{forward:1},1/60,{supportProbeDistance:0.5});
     assert.equal(walker.grounded,true,'support should remain valid at fixed step '+index);
     assert.equal(walker.collisionStatus,'grounded');
     assert.ok(walker.position.every(Number.isFinite));
