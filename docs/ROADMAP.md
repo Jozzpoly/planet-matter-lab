@@ -4,7 +4,7 @@
 **Updated:** 2026-12-14 (Europe/Warsaw)  
 **Canonical branch:** `main`
 
-This roadmap describes the direction and capability gates, not a calendar promise or a rigid task queue. The Owner's latest direct instruction always outranks it. The current execution state belongs only in [Active Run](ACTIVE_RUN.md); stable collaboration rules belong in the [Project Operating System](PROJECT_OPERATING_SYSTEM.md).
+This roadmap describes the direction and capability gates, not a calendar promise or a rigid task queue. The Owner's latest direct instruction always outranks it. The current execution state belongs only in [Active Run](ACTIVE_RUN.md); stable collaboration rules belong in the [Project Operating System](PROJECT_OPERATING_SYSTEM.md). Cross-campaign sequencing from WORLD-001 through material continuity, world persistence, planetary growth and later Jaskinia integration lives in the [Campaign Atlas](CAMPAIGN_ATLAS_2026-12-14.md).
 
 ## 1. Destination: a planet that becomes a game world
 
