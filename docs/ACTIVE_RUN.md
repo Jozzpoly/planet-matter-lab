@@ -319,3 +319,11 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 - Seven focused tests passed under Node 22.16.0 in an isolated module harness: flat support, slope acceptance/rejection, multi-normal edge agreement, opposing incident normal, stale revision, incomplete/degenerate evidence and invalid inputs.
 - Combined isolated evidence: GravityFrame 8/8 PASS; GravitySupportEvidence 7/7 PASS. These are isolated module harnesses, not a complete PML checkout. Native `npm test`, `npm run check`, `npm run build`, browser runtime and Owner acceptance remain open.
 - The helpers are not yet wired into the production walker. The next implementation should combine gravity-frame transport, boundary support classification and the existing rotational swept-capsule query in one fixed-step motor.
+
+
+### CAVE route + gravity-frame integration checkpoint — 2026-12-14
+
+- Added a test to `tests/cave-planetary-ascent-v2.test.js` that evaluates uniform-sphere gravity at all 65 generated passage points, transports the frame incrementally and checks orthonormality, gravity alignment and bounded per-step rotation.
+- The integration test is committed but remains unexecuted because a complete exact checkout is not available here. Do not treat it as PASS.
+- Current code checkpoint: `abf917f18c289aa61522c7c3aef3369978423ddc`. Current test checkpoint: `d43fe4c24d66cd00bb1e69e383902c49f77a7729`.
+- Existing isolated harness evidence remains: GravityFrame 8/8 PASS and GravitySupportEvidence 7/7 PASS under Node 22.16.0. No full PML test/check/build, browser runtime, or Owner acceptance is claimed.
