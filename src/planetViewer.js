@@ -12,6 +12,8 @@ import { createCaveWalker, stepCaveWalker } from './core/world/CaveWalkingMotor.
 import { probePlanetSpecimen } from './core/planetFieldProbe.js';
 import { parsePlanetViewerLink, serializePlanetViewerLink } from './core/planetViewerLinkState.js';
 import { PlanetVolumeViewport } from './render/PlanetVolumeViewport.js';
+import { createGravityAlignedPawnController } from './render/GravityAlignedPawnController.js';
+import { measureGravityAlignedNormalGap } from './render/GravityAlignedPawnDiagnostics.js';
 import {
   createPlanetaryPawn,
   sampleUniformSphereGravity,
@@ -69,7 +71,7 @@ if(isCaveMode)document.documentElement.dataset.pmlBuildId=ACTIVE_BUILD_ID;
 const buildMeta=document.querySelector('meta[name="pml-build-id"]');
 if(buildMeta)buildMeta.setAttribute('content',ACTIVE_BUILD_ID);
 if(isCaveMode)document.title=isPlanetaryRampMode?'Planet Matter Lab — CAVE-001 Planetary Ascent Candidate':isWalkableCaveMode?'Planet Matter Lab — CAVE-001 Walkable Room Candidate':'Planet Matter Lab — CAVE-001 Inspect';
-if(isCaveMode){const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.setAttribute('content',isPlanetaryRampMode?'CAVE-001 planetary-ascent-v2 — experimental rounded room and long curved ascent passage. Inspect only; no variable-up walker.':isWalkableCaveMode?'CAVE-001 walkable-room-v1 — experimental rounded room and bent entrance using the shared stored-field Inspect view.':'CAVE-001 — off-centre planetary cave specimen with shared stored-field Inspect view.');}
+if(isCaveMode){const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.setAttribute('content',isPlanetaryRampMode?'CAVE-001 planetary-ascent-v2 — experimental rounded room and curved planetary passage. Optional GravityAligned Presence preview; surface bond is not in this mainline source.':isWalkableCaveMode?'CAVE-001 walkable-room-v1 — experimental rounded room and bent entrance using the shared stored-field Inspect view.':'CAVE-001 — off-centre planetary cave specimen with shared stored-field Inspect view.');}
 
 const canvas=/** @type {HTMLCanvasElement} */(byId('planet-canvas'));
 const status=byId('renderer-status');
@@ -96,6 +98,9 @@ const caveGravity=(point)=>{
 const caveQuery=isCaveMode?createTrilinearWorldQuery({
   specimen:caveSource,
   sampleGravity:caveGravity,
+  // The deep static cover is deliberately local to the experimental ramp
+  // presence path. It is not a canonical/global depth promotion.
+  staticShapeMaxDepth:isPlanetaryRampMode?14:undefined,
   sweptCapsuleMaxDepth:8,
   sweptCapsuleMaxQueries:256,
 }):null;
@@ -325,7 +330,7 @@ const bootCaveViewer=()=>{
   const openingRatio=100*openingDiameter/(meta.planetRadius*2);
   byId('cave-opening-size').textContent=`${format(openingDiameter,2)} wu · ${format(openingRatio,1)}% of diameter`;
   byId('warning-card')?.querySelector('p')?.replaceChildren(isPlanetaryRampMode
-    ? 'Planetary ascent candidate: the same rounded chamber connects to the exterior through a long curved passage with gradual radial rise. This profile is Inspect-only. No variable-up character motor, terrain editing, matter operations or persistence are supplied.'
+    ? 'Planetary ascent candidate: the same rounded chamber connects to the exterior through a long curved passage. Enter Presence to try the experimental GravityAligned capsule through the viewer adapter. Surface bond is OFF in canonical main; this remains a research preview, not accepted Play. No terrain editing, matter operations or persistence are supplied.'
     : isWalkableCaveMode
       ? 'Local walkable slice: a finite capsule moves inside the rounded chamber using swept queries over the stored trilinear field. Gravity is a uniform-sphere reference. This prototype does not yet support terrain editing, dynamic bodies, matter operations or persistence.'
       : 'One blind chamber connects to the exterior through one small radial entrance. This is a bounded geometry specimen, not a playable or persistent world. Gravity is not supplied; material identity and edit ownership remain unavailable.');
@@ -349,10 +354,14 @@ const bootCaveViewer=()=>{
   const presenceStatus=byId('presence-status');
   const presencePosition=byId('presence-position');
   const presenceCollision=byId('presence-collision');
+  const presenceNormalGap=byId('presence-normal-gap');
+  const presenceStepCost=byId('presence-step-cost');
   const setCaveWalkerReadout=(timestamp)=>{
     if(!caveWalkerState)return;
     presencePosition.textContent=caveWalkerState.position.map(value=>format(value,2)).join(', ')+' wu';
     presenceCollision.textContent=caveWalkerState.collisionStatus;
+    presenceNormalGap.textContent='not exposed by CaveWalkingMotor';
+    presenceStepCost.textContent='not measured · legacy room motor';
     if(timestamp-caveWalkerReadoutTimestamp>=100){
       caveWalkerReadoutTimestamp=timestamp;
       const speed=Math.hypot(...caveWalkerState.velocity);
@@ -432,6 +441,186 @@ const bootCaveViewer=()=>{
     presenceStatus.textContent='Room walk paused. Inspect camera restored.';
     presenceStatus.dataset.state='idle';
   };
+
+  let gravityWalkerController=null;
+  let gravityWalkerActive=false;
+  let gravityWalkerFrame=0;
+  let gravityWalkerTimestamp=null;
+  let gravityWalkerAccumulator=0;
+  let gravityWalkerReadoutTimestamp=0;
+  let gravityWalkerLastGapTimestamp=0;
+  let gravityWalkerJumpQueued=false;
+  let gravityWalkerCameraBefore=null;
+  const gravityWalkerKeys=new Set();
+  const gravityWalkerFixedStep=1/60;
+  const gravityWalkerStepCosts=[];
+  let gravityWalkerGapResult={status:'not-measured'};
+  let gravityWalkerGapCost=0;
+  let gravityWalkerLastStepCost=0;
+
+  const gravityWalkerSpawnOptions=()=>({
+    position:meta.chamberCenter.map((value,axis)=>value+meta.radialDirection[axis]*(
+      -(meta.chamberHalfExtents[2]+meta.chamberCornerRadius)+0.68+0.22+0.06
+    )),
+    forwardHint:[...meta.tangentUp],
+    radius:0.22,
+    halfSegmentLength:0.68,
+  });
+
+  const setGravityWalkerReadout=(timestamp)=>{
+    if(!gravityWalkerController)return;
+    const walker=gravityWalkerController.getState();
+    presencePosition.textContent=walker.position.map(value=>format(value,2)).join(', ')+' wu';
+    presenceCollision.textContent=walker.collisionStatus;
+
+    if(timestamp-gravityWalkerLastGapTimestamp>=150){
+      gravityWalkerLastGapTimestamp=timestamp;
+      const started=performance.now();
+      gravityWalkerGapResult=measureGravityAlignedNormalGap(caveQuery,walker,{
+        probeDistance:0.1,
+        iterations:14,
+      });
+      gravityWalkerGapCost=performance.now()-started;
+    }
+
+    if(timestamp-gravityWalkerReadoutTimestamp>=100){
+      gravityWalkerReadoutTimestamp=timestamp;
+      const speed=Math.hypot(...walker.velocity);
+      const average=gravityWalkerStepCosts.length
+        ? gravityWalkerStepCosts.reduce((sum,value)=>sum+value,0)/gravityWalkerStepCosts.length : 0;
+      const maximum=gravityWalkerStepCosts.length
+        ? Math.max(...gravityWalkerStepCosts) : 0;
+      presenceStatus.textContent=(walker.grounded?'GROUNDED':'AIRBORNE')
+        +' · '+format(speed,2)+' wu/s · gravity-aligned · surface bond OFF';
+      presenceStatus.dataset.state=walker.collisionStatus.startsWith('unresolved')
+        ? 'error' : walker.grounded ? 'grounded' : 'active';
+      presenceNormalGap.textContent=gravityWalkerGapResult.status==='resolved'
+        ? format(gravityWalkerGapResult.normalGap,4)+' wu · local support normal'
+        : gravityWalkerGapResult.status+' · '+(gravityWalkerGapResult.reason??'');
+      presenceStepCost.textContent=format(gravityWalkerLastStepCost,2)+' ms last · '
+        +format(average,2)+' avg · '+format(maximum,2)+' max';
+      document.documentElement.dataset.pmlPresenceEngine='gravity-aligned-capsule';
+      document.documentElement.dataset.pmlSurfaceBond='off';
+      document.documentElement.dataset.pmlNormalGapStatus=gravityWalkerGapResult.status;
+      document.documentElement.dataset.pmlNormalGapCostMs=format(gravityWalkerGapCost,2);
+    }
+  };
+
+  const resetGravityWalker=()=>{
+    if(!gravityWalkerController){
+      gravityWalkerController=createGravityAlignedPawnController({
+        query:caveQuery,
+        viewport,
+        spawnOptions:gravityWalkerSpawnOptions(),
+        motorOptions:{supportProbeDistance:0.1},
+      });
+    }else{
+      gravityWalkerController.reset();
+    }
+    gravityWalkerKeys.clear();
+    gravityWalkerJumpQueued=false;
+    gravityWalkerAccumulator=0;
+    gravityWalkerTimestamp=null;
+    gravityWalkerReadoutTimestamp=0;
+    gravityWalkerLastGapTimestamp=0;
+    gravityWalkerStepCosts.length=0;
+    gravityWalkerLastStepCost=0;
+    gravityWalkerGapResult={status:'not-measured'};
+    setGravityWalkerReadout(performance.now());
+  };
+
+  const gravityWalkerTick=(timestamp)=>{
+    if(!gravityWalkerActive||!gravityWalkerController)return;
+    if(gravityWalkerTimestamp===null)gravityWalkerTimestamp=timestamp;
+    gravityWalkerAccumulator+=Math.min(0.05,Math.max(0,(timestamp-gravityWalkerTimestamp)/1000));
+    gravityWalkerTimestamp=timestamp;
+    let steps=0;
+    try{
+      while(gravityWalkerAccumulator>=gravityWalkerFixedStep&&steps<3){
+        const started=performance.now();
+        gravityWalkerController.step({
+          forward:(gravityWalkerKeys.has('KeyW')?1:0)-(gravityWalkerKeys.has('KeyS')?1:0),
+          strafe:(gravityWalkerKeys.has('KeyD')?1:0)-(gravityWalkerKeys.has('KeyA')?1:0),
+          jump:gravityWalkerJumpQueued,
+        },gravityWalkerFixedStep);
+        gravityWalkerLastStepCost=performance.now()-started;
+        gravityWalkerStepCosts.push(gravityWalkerLastStepCost);
+        if(gravityWalkerStepCosts.length>60)gravityWalkerStepCosts.shift();
+        gravityWalkerJumpQueued=false;
+        gravityWalkerAccumulator-=gravityWalkerFixedStep;
+        steps++;
+      }
+      setGravityWalkerReadout(timestamp);
+    }catch(error){
+      const message='GRAVITY WALKER PAUSED · '+(error instanceof Error?error.message:String(error));
+      gravityWalkerActive=false;
+      if(gravityWalkerFrame)cancelAnimationFrame(gravityWalkerFrame);
+      gravityWalkerFrame=0;
+      gravityWalkerKeys.clear();
+      gravityWalkerJumpQueued=false;
+      gravityWalkerController?.clear();
+      gravityWalkerController=null;
+      viewport.setPresenceMode(false);
+      if(gravityWalkerCameraBefore)viewport.setCameraState(gravityWalkerCameraBefore);
+      gravityWalkerCameraBefore=null;
+      presenceToggle.textContent='Retry planetary presence';
+      presenceReset.disabled=true;
+      presenceStatus.textContent=message;
+      presenceStatus.dataset.state='error';
+      return;
+    }
+    gravityWalkerFrame=requestAnimationFrame(gravityWalkerTick);
+  };
+
+  const enterGravityWalker=()=>{
+    if(gravityWalkerActive)return;
+    gravityWalkerCameraBefore=viewport.getCameraState();
+    try{
+      viewport.setPresenceMode(true);
+      resetGravityWalker();
+      gravityWalkerActive=true;
+      canvas.focus();
+      presenceToggle.textContent='Exit planetary presence';
+      presenceReset.disabled=false;
+      byId('camera-label').textContent='GRAVITY-ALIGNED PLANETARY PRESENCE · EXPERIMENTAL · BOND OFF';
+      presenceStatus.textContent='GRAVITY-ALIGNED PRESENCE · WASD move · Space jump · mouse drag orbit · R reset · Esc exit.';
+      presenceStatus.dataset.state='active';
+      gravityWalkerFrame=requestAnimationFrame(gravityWalkerTick);
+    }catch(error){
+      gravityWalkerController?.clear();
+      gravityWalkerController=null;
+      viewport.setPresenceMode(false);
+      if(gravityWalkerCameraBefore)viewport.setCameraState(gravityWalkerCameraBefore);
+      gravityWalkerCameraBefore=null;
+      presenceToggle.textContent='Retry planetary presence';
+      presenceReset.disabled=true;
+      presenceStatus.textContent='GRAVITY WALKER NOT STARTED · '+(error instanceof Error?error.message:String(error));
+      presenceStatus.dataset.state='error';
+    }
+  };
+
+  const exitGravityWalker=()=>{
+    if(!gravityWalkerActive)return;
+    gravityWalkerActive=false;
+    if(gravityWalkerFrame)cancelAnimationFrame(gravityWalkerFrame);
+    gravityWalkerFrame=0;
+    gravityWalkerKeys.clear();
+    gravityWalkerJumpQueued=false;
+    gravityWalkerController?.clear();
+    gravityWalkerController=null;
+    viewport.setPresenceMode(false);
+    if(gravityWalkerCameraBefore)viewport.setCameraState(gravityWalkerCameraBefore);
+    gravityWalkerCameraBefore=null;
+    presenceToggle.textContent='Enter planetary presence';
+    presenceReset.disabled=true;
+    byId('camera-label').textContent='CAVE INTERIOR · WORLD SPACE';
+    presenceStatus.textContent='Planetary presence paused. Inspect camera restored.';
+    presenceStatus.dataset.state='idle';
+    presenceNormalGap.textContent='—';
+    presenceStepCost.textContent='—';
+    document.documentElement.dataset.pmlPresenceEngine='inactive';
+  };
+
   if(isWalkableCaveMode){
     presenceToggle.addEventListener('click',()=>caveWalkerActive?exitCaveWalker():enterCaveWalker());
     presenceReset.addEventListener('click',()=>{resetCaveWalker();if(caveWalkerActive)canvas.focus();});
@@ -449,6 +638,26 @@ const bootCaveViewer=()=>{
     window.addEventListener('keyup',(event)=>caveWalkerKeys.delete(event.code));
     window.addEventListener('blur',()=>{caveWalkerKeys.clear();caveWalkerJumpQueued=false;});
   }
+
+  if(isPlanetaryRampMode){
+    presenceToggle.textContent='Enter planetary presence';
+    presenceStatus.textContent='Experimental gravity-aligned capsule preview · surface bond OFF in canonical main.';
+    presenceToggle.addEventListener('click',()=>gravityWalkerActive?exitGravityWalker():enterGravityWalker());
+    presenceReset.addEventListener('click',()=>{if(gravityWalkerActive){resetGravityWalker();canvas.focus();}});
+    window.addEventListener('keydown',(event)=>{
+      if(!gravityWalkerActive)return;
+      if(event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement||event.target instanceof HTMLButtonElement)return;
+      if(event.code==='Escape'){event.preventDefault();exitGravityWalker();return;}
+      if(event.code==='KeyR'){event.preventDefault();resetGravityWalker();return;}
+      if(['KeyW','KeyA','KeyS','KeyD','Space'].includes(event.code)){
+        event.preventDefault();
+        if(event.code==='Space'&&!event.repeat)gravityWalkerJumpQueued=true;
+        else if(event.code!=='Space')gravityWalkerKeys.add(event.code);
+      }
+    });
+    window.addEventListener('keyup',(event)=>gravityWalkerKeys.delete(event.code));
+    window.addEventListener('blur',()=>{gravityWalkerKeys.clear();gravityWalkerJumpQueued=false;});
+  }
   window.__planetViewer={
     buildId:ACTIVE_BUILD_ID,
     buildBranch:document.documentElement.dataset.pmlBuildBranch||null,
@@ -462,10 +671,10 @@ const bootCaveViewer=()=>{
     stats,
     sampleWorldPoint:(point)=>caveQuery.samplePoint(point),
     sampleGravity:(point)=>caveQuery.sampleGravity(point),
-    getWalkerState:()=>caveWalkerState,
-    enterWalker:enterCaveWalker,
-    exitWalker:exitCaveWalker,
-    resetWalker:resetCaveWalker,
+    getWalkerState:()=>isPlanetaryRampMode?gravityWalkerController?.getState()??null:caveWalkerState,
+    enterWalker:()=>isPlanetaryRampMode?enterGravityWalker():enterCaveWalker(),
+    exitWalker:()=>isPlanetaryRampMode?exitGravityWalker():exitCaveWalker(),
+    resetWalker:()=>isPlanetaryRampMode?resetGravityWalker():resetCaveWalker(),
     setCameraPreset:(preset)=>setCaveView(preset),
     getCameraDiagnostics:()=>({
       preset:activeCaveView,
