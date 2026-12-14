@@ -382,3 +382,27 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 - **Not claimed:** no import from `planetViewer.js`; no change to the Viewer runtime, motor, collision/query algorithms or CAVE profile; no full native package run, browser run, route traversal or Owner acceptance. The adapter does not authorize promotion of the motor.
 - **Next decisive GPT operation:** once Muse delivers a reviewable full-route physics candidate, independently inspect its exact diff and route evidence; only after the finite-body route gate passes, connect this adapter to the Viewer and add a CAVE-specific CDP run. Keep the helper isolated until then.
 
+
+
+
+## Independent GPT review of Muse's WORLD-001 physics handoff — 2026-12-14
+
+- **Live baseline at review:** `main` HEAD `f170a394a7bd185bdebf4a0ff6a193ce2419b36e`. The Muse candidate discussed here is local/uncommitted and was supplied by the Owner; it is not part of this repository tree.
+- **Owner-provided / Muse-reported candidate evidence (not independently reproduced by GPT):**
+  - static-shape default `maxDepth` proposed to change from 9 to 13;
+  - spawn reportedly needs depth 12 and the 17 distributed ramp poses reportedly need depth 13;
+  - a 819-step gravity-aligned traversal reportedly reached the far-side exit and all 64/64 route checkpoints with default `supportProbeDistance=0.1`;
+  - grounded was reported for 505/819 steps (~62%); support flicker/body height remains unresolved;
+  - candidate package gate reportedly has 534 tests: 530 pass, 4 administrative failures. The previous baseline was reported as 531 tests: 523 pass, 8 fail. Environments/timings are not merged.
+  - Candidate diff is one default-depth change plus measurement comment; candidate test supplied inline checks room spawn and two negative penetration controls.
+- **Independent source review on live main:**
+  - `createTrilinearStaticShapeQuery.js` currently defaults `maxDepth` to 9 and capsule cover span to `radius * 0.2`; no 0.1/0.05 retry exists in this path.
+  - The query recursively bisects the longest local sub-box span. If the box still intersects the conservative cover and its trilinear lower bound is not strictly positive at the depth limit, the result remains unresolved.
+  - A capsule query shares one 50,000-subbox budget across its conservative cover spheres.
+  - `createTrilinearWorldQuery.js` passes the same static backend into swept-capsule queries. Therefore the proposed default affects both direct finite-body checks and the inner static covers in swept movement, across consumers of this CAVE world-query factory.
+  - Increasing subdivision depth does not itself relax the positive-lower-bound or negative-witness rules. With a sound range enclosure it can safely resolve more cases; cost may rise, or fall when deeper proof avoids exhausted shallow searches. This must be measured, not inferred.
+  - The current certificate still labels its range-bound review `author-derived-unreviewed`; increased depth is not independent validation of that underlying numerical enclosure.
+- **GPT provisional position:** the candidate is mathematically plausible and preserves fail-closed semantics. It is not yet independently accepted or ready for promotion. The supplied three-case test is useful but does not by itself establish the full ramp route, depth necessity, worst-case budget, or stable support.
+- **Review request sent to Muse via Issue #21 comment `7692095870`:** depth 9–13 diagnostics on identical spawn and all 17 ramp poses; exact negative baseline at depth 9; rotated/grid-phase negative controls; full 819-step checkpoint and unresolved/blocked/grounded telemetry; support-gap/height oscillation analysis; exact four package failures and exact local diff.
+- **No physics candidate was committed, promoted, or modified by GPT in this review.** No branch, workflow or native execution was started by GPT. The existing GPT Viewer adapter remains separate at source/test checkpoint `fe3e11d529af27d2c537547af2eb254b4c6a10e5`, with its 6/6 isolated tests; it is not imported into `planetViewer.js`.
+- **Next decisive operation:** compare Muse's exact candidate and diagnostics on one source identity, then decide whether the depth default is justified. Only after the finite-body route is reviewable and reproducible should the Viewer integration and CAVE-specific CDP run proceed.
