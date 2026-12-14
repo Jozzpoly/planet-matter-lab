@@ -743,10 +743,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4",
-    "sourceTestCheckpoint": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66",
+    "sourceTestCheckpoint": "34ee0895dfe0b602259a9c77f72512a6ad8a7a9f",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "The current source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 connects the GravityAligned finite-capsule motor to the planetary-ramp Viewer through a one-way viewport controller and camera-relative adapter, with local normal-gap and browser-step telemetry. Test checkpoint 953e3be8ed5bba28ae278e597c5d61a4c11f2b66 contains the K6 controller, diagnostics and Viewer wiring tests plus the capability-map validation assertion correction. These have not been run natively. The Viewer profile is an experimental preview only; surface bond is OFF and browser/Owner acceptance is not assessed.",
+    "validation": "The current source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 connects the GravityAligned finite-capsule motor to the planetary-ramp Viewer through a one-way viewport controller and camera-relative adapter, with local normal-gap and browser-step telemetry. Test checkpoint 34ee0895dfe0b602259a9c77f72512a6ad8a7a9f includes the K6 controller, diagnostics and Viewer wiring tests, the capability-map validation assertion correction, and the MCC-001 independent exact box-spline first/second-moment source-remainder comparison. These tests have not been run natively. The Viewer profile is an experimental preview only; surface bond is OFF and browser/Owner acceptance is not assessed.",
     "validationStatus": "pending-native-and-browser-verification"
   },
   "latestBrowserObservation": {
