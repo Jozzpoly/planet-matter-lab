@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "main",
-  "sourceCodeCheckpoint": "fe3e11d529af27d2c537547af2eb254b4c6a10e5",
-  "sourceTestCheckpoint": "fe3e11d529af27d2c537547af2eb254b4c6a10e5",
+  "sourceCodeCheckpoint": "f4fa47ad7f114931b8a52242f8d17a2817ba44a7",
+  "sourceTestCheckpoint": "f4fa47ad7f114931b8a52242f8d17a2817ba44a7",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
@@ -12,9 +12,9 @@
     "caveRamp": "PML-CAVE-PLANETARY-RAMP-V2-EXPERIMENTAL"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "Added src/render/GravityAlignedPawnAdapter.js as a standalone one-way projection from GravityAlignedCapsuleMotor state to the PlanetVolumeViewport pawn shape, plus camera-relative input mapping. It is not imported by planetViewer.js; the current Play/runtime path and physics policy are unchanged.",
-    "sourceTestCheckpoint": "The exact source and test files were fetched from live main and rerun in a scratch workspace under Node v22.16.0: both node --check commands passed; node --test tests/gravity-aligned-pawn-adapter.test.js passed 6/6 with zero failures/skips. A separate deterministic 2,000-case rotated local-gravity/camera/support-slope reconstruction check had maximum vector error 1.2734335527125286e-15; this supplementary check is scratch-only and not committed. Neither result establishes the native PML package gate, browser interaction, CAVE route completion or Owner acceptance.",
+    "sourceCodeCheckpoint": "The standard PLANET and CAVE Viewer runtime now derive buildBranch from the built document's data-pml-build-branch metadata; removed a stale deleted-branch literal. The GravityAlignedPawnAdapter remains standalone and unused by planetViewer.js.",
+    "sourceTestCheckpoint": "Updated tests/planet-viewer-build-contract.test.js to require both runtime Viewer modes to derive the branch from document metadata and reject the stale literal. This test source has not been executed in this session; no native PML package/check/build or browser run is claimed. The previously recorded isolated adapter 6/6 result remains tied to adapter source/test commit fe3e11d529af27d2c537547af2eb254b4c6a10e5.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Canonical branch: main. Latest source/test checkpoint: fe3e11d529af27d2c537547af2eb254b4c6a10e5. The Viewer adapter remains standalone and unused by planetViewer.js. Its exact source/test files were independently rerun under Node v22.16.0: 6/6 focused tests PASS; separate scratch property check covered 2,000 rotated camera/gravity/support cases (max reconstruction error 1.2734335527125286e-15). Product/physics baseline remains 9b8146c651dcd57eaade0854276977cd0a28f092. Muse reports a local 819-step CAVE traversal, 64/64 route checkpoints and 505/819 grounded steps, plus a local maxDepth 13 candidate; exact artifacts/telemetry remain uncommitted and under independent review. Last reported package runs are non-green: baseline 523/531 PASS (8 FAIL); local candidate 530/534 PASS (4 administrative FAIL). No current browser Play traversal or Owner acceptance is recorded."
+  "note": "Canonical branch: main. Latest source/test checkpoint: f4fa47ad7f114931b8a52242f8d17a2817ba44a7. The standard PLANET and CAVE Viewer now read buildBranch from the built HTML metadata rather than divergent hard-coded literals. The GravityAlignedPawnAdapter remains standalone and unused by planetViewer.js. Its exact source/test files were independently rerun under Node v22.16.0 at fe3e11d529af27d2c537547af2eb254b4c6a10e5: 6/6 focused tests PASS; separate scratch property check covered 2,000 rotated camera/gravity/support cases (max reconstruction error 1.2734335527125286e-15). This does not constitute a native PML package gate, browser interaction, CAVE route completion or Owner acceptance. The current Muse-reported maxDepth 13 physics candidate remains uncommitted and under independent review; current full PML test/check/build and browser Play status have not been independently rerun after this Viewer metadata change."
 }
