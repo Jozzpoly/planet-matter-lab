@@ -338,3 +338,16 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 - Diagnostic analysis showed that static capsule positions could be certified clear while the swept query's coarse conservative cover remained unresolved. The static capsule backend now retries with tighter cover spans (0.2, 0.1, 0.05 of capsule radius) only after a coarse attempt is inconclusive. All retries share the same visited-subbox budget. A negative witness outside the actual capsule is not promoted to a collision.
 - Regression tests now cover gravity-up posture versus slope-tangent movement, ambiguous support, stale world revisions, fail-closed unresolved motion, and adaptive capsule-cover refinement. A dedicated real-CAVE integration slice is also present.
 - This remains an experimental controller and geometry candidate. The full route through the surface aperture has not been demonstrated in an Owner-accepted runtime. No native exact-checkout `npm test`, check or build has been run; browser runtime and independent review of interval certificates remain open.
+
+
+## WORLD-001 — return to the playable world — 2026-12-14
+
+- Owner's current direction: stop treating audits and testing infrastructure as the destination; work with Muse toward a complete playable PML version.
+- Shared execution contract: [Issue #21 — WORLD-001 / First playable world](https://github.com/Jozzpoly/planet-matter-lab/issues/21).
+- Exact inspected baseline at this work unit: `main` HEAD `38faef0111685f0d32b6446fb182e831b95bfe11`; executable source/test checkpoint `9b8146c651dcd57eaade0854276977cd0a28f092`.
+- Muse independently reproduced the native package result on a separate Linux/Node 24.22.1 environment: `npm test` 531 total / 523 pass / 8 fail; `npm run check` 271 JS modules PASS; `npm run build` PASS. The separate Owner/GPT environment reported the same counts; do not merge timings or environment details.
+- Current product blockers: Viewer only wires legacy `CaveWalkingMotor` for `walkable-room-v1`; `walkable-planetary-ramp-v2` remains Inspect-only; `GravityAlignedCapsuleMotor` is test-only; the ramp finite-capsule clearance test fails; old motor spawn/movement/jump tests fail; no full route or live browser WASD has been demonstrated.
+- Important source/document mismatch: `createTrilinearStaticShapeQuery.js` currently uses one static capsule cover span `radius * 0.2`; the documented 0.1/0.05 retry sequence is absent from that implementation. The adaptive subdivision inside sphere bounds and adaptive time subdivision in swept queries do exist and are separate mechanisms.
+- Next decisive operation: independently reproduce and diagnose static capsule + swept-route failures with full diagnostics; establish the full finite-body route over the stored Float64 field before integrating the gravity-aligned candidate into Play. Do not equate the 12-step motor integration test or the earlier 228-step unresolved run with route completion.
+- Collaboration split: Muse leads independent collision/geometry falsification and exact native execution; GPT leads product/viewer integration and checks Muse's claims independently. Neither line promotes code on the strength of the other's unverified report.
+- No source code or tests were changed in this work unit. No browser WASD test or deployment was performed.
