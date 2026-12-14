@@ -45,24 +45,28 @@ Do not read the entire research archive on every continuation. Resolve the speci
 
 ## 3. Current technical baseline — resolve live HEAD each run
 
-The canonical branch is `main`; it is the only live branch ref. Do not treat any remembered SHA as current without querying GitHub.
+The canonical branch is `main`; it is the only live branch ref. Do not treat any remembered SHA as current without querying GitHub. Documentation HEAD and executable source/test checkpoint are different concepts.
 
 | Item | Current known fact |
 |---|---|
 | Repository package | `planet-matter-lab@0.0.16` |
 | Required Node | `>=22.12.0` |
-| Executable source/test checkpoint | `2368fd55f0fe915f84b8de50ed10bbb10eeba542` |
-| Build provenance | `pml-build.json` identifies `main` and source/test checkpoint `2368fd5` |
-| Later repository history | Documentation-only continuity commits may advance `main` without changing the executable checkpoint |
-| Focused repairs | `880bfb6` atomic multi-origin revision commit; `92951d6` domain/integer-grid publication validation; `2368fd5` physical world-grid identity |
-| Narrow focused evidence | 4/4 exact-blob isolated cases for the first two repairs; latest grid-identity regression has not been run |
-| Full native gate | `npm test`, `npm run check` and `npm run build` have not been run on the current executable checkpoint |
-| Stale test contract | `tests/agent-capabilities.test.js` still expects the removed revival ref and retired read-only-main policy; source/test mismatch confirmed by inspection, not by a native run |
-| Product state | No accepted playable planet; CAVE-001 and walkable-room-v1 are Inspect research, not accepted Play |
+| Live docs HEAD before this update | `21bf32ed378a305e174a6132f598cd8afd242ae0`; resolve `main` again on every resume |
+| Current source/test checkpoint | `fe3e11d529af27d2c537547af2eb254b4c6a10e5` |
+| Product/physics code baseline | `9b8146c651dcd57eaade0854276977cd0a28f092`; the later `fe3e11d` commit adds a standalone Viewer adapter and focused tests, not a runtime integration |
+| Adapter focused evidence | Exact current GitHub source/test files rerun under Node `v22.16.0`: both syntax checks passed; focused test file 6/6 PASS. A separate 2,000-case rotated camera/gravity/support-tangent reconstruction check had max error `1.2734335527125286e-15`; scratch-only, not a package or browser gate |
+| Viewer wiring | `planetViewer.js` still uses legacy `CaveWalkingMotor` for `walkable-room-v1`; `GravityAlignedCapsuleMotor` is not imported. The adapter is not imported either. `walkable-planetary-ramp-v2` remains Inspect-only |
+| Static query on `main` | `createTrilinearStaticShapeQuery.js` defaults to `maxDepth=9` and cover span `radius*0.2`; no 0.1/0.05 static-cover retry exists. Fail-closed range certification remains in force |
+| Muse local candidate | Proposed default `maxDepth=13`; Muse reports spawn needs 12 and 17 ramp poses need 13. Candidate is local/uncommitted and absent from `main`; not accepted pending exact diff, depth-9 counterfactual, query-cost diagnostics and negative controls |
+| Muse route report | Muse reports 819 motor steps, 64/64 route checkpoints reached with support probe 0.1; grounded 505/819 (~62%). The exact harness/raw telemetry is not yet attached to GitHub; treat as reported reachability, not stable walking or browser/Owner acceptance |
+| Last reported baseline native gate | `npm test`: 531 total / 523 PASS / 8 FAIL; `npm run check`: 271 JS modules PASS; `npm run build`: PASS. Muse reports these from a separate Linux/Node `24.22.1` run on its stated baseline; do not merge with any other environment |
+| Muse local candidate test gate | 534 total / 530 PASS / 4 reported administrative FAIL. This is a separate local candidate run, not the current `main` gate; exact four test names and full receipt remain requested |
+| Current GPT package gate | No full exact-checkout `npm test`, `npm run check` or `npm run build` was run in this session. The adapter's 6/6 is focused scratch evidence only |
+| Product state | No accepted playable planet. No verified CDP CAVE Play traversal, browser screenshot evidence, Owner observation/acceptance, material edit or save/reload |
 | Branch safety | GitHub reports `main` as unprotected; use expected-SHA writes and never force-update it |
 | Automation | GitHub Actions are manual-only; do not dispatch or change triggers without explicit Owner permission |
 
-The Owner's earlier 443/443 and 249-module receipt applies only to source/test checkpoint `980628d`. It does not cover the three later repair commits. The two focused exact-blob cases do not replace the full package gate.
+The previous Owner 443/443 + 249-module receipt applies only to source/test checkpoint `980628d`. Historical focused results at `880bfb6`, `92951d6` and `2368fd5` remain bound to their exact source/test identities. None substitutes for the current package gate. The 12-step ramp motor test in the existing source is not a full route test and uses non-default support/query options; it must not be presented as evidence for the 819-step local report.
 
 ## 4. Meaning of “kontynuuj”
 
