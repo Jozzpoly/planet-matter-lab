@@ -46,15 +46,17 @@ addGroup("schema and Owner receipts", ({map,ownerReceipt}) => {
 });
 addGroup("repository, runtime and discovery links", ({map,buildManifest,packageJson,readme,instrumentPages,serverSource}) => {
   assert.equal(map.source.repository, 'Jozzpoly/planet-matter-lab');
-  assert.equal(map.source.workingRef, 'revival/boot-to-planet-v0');
-  assert.equal(map.source.defaultBranchPolicy, 'read-only');
+  assert.equal(map.source.workingRef, buildManifest.branch);
+  assert.equal(map.source.defaultBranch, buildManifest.branch);
+  assert.equal(map.source.defaultBranchPolicy, 'canonical-writable');
   assert.equal(map.buildProvenance.manifestPath, 'pml-build.json');
   assert.equal(map.buildProvenance.sourceCodeCheckpoint, buildManifest.sourceCodeCheckpoint);
   assert.equal(map.buildProvenance.sourceTestCheckpoint, buildManifest.sourceTestCheckpoint);
   assert.equal(buildManifest.repository, map.source.repository);
   assert.equal(buildManifest.branch, map.source.workingRef);
 
-  assert.equal(map.source.mainWritePolicy, 'Never write to main.');
+  assert.ok(map.source.mainWritePolicy.includes('sole canonical development line'));
+  assert.ok(map.source.mainWritePolicy.includes('Do not rewrite history'));
   assert.equal(map.source.snapshotPolicyKind, 'committed-snapshot-requires-current-head-resolution');
   assert.equal(map.runtime.node, packageJson.engines.node);
   assert.equal(map.runtime.startCommand, 'npm run serve');
