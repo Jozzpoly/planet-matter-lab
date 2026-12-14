@@ -351,3 +351,18 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 - Next decisive operation: independently reproduce and diagnose static capsule + swept-route failures with full diagnostics; establish the full finite-body route over the stored Float64 field before integrating the gravity-aligned candidate into Play. Do not equate the 12-step motor integration test or the earlier 228-step unresolved run with route completion.
 - Collaboration split: Muse leads independent collision/geometry falsification and exact native execution; GPT leads product/viewer integration and checks Muse's claims independently. Neither line promotes code on the strength of the other's unverified report.
 - No source code or tests were changed in this work unit. No browser WASD test or deployment was performed.
+
+
+## Viewer integration — product line held separate from Muse's physics work — 2026-12-14
+
+- Shared task remains [Issue #21 — WORLD-001 / First playable world](https://github.com/Jozzpoly/planet-matter-lab/issues/21). Muse owns independent finite-body/collision falsification; GPT owns the separate Viewer/product integration line. Do not edit the same physics source while Muse is working.
+- The real Viewer/renderer contract was inspected:
+  - `GravityAlignedCapsuleMotor` state stores orientation in `walker.frame.{right,up,forward}`.
+  - `PlanetVolumeViewport` expects a presentation pawn with `position`, `radius`, `halfSegmentLength`, top-level `up` and `forward`.
+  - Integrate through a one-way adapter from physics state to renderer state; never mutate or decorate the motor's authoritative state for rendering.
+- Control gap: the new motor currently accepts only forward/strafe/jump. Viewport mouse drag changes follow-camera yaw/pitch only; it does not change player heading. A first playable control scheme must make WASD camera-relative (or deliberately choose and document character-relative controls). Camera orbit must not alter body pose.
+- Basis convention needs a regression: `GravityFrame` constructs `right = up × forward`, while the viewport derives its right basis as `forward × up`. These are exact opposites. The capsule mesh is radially symmetric, but camera and A/D semantics can still be mirrored. Add dot-product/basis tests and rendered interaction checks across rotated planet placements; do not fix by guesswork.
+- Existing browser automation is reusable: `scripts/browser-cdp-harness.mjs` launches a clean headless Chromium, serves exact `dist`, dispatches key events over CDP and captures browser state/screenshots. It is currently a shared harness, not yet a CAVE Play runner. Extend it for CAVE after the finite-body route is proven; do not add Playwright merely for the first keyboard smoke.
+- Cloudflare Preview is useful for sharing the exact same deployed build with Owner and agents, but is not required for the first controlled WASD test because the local CDP runner starts its own server and browser. Distribution and interaction verification are separate gates.
+- Exact source/test checkpoint remains `9b8146c651dcd57eaade0854276977cd0a28f092`; the later `480fa8254821b08d794801f94fe977ed63e61ff5` commit only records the current direction in this document. No Viewer, physics or test source was changed in this integration review. No CAVE Play browser run or Owner acceptance is claimed.
+- Next GPT-side operation after Muse supplies a reviewable physics candidate: independently inspect the diff, specify the one-way renderer adapter and camera-relative input transform, then extend the CDP harness with route-level assertions and screenshots against the exact built artifact.
