@@ -6,15 +6,13 @@
 
 ## Latest continuation checkpoint — 2026-12-14
 
-- Live canonical `main` HEAD: `80e911fa6b5cf23e1cc04392625eca6244f9ab33`.
+- Live canonical `main` HEAD: `0bac17ab7cd169fbf22d0847609a4816c8d320fc` (this baton checkpoint).
 - Runtime + contract-test source checkpoint: `f4fa47ad7f114931b8a52242f8d17a2817ba44a7`; `pml-build.json` was refreshed in the following commit, `80e911f`.
 - Viewer metadata fix: both CAVE and standard PLANET runtime objects derive `buildBranch` from `document.documentElement.dataset.pmlBuildBranch`; the stale `revival/boot-to-planet-v0` literal is gone. Contract test updated. **The test has not been run in this session.** No new native package/check/build, browser/CDP or deployment result is claimed.
-- Muse's latest route report is `812` steps, `64/64` target checkpoints, `501/812` grounded. This is separate from the earlier `819`-step/`505)-grounded report. The local `maxDepth 13` candidate remains uncommitted, with reported full suite `530/534` and four administrative failures. No exact patch or raw telemetry artifact is yet in Git.
+- Muse's latest route report is `812` steps, `64/64` target checkpoints, `501/812` grounded. This is separate from the earlier `819`-step/`505`-grounded report. The local `maxDepth 13` candidate remains uncommitted, with reported full suite `530/534` and four administrative failures. No exact patch or raw telemetry artifact is yet in Git.
 - Independent review in [Issue #21](https://github.com/Jozzpoly/planet-matter-lab/issues/21): the local multi-affine trilinear enclosure appears mathematically sound for fixed cell-local coordinates, but full world-space `CLEAR` still has open rounding/coverage obligations in shape AABBs and world-to-cell fraction mapping (comments `7694321926`, `7694353769`). A separate analytic-plane support-probe test is requested (comment `7694144491`); the authored planetary-ascent grade is about 11.01°, so the 50°-slope example is a general contract issue, not a proven explanation for the reported ramp flicker (qualification `7694430610`).
 - No PML checkout exists in the execution container. No native package, check, build, browser route or Owner acceptance has been produced by this continuation.
 
-
-**Repository:** `Jozzpoly/planet-matter-lab`
 
 This is the sole mutable live baton. Product direction and capability sequence live in [Product Roadmap](ROADMAP.md); stable collaboration and evidence rules live in [Project Operating System](PROJECT_OPERATING_SYSTEM.md).
 
