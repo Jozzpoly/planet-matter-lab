@@ -10,16 +10,15 @@ This is not a spherical Minecraft clone, a heightmap planet, a mesh-as-world, or
 
 ## Live repository state — 2026-12-14
 
-- Repository: `Jozzpoly/planet-matter-lab`
-- **Canonical working line: `main`**; GitHub exposed exactly one live branch ref.
-- The latest source/test checkpoint is `fe3e11d529af27d2c537547af2eb254b4c6a10e5`. It adds a standalone Viewer boundary adapter and focused tests.
-- Product runtime source remains `9b8146c651dcd57eaade0854276977cd0a28f092`: the new adapter is not imported by `planetViewer.js`, and no Play behaviour or physics policy was changed.
-- The adapter's focused suite passed 6/6 under Node `v22.16.0` in an isolated scratch workspace. This is not the native PML package gate or a browser test.
-- Muse's separate package report in [Issue #21](https://github.com/Jozzpoly/planet-matter-lab/issues/21) is 523/531 tests passing (8 failing), `npm run check` 271 JS modules PASS, and `npm run build` PASS on Linux / Node `24.22.1`. These are reported results, not a fully green package gate.
-- No complete CAVE-001 traversal, browser Play acceptance or current Owner acceptance is recorded.
+- Repository: `Jozzpoly/planet-matter-lab`; canonical branch: `main`.
+- Current live HEAD is a documentation checkpoint. Resolve it on every resume; never infer code state from HEAD alone.
+- Latest source/test checkpoint: `fe3e11d529af27d2c537547af2eb254b4c6a10e5`. It adds only the standalone Viewer adapter and its focused tests on top of the product/physics baseline `9b8146c651dcd57eaade0854276977cd0a28f092`.
+- Adapter verification was rerun on exact GitHub file contents under Node `v22.16.0`: both syntax checks and the focused test file passed, **6/6**. A separate deterministic 2,000-case rotated-frame/camera/support-tangent reconstruction check had maximum vector error `1.28e-15`. These are focused scratch-harness results, not native package, browser or product acceptance.
+- Muse reports a local CAVE-001 motor traversal of 819 steps / 64 of 64 route checkpoints with default support probe 0.1; grounded was reported for 505/819 steps (~62%). The exact harness, raw telemetry and candidate diff are not yet published on GitHub, so this is Owner-supplied/Muse-reported evidence, not an independently reproduced result.
+- Muse's local static-query candidate changes default `maxDepth` 9→13 and reports a 534-test gate with 530 PASS / 4 administrative FAIL. It is not on `main`. The last reported baseline gate was 531 total / 523 PASS / 8 FAIL, with check 271 modules PASS and build PASS. Do not mix those runs or call either fully green.
+- No complete browser Play traversal, Owner observation/acceptance, material edit or save/reload is recorded.
 
-Resolve live HEAD and changed paths before any implementation. Never infer the source/test checkpoint from a docs HEAD or vice versa.
-
+Resolve live HEAD, source/test checkpoint, manifest and exact receipts before implementation. Read [Owner Intent and Long-Horizon Agent Continuity](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) for the PML→Jaskinia trajectory.  
 ## What exists — and what it does not prove
 
 **Presence:** Planet Specimen 001 is an explorable research view. Presence v0 is a rough comparator, not accepted movement physics or a permanent motor. Known weaknesses include proxy-based clearance, field-gradient/up coupling, approximate destination correction, absent swept finite-body queries, and weak braking/support.

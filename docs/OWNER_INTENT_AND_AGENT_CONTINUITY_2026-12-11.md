@@ -85,3 +85,29 @@ Before coding, ask:
 **What is the smallest experiment that would most reduce uncertainty about the Owner's destination, improve one of the parallel workstreams, and leave evidence another agent can trust?**
 
 Do not answer from memory alone. Inspect the live branch, compare candidate experiments and choose deliberately.
+
+
+## Addendum — PML as a capability source for Jaskinia — 2026-12-14
+
+The Owner supplied a new cross-project direction through the Muse handoff and asked that its useful insights be carried forward. This is a product trajectory, not a decision to merge repositories or to redesign Jaskinia now.
+
+Planet Matter Lab should first become a genuinely playable and enjoyable world. Its useful instruments and capabilities can then be exposed inside Jaskinia as guests/fragments that other projects can use: for example, a stored-field probe, time/PNG-sequence/GIF tooling, a real material operation, and the Planet Viewer as an inspectable world. After those capabilities have proven useful, the planet itself can become an experience/object inside Jaskinia. Later still, some tools may evolve into residents with memory, provenance, bounded local perception, metabolic cost and the ability to remain silent or decline work.
+
+The intended order is therefore:
+
+1. playable WORLD-001 and a coherent PML experience;
+2. reliable instruments that can be consumed by Jaskinia and other projects;
+3. the planet as a world/experience hosted by the Jaskinia medium;
+4. selected tools becoming residents rather than remaining passive windows.
+
+The phrase “PML is consumed by Jaskinia” means that its capabilities, world and accumulated knowledge become usable parts of the larger medium. It does **not** mean wholesale repository merging, loss of project provenance, or premature Jaskinia refactoring. Jaskinia is the medium; PML is one of the worlds and capability lineages that can enrich it.
+
+FrameMatter convergence is intentionally deferred until PML is actually playable and at least primitively enjoyable. Do not let cross-project integration distract from the first world.
+
+### Emergence heuristic — the “piorun”
+
+The Owner welcomed a heuristic described in the handoff: seed + simple rule + iteration + feedback + selection + time + identity. Think of three coupled layers: (1) a field with local properties and constraints; (2) inhabitants with bounded senses, local knowledge and metabolic budgets; and (3) recipes/history carrying provenance, lineage and remembered consequences.
+
+This is a way to notice and cultivate emergence, not a preselected software architecture. Do not create a “piorun system”, global agent registry or abstract organism framework merely to encode the metaphor. Build conditions where independent local processes can interact, leave durable traces and be selected by consequences. Each exploratory spark should pay its rent through a useful variable, probe, measurement, decision, reusable capability or product experience. Otherwise it belongs in research notes or compost.
+
+The project's agents should retain distinct perspectives. The collaboration channel should carry exact source, counterexamples, measurements and decisions—not force identical beliefs or synchronize away useful differences.
