@@ -3,7 +3,7 @@
 **Date:** 2026-12-10 (Europe/Warsaw)  
 **Campaign:** Wave 001 — World Truth and Material Continuity  
 **Design baseline:** `9c7722cf4b4088eb51fb8eb170611dd4a38b7e90`  
-**Status:** exact reference fixture plus a test-only oracle; eight cases have passed in a V8 tool-isolate harness. Native package verification and independent review remain open; no production matter architecture has been selected.
+**Status:** exact reference fixture plus a test-only rational oracle. The original 12 oracle cases were historically replayed in a V8 tool-isolate; two additional exact-rational checks now challenge boundedness through positive spanning and total extracted volume through an independent local-box simplex calculation (test checkpoint `597a579`). The new committed tests have not been run with native `node --test` or the full package gate. The material-interface partition, shared feasibility/vertex/face reconstruction dependencies, full moment oracle and production custody remain unvalidated; no production matter architecture has been selected.
 
 This document makes the first material-continuity experiment concrete enough to implement and attack. It deliberately defines an exact, small local specimen. It does not claim that a polyhedral representation is the future planet representation.
 
