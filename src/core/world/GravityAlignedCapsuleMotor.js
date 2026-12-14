@@ -138,34 +138,6 @@ const capsuleShape = (position, up, radius, halfSegmentLength) => ({
   end: point(add(position, scale(up, halfSegmentLength))),
 });
 
-const staticCapsuleSupportProbe = (query, walker, center, up) => {
-  const result = query.queryStaticShape(capsuleShape(
-    center, up, walker.radius, walker.halfSegmentLength,
-  ));
-  if (!sameWorld(result?.world, query.world)) {
-    return { status: 'unresolved', reason: 'support-probe-world-revision-mismatch' };
-  }
-  if (result?.status === 'clear') {
-    return result.certificate?.strictPositiveLowerBound === true
-      ? { status: 'clear' }
-      : { status: 'unresolved', reason: 'support-probe-clear-result-lacks-strict-positive-certificate' };
-  }
-  if (result?.status === 'penetrating'
-    && Number.isFinite(result.witness?.fieldValue)
-    && result.witness.fieldValue < 0
-    && result.witness.position
-    && axes.every((axis) => Number.isFinite(result.witness.position[axis]))) {
-    return {
-      status: 'blocked',
-      witness: { ...result.witness, time: 1 },
-    };
-  }
-  return {
-    status: 'unresolved',
-    reason: result?.reason ?? `support-probe-${result?.status ?? 'missing'}`,
-  };
-};
-
 const sweptCapsule = (query, walker, startCenter, endCenter, upStart, upEnd) => {
   const result = query.querySweptCapsule({
     startCenter: point(startCenter),
@@ -194,6 +166,66 @@ const readFieldValue = (query, position) => {
     return { status: 'unresolved', reason: result?.reason ?? 'contact-field-sample-unavailable' };
   }
   return { status: 'resolved', value: result.field.value };
+};
+
+/**
+ * A short gravity ray from the capsule's foot pole brackets air against solid.
+ * The body pose itself remains clear; this probe asks only whether solid lies
+ * immediately below it. The field boundary's incident normals then decide if
+ * the contacted feature is actually a walkable support surface.
+ */
+const evaluateGravityRaySupport = (query, walker, position, frame, config) => {
+  const foot = subtract(position, scale(frame.up, walker.halfSegmentLength + walker.radius));
+  const probeDistance = config.supportProbeDistance;
+  const sampleCount = 4;
+  let previousDistance = 0;
+  let previousPoint = foot;
+  let previousSample = readFieldValue(query, previousPoint);
+  if (previousSample.status !== 'resolved') return previousSample;
+  if (!(previousSample.value > 0)) {
+    return { status: 'unresolved', reason: 'capsule-foot-is-not-in-certified-air' };
+  }
+
+  let bracket = null;
+  for (let index = 1; index <= sampleCount; index += 1) {
+    const distance = probeDistance * index / sampleCount;
+    const candidatePoint = subtract(foot, scale(frame.up, distance));
+    const candidateSample = readFieldValue(query, candidatePoint);
+    if (candidateSample.status !== 'resolved') return candidateSample;
+    if (previousSample.value > 0 && candidateSample.value <= 0) {
+      bracket = {
+        airPoint: previousPoint,
+        solidPoint: candidatePoint,
+      };
+      break;
+    }
+    previousDistance = distance;
+    previousPoint = candidatePoint;
+    previousSample = candidateSample;
+  }
+  void previousDistance;
+  if (!bracket) return { status: 'not-supporting', reason: 'no-solid-boundary-within-gravity-probe-distance' };
+
+  let airPoint = bracket.airPoint;
+  let solidPoint = bracket.solidPoint;
+  for (let iteration = 0; iteration < 24; iteration += 1) {
+    const midpoint = scale(add(airPoint, solidPoint), 0.5);
+    const sample = readFieldValue(query, midpoint);
+    if (sample.status !== 'resolved') return sample;
+    if (sample.value > 0) airPoint = midpoint;
+    else solidPoint = midpoint;
+  }
+  const boundaryPoint = scale(add(airPoint, solidPoint), 0.5);
+  const evidence = query.sampleBoundaryNormalEvidence(point(boundaryPoint));
+  if (!sameWorld(evidence?.world, query.world)) {
+    return { status: 'unresolved', reason: 'support-normal-evidence-world-revision-mismatch' };
+  }
+  const support = classifyGravitySupport(evidence, frame, query.world, {
+    maximumSlopeRadians: config.maximumSlopeRadians,
+    maximumNormalSpreadRadians: config.maximumNormalSpreadRadians,
+    maximumBoundaryFieldMagnitude: config.maximumBoundaryFieldMagnitude,
+  });
+  return { ...support, boundaryPoint };
 };
 
 /**
@@ -459,29 +491,20 @@ export const stepGravityAlignedCapsuleWalker = (walker, query, input = {}, delta
   }
 
   if (!jumpRequested && motion.status === 'clear') {
-    const supportEnd = subtract(position, scale(frame.up, config.supportProbeDistance));
-    const supportProbe = staticCapsuleSupportProbe(query, walker, supportEnd, frame.up);
-    lastQueryStatus = supportProbe.status;
-    if (supportProbe.status === 'unresolved') {
-      return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-support-query' });
+    const support = evaluateGravityRaySupport(query, walker, position, frame, config);
+    lastQueryStatus = support.status;
+    if (support.status === 'unresolved') {
+      return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-support-evidence' });
     }
-    if (supportProbe.status === 'blocked') {
-      const contact = evaluateSupportWitness(
-        query, walker, supportProbe, supportEnd, supportEnd, frame.up, frame.up, config,
-      );
-      if (contact.status === 'unresolved') {
-        return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-support-evidence' });
-      }
-      if (contact.status === 'supported') {
-        // A non-moving capsule probe below the feet confirms nearby support.
-        // The real body stays on its certified-clear pose and retains its skin.
-        nextVelocity = subtract(nextVelocity, scale(frame.up, dot(nextVelocity, frame.up)));
-        grounded = true;
-        collisionStatus = 'grounded';
-      } else {
-        grounded = false;
-        collisionStatus = 'not-supporting-surface';
-      }
+    if (support.status === 'supported') {
+      // The swept capsule keeps the body clear; this short scalar ray confirms
+      // solid immediately below the foot, and incident normals classify it.
+      nextVelocity = subtract(nextVelocity, scale(frame.up, dot(nextVelocity, frame.up)));
+      grounded = true;
+      collisionStatus = 'grounded';
+    } else {
+      grounded = false;
+      collisionStatus = 'not-supporting-surface';
     }
   }
 
