@@ -820,7 +820,7 @@
     "workingRef": "main",
     "sourceTestCheckpoint": "597a579dd0a4ba2c13370df1daa2b7098b700809",
     "sourceTestCheckpointIsExecutableAuthority": true,
-    "sourceTestCheckpointNote": "Latest mainline Viewer source checkpoint f4fa47a fixes buildBranch provenance in both Planet and CAVE modes. Test checkpoint 6555c01 refreshes the canonical branch/capability-map and CAVE Inspect source contracts. These exact changes have not yet passed npm test, npm run check or npm run build.",
+    "sourceTestCheckpointNote": "Latest runtime source checkpoint f4fa47a remains unchanged. Test checkpoint 597a579 adds two MCC-001 exact-rational checks: positive-span boundedness and an independent local-box simplex extraction-volume check. Both are committed but have not yet passed native node --test or the full package gate.",
     "nativePackageGate": {
       "status": "native-gate-required-after-source-test-changes",
       "currentSourceTestCheckpoint": "597a579dd0a4ba2c13370df1daa2b7098b700809",
@@ -832,14 +832,14 @@
       "lastCompletedOwnerReceipt": "evidence/native/2026-12-13-owner-gate.json",
       "lastCompletedPackageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
       "lastCompletedSourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
-      "interpretation": "The previous Owner 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test checkpoint 13d6d44. The current mainline executable source checkpoint is f4fa47a; its current test checkpoint is 597a579, which adds independent exact-rational MCC-001 boundedness and total-extraction-volume cross-checks. Neither has a full native npm test/check/build receipt yet. Muse's d14 candidate remains local/report-only and is not on main. No browser Play or Owner acceptance exists.",
+      "interpretation": "The previous Owner 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test checkpoint 13d6d44. The current mainline executable source checkpoint is f4fa47a; its current test checkpoint is 597a579. Muse separately reports a 540/540 + 274-module + build PASS on base bd8fdf6 plus a local one-line depth-14 candidate, and supplies the raw 636-query matrix in Issue #21 comment 7701125497. The candidate source/test blobs remain unavailable in GitHub and that receipt does not include the two new 597a579 MCC tests. No current-main full package receipt, browser Play or Owner acceptance exists.",
       "currentSourceCodeCheckpoint": "f4fa47ad7f114931b8a52242f8d17a2817ba44a7",
       "latestPartialOwnerReceipt": "evidence/native/2026-12-13-owner-partial-gate.json",
       "latestPartialPackageCommit": "cdc17e49e1fd41c43963e69686c7f2c0999375ce",
       "latestPartialTests": "443/443 PASS",
       "latestPartialSyntaxCheck": "249 JavaScript modules PASS",
       "standaloneBuild": "invoked; final completion output not supplied; unconfirmed",
-      "immediateNextGate": "Run npm test, npm run check and npm run build against exact current main source f4fa47a / tests 597a579. Then review any new Muse artifacts on Issues #21 and #22. Do not transfer receipts across source/test checkpoints."
+      "immediateNextGate": "Make Muse's exact depth-14 source/test candidate fetchable, then execute npm test, npm run check and npm run build on exact current main source f4fa47a / tests 597a579 plus that reviewed candidate. Separately close the end-to-end outward spatial coverage proof, profile static+swept query cost, and falsify/implement bounded capsule-normal contact correction. Do not transfer receipts across source/test checkpoints."
     },
     "focusedEvidence": {
       "trilinearBoundaryNormalEvidence": {
