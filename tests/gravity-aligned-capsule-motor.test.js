@@ -124,6 +124,30 @@ test('air with no solid boundary inside the probe distance is not grounded',()=>
   assert.equal(next.collisionStatus,'not-supporting-surface');
 });
 
+test('grounded movement follows the support tangent uphill while body-up remains gravity-aligned',()=>{
+  const slope=Math.PI/6;
+  const supportNormal=normalize([Math.sin(slope),Math.cos(slope),0]);
+  const {query}=makeQuery({
+    field:(position)=>supportNormal[0]*position.x+supportNormal[1]*position.y-0.1,
+    normals:()=>[supportNormal],
+  });
+  let walker=spawn(query,{forwardHint:[-1,0,0]});
+  walker=stepGravityAlignedCapsuleWalker(walker,query,{},1/60);
+  assert.equal(walker.grounded,true);
+  assert.ok(walker.supportNormal);
+  assert.ok(Math.abs(walker.frame.up[1]-1)<1e-10,'character up must remain aligned to gravity');
+  assert.ok(Math.abs(walker.supportNormal[1]-Math.cos(slope))<1e-8,'support normal must retain the actual slope');
+  const previous=[...walker.position];
+  walker=stepGravityAlignedCapsuleWalker(walker,query,{forward:1},1/60);
+  assert.ok(walker.grounded);
+  assert.ok(walker.position[1]>previous[1],'walking forward on this slope must climb against gravity');
+  assert.ok(Math.abs(walker.frame.up[1]-1)<1e-10,'climbing must not tilt the character body to the slope');
+  assert.ok(Math.abs(walker.supportNormal[0]-Math.sin(slope))<1e-8);
+  assert.ok(Math.abs(walker.supportNormal[0]*walker.velocity[0]
+    +walker.supportNormal[1]*walker.velocity[1]
+    +walker.supportNormal[2]*walker.velocity[2])<1e-8,'ground velocity must remain tangent to the support plane');
+});
+
 test('an unresolved swept motion freezes position instead of treating uncertainty as free space',()=>{
   const {query}=makeQuery({sweep:()=>({status:'unresolved',world,reason:'query-budget-exhausted'})});
   const walker=spawn(query);
