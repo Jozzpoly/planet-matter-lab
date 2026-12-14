@@ -963,3 +963,134 @@ test('MCC-001 half-space oracle preserves orientation and rejects degenerate/unb
   const zeroThickness = polyhedronMeasure([...sourcePlanes, xLessEqualZero, xGreaterEqualZero]);
   assert.equal(qString(zeroThickness.volume), '0');
 });
+
+
+// Independent boundedness cross-check from positive spanning, not pairwise
+// cross-product recession-ray enumeration. For a finite non-empty polyhedron
+// P={x | n_i·x <= b_i}, the recession cone is {0} exactly when the normals'
+// positive hull is all of R^3. By conic Caratheodory, each target direction
+// needs at most three generators, so exact 1/2/3-normal enumeration suffices.
+const positiveConeContainsVector = (normals, target) => {
+  const nonNegative = (value) => qCmp(value, ZERO) >= 0;
+  const represents = (weights, generators) => {
+    if (!weights.every(nonNegative)) return false;
+    return target.every((component, axis) => qEq(
+      weights.reduce((sum, weight, index) => qAdd(sum, qMul(weight, generators[index][axis])), ZERO),
+      component,
+    ));
+  };
+
+  for (const normal of normals) {
+    const pivot = normal.findIndex((component) => component.n !== 0n);
+    if (pivot < 0) continue;
+    const weight = qDiv(target[pivot], normal[pivot]);
+    if (nonNegative(weight) && represents([weight], [normal])) return true;
+  }
+
+  for (let first = 0; first < normals.length - 1; first += 1) {
+    for (let second = first + 1; second < normals.length; second += 1) {
+      const a = normals[first], b = normals[second];
+      for (let row = 0; row < 2; row += 1) {
+        for (let column = row + 1; column < 3; column += 1) {
+          const determinant = qSub(qMul(a[row], b[column]), qMul(a[column], b[row]));
+          if (determinant.n === 0n) continue;
+          const weightA = qDiv(
+            qSub(qMul(target[row], b[column]), qMul(target[column], b[row])),
+            determinant,
+          );
+          const weightB = qDiv(
+            qSub(qMul(a[row], target[column]), qMul(a[column], target[row])),
+            determinant,
+          );
+          if (represents([weightA, weightB], [a, b])) return true;
+        }
+      }
+    }
+  }
+
+  for (let first = 0; first < normals.length - 2; first += 1) {
+    for (let second = first + 1; second < normals.length - 1; second += 1) {
+      for (let third = second + 1; third < normals.length; third += 1) {
+        const a = normals[first], b = normals[second], c = normals[third];
+        const determinant = det3(a, b, c);
+        if (determinant.n === 0n) continue;
+        const weights = [
+          qDiv(det3(target, b, c), determinant),
+          qDiv(det3(a, target, c), determinant),
+          qDiv(det3(a, b, target), determinant),
+        ];
+        if (represents(weights, [a, b, c])) return true;
+      }
+    }
+  }
+  return false;
+};
+
+const isBoundedByPositiveSpan = (inputPlanes) => {
+  const normals = uniquePlanes(inputPlanes).map((plane) => plane.a);
+  const coordinateDirections = [
+    [ONE, ZERO, ZERO], [Q(-1), ZERO, ZERO],
+    [ZERO, ONE, ZERO], [ZERO, Q(-1), ZERO],
+    [ZERO, ZERO, ONE], [ZERO, ZERO, Q(-1)],
+  ];
+  return coordinateDirections.every((direction) => positiveConeContainsVector(normals, direction));
+};
+
+test('MCC-001 boundedness agrees with an independent exact positive-span criterion', () => {
+  const tetrahedralNormals = [
+    [ONE, ONE, ONE],
+    [ONE, Q(-1), Q(-1)],
+    [Q(-1), ONE, Q(-1)],
+    [Q(-1), Q(-1), ONE],
+  ];
+  const narrowTransform = (normal) => [
+    qAdd(qMul(Q(3), normal[0]), normal[1]),
+    qAdd(qMul(Q(2), normal[1]), normal[2]),
+    qAdd(normal[0], normal[2]),
+  ];
+  const fixtures = [
+    { name: 'source box', planes: sourcePlanes, bounded: true },
+    { name: 'oriented cutter', planes: cutterPlanes, bounded: true },
+    { name: 'tetrahedral positive span', planes: tetrahedralNormals.map((normal) => makePlane(normal, ZERO)), bounded: true },
+    { name: 'narrowly transformed positive span', planes: tetrahedralNormals.map((normal) => makePlane(narrowTransform(normal), ZERO)), bounded: true },
+    { name: 'rank-two lineality', planes: [
+      makePlane([ONE, ZERO, ZERO], ZERO), makePlane([Q(-1), ZERO, ZERO], ZERO),
+      makePlane([ZERO, ONE, ZERO], ZERO), makePlane([ZERO, Q(-1), ZERO], ZERO),
+    ], bounded: false },
+    { name: 'positive octant', planes: [
+      makePlane([Q(-1), ZERO, ZERO], ZERO),
+      makePlane([ZERO, Q(-1), ZERO], ZERO),
+      makePlane([ZERO, ZERO, Q(-1)], ZERO),
+    ], bounded: false },
+    { name: 'rank-three pointed recession cone', planes: [
+      makePlane([ONE, ZERO, ZERO], ZERO),
+      makePlane([ZERO, ONE, ZERO], ZERO),
+      makePlane([ZERO, ZERO, ONE], ZERO),
+      makePlane([ONE, ONE, ONE], ZERO),
+    ], bounded: false },
+  ];
+
+  for (const fixture of fixtures) {
+    assert.equal(isBoundedByPositiveSpan(fixture.planes), fixture.bounded, fixture.name + ' positive-span expectation');
+    assert.equal(isBounded(fixture.planes), fixture.bounded, fixture.name + ' pair-cross expectation');
+  }
+
+  let state = 0x6d2b79f5;
+  const next = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state;
+  };
+  for (let trial = 0; trial < 512; trial += 1) {
+    const count = 3 + (next() % 7);
+    const planes = [];
+    for (let index = 0; index < count; index += 1) {
+      let normal;
+      do {
+        normal = [Q((next() % 7) - 3), Q((next() % 7) - 3), Q((next() % 7) - 3)];
+      } while (vZero(normal));
+      planes.push(makePlane(normal, ZERO));
+    }
+    const positiveSpan = isBoundedByPositiveSpan(planes);
+    assert.equal(isBounded(planes), positiveSpan, 'deterministic exact normal-set comparison ' + trial);
+  }
+});
