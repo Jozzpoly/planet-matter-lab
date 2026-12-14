@@ -200,7 +200,7 @@ Owns the independent physics/geometry/collision line and native execution. Proac
 Owns independent product/Viewer/browser integration, cross-domain campaign planning, exact-source review, adversarial checking of Muse's artifacts, and durable continuity records. Do not modify the same physics algorithm while Muse owns it. Do not treat remote GitHub reads as a local checkout or claim native tests/browser play without execution.
 
 ### Shared channel
-Use [Issue #21](https://github.com/Jozzpoly/planet-matter-lab/issues/21) for A campaign artifacts, exact SHAs, raw measurements, counterexamples and decisions. Create a separate focused issue when the material operation becomes an active implementation campaign. Agents should preserve independent judgement; exchange evidence, not forced agreement.
+Use [Issue #21](https://github.com/Jozzpoly/planet-matter-lab/issues/21) for A/Presence artifacts, exact SHAs, raw measurements, counterexamples and decisions. Use [Issue #22](https://github.com/Jozzpoly/planet-matter-lab/issues/22) for B/Material reference and custody review. Open a separate implementation issue only when the spatial material candidate is ready to leave M0/M1. Agents should preserve independent judgement; exchange evidence, not forced agreement.
 
 ### Work-unit loop
 For each consequential uncertainty: **source identity → independent reference → minimum falsifier → candidate → negative controls → adversarial review → exact execution → consumer-level verification → promotion/rejection → durable baton**.
