@@ -100,6 +100,18 @@ Extend the existing CDP harness instead of introducing a new browser framework b
 
 Do not wait idly for presence to finish before doing independent material science. Start with the smallest question that can invalidate a proposed material operation.
 
+### Current material-line facts already verified on `main`
+
+- The exact MCC-001 oracle is present in `tests/mcc-001-reference-oracle.test.js` (12 named cases; blob `f141016c153c1d84d00d7bb933c6b83aff4a3d43`). Its reference design uses rational half-spaces and exact `BigInt` arithmetic for volumes, material quantities and moments. The campaign document records 12/12 in a V8 tool-isolate. This is not a native package run or a production extractor.
+- The second integration path (`surface-flux`) cross-checks moment integration, but shares important vertex/face reconstruction with the tetrahedral-fan path. It increases confidence in integration, not in the entire geometric oracle. Preserve that qualification.
+- `tests/mcc-001-current-baseline-negative-control.test.js` (blob `6ce49c52f746e163b35446c3741cf93583542c53`) demonstrates that the current scalar OwnershipLedger conserves total mass while misassigning about 3.293910456976 mass units of silicate and the opposite amount of iron to the extracted heterogeneous fragment. Binary occupancy exposes no spatial material identity.
+- `src/core/matter/OwnershipLedger.js` (blob `c5bef9c31a57fc4405d598dcaefcb92794406c11`) confirms the source of that error: a partial scalar transfer copies the aggregate source composition into the fragment; it has no spatial cut geometry.
+- `tests/ownership-recovery-concurrency-negative-control.test.js` (blob `cb988309e62af0d48770a0ce45ce94cbdd562f94`) reproduces a separate unsafe recovery case: two prepared transfers hold whole-ledger after-state snapshots; recovery marks both committed while the second snapshot overwrites the first fragment. The scalar total still looks conserved. This is a hard blocker to reusing the present recovery mechanism as production custody authority.
+- `tests/current-spatial-publication-negative-controls.test.js` (blob `513a0d0ab990fd63921b4ca3f6d8492e892175a8`) includes repaired atomic multi-origin commit and grid-identity controls, but also preserves a real FNV-1a 32-bit collision example. Treat these publication/revision modules as bounded donors; a short hash is not unique world/material identity.
+- No production spatial extraction, durable world edit or save/reload operation is present. The MCC oracle validates its own reference fixture, not a production candidate.
+
+These findings are source/test facts and historical focused receipts, not proof that the current full package passes.
+
 1. Independently review MCC-001's exact rational fixture and oracle. Challenge geometry, feasibility/boundedness, volume and moment integration, material-interface assumptions, topology/connectivity claims and oracle independence. Preserve its limited kinematic bonded-composite scope.
 2. Compare the exact oracle with the current binary occupancy + aggregate OwnershipLedger path as a required negative control. Aggregate composition must not impersonate the local composition of a spatially selected heterogeneous fragment.
 3. Write an operation contract for one bounded cut: source world/revision, spatial support, local composition and quantity, resulting geometry/topology, lineage, and the declared tolerances.
