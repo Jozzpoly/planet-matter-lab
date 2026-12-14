@@ -1318,7 +1318,7 @@ const independentBoxSplineMeasure = (weights, weightedLengths, threshold) => {
 
 const independentBoxMeasure = (lengths) => {
   const volume = lengths.reduce(qMul, ONE);
-  const firstMoment = lengths.map((length) => qMul(volume, Q(1, 2)));
+  const firstMoment = lengths.map((length) => qMul(volume, qDiv(length, Q(2))));
   const secondMoment = Array.from({ length: 3 }, (_, row) => (
     Array.from({ length: 3 }, (_, column) => row === column
       ? qMul(volume, qDiv(independentPower(lengths[row], 2), Q(3)))
