@@ -41,7 +41,7 @@ const makeQuery=(options={})=>{
   return {query,motions};
 };
 const spawn=(query,options={})=>createGravityAlignedCapsuleWalker(query,{
-  position:[0,1.01,0],
+  position:[0,1.07,0],
   forwardHint:[0,0,1],
   ...options,
 });
