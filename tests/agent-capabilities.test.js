@@ -132,7 +132,7 @@ addGroup("radial CAVE Inspect contract", ({map,instrumentPages,cameraTests}) => 
   assert.equal(cave.buildId, 'PML-CAVE-001-INSPECT-V0');
   assert.ok(cave.sourcePaths.includes('pml-build.json'));
   assert.equal(map.buildProvenance.manifestPath, 'pml-build.json');
-  assert.equal(map.buildProvenance.validationStatus, 'pending-after-build-artifact-fix');
+  assert.equal(map.buildProvenance.validationStatus, 'pending-native-and-browser-verification');
   assert.equal(cave.verification.reachability.EXPOSED, 'pass');
   assert.equal(cave.verification.reachability.PATH_COMPLETE, 'pass');
   assert.equal(cave.verification.reachability.EXECUTION_PASS, 'partial');
