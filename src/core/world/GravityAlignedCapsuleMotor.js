@@ -8,6 +8,11 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const length = (v) => Math.hypot(v[0], v[1], v[2]);
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const subtract = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross = (a, b) => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
 const scale = (v, s) => [v[0] * s, v[1] * s, v[2] * s];
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const point = (v) => ({ x: v[0], y: v[1], z: v[2] });
