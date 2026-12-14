@@ -292,3 +292,13 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 - The passage distance kernel uses a backend-private AABB hierarchy. Its scalar field is the minimum distance to the 64-segment centreline polyline minus passage radius; feature ties retain a valid scalar but withhold the gradient.
 - The hierarchy's local synthetic benchmark is not an end-to-end specimen-generation benchmark. No full test suite or runtime load time is claimed.
 - GitHub reports no push workflow runs and no commit status checks for this checkpoint. The focused tests remain committed but unexecuted in an exact checkout.
+
+
+## Gravity-frame transport research primitive — 2026-12-14
+
+- Added `src/core/world/GravityFrame.js`. It derives character-up from the opposite of local gravitational acceleration and parallel-transports the tangent frame by the minimal rotation between successive gravity directions.
+- It deliberately does not choose a fallback global axis when gravity is near zero, the heading hint has no tangent component, or the next gravity direction is antipodal. Those cases return explicit unresolved states.
+- Added seven focused tests for gravity-defined up, orthonormality, deterministic minimal rotation, zero-gravity handling, invalid heading, antipodal ambiguity and spherical-triangle holonomy.
+- The spherical triangle experiment returns to its original up direction while the transported heading rotates by 90 degrees. This is geometric holonomy (spherical excess), not accumulated numerical drift. It is a useful property for planetary navigation: a closed route on a curved surface need not restore the original heading.
+- **Verification:** the exact helper and seven focused tests were copied into an isolated Node 22.16.0 module harness; result 7/7 PASS. This is not a full repository checkout and does not establish `npm test`, `npm run check`, `npm run build`, browser runtime or integration status.
+- The helper is not yet connected to either production walker. Next: use this frame transport with revision-bound swept-capsule rotation, and keep support classification dependent on contact evidence rather than treating gravity-up as a surface normal.
