@@ -1094,3 +1094,35 @@ test('MCC-001 boundedness agrees with an independent exact positive-span criteri
     assert.equal(isBounded(planes), positiveSpan, 'deterministic exact normal-set comparison ' + trial);
   }
 });
+
+
+// A separate volume check for the complete extraction. In cutter-local
+// coordinates E is the oriented cutter box clipped only by source face y<=3.
+// Measuring the removed corner uses the closed-form volume of a box-corner
+// simplex, not the oracle's plane-triple vertices or face triangulation.
+test('MCC-001 total extraction volume matches independent local-box simplex clipping', () => {
+  // The transformed cutter bounds are inside every source face except y=3.
+  assert.ok(qCmp(Q(-19, 20), Q(-4)) > 0 && qCmp(Q(29, 20), Q(4)) < 0);
+  assert.ok(qCmp(Q(7, 26), Q(-3)) > 0 && qCmp(Q(433, 130), Q(3)) > 0);
+  assert.ok(qCmp(Q(-177, 130), Q(-2)) > 0 && qCmp(Q(177, 130), Q(2)) < 0);
+
+  const fullLengths = [Q(12, 5), Q(9, 5), Q(7, 5)];
+  const weights = [Q(12), Q(3), Q(4)];
+  const excludedCornerThreshold = Q(43, 10);
+  // The threshold intercept lies below every corresponding box length, so
+  // no upper face truncates this corner simplex.
+  for (let axis = 0; axis < 3; axis += 1) {
+    assert.ok(qCmp(qDiv(excludedCornerThreshold, weights[axis]), fullLengths[axis]) < 0);
+  }
+
+  const cutterVolume = fullLengths.reduce(qMul, ONE);
+  const excludedCornerVolume = qDiv(
+    qMul(qMul(excludedCornerThreshold, excludedCornerThreshold), excludedCornerThreshold),
+    qMul(Q(6), weights.reduce(qMul, ONE)),
+  );
+  const independentlyClippedVolume = qSub(cutterVolume, excludedCornerVolume);
+  const oracleExtractedVolume = qAdd(extractedA.volume, extractedB.volume);
+
+  assert.equal(qString(independentlyClippedVolume), '1029193/172800');
+  assert.equal(qString(oracleExtractedVolume), qString(independentlyClippedVolume));
+});
