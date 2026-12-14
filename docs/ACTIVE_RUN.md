@@ -1,6 +1,6 @@
 # PML — Active Run Baton
 
-**Status:** WORLD-001 is still not an accepted playable product. GPT's standalone Viewer adapter is source-present and independently rerun at 6/6 focused tests plus a 2,000-case rotated-basis property check; it is not wired into `planetViewer.js`. Muse reports a local 819-step / 64-of-64 route candidate, but only 505/819 steps were grounded and raw telemetry/exact candidate are not yet published. Static-query `maxDepth 9→13` remains local and unpromoted. No browser Play or Owner acceptance is recorded.
+**Status:** WORLD-001 is not an accepted playable product. The Owner has started the [Playable Planet Campaign](WORLD-001_PLAYABLE_PLANET_CAMPAIGN_2026-12-14.md): prove stable walking on curved exterior first, then the continuous CAVE route, then real Viewer Play. The old `planetaryPresence` remains a point/projection prototype; `GravityAlignedCapsuleMotor` is not wired into `planetViewer.js`; the adapter remains standalone (6/6 focused tests only). Muse's 819-step / 64-of-64 route is reported, but only 505/819 steps were grounded and raw telemetry/exact candidate remain unpublished. `maxDepth 9→13` remains local and unpromoted. No browser Play or Owner acceptance exists.
 **Updated:** 2026-12-14 (Europe/Warsaw)  
 **Repository:** `Jozzpoly/planet-matter-lab`
 
@@ -24,10 +24,12 @@ Game-first, research-supporting: one persistent, globally curved 3D planet with 
 
 The proposed first convergence target is **WORLD-001**: inhabit a continuous exterior/interior region, manipulate one bounded spatial portion of matter, inspect the same committed result and preserve it across reload. This is a strategic proposal, not yet Owner-approved acceptance criteria. See [Product Roadmap](ROADMAP.md).
 
+The Owner's latest instruction makes the immediate product test more explicit: the player must actually walk and maintain support on a curved planetary surface before we count the cave route as a playable planet. The execution campaign and its first curvature falsifier are recorded in [WORLD-001 Playable Planet Campaign](WORLD-001_PLAYABLE_PLANET_CAMPAIGN_2026-12-14.md).
+
 ## Live repository facts
 
 - Canonical branch: `main`; it was the only live branch ref at the latest read.
-- Current live HEAD before this continuation checkpoint: `08a08a106b2d99550e018195a02ebc7d1fb7dd0f`. This is a documentation-only baseline; the source/test checkpoint remains `fe3e11d529af27d2c537547af2eb254b4c6a10e5`. Resolve live HEAD again before any write.
+- Current live HEAD before this campaign checkpoint: `a719c0d94a37f02c4bed4123c63823e154cde234`. This is a documentation-only baseline; the source/test checkpoint remains `fe3e11d529af27d2c537547af2eb254b4c6a10e5`. Resolve live HEAD again before any write.
 - Product/physics baseline: `9b8146c651dcd57eaade0854276977cd0a28f092`. GPT's additive adapter/test checkpoint: `fe3e11d529af27d2c537547af2eb254b4c6a10e5`.
 - Standalone files: `src/render/GravityAlignedPawnAdapter.js` and `tests/gravity-aligned-pawn-adapter.test.js`. The helper remains unused by `planetViewer.js`; do not treat it as a product runtime change.
 - Package: `planet-matter-lab@0.0.16`; required Node: `>=22.12.0`.
@@ -443,3 +445,13 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 4. Continue the highest-value non-overlapping work. Keep the physics promotion gate separate from Viewer integration; challenge both agents' claims.
 5. Update this baton after a meaningful result, not after every thought. Never claim background work or future completion.
 
+
+
+## Owner-directed Playable Planet Campaign — 2026-12-14
+
+- **Current product priority:** demonstrate stable finite-body locomotion on a curved planetary exterior, then the same controller through the CAVE-001 interior route, then connect it to the Viewer and exact-build browser Play. The cave ramp is a vertical-slice fixture, not a substitute for proving surface walking.
+- **New source finding:** `planetViewer.js` wires legacy `stepPlanetaryPawn` on the standard planet; that path samples `grid` directly, uses the local first-order `F/|∇F|` offset estimate and can use the field gradient as character-up. It is not the finite-body/shared-World-Query foundation.
+- **Curved-surface hypothesis sent to Muse:** the gravity-aligned motor's clear-motion branch accepts a tangent chord and updates the gravity frame but does not apply a support/contact correction to position. A toy spherical integrator (R=10, 3 wu/s, 1/60 s, 819 steps) produced 0.101856 wu radial drift. This is a geometry falsifier, not a PML runtime result. Issue #21 comment: `7693767983`.
+- **Independent depth review:** GPT does not reject the `maxDepth 13` direction, but has not recommended promotion. Same-pose depth 9–13 costs, worst cases, grid/orientation negative controls, complete route telemetry and package failure names remain open. Issue #21 review comment: `7693138298`.
+- **Execution boundary this session:** remote GitHub source inspection succeeded; the local container has Node 22.16.0 but no PML checkout/.git and cannot resolve github.com. No full native tests, build or local CDP run were executed. Do not equate remote source access with a native checkout.
+- **No product code changed in this campaign-start checkpoint.** The next source-changing work should be the surface-contact falsifier and support telemetry on Muse's physics line; GPT keeps Viewer integration separate until the finite-body route is reviewable.

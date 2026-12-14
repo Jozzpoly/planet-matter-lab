@@ -1,7 +1,7 @@
 # Planet Matter Lab — Product Roadmap
 
 **Status:** active strategic proposal; sequencing is revisable  
-**Updated:** 2026-12-13 (Europe/Warsaw)  
+**Updated:** 2026-12-14 (Europe/Warsaw)  
 **Canonical branch:** `main`
 
 This roadmap describes the direction and capability gates, not a calendar promise or a rigid task queue. The Owner's latest direct instruction always outranks it. The current execution state belongs only in [Active Run](ACTIVE_RUN.md); stable collaboration rules belong in the [Project Operating System](PROJECT_OPERATING_SYSTEM.md).
@@ -91,6 +91,8 @@ A nearby wall must not turn the character's up direction merely because its fiel
 The product path must eventually include a readable exterior, meaningful planetary scale and horizon, a connected natural interior, reliable movement and useful environmental cues. CAVE-001 and `walkable-room-v1` remain Inspect research fixtures until a separate Play implementation is verified and accepted.
 
 **Presence exit gate:** a finite body traverses the actual connected exterior/interior route in a source-bound build; adversarial tests cover continuous motion and boundaries; support, gravity and orientation behave as declared; the result is browser-observed and then Owner-tested before any product acceptance claim.
+
+Execution is now tracked in the [WORLD-001 Playable Planet Campaign](WORLD-001_PLAYABLE_PLANET_CAMPAIGN_2026-12-14.md). The first explicit falsifier is sustained curved-surface locomotion: a cave-ramp route counter alone does not prove that the body can walk around the planet without drifting, hovering or losing support.
 
 ## 4. Workstream M — Material continuity
 

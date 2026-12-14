@@ -41,6 +41,8 @@ Advance two connected workstreams:
 
 They converge only when both operate on one committed world identity/revision. Do not choose a universal Matter representation prematurely.
 
+The Owner's 2026-12-14 instruction is now being executed through the [WORLD-001 Playable Planet Campaign](docs/WORLD-001_PLAYABLE_PLANET_CAMPAIGN_2026-12-14.md). Its first additional falsifier is stable locomotion on a curved exterior: a completed cave-ramp reachability run alone does not establish that the player can walk around a planet.
+
 See [Product Roadmap](docs/ROADMAP.md) for capability stages and the proposed WORLD-001 convergence target. See [Owner Intent](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) for the long-horizon purpose and the deliberate exploration runway.
 
 ## Operating contract
