@@ -327,3 +327,14 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 - The integration test is committed but remains unexecuted because a complete exact checkout is not available here. Do not treat it as PASS.
 - Current code checkpoint: `abf917f18c289aa61522c7c3aef3369978423ddc`. Current test checkpoint: `d43fe4c24d66cd00bb1e69e383902c49f77a7729`.
 - Existing isolated harness evidence remains: GravityFrame 8/8 PASS and GravitySupportEvidence 7/7 PASS under Node 22.16.0. No full PML test/check/build, browser runtime, or Owner acceptance is claimed.
+
+
+## Gravity-aligned ramp locomotion and adaptive collision evidence — 2026-12-14
+
+- Added `GravityAlignedCapsuleMotor`: the body's up axis is transported from the local gravity vector, while a grounded movement frame is constructed from the validated support tangent. This separates posture from locomotion and allows uphill movement without tilting the character to the slope.
+- Support is detected by a short ray from the capsule foot pole through the stored trilinear scalar field. A sign bracket is refined to the boundary; all incident one-sided normals must pass slope and spread checks. A side wall or an ambiguous normal set does not become support.
+- Body movement remains guarded by revision-bound swept-capsule queries. A 6 cm collision skin is retained at the clear pose; support probing does not push the body onto the zero-clearance boundary.
+- The CAVE-001 `walkable-planetary-ramp-v2` prototype previously completed 228 grounded steps on the actual stored Float64 field, reaching approximately the 21st segment of the ramp. The following motion stopped as unresolved: this was not accepted as a completed traversal.
+- Diagnostic analysis showed that static capsule positions could be certified clear while the swept query's coarse conservative cover remained unresolved. The static capsule backend now retries with tighter cover spans (0.2, 0.1, 0.05 of capsule radius) only after a coarse attempt is inconclusive. All retries share the same visited-subbox budget. A negative witness outside the actual capsule is not promoted to a collision.
+- Regression tests now cover gravity-up posture versus slope-tangent movement, ambiguous support, stale world revisions, fail-closed unresolved motion, and adaptive capsule-cover refinement. A dedicated real-CAVE integration slice is also present.
+- This remains an experimental controller and geometry candidate. The full route through the surface aperture has not been demonstrated in an Owner-accepted runtime. No native exact-checkout `npm test`, check or build has been run; browser runtime and independent review of interval certificates remain open.
