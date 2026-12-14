@@ -534,9 +534,9 @@
     "observationScopeKind": "historical-link-control-v1-observation"
   },
   "releaseGates": {
-    "nativeTests": "Current checkpoint requires an exact rerun after the build-artifact correction. The previous Owner receipt applies only to package 3e838974 / source-test checkpoint 13d6d44.",
-    "nativeSyntaxCheck": "Pending on current checkpoint.",
-    "staticBuild": "Pending on current checkpoint.",
+    "nativeTests": "Current mainline source and contract-test checkpoints require an exact native rerun. The earlier Owner receipt applies only to package 3e838974 / source-test checkpoint 13d6d44.",
+    "nativeSyntaxCheck": "Pending on the current source/test checkpoint.",
+    "staticBuild": "Pending on the current source/test checkpoint.",
     "fullBrowserVerification": "Historical six-state matrix exists for the older radial CAVE profile; current Chrome observation is read-only and not source-bound.",
     "ownerProductAcceptance": "Not assessed for a playable planet.",
     "githubActions": "not-triggered; manual-only",
@@ -550,12 +550,12 @@
       "ownerProductAcceptance": "not-assessed"
     },
     "currentCheckpoint": {
-      "sourceTestCommit": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+      "sourceTestCommit": "6555c015362b88ac9dd8c233c028eaa0e391593d",
       "nativePackage": "pending",
       "browserOnCurrentCheckpoint": "not-run",
       "walkableRoomBrowser": "not-run",
       "ownerProductAcceptance": "not-assessed",
-      "sourceCodeCommit": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8"
+      "sourceCodeCommit": "f4fa47ad7f114931b8a52242f8d17a2817ba44a7"
     }
   },
   "knownGaps": [
@@ -581,9 +581,9 @@
     "testFile": "tests/agent-capabilities.test.js",
     "nativeExecution": "pending-after-build-artifact-fix",
     "purpose": "Checks independent capability-map contracts, source-path integrity, evidence receipts, and the local static-server route.",
-    "nativeExecutionNote": "The last Owner native PASS validates the prior executable checkpoint. The build-artifact correction and its new regression test have not yet been run through the full native package gate.",
+    "nativeExecutionNote": "The last Owner native PASS validates an older executable checkpoint. The current Viewer provenance change (source checkpoint f4fa47a) and refreshed source-contract tests (test checkpoint 6555c01) have not yet been run through the full native package gate.",
     "authoredGroups": 10,
-    "testCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8"
+    "testCheckpoint": "6555c015362b88ac9dd8c233c028eaa0e391593d"
   },
   "latestOwnerObservation": {
     "date": "2026-12-06",
@@ -661,11 +661,11 @@
   ],
   "buildProvenance": {
     "manifestPath": "pml-build.json",
-    "sourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
-    "sourceTestCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8",
+    "sourceCodeCheckpoint": "f4fa47ad7f114931b8a52242f8d17a2817ba44a7",
+    "sourceTestCheckpoint": "6555c015362b88ac9dd8c233c028eaa0e391593d",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "The current source/test checkpoint adds the capability map to dist and a regression test that runs the build and compares the packaged capability map and provenance manifest with source. The prior Owner receipt (442/442 tests, 248 modules, build PASS) belongs to package 3e838974 and checkpoint 13d6d44 only; it does not validate this changed checkpoint.",
+    "validation": "The current source checkpoint includes the Viewer runtime branch-provenance fix; the current test checkpoint refreshes the build-branch and CAVE Inspect contracts to the live mainline. The build copies the capability map and provenance manifest into dist. Full native npm test/check/build remains pending for these exact checkpoints.",
     "validationStatus": "pending-after-build-artifact-fix"
   },
   "latestBrowserObservation": {
@@ -815,15 +815,15 @@
     "date": "2026-12-13"
   },
   "currentEvidenceOverride": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "status": "current-mainline-state",
     "workingRef": "main",
-    "sourceTestCheckpoint": "2368fd55f0fe915f84b8de50ed10bbb10eeba542",
+    "sourceTestCheckpoint": "6555c015362b88ac9dd8c233c028eaa0e391593d",
     "sourceTestCheckpointIsExecutableAuthority": true,
-    "sourceTestCheckpointNote": "Current main source/test checkpoint 2368fd5 includes three repair commits after the Owner's 443/443 run at 980628. Earlier exact-blob isolated harness passed 4/4 for atomic revision and integer-domain publication fixes; the additional scale/phase/coordinate-drift regression added in 2368fd5 has not yet been executed. Full native gate remains outstanding.",
+    "sourceTestCheckpointNote": "Latest mainline Viewer source checkpoint f4fa47a fixes buildBranch provenance in both Planet and CAVE modes. Test checkpoint 6555c01 refreshes the canonical branch/capability-map and CAVE Inspect source contracts. These exact changes have not yet passed npm test, npm run check or npm run build.",
     "nativePackageGate": {
       "status": "native-gate-required-after-source-test-changes",
-      "currentSourceTestCheckpoint": "2368fd55f0fe915f84b8de50ed10bbb10eeba542",
+      "currentSourceTestCheckpoint": "6555c015362b88ac9dd8c233c028eaa0e391593d",
       "requiredCommands": [
         "npm test",
         "npm run check",
@@ -832,14 +832,14 @@
       "lastCompletedOwnerReceipt": "evidence/native/2026-12-13-owner-gate.json",
       "lastCompletedPackageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
       "lastCompletedSourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
-      "interpretation": "The previous 443/443 tests and 249-module syntax check apply only to pre-repair checkpoint 980628. Source/test commits 880bfb6, 92951d6 and 2368fd5 changed revision and publication logic plus regressions. The exact-blob isolated focused suite passed 4/4 for the first two repairs before the grid-identity extension. The new scale/phase/drift regression added in 2368fd5 is not yet executed. Current main has not yet received npm test, npm run check or standalone npm run build. Earlier complete 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test 13d6d44.",
-      "currentSourceCodeCheckpoint": "2368fd55f0fe915f84b8de50ed10bbb10eeba542",
+      "interpretation": "The previous Owner 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test checkpoint 13d6d44. The current mainline executable source checkpoint is f4fa47a; its refreshed contract-test checkpoint is 6555c01. Neither has a full native npm test/check/build receipt yet. Muse's 530/534 report belongs to a separate local maxDepth 13 candidate, not main or the later depth-14 proposal. No browser Play or Owner acceptance exists. The native package gate for the current exact main checkpoint remains outstanding.",
+      "currentSourceCodeCheckpoint": "f4fa47ad7f114931b8a52242f8d17a2817ba44a7",
       "latestPartialOwnerReceipt": "evidence/native/2026-12-13-owner-partial-gate.json",
       "latestPartialPackageCommit": "cdc17e49e1fd41c43963e69686c7f2c0999375ce",
       "latestPartialTests": "443/443 PASS",
       "latestPartialSyntaxCheck": "249 JavaScript modules PASS",
       "standaloneBuild": "invoked; final completion output not supplied; unconfirmed",
-      "immediateNextGate": "Run npm test, npm run check and npm run build on exact current main HEAD 2368fd5. The local execution environment could not resolve github.com for a full checkout; do not label this an application failure. Do not transfer the previous Owner receipt or focused 4/4 into a full-native PASS."
+      "immediateNextGate": "Run npm test, npm run check and npm run build against exact current main source f4fa47a / tests 6555c01. Then review Muse's exact depth-14 candidate and its independent route evidence. Do not transfer receipts across source/test checkpoints."
     },
     "focusedEvidence": {
       "trilinearBoundaryNormalEvidence": {
@@ -911,8 +911,8 @@
       "cave": "CAVE-001 is Inspect-only; walkable-room-v1 remains experimental and Owner-unaccepted.",
       "material": "No accepted spatial material cut/lift/place path or durable edited-world persistence exists."
     },
-    "immediateNextGate": "Run the full native package gate on exact current main HEAD 2368fd5; then continue OwnershipLedger durable recovery, spatial composition, and donor recovery.",
-    "sourceCodeCheckpoint": "980628d7a0bb54b294ee89f307ec1ed0f4f487b8"
+    "immediateNextGate": "Run the full native package gate on exact current main source/test checkpoints, then independently review the uncommitted depth-14 physics candidate and contact-correction measurements. No Actions dispatch without Owner approval.",
+    "sourceCodeCheckpoint": "f4fa47ad7f114931b8a52242f8d17a2817ba44a7"
   },
   "latestDiagnosticInstrumentation": {
     "date": "2026-12-07",
@@ -1005,7 +1005,7 @@
     "browserEffect": "Chamber Mesh rendered; all nine centre pixels were [85,63,40,255], with no GL errors",
     "remainingGate": "The renderer packing correction passed the Owner's exact dd72 native gate and was confirmed in Opera. A separate oblique Entrance camera source/test patch is now committed (source bb94f9a, tests d07b679) and needs its own exact-package npm test/check/build gate and browser review.",
     "metadataCorrectionCommit": "3dd6f018de12b0225bf73baa6a824df70c83b90d",
-    "currentBranchHeadPolicy": "Resolve revival/boot-to-planet-v0 HEAD immediately before packaging; package that exact HEAD and keep source/test checkpoint identities from pml-build.json."
+    "currentBranchHeadPolicy": "Resolve the live main HEAD immediately before packaging; package that exact main HEAD and keep source/test checkpoint identities from pml-build.json."
   },
   "latestOwnerNativeGate": {
     "schema": "pml.owner-native-gate-receipt",

@@ -4,7 +4,7 @@
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "main",
   "sourceCodeCheckpoint": "f4fa47ad7f114931b8a52242f8d17a2817ba44a7",
-  "sourceTestCheckpoint": "f4fa47ad7f114931b8a52242f8d17a2817ba44a7",
+  "sourceTestCheckpoint": "6555c015362b88ac9dd8c233c028eaa0e391593d",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
@@ -12,9 +12,9 @@
     "caveRamp": "PML-CAVE-PLANETARY-RAMP-V2-EXPERIMENTAL"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "The standard PLANET and CAVE Viewer runtime now derive buildBranch from the built document's data-pml-build-branch metadata; removed a stale deleted-branch literal. The GravityAlignedPawnAdapter remains standalone and unused by planetViewer.js.",
-    "sourceTestCheckpoint": "Updated tests/planet-viewer-build-contract.test.js to require both runtime Viewer modes to derive the branch from document metadata and reject the stale literal. This test source has not been executed in this session; no native PML package/check/build or browser run is claimed. The previously recorded isolated adapter 6/6 result remains tied to adapter source/test commit fe3e11d529af27d2c537547af2eb254b4c6a10e5.",
+    "sourceCodeCheckpoint": "The standard PLANET and CAVE Viewer runtime derive buildBranch from the built document's data-pml-build-branch metadata; the stale deleted-branch literal has been removed. The GravityAlignedPawnAdapter remains standalone and unused by planetViewer.js.",
+    "sourceTestCheckpoint": "Source/test checkpoint 6555c01 refreshes tests/agent-capabilities.test.js to the canonical main branch policy and current release checkpoints, and refreshes tests/cave-planet-inspect-contract.test.js for the current explicit planetary-ascent profile and query wiring. The tests have not been executed in this session. No full npm test/check/build, browser Play or Owner acceptance is claimed.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Canonical branch: main. Latest source/test checkpoint: f4fa47ad7f114931b8a52242f8d17a2817ba44a7. The standard PLANET and CAVE Viewer now read buildBranch from the built HTML metadata rather than divergent hard-coded literals. The GravityAlignedPawnAdapter remains standalone and unused by planetViewer.js. Its exact source/test files were independently rerun under Node v22.16.0 at fe3e11d529af27d2c537547af2eb254b4c6a10e5: 6/6 focused tests PASS; separate scratch property check covered 2,000 rotated camera/gravity/support cases (max reconstruction error 1.2734335527125286e-15). This does not constitute a native PML package gate, browser interaction, CAVE route completion or Owner acceptance. The current Muse-reported maxDepth 13 physics candidate remains uncommitted and under independent review; current full PML test/check/build and browser Play status have not been independently rerun after this Viewer metadata change."
+  "note": "Canonical branch: main. Runtime source checkpoint: f4fa47ad7f114931b8a52242f8d17a2817ba44a7. Test checkpoint: 6555c015362b88ac9dd8c233c028eaa0e391593d. The standard PLANET and CAVE Viewer now read buildBranch from HTML build metadata. Updated contract tests track the current canonical main policy and current ramp profile/query wiring; they have not been executed here. The gravity-aligned pawn adapter remains standalone and unused by planetViewer.js. Muse's latest local report recommends maxDepth 14 after d13 failed 4/6 orientation/phase sets; the exact d14 patch/test and full package gate are still absent. Reported surface walking reaches the probe boundary (foot gap 0.036→0.0995) and the post-exit run is 93% grounded; this is reachability, not stable-contact acceptance. The full native package gate and browser Play remain unverified."
 }
