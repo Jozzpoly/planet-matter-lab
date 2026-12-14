@@ -899,9 +899,9 @@
     "date": "2026-12-14",
     "status": "current-mainline-state",
     "workingRef": "main",
-    "sourceTestCheckpoint": "202fd49e0c1c089ab6d6f846640a83bf04ba460b",
+    "sourceTestCheckpoint": "5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08",
     "sourceTestCheckpointIsExecutableAuthority": true,
-    "sourceTestCheckpointNote": "Latest runtime source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 wires GravityAligned Presence into the planetary-ramp Viewer with local normal-gap and browser-step telemetry. Test checkpoint 5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08 adds controller, diagnostic and Viewer wiring tests, alongside the MCC-001 independent exact-rational checks. These tests are committed but have not yet passed native node --test or the full package gate.",
+    "sourceTestCheckpointNote": "Latest runtime source checkpoint c62efca wires GravityAligned Presence into the planetary-ramp Viewer with local normal-gap and browser-step telemetry. Test checkpoint 5a7f515 adds controller, diagnostic and Viewer wiring tests, alongside the MCC-001 independent exact-rational checks. These tests are committed but have not yet passed native node --test or the full package gate.",
     "nativePackageGate": {
       "status": "native-gate-required-after-source-test-changes",
       "currentSourceTestCheckpoint": "5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08",
@@ -993,7 +993,7 @@
       "material": "No accepted spatial material cut/lift/place path or durable edited-world persistence exists."
     },
     "immediateNextGate": "Run the full native package gate on exact current main source/test checkpoints, then independently review the uncommitted depth-14 physics candidate and contact-correction measurements. No Actions dispatch without Owner approval.",
-    "sourceCodeCheckpoint": "f4fa47ad7f114931b8a52242f8d17a2817ba44a7",
+    "sourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4",
     "currentSourceTestCheckpoint": "5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08",
     "currentSourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4"
   },
