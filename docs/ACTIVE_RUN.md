@@ -1,7 +1,7 @@
 # PML — Active Run Baton
 
-**Status:** revision-bound static and swept-capsule queries are source-present on `main`; 18 focused API tests and a 603-interval CAVE passage sweep pass in a reconstructed Node 22.16 harness, not the native PML package gate. Experimental only: the trilinear range error bound still needs independent review.  
-**Updated:** 2026-12-13 (Europe/Warsaw)  
+**Status:** the GPT-side Viewer boundary adapter is source-present at `fe3e11d`; its isolated Node 22.16 suite passes 6/6. It is not wired into `planetViewer.js`. Muse's CAVE-001 full finite-body traversal remains unproven; the latest reported native package run has 8 failing tests. No browser Play or Owner acceptance is recorded.
+**Updated:** 2026-12-14 (Europe/Warsaw)  
 **Repository:** `Jozzpoly/planet-matter-lab`
 
 This is the sole mutable live baton. Product direction and capability sequence live in [Product Roadmap](ROADMAP.md); stable collaboration and evidence rules live in [Project Operating System](PROJECT_OPERATING_SYSTEM.md).
@@ -27,11 +27,12 @@ The proposed first convergence target is **WORLD-001**: inhabit a continuous ext
 ## Live repository facts
 
 - Canonical branch: `main`; it was the only branch ref at the latest live read.
-- Pre-experiment `main` HEAD for this work unit: `0dcdf4e497a78982c84298a9cb22a4a0a6aa7eb1`. This work advances the branch; resolve the live SHA again before any further write.
-- Product runtime source baseline: `2368fd55f0fe915f84b8de50ed10bbb10eeba542`; `pml-build.json` identifies branch `main` and source/test checkpoint `2368fd5`. The current work adds an isolated experiment and focused test, not a product runtime integration.
+- `main` HEAD at this work unit's start: `74dbc5a9712f76e6cdd817b458c284e27dd4325a`. The Viewer adapter source/test commit advanced it by a fast-forward using an expected-SHA lease to `fe3e11d529af27d2c537547af2eb254b4c6a10e5`; this document update advances it again. Resolve the live ref on resume.
+- Product runtime baseline remains `9b8146c651dcd57eaade0854276977cd0a28f092`. New source/test checkpoint: `fe3e11d529af27d2c537547af2eb254b4c6a10e5`.
+- New standalone files: `src/render/GravityAlignedPawnAdapter.js` and `tests/gravity-aligned-pawn-adapter.test.js`. The helper is deliberately not imported by `planetViewer.js`; it does not promote the motor or change the current Play path.
 - Package: `planet-matter-lab@0.0.16`; required Node: `>=22.12.0`.
 - GitHub reports `main` as `protected=false`. No force updates, routine branches, history rewrites or unapproved Actions dispatches.
-- There is no accepted playable planet. Presence v0 is not accepted movement; CAVE-001 and `walkable-room-v1` are Inspect research fixtures.
+- There is no accepted playable planet. Presence v0 is not accepted movement; CAVE-001 and `walkable-room-v1` remain research fixtures until their Play behaviour is verified and accepted.
 
 ## Checkout and execution reality — this session
 
@@ -49,9 +50,9 @@ The proposed first convergence target is **WORLD-001**: inhabit a continuous ext
 
 This is a session capability boundary, not a permanent property of GitHub. Do not replay the exact same failed route as though it were a new attempt. Re-test a genuinely different available checkout path if tool capabilities change.
 
-## Source-grounded next technical operation
+## Finite-body query research notes — historical context
 
-**Presence: static finite-body query first — not a new motor yet.**
+**Historical technical notes, not the current next task.** The current P-line target is the complete CAVE-001 finite-body route in [Issue #21](https://github.com/Jozzpoly/planet-matter-lab/issues/21). Preserve the earlier query-design cautions below, but do not use this section to roll the work back to the previous sequence.
 
 Relevant exact source/test identities at executable checkpoint `2368fd5`:
 - `planetaryPresence.js` directly samples the trilinear grid and bypasses the shared World Query's unresolved-gradient contract.
@@ -64,15 +65,16 @@ The design is recorded in [Presence v1 finite-body query design](PRESENCE_V1_FIN
 
 **Material:** MCC-001 remains a bounded reference, not a selected architecture. Its exact oracle currently has 12/12 cases in a V8 tool-isolate, not native package validation. The second moment-integration cross-check explicitly shares vertex enumeration and face reconstruction with the primary geometry path; it checks integration independently, not the whole geometry oracle. The perfect-bond and kinematic rigid-body assumptions are fixture scope, not fracture/impact physics. No independent external review has occurred. The aggregate ledger's local-composition and concurrent-recovery defects remain negative controls.
 
-## Exact package gate still open
+## Exact package gate — latest reported results
 
-- `tests/agent-capabilities.test.js` still statically asserts the removed `revival/boot-to-planet-v0` working ref, `read-only` default branch policy and `Never write to main.`, while current metadata uses `main` / `canonical-writable`.
-- Preserve the separate rule that the canonical line is not permission for an agent to write without explicit Owner authorization.
-- The grid-identity regression in `2368fd5` was not executed in the previous focused harness; earlier 4/4 covers only the first two repairs.
-- The prior Owner 443/443 + 249-module receipt applies only to `980628d`.
-- No full current native test/check/build or current browser/Owner acceptance is recorded.
+- Muse's 2026-12-14 native package report in Issue #21: `npm test` 531 total, 523 PASS, 8 FAIL; `npm run check` 271 JavaScript modules PASS; `npm run build` PASS.
+- Muse's report came from a separate Linux / Node `24.22.1` environment. Do not combine timings or infer one common environment. The eight failing tests remain unresolved; this is not `FULL_NATIVE_PASS`.
+- The current ChatGPT execution environment has no full PML checkout. This work unit used a scratch workspace for the isolated adapter tests only; it did not rerun `npm test`, `npm run check` or `npm run build`.
+- The previous exact-blob 4/4 repair evidence and the unexecuted `2368fd5` grid-identity regression are historical receipts tied to their own source checkpoints. They do not transfer to later source.
+- The earlier Owner 443/443 + 249-module receipt applies only to `980628d`.
+- No CAVE Play browser traversal, browser screenshot evidence or Owner acceptance is recorded.
 
-Restore a real exact checkout and native execution path before changing product source. Do not mistake this hygiene gate for the product roadmap.
+The package gate is therefore partially exercised but not green. Do not repeat old stale-contract claims as if they were newly reproduced; use the eight current failure diagnostics to select the next repair.
 
 ## Conversation-recovery boundary
 
@@ -366,3 +368,17 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 - Cloudflare Preview is useful for sharing the exact same deployed build with Owner and agents, but is not required for the first controlled WASD test because the local CDP runner starts its own server and browser. Distribution and interaction verification are separate gates.
 - Exact source/test checkpoint remains `9b8146c651dcd57eaade0854276977cd0a28f092`; the later `480fa8254821b08d794801f94fe977ed63e61ff5` commit only records the current direction in this document. No Viewer, physics or test source was changed in this integration review. No CAVE Play browser run or Owner acceptance is claimed.
 - Next GPT-side operation after Muse supplies a reviewable physics candidate: independently inspect the diff, specify the one-way renderer adapter and camera-relative input transform, then extend the CDP harness with route-level assertions and screenshots against the exact built artifact.
+
+
+## GPT-side Viewer adapter preparation — 2026-12-14
+
+- **Capability prepared:** a strict presentation boundary between the immutable `GravityAlignedCapsuleMotor` state and `PlanetVolumeViewport`, plus camera-relative WASD mapping into the motor's `forward/strafe/jump` input.
+- **Source/test checkpoint:** `fe3e11d529af27d2c537547af2eb254b4c6a10e5`.
+- **Files:** `src/render/GravityAlignedPawnAdapter.js`; `tests/gravity-aligned-pawn-adapter.test.js`.
+- `toGravityAlignedViewportPawn()` exposes only `position/radius/halfSegmentLength/up/forward` from `walker.frame`; it does not decorate or mutate the motor state.
+- `toGravityAlignedMotorInput()` uses the actual viewport camera basis, removes camera pitch against gravity-up, maps screen-right into the motor's opposite-handed strafe basis, projects grounded intent onto the validated support tangent and normalizes diagonal intent before projection. Camera orbit changes movement intent only; it does not rotate the physical body.
+- **Execution:** Node `v22.16.0`; `node --check src/render/GravityAlignedPawnAdapter.js`; `node --check tests/gravity-aligned-pawn-adapter.test.js`; `node --test tests/gravity-aligned-pawn-adapter.test.js`; **6/6 PASS** in an isolated scratch workspace.
+- **Review:** author self-review only. Tests cover renderer shape/immutability, complete yaw sweep and A/D handedness, pitch invariance, rotated gravity frame, support-slope mapping, diagonal direction reconstruction and invalid inputs.
+- **Not claimed:** no import from `planetViewer.js`; no change to the Viewer runtime, motor, collision/query algorithms or CAVE profile; no full native package run, browser run, route traversal or Owner acceptance. The adapter does not authorize promotion of the motor.
+- **Next decisive GPT operation:** once Muse delivers a reviewable full-route physics candidate, independently inspect its exact diff and route evidence; only after the finite-body route gate passes, connect this adapter to the Viewer and add a CAVE-specific CDP run. Keep the helper isolated until then.
+

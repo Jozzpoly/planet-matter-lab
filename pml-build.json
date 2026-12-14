@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "repository": "Jozzpoly/planet-matter-lab",
   "branch": "main",
-  "sourceCodeCheckpoint": "9b8146c651dcd57eaade0854276977cd0a28f092",
-  "sourceTestCheckpoint": "9b8146c651dcd57eaade0854276977cd0a28f092",
+  "sourceCodeCheckpoint": "fe3e11d529af27d2c537547af2eb254b4c6a10e5",
+  "sourceTestCheckpoint": "fe3e11d529af27d2c537547af2eb254b4c6a10e5",
   "buildIds": {
     "planet": "PML-PLANET-001-PRESENCE-V0",
     "cave": "PML-CAVE-001-INSPECT-V0",
@@ -12,9 +12,9 @@
     "caveRamp": "PML-CAVE-PLANETARY-RAMP-V2-EXPERIMENTAL"
   },
   "semantics": {
-    "sourceCodeCheckpoint": "The Inspect-only CAVE-001 planetary-ascent-v2 geometry uses a backend-private AABB hierarchy. A new GravityAlignedCapsuleMotor transports body-up with gravity, uses one-sided stored-field support evidence, and moves grounded velocity in the support tangent plane. Static capsule clearance covers adaptively refine from 0.2 to 0.05 segment-span factors under one shared subbox budget.",
-    "sourceTestCheckpoint": "Dedicated tests cover ramp profile isolation, room-floor continuity, path grade, six rotated placements, exact polyline-distance parity, axis-gradient unresolved behavior, distributed stored-field capsule clearances, a real CAVE gravity-aligned movement slice, slope-tangent locomotion, and adaptive capsule-cover refinement. They are committed; the complete exact-checkout package suite, build and browser runtime remain unverified.",
+    "sourceCodeCheckpoint": "Added src/render/GravityAlignedPawnAdapter.js as a standalone one-way projection from GravityAlignedCapsuleMotor state to the PlanetVolumeViewport pawn shape, plus camera-relative input mapping. It is not imported by planetViewer.js; the current Play/runtime path and physics policy are unchanged.",
+    "sourceTestCheckpoint": "tests/gravity-aligned-pawn-adapter.test.js passes 6/6 under Node 22.16.0 in an isolated scratch workspace. Syntax checks also pass. This does not establish a native PML package gate, browser interaction, CAVE route completion or Owner acceptance.",
     "packageArchiveCommit": "identified by the exact ZIP URL/ref used for a delivery; not self-asserted inside this file"
   },
-  "note": "Canonical branch: main. Source/test checkpoint: 9b8146c651dcd57eaade0854276977cd0a28f092. walkable-planetary-ramp-v2 remains an experimental Inspect-only profile; the new gravity-aligned motor is not yet wired into the viewer. Body-up follows gravity; grounded motion follows a validated support tangent; contact derives from a sign-bracketed field ray and one-sided stored-field normals. Swept capsule clearance remains the body-motion authority. Static capsule covers adaptively refine only when coarse covers cannot prove clearance, with a single shared visited-subbox budget. The real CAVE ramp is not yet accepted as continuously traversable; some swept intervals remain unresolved and performance requires further validation. No terrain editing, persistent matter operations or save/load is supplied. Native exact-checkout npm test/check/build, browser runtime, independent interval-bound review and Owner acceptance remain open. No Actions workflow was dispatched."
+  "note": "Canonical branch: main. Latest source/test checkpoint: fe3e11d529af27d2c537547af2eb254b4c6a10e5. The Viewer adapter remains standalone and unused by planetViewer.js. Product runtime baseline is 9b8146c651dcd57eaade0854276977cd0a28f092. CAVE-001 remains unaccepted as a complete finite-body route; Muse's latest reported package results are 523/531 tests PASS (8 FAIL), check 271 modules PASS and build PASS on a separate Linux/Node 24.22.1 run. No current CDP Play traversal or Owner acceptance is recorded."
 }

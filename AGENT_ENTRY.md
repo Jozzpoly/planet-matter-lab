@@ -8,16 +8,15 @@ Build one persistent, globally curved, three-dimensional planet with real volume
 
 This is not a spherical Minecraft clone, a heightmap planet, a mesh-as-world, or a collection of local scenes connected by coordinate tricks. The implementation is free to evolve; the destination must not be quietly weakened to fit a convenient representation.
 
-## Live repository state — 2026-12-13
+## Live repository state — 2026-12-14
 
 - Repository: `Jozzpoly/planet-matter-lab`
-- **Canonical working line: `main`**; GitHub exposed exactly one live branch ref at the latest read.
-- Current executable source/test checkpoint: `2368fd55f0fe915f84b8de50ed10bbb10eeba542`; documentation commits may advance main without changing it.
-- Three focused code commits follow the last Owner package: `880bfb6` atomic multi-origin revision commit, `92951d6` domain/integer-grid publication validation, and `2368fd5` physical grid identity.
-- The exact-blob focused suite passed 4/4 for the first two repairs. The new grid-identity regression in `2368fd5` has not been run.
-- The full current native gate (`npm test`, `npm run check`, `npm run build`) has not been run on `2368fd5`.
-- The earlier Owner 443/443 test and 249-module check applies only to source/test checkpoint `980628d`, not the current checkpoint.
-- No current product Play acceptance is recorded.
+- **Canonical working line: `main`**; GitHub exposed exactly one live branch ref.
+- The latest source/test checkpoint is `fe3e11d529af27d2c537547af2eb254b4c6a10e5`. It adds a standalone Viewer boundary adapter and focused tests.
+- Product runtime source remains `9b8146c651dcd57eaade0854276977cd0a28f092`: the new adapter is not imported by `planetViewer.js`, and no Play behaviour or physics policy was changed.
+- The adapter's focused suite passed 6/6 under Node `v22.16.0` in an isolated scratch workspace. This is not the native PML package gate or a browser test.
+- Muse's separate package report in [Issue #21](https://github.com/Jozzpoly/planet-matter-lab/issues/21) is 523/531 tests passing (8 failing), `npm run check` 271 JS modules PASS, and `npm run build` PASS on Linux / Node `24.22.1`. These are reported results, not a fully green package gate.
+- No complete CAVE-001 traversal, browser Play acceptance or current Owner acceptance is recorded.
 
 Resolve live HEAD and changed paths before any implementation. Never infer the source/test checkpoint from a docs HEAD or vice versa.
 
