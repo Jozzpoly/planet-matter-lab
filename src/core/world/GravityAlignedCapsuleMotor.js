@@ -178,7 +178,6 @@ const evaluateGravityRaySupport = (query, walker, position, frame, config) => {
   const foot = subtract(position, scale(frame.up, walker.halfSegmentLength + walker.radius));
   const probeDistance = config.supportProbeDistance;
   const sampleCount = 4;
-  let previousDistance = 0;
   let previousPoint = foot;
   let previousSample = readFieldValue(query, previousPoint);
   if (previousSample.status !== 'resolved') return previousSample;
@@ -199,11 +198,9 @@ const evaluateGravityRaySupport = (query, walker, position, frame, config) => {
       };
       break;
     }
-    previousDistance = distance;
     previousPoint = candidatePoint;
     previousSample = candidateSample;
   }
-  void previousDistance;
   if (!bracket) return { status: 'not-supporting', reason: 'no-solid-boundary-within-gravity-probe-distance' };
 
   let airPoint = bracket.airPoint;

@@ -6,6 +6,7 @@ import { createCaveWalkablePlanetTruth } from '../src/core/geometry/CaveWalkable
 import { createCaveWalker, CAVE_WALKER_BODY } from '../src/core/world/CaveWalkingMotor.js';
 import { createTrilinearWorldQuery } from '../src/core/world/createTrilinearWorldQuery.js';
 import { createGravityFrame, transportGravityFrame } from '../src/core/world/GravityFrame.js';
+import { createGravityAlignedCapsuleWalker, stepGravityAlignedCapsuleWalker } from '../src/core/world/GravityAlignedCapsuleMotor.js';
 
 const add=(a,b)=>a.map((value,index)=>value+b[index]);
 const subtract=(a,b)=>a.map((value,index)=>value-b[index]);
@@ -126,6 +127,46 @@ test('gravity frame transports continuously from the chamber across the planetar
     result=next;
   }
   assert.ok(maximumTurn<0.1,'per-step gravity rotation must stay small along the authored route');
+});
+
+test('the gravity-aligned capsule stays supported while walking on the stored CAVE floor',()=>{
+  const specimen=createCavePlanetSpecimen({geometryProfile:'walkable-planetary-ramp-v2'});
+  const query=createTrilinearWorldQuery({
+    specimen,
+    worldId:'CAVE-001-planetary-ramp-motor-integration',
+    worldRevision:specimen.metadata.specimenVersion,
+    sampleGravity:gravityFor(specimen.metadata.planetRadius),
+    sweptCapsuleMaxDepth:8,
+    sweptCapsuleMaxQueries:256,
+    staticShapeMaxDepth:8,
+    staticShapeMaxVisitedSubboxes:8192,
+  });
+  const radial=normalize(specimen.metadata.radialDirection);
+  const floorOffset=-(specimen.metadata.chamberHalfExtents[2]+specimen.metadata.chamberCornerRadius);
+  const storedFieldStandOff=0.06;
+  const position=add(specimen.metadata.chamberCenter,scale(
+    radial,
+    floorOffset+CAVE_WALKER_BODY.halfSegmentLength+CAVE_WALKER_BODY.radius+storedFieldStandOff,
+  ));
+  let walker=createGravityAlignedCapsuleWalker(query,{
+    position,
+    forwardHint:specimen.metadata.tangentUp,
+  });
+  const initialPosition=[...walker.position];
+  const initialUp=[...walker.frame.up];
+  let maximumFrameTurn=0;
+  for(let index=0;index<12;index++){
+    walker=stepGravityAlignedCapsuleWalker(walker,query,{forward:1},1/60);
+    assert.equal(walker.grounded,true,'support should remain valid at fixed step '+index);
+    assert.equal(walker.collisionStatus,'grounded');
+    assert.ok(walker.position.every(Number.isFinite));
+    const turn=Math.acos(Math.max(-1,Math.min(1,dot(initialUp,walker.frame.up))));
+    maximumFrameTurn=Math.max(maximumFrameTurn,turn);
+  }
+  assert.ok(distance(walker.position,initialPosition)>0.30,'the capsule should make actual tangential progress');
+  assert.ok(maximumFrameTurn>0,'the local gravity frame should respond to changing world position');
+  assert.equal(walker.world.id,query.world.id);
+  assert.equal(walker.world.revision,query.world.revision);
 });
 
 test('the passage-axis derivative is unresolved rather than fabricated',()=>{
