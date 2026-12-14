@@ -630,7 +630,7 @@
       "planetaryRampPresencePreview": "source-wired-not-run"
     },
     "currentCheckpoint": {
-      "sourceTestCommit": "5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08",
+      "sourceTestCommit": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66",
       "nativePackage": "pending",
       "browserOnCurrentCheckpoint": "source-wired-not-run",
       "walkableRoomBrowser": "not-run",
@@ -662,9 +662,9 @@
     "testFile": "tests/agent-capabilities.test.js",
     "nativeExecution": "pending-after-build-artifact-fix",
     "purpose": "Checks independent capability-map contracts, source-path integrity, evidence receipts, and the local static-server route.",
-    "nativeExecutionNote": "The last Owner native PASS validates package 3e838974 / source-test checkpoint 13d6d44. The current source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 adds a GravityAligned motor-to-Viewer controller, support-normal gap diagnostics, and planetary-ramp Presence wiring. Test checkpoint 5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08 contains the committed controller (3 cases), normal-gap diagnostic (4 cases) and Viewer wiring (3 cases) tests. These have not yet been run with native node --test or the full package gate. No current-browser Play receipt or Owner acceptance exists.",
+    "nativeExecutionNote": "The last Owner native PASS validates package 3e838974 / source-test checkpoint 13d6d44. The current source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 adds a GravityAligned motor-to-Viewer controller, support-normal gap diagnostics, and planetary-ramp Presence wiring. Test checkpoint 953e3be8ed5bba28ae278e597c5d61a4c11f2b66 contains the committed controller (3 cases), normal-gap diagnostic (4 cases), Viewer wiring (3 cases), MCC-001 independent exact-rational checks, and a capability-map validation assertion correction. These have not yet been run with native node --test or the full package gate. No current-browser Play receipt or Owner acceptance exists.",
     "authoredGroups": 10,
-    "testCheckpoint": "5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08"
+    "testCheckpoint": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66"
   },
   "latestOwnerObservation": {
     "date": "2026-12-06",
@@ -743,10 +743,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4",
-    "sourceTestCheckpoint": "5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08",
+    "sourceTestCheckpoint": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "The current source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 connects the GravityAligned finite-capsule motor to the planetary-ramp Viewer through a one-way viewport controller and camera-relative adapter, with local normal-gap and browser-step telemetry. Test checkpoint 5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08 contains the committed controller, diagnostics and Viewer wiring tests. These have not been run natively. The Viewer profile is an experimental preview only; surface bond is OFF and browser/Owner acceptance is not assessed.",
+    "validation": "The current source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 connects the GravityAligned finite-capsule motor to the planetary-ramp Viewer through a one-way viewport controller and camera-relative adapter, with local normal-gap and browser-step telemetry. Test checkpoint 953e3be8ed5bba28ae278e597c5d61a4c11f2b66 contains the K6 controller, diagnostics and Viewer wiring tests plus the capability-map validation assertion correction. These have not been run natively. The Viewer profile is an experimental preview only; surface bond is OFF and browser/Owner acceptance is not assessed.",
     "validationStatus": "pending-native-and-browser-verification"
   },
   "latestBrowserObservation": {
@@ -899,12 +899,12 @@
     "date": "2026-12-14",
     "status": "current-mainline-state",
     "workingRef": "main",
-    "sourceTestCheckpoint": "5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08",
+    "sourceTestCheckpoint": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66",
     "sourceTestCheckpointIsExecutableAuthority": true,
-    "sourceTestCheckpointNote": "Latest runtime source checkpoint c62efca wires GravityAligned Presence into the planetary-ramp Viewer with local normal-gap and browser-step telemetry. Test checkpoint 5a7f515 adds controller, diagnostic and Viewer wiring tests, alongside the MCC-001 independent exact-rational checks. These tests are committed but have not yet passed native node --test or the full package gate.",
+    "sourceTestCheckpointNote": "Latest runtime source checkpoint c62efca wires GravityAligned Presence into the planetary-ramp Viewer with local normal-gap and browser-step telemetry. Test checkpoint 953e3be8ed5bba28ae278e597c5d61a4c11f2b66 includes controller, diagnostics and Viewer wiring tests, MCC-001 exact-rational checks, and the capability-map validation assertion correction. These tests have not yet passed native node --test or the full package gate.",
     "nativePackageGate": {
       "status": "native-gate-required-after-source-test-changes",
-      "currentSourceTestCheckpoint": "5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08",
+      "currentSourceTestCheckpoint": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66",
       "requiredCommands": [
         "npm test",
         "npm run check",
@@ -913,7 +913,7 @@
       "lastCompletedOwnerReceipt": "evidence/native/2026-12-13-owner-gate.json",
       "lastCompletedPackageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
       "lastCompletedSourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
-      "interpretation": "The previous Owner 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test checkpoint 13d6d44. Muse separately reports a 551/551 + 275-module + build PASS on base bd8fdf6 + d14 + a local surfaceBond candidate, but its source/test blobs are unavailable in GitHub and that receipt is not a receipt for current main. Current main source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 wires GravityAligned motor to the planetary-ramp Viewer with telemetry; test checkpoint 5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08 adds controller, normal-gap and Viewer wiring tests. These have not been run natively. Surface bond is OFF in main. Browser execution and Owner acceptance remain unverified.",
+      "interpretation": "The previous Owner 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test checkpoint 13d6d44. Muse separately reports 556/561 tests (5 failures), check 279 modules and build PASS on base e20996031f9d0d4917a98be024b7a0222b33fba1 plus a local bond candidate; four failures are attributed by Muse to depth-9 physics query fixtures and one to a capability-map validation mismatch. The mismatch has been corrected in test checkpoint 953e3be8ed5bba28ae278e597c5d61a4c11f2b66; no rerun has confirmed the correction. That receipt is not a full pass and does not apply to canonical main. Current main source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 wires GravityAligned motor to the planetary-ramp Viewer with telemetry. Test checkpoint 953e3be8ed5bba28ae278e597c5d61a4c11f2b66 adds the latest capability-map assertion correction to the committed controller, normal-gap and Viewer wiring tests. These have not been run natively. Surface bond is OFF in main. Browser execution and Owner acceptance remain unverified.",
       "currentSourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4",
       "latestPartialOwnerReceipt": "evidence/native/2026-12-13-owner-partial-gate.json",
       "latestPartialPackageCommit": "cdc17e49e1fd41c43963e69686c7f2c0999375ce",
@@ -992,9 +992,9 @@
       "cave": "CAVE-001 is Inspect-only; walkable-room-v1 remains experimental and Owner-unaccepted.",
       "material": "No accepted spatial material cut/lift/place path or durable edited-world persistence exists."
     },
-    "immediateNextGate": "Run the full native package gate on exact current main source/test checkpoints, then independently review the uncommitted depth-14 physics candidate and contact-correction measurements. No Actions dispatch without Owner approval.",
+    "immediateNextGate": "Run npm test, npm run check and npm run build on exact current main source c62efcabb7c5bde26604540678dc0c738541bde4 / tests 953e3be8ed5bba28ae278e597c5d61a4c11f2b66. Then load the source-bound planetary-ramp Presence preview in the target browser and measure controller-step + pawn-publish latency, grounded fraction, support transitions and local support-normal gap. Obtain Muse's exact bond source/test artifacts and address the independent contact review before considering a bond ON path. Keep global depth9 and Viewer Play acceptance blocked until the complete spatial coverage proof and stable-contact falsifiers are closed.",
     "sourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4",
-    "currentSourceTestCheckpoint": "5a7f515e3f3ca8d34ebd03d9c99e14d2af9ccd08",
+    "currentSourceTestCheckpoint": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66",
     "currentSourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4"
   },
   "latestDiagnosticInstrumentation": {
@@ -1867,5 +1867,6 @@
     "status": "single-metadata-self-check-failure",
     "statusNote": "390/391 tests passed. The one failure was an exact-phrase assertion on historical browser-observation prose, not a product behavior failure.",
     "statusCode": "metadata-self-check-failure"
-  }
+  },
+  "currentSourceTestCheckpoint": "953e3be8ed5bba28ae278e597c5d61a4c11f2b66"
 }
