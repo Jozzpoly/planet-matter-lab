@@ -94,11 +94,17 @@ Preserve the exact route harness and raw per-step records. The lost 812-step ste
 
 ### A3 — real Viewer Play
 
-Then connect the motor through the existing one-way presentation/input adapter. Keep physical body orientation independent from camera orbit; make WASD camera-relative on the validated support tangent; implement start/stop/brake, turn, jump edge/release, landing, reset and focus/blur key clearing.
+The K5 seam is now **source-wired** on the explicit `walkable-planetary-ramp-v2` profile. `GravityAlignedPawnController` calls the revision-bound GravityAligned motor, resolves input from the live `PlanetVolumeViewport.camera()` basis through `GravityAlignedPawnAdapter`, then publishes the resulting pawn to the same viewport. The room profile retains the legacy `CaveWalkingMotor`; it was not overwritten or removed.
+
+The ramp profile has an explicit local static-query depth-14 override; the canonical backend default remains depth 9. Browser telemetry now separates (a) motor/query + pawn-publish wall time, (b) a local capsule support-normal gap/probe cost, and (c) grounded fraction / support transitions. This closes the architectural source seam, **not** the product gate: no target-browser run or Owner observation has yet occurred.
+
+Surface bond remains OFF in canonical main. Muse's K2 report (Issue #21 comment `7711151734`) describes an opt-in one-sided snap candidate with second-sweep certification and positive controls, but the exact source/test blobs are not fetchable in GitHub. Do not copy the candidate from report prose, invent a bond toggle, or claim an on/off comparison. Muse must publish the exact candidate first; then adversarial review it and compare both modes under identical spawn, path and inputs.
+
+Next browser gate: use the exact direct route `/planet-viewer.html?world=CAVE-001&profile=walkable-planetary-ramp-v2&view=entrance&mode=field`. Measure browser frame cost with the whole controller step and pawn publication, the separate normal-gap probe cost, grounded fraction, transition count and normal-gap distribution. First verify stable standstill, forward/back/strafe, turn, braking, jump/landing, reset, exit and camera restoration. Then repeat identical runs with bond OFF and ON only after the exact ON candidate has been published and reviewed.
 
 Extend the existing CDP harness instead of introducing a new browser framework by default. Bind screenshots and structured route reports to the exact built artifact, runtime source/test IDs, world identity and revision. Browser rendering, keyboard movement, route completion and Owner acceptance remain separate gates.
 
-**Exit:** exact-build browser route passes useful state assertions and the Owner can take a short, concrete play test. Only the Owner closes the product-experience gate.
+**Exit:** exact-build browser route passes useful state assertions, stable contact and frame-time budgets are independently reviewed, and the Owner can take a short, concrete play test. Only the Owner closes the product-experience gate.
 
 ## 4. Campaign B — spatial matter truth (parallel reference lane)
 
@@ -199,7 +205,7 @@ The emergence heuristic remains a selection process—seed, simple rule, iterati
 Sets destination, taste, trade-offs and product acceptance. Routine source research, technical choices, test design, failure analysis and sequencing belong to the agents. Ask only for decisions that genuinely depend on Owner values or permissions.
 
 ### Muse
-Owns the independent physics/geometry/collision line and native execution. Proactively publish exact artifacts and raw telemetry to the shared issue when a meaningful result is ready; do not wait for the Owner to relay a request. For the active A campaign, the base and raw d14 matrix are already present in Issue #21 comment `7701125497`; do not ask for them again. Next outputs are fetchable candidate source/test blobs, a current-main native package gate at test checkpoint `597a579`, end-to-end outward spatial-coverage evidence, a static+swept/browser latency profile, and same-initial-normal-gap contact-correction comparisons. Preserve all failed controls.
+Owns the independent physics/geometry/collision line and native execution. Proactively publish exact artifacts and raw telemetry to the shared issue when a meaningful result is ready; do not wait for the Owner to relay a request. For A, the d14 base/matrix are already present in Issue #21 comment `7701125497`; the K2 surface-bond report is in `7711151734`. Next outputs are fetchable exact d14 and bond source/test blobs, current-main native gate at the latest test checkpoint, end-to-end outward spatial-coverage evidence, static+swept/browser latency, and same-initial-normal-gap contact comparisons. Preserve negative controls, especially the exact 0.1 probe boundary and one-sided snap semantics.
 
 ### GPT
 Owns independent product/Viewer/browser integration, cross-domain campaign planning, exact-source review, adversarial checking of Muse's artifacts, and durable continuity records. Do not modify the same physics algorithm while Muse owns it. Do not treat remote GitHub reads as a local checkout or claim native tests/browser play without execution.
