@@ -1,7 +1,19 @@
 # PML — Active Run Baton
 
-**Status:** WORLD-001 is not an accepted playable product. The Owner has started the [Playable Planet Campaign](WORLD-001_PLAYABLE_PLANET_CAMPAIGN_2026-12-14.md): prove stable walking on curved exterior first, then the continuous CAVE route, then real Viewer Play. The old `planetaryPresence` remains a point/projection prototype; `GravityAlignedCapsuleMotor` is not wired into `planetViewer.js`; the adapter remains standalone (6/6 focused tests only). Muse's 819-step / 64-of-64 route is reported, but only 505/819 steps were grounded and raw telemetry/exact candidate remain unpublished. `maxDepth 9→13` remains local and unpromoted. No browser Play or Owner acceptance exists.
+**Status:** WORLD-001 is not an accepted playable product. The Owner has started the [Playable Planet Campaign](WORLD-001_PLAYABLE_PLANET_CAMPAIGN_2026-12-14.md): prove stable walking on curved exterior first, then the continuous CAVE route, then real Viewer Play. The old `planetaryPresence` remains a point/projection prototype; `GravityAlignedCapsuleMotor` is not wired into `planetViewer.js`; the adapter remains standalone. Muse has reported two separate local traversals (819 steps / 505 grounded and later 812 steps / 501 grounded; both 64/64 checkpoints). These are separate runs, not a combined receipt; the candidate and raw route artifact remain uncommitted. `maxDepth 9→13` remains local and unpromoted. No browser Play or Owner acceptance exists.
 **Updated:** 2026-12-14 (Europe/Warsaw)  
+**Repository:** `Jozzpoly/planet-matter-lab`
+
+## Latest continuation checkpoint — 2026-12-14
+
+- Live canonical `main` HEAD: `80e911fa6b5cf23e1cc04392625eca6244f9ab33`.
+- Runtime + contract-test source checkpoint: `f4fa47ad7f114931b8a52242f8d17a2817ba44a7`; `pml-build.json` was refreshed in the following commit, `80e911f`.
+- Viewer metadata fix: both CAVE and standard PLANET runtime objects derive `buildBranch` from `document.documentElement.dataset.pmlBuildBranch`; the stale `revival/boot-to-planet-v0` literal is gone. Contract test updated. **The test has not been run in this session.** No new native package/check/build, browser/CDP or deployment result is claimed.
+- Muse's latest route report is `812` steps, `64/64` target checkpoints, `501/812` grounded. This is separate from the earlier `819`-step/`505)-grounded report. The local `maxDepth 13` candidate remains uncommitted, with reported full suite `530/534` and four administrative failures. No exact patch or raw telemetry artifact is yet in Git.
+- Independent review in [Issue #21](https://github.com/Jozzpoly/planet-matter-lab/issues/21): the local multi-affine trilinear enclosure appears mathematically sound for fixed cell-local coordinates, but full world-space `CLEAR` still has open rounding/coverage obligations in shape AABBs and world-to-cell fraction mapping (comments `7694321926`, `7694353769`). A separate analytic-plane support-probe test is requested (comment `7694144491`); the authored planetary-ascent grade is about 11.01°, so the 50°-slope example is a general contract issue, not a proven explanation for the reported ramp flicker (qualification `7694430610`).
+- No PML checkout exists in the execution container. No native package, check, build, browser route or Owner acceptance has been produced by this continuation.
+
+
 **Repository:** `Jozzpoly/planet-matter-lab`
 
 This is the sole mutable live baton. Product direction and capability sequence live in [Product Roadmap](ROADMAP.md); stable collaboration and evidence rules live in [Project Operating System](PROJECT_OPERATING_SYSTEM.md).
@@ -29,7 +41,7 @@ The Owner's latest instruction makes the immediate product test more explicit: t
 ## Live repository facts
 
 - Canonical branch: `main`; it was the only live branch ref at the latest read.
-- Current live HEAD before this campaign checkpoint: `a719c0d94a37f02c4bed4123c63823e154cde234`. This is a documentation-only baseline; the source/test checkpoint remains `fe3e11d529af27d2c537547af2eb254b4c6a10e5`. Resolve live HEAD again before any write.
+- Campaign kickoff baseline: `a719c0d94a37f02c4bed4123c63823e154cde234` (documentation-only). Current HEAD and source/test checkpoints are recorded in the Latest continuation checkpoint above; resolve the live ref again before every write.
 - Product/physics baseline: `9b8146c651dcd57eaade0854276977cd0a28f092`. GPT's additive adapter/test checkpoint: `fe3e11d529af27d2c537547af2eb254b4c6a10e5`.
 - Standalone files: `src/render/GravityAlignedPawnAdapter.js` and `tests/gravity-aligned-pawn-adapter.test.js`. The helper remains unused by `planetViewer.js`; do not treat it as a product runtime change.
 - Package: `planet-matter-lab@0.0.16`; required Node: `>=22.12.0`.
