@@ -120,6 +120,7 @@ const freezeWalker = (walker) => Object.freeze({
     up: freezeVector(walker.frame.up),
     forward: freezeVector(walker.frame.forward),
   }),
+  supportNormal: walker.supportNormal ? freezeVector(walker.supportNormal) : null,
   world: Object.freeze({ id: walker.world.id, revision: walker.world.revision }),
 });
 
@@ -361,6 +362,7 @@ export const createGravityAlignedCapsuleWalker = (query, options = {}) => {
     position,
     velocity: [0, 0, 0],
     frame: frameResult.frame,
+    supportNormal: null,
     radius: config.radius,
     halfSegmentLength: config.halfSegmentLength,
     grounded: false,
@@ -390,34 +392,55 @@ export const stepGravityAlignedCapsuleWalker = (walker, query, input = {}, delta
   if (!sameWorld(walker.world, query.world)) {
     return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-world-revision' });
   }
-  const forwardInput = clamp(input.forward ?? 0, -1, 1);
-  const strafeInput = clamp(input.strafe ?? 0, -1, 1);
-  if (![forwardInput, strafeInput].every(Number.isFinite)) throw new Error('Capsule movement input must be finite.');
+  const rawForwardInput = input.forward ?? 0;
+  const rawStrafeInput = input.strafe ?? 0;
+  if (!Number.isFinite(rawForwardInput) || !Number.isFinite(rawStrafeInput)) {
+    throw new Error('Capsule movement input must be finite.');
+  }
+  const forwardInput = clamp(rawForwardInput, -1, 1);
+  const strafeInput = clamp(rawStrafeInput, -1, 1);
 
   const gravity = readGravity(query, walker.position);
   if (gravity.status !== 'resolved') {
-    return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-gravity' });
+    return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, supportNormal: null, collisionStatus: 'unresolved-gravity' });
   }
   const frameStartResult = transportGravityFrame(walker.frame, gravity.acceleration, {
     minimumGravityMagnitude: config.minimumGravityMagnitude,
   });
   if (frameStartResult.status !== 'resolved') {
-    return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-gravity-frame' });
+    return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, supportNormal: null, collisionStatus: 'unresolved-gravity-frame' });
   }
   const frameStart = frameStartResult.frame;
   const up = frameStart.up;
   const forward = frameStart.forward;
-  const right = frameStart.right;
-  let moveDirection = add(scale(forward, forwardInput), scale(right, strafeInput));
+  const storedSupportNormal = walker.supportNormal
+    ? normalize(readVector(walker.supportNormal, 'Stored support normal'))
+    : null;
+  if (walker.supportNormal && !storedSupportNormal) {
+    return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, supportNormal: null, collisionStatus: 'unresolved-support-normal' });
+  }
+  // Body orientation follows gravity, but grounded locomotion follows the
+  // supporting surface tangent. This adds the vertical component needed to
+  // walk up/down a slope without tilting the character away from gravity-up.
+  const movementPlaneNormal = walker.grounded && storedSupportNormal ? storedSupportNormal : up;
+  const moveForward = normalize(subtract(forward, scale(movementPlaneNormal, dot(forward, movementPlaneNormal))));
+  const moveRight = moveForward ? normalize(cross(movementPlaneNormal, moveForward)) : null;
+  if (!moveForward || !moveRight) {
+    return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, supportNormal: null, collisionStatus: 'unresolved-ground-movement-frame' });
+  }
+  let moveDirection = add(scale(moveForward, forwardInput), scale(moveRight, strafeInput));
   if (length(moveDirection) > 1) moveDirection = normalize(moveDirection);
 
   const priorVerticalSpeed = dot(walker.velocity, up);
-  const currentHorizontal = subtract(walker.velocity, scale(up, priorVerticalSpeed));
+  const currentPlanarVelocity = subtract(
+    walker.velocity,
+    scale(movementPlaneNormal, dot(walker.velocity, movementPlaneNormal)),
+  );
   const hasInput = length(moveDirection) > EPSILON;
-  const targetHorizontal = scale(moveDirection, config.maxSpeed);
+  const targetPlanarVelocity = scale(moveDirection, config.maxSpeed);
   const horizontalVelocity = moveTowards(
-    currentHorizontal,
-    targetHorizontal,
+    currentPlanarVelocity,
+    targetPlanarVelocity,
     (hasInput ? config.acceleration : config.braking) * deltaSeconds,
   );
   const jumpRequested = Boolean(input.jump) && walker.grounded;
@@ -427,7 +450,9 @@ export const stepGravityAlignedCapsuleWalker = (walker, query, input = {}, delta
       -config.maximumFallSpeed, config.jumpSpeed);
   if (jumpRequested) verticalSpeed = config.jumpSpeed;
 
-  const velocity = add(horizontalVelocity, scale(up, verticalSpeed));
+  const velocity = walker.grounded && !jumpRequested
+    ? horizontalVelocity
+    : add(horizontalVelocity, scale(up, verticalSpeed));
   const candidatePosition = add(walker.position, scale(velocity, deltaSeconds));
   const gravityEnd = readGravity(query, candidatePosition);
   if (gravityEnd.status !== 'resolved') {
@@ -449,6 +474,7 @@ export const stepGravityAlignedCapsuleWalker = (walker, query, input = {}, delta
   let frame = frameStart;
   let grounded = false;
   let nextVelocity = [...velocity];
+  let supportNormal = null;
   let collisionStatus = 'moving';
   let lastQueryStatus = motion.status;
 
@@ -457,6 +483,7 @@ export const stepGravityAlignedCapsuleWalker = (walker, query, input = {}, delta
     frame = frameEnd;
     if (jumpRequested) {
       grounded = false;
+      supportNormal = null;
       collisionStatus = 'jumping';
     }
   } else {
@@ -474,13 +501,17 @@ export const stepGravityAlignedCapsuleWalker = (walker, query, input = {}, delta
     nextVelocity = [...horizontalVelocity];
     if (contact.status === 'supported') {
       grounded = true;
+      supportNormal = contact.supportNormal;
+      if (supportNormal) nextVelocity = subtract(nextVelocity, scale(supportNormal, dot(nextVelocity, supportNormal)));
       collisionStatus = 'grounded';
     } else if (contact.status === 'unresolved') {
       grounded = false;
+      supportNormal = null;
       collisionStatus = 'unresolved-contact-evidence';
       nextVelocity = [0, 0, 0];
     } else {
       grounded = false;
+      supportNormal = null;
       collisionStatus = 'blocked-not-supporting';
       nextVelocity = [0, 0, 0];
     }
@@ -491,16 +522,18 @@ export const stepGravityAlignedCapsuleWalker = (walker, query, input = {}, delta
     const support = evaluateGravityRaySupport(query, walker, position, frame, config);
     lastQueryStatus = support.status;
     if (support.status === 'unresolved') {
-      return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-support-evidence' });
+      return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, supportNormal: null, collisionStatus: 'unresolved-support-evidence' });
     }
     if (support.status === 'supported') {
-      // The swept capsule keeps the body clear; this short scalar ray confirms
-      // solid immediately below the foot, and incident normals classify it.
-      nextVelocity = subtract(nextVelocity, scale(frame.up, dot(nextVelocity, frame.up)));
+      // The swept capsule keeps the body clear; the foot ray confirms nearby
+      // solid and returns a coherent support normal for slope-tangent motion.
+      supportNormal = support.supportNormal;
+      nextVelocity = subtract(nextVelocity, scale(supportNormal, dot(nextVelocity, supportNormal)));
       grounded = true;
       collisionStatus = 'grounded';
     } else {
       grounded = false;
+      supportNormal = null;
       collisionStatus = 'not-supporting-surface';
     }
   }
@@ -510,6 +543,7 @@ export const stepGravityAlignedCapsuleWalker = (walker, query, input = {}, delta
     position,
     velocity: nextVelocity,
     frame,
+    supportNormal,
     grounded,
     collisionStatus,
     lastQueryStatus,

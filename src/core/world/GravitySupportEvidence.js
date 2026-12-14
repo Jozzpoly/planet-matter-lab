@@ -147,10 +147,25 @@ export const classifyGravitySupport = (normalEvidence, gravityFrame, expectedWor
     });
   }
 
+  const normalSum = normals.reduce((sum, normal) => [
+    sum[0] + normal[0],
+    sum[1] + normal[1],
+    sum[2] + normal[2],
+  ], [0, 0, 0]);
+  const normalSumMagnitude = length(normalSum);
+  if (!(normalSumMagnitude > EPSILON)) {
+    return unresolved('support-normal-set-has-no-stable-direction', {
+      normalCount: normals.length,
+      world: freeze({ id: expectedWorld.id, revision: expectedWorld.revision }),
+    });
+  }
+  const supportNormal = normalSum.map((component) => component / normalSumMagnitude);
+
   return freeze({
     status: 'supported',
     supported: true,
     reason: null,
+    supportNormal: freezeArray(supportNormal),
     minimumUpAlignment,
     requiredAlignment,
     maximumSlopeRadians: limits.maximumSlopeRadians,
