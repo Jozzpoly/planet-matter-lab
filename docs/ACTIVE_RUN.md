@@ -309,3 +309,13 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 - Extended the isolated frame tests from seven to eight. The new test compares a direct 180-degree gravity reversal (correctly unresolved because its rotation axis is ambiguous) with 180 incremental updates along a continuous great-circle path (all resolved, with an orthonormal frame throughout).
 - Verification: the exact helper module and current eight-test file were executed in an isolated Node 22.16.0 module harness: **8/8 PASS**. This does not substitute for the full PML test/check/build.
 - Code checkpoint: `7faa34da52203f86d68ebc4dc8d401244be34325`. Test checkpoint: `53a8ad14bf16ac73a079e31e0af2b5a2a498a6fe`.
+
+
+## Gravity-relative support evidence — 2026-12-14
+
+- Added `src/core/world/GravitySupportEvidence.js`. It evaluates one-sided stored-interpolant normals against the gravity-derived frame-up direction. Gravity determines orientation; geometry determines whether a particular contact is support.
+- The policy checks **every** incident-cell normal. It does not choose a mean normal or trust the existing non-minimal summary cone. A surface is supporting only when every normal is under the configured walkable slope and the complete normal set is sufficiently cohesive.
+- Incomplete/degenerate evidence, non-boundary samples, ambiguous normal sets and stale world revisions return `unresolved`. Steep surfaces and walls return `not-supporting`.
+- Seven focused tests passed under Node 22.16.0 in an isolated module harness: flat support, slope acceptance/rejection, multi-normal edge agreement, opposing incident normal, stale revision, incomplete/degenerate evidence and invalid inputs.
+- Combined isolated evidence: GravityFrame 8/8 PASS; GravitySupportEvidence 7/7 PASS. These are isolated module harnesses, not a complete PML checkout. Native `npm test`, `npm run check`, `npm run build`, browser runtime and Owner acceptance remain open.
+- The helpers are not yet wired into the production walker. The next implementation should combine gravity-frame transport, boundary support classification and the existing rotational swept-capsule query in one fixed-step motor.
