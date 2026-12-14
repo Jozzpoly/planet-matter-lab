@@ -10,15 +10,17 @@ This is not a spherical Minecraft clone, a heightmap planet, a mesh-as-world, or
 
 ## Live repository state — 2026-12-14
 
-- Repository: `Jozzpoly/planet-matter-lab`; canonical branch: `main`.
-- Current live HEAD is a documentation checkpoint. Resolve it on every resume; never infer code state from HEAD alone.
-- Latest source/test checkpoint: `fe3e11d529af27d2c537547af2eb254b4c6a10e5`. It adds only the standalone Viewer adapter and its focused tests on top of the product/physics baseline `9b8146c651dcd57eaade0854276977cd0a28f092`.
-- Adapter verification was rerun on exact GitHub file contents under Node `v22.16.0`: both syntax checks and the focused test file passed, **6/6**. A separate deterministic 2,000-case rotated-frame/camera/support-tangent reconstruction check had maximum vector error `1.28e-15`. These are focused scratch-harness results, not native package, browser or product acceptance.
-- Muse reports a local CAVE-001 motor traversal of 819 steps / 64 of 64 route checkpoints with default support probe 0.1; grounded was reported for 505/819 steps (~62%). The exact harness, raw telemetry and candidate diff are not yet published on GitHub, so this is Owner-supplied/Muse-reported evidence, not an independently reproduced result.
-- Muse's local static-query candidate changes default `maxDepth` 9→13 and reports a 534-test gate with 530 PASS / 4 administrative FAIL. It is not on `main`. The last reported baseline gate was 531 total / 523 PASS / 8 FAIL, with check 271 modules PASS and build PASS. Do not mix those runs or call either fully green.
-- No complete browser Play traversal, Owner observation/acceptance, material edit or save/reload is recorded.
+- Repository: `Jozzpoly/planet-matter-lab`; canonical branch: `main`; it is still the only branch ref.
+- Current documentation HEAD: `29a4caf2a3ccab4a2dd10d349786e96d6afe6b47` (campaign-atlas documentation commit; resolve live HEAD on every resume).
+- Current executable source checkpoint: `f4fa47ad7f114931b8a52242f8d17a2817ba44a7`; current contract-test checkpoint: `6555c015362b88ac9dd8c233c028eaa0e391593d`. `pml-build.json` and `agent-capabilities.json` point to these distinct identities.
+- `createTrilinearStaticShapeQuery.js` on canonical `main` still has `maxDepth=9`. Muse's local d14 report (Issue #21 comment `7699734671`) reports 17/17 poses in six orientation/phase sets, worst 3,325/50,000 visited sub-boxes and no budget exhaustion; it separately reports 530/534 tests, 272 check modules and build PASS. This is Muse-reported, not independently reproduced. Its base commit, exact source/test artifacts and raw matrix are not currently available from GitHub (the cited blob SHAs return 404); d14 is not promoted.
+- Contact is still not stable: Muse reports clean exterior 97.6% grounded, reconstructed ramp 63.6%, and post-exit surface 91.7%; p95 foot-gap diagnostics are at or near the 0.1 wu support probe, with 30/384/90 support transitions. These are local candidate measurements, not independently reproduced. Reachability is not stable walking.
+- The independent end-to-end spatial query certificate remains open: shape AABB outward bounds and world-to-cell/local-fraction coverage still need review. The certificate declares `rangeBoundReview: author-derived-unreviewed`.
+- Viewer reality is unchanged: `GravityAlignedCapsuleMotor` and `GravityAlignedPawnAdapter` remain unconnected to `planetViewer.js`; the CAVE Viewer still uses the legacy `CaveWalkingMotor`; ramp-v2 is Inspect-only.
+- The d14 evidence review and next requests are in [Issue #21](https://github.com/Jozzpoly/planet-matter-lab/issues/21), especially comments `7700315313` and `7699734671`.
+- The long-horizon campaigns are mapped in [Campaign Atlas](docs/CAMPAIGN_ATLAS_2026-12-14.md). The live action and evidence boundary remain in [Active Run](docs/ACTIVE_RUN.md).
+- Current GPT environment has remote GitHub read/write access but no PML checkout or `.git`; do not infer native execution access. No current native package run, current-build browser Play, deployment or Actions run has been executed by GPT in this work unit.
 
-Resolve live HEAD, source/test checkpoint, manifest and exact receipts before implementation. Read [Owner Intent and Long-Horizon Agent Continuity](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) for the PML→Jaskinia trajectory.  
 ## What exists — and what it does not prove
 
 **Presence:** Planet Specimen 001 is an explorable research view. Presence v0 is a rough comparator, not accepted movement physics or a permanent motor. Known weaknesses include proxy-based clearance, field-gradient/up coupling, approximate destination correction, absent swept finite-body queries, and weak braking/support.
@@ -41,7 +43,7 @@ Advance two connected workstreams:
 
 They converge only when both operate on one committed world identity/revision. Do not choose a universal Matter representation prematurely.
 
-The Owner's 2026-12-14 instruction is now being executed through the [WORLD-001 Playable Planet Campaign](docs/WORLD-001_PLAYABLE_PLANET_CAMPAIGN_2026-12-14.md). Its first additional falsifier is stable locomotion on a curved exterior: a completed cave-ramp reachability run alone does not establish that the player can walk around a planet.
+The Owner's 2026-12-14 instruction is being executed through the [WORLD-001 Playable Planet Campaign](docs/WORLD-001_PLAYABLE_PLANET_CAMPAIGN_2026-12-14.md), with the longer sequence in the [Campaign Atlas](docs/CAMPAIGN_ATLAS_2026-12-14.md). Its first additional falsifier is stable locomotion on a curved exterior: a completed cave-ramp reachability run alone does not establish that the player can walk around a planet.
 
 See [Product Roadmap](docs/ROADMAP.md) for capability stages and the proposed WORLD-001 convergence target. See [Owner Intent](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md) for the long-horizon purpose and the deliberate exploration runway.
 
@@ -81,7 +83,7 @@ A response is a synchronous work unit. Before ending, update [Active Run](docs/A
 4. [Product Roadmap](docs/ROADMAP.md).
 5. [Active Run](docs/ACTIVE_RUN.md).
 6. [Owner Intent](docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md).
-7. Relevant campaign/design/source/tests and focused evidence only.
+7. [Campaign Atlas](docs/CAMPAIGN_ATLAS_2026-12-14.md), then the active campaign/design/source/tests and focused evidence only.
 8. [Vision Contract](docs/01_VISION_CONTRACT.md) and [Matter Ontology](docs/02_TERMS_AND_ONTOLOGY.md) when required.
 9. `AI_HANDOFF.md` and `AI_PROJECT_MEMORY.md` only for targeted history; never as a live task queue.
 
