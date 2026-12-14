@@ -138,6 +138,34 @@ const capsuleShape = (position, up, radius, halfSegmentLength) => ({
   end: point(add(position, scale(up, halfSegmentLength))),
 });
 
+const staticCapsuleSupportProbe = (query, walker, center, up) => {
+  const result = query.queryStaticShape(capsuleShape(
+    center, up, walker.radius, walker.halfSegmentLength,
+  ));
+  if (!sameWorld(result?.world, query.world)) {
+    return { status: 'unresolved', reason: 'support-probe-world-revision-mismatch' };
+  }
+  if (result?.status === 'clear') {
+    return result.certificate?.strictPositiveLowerBound === true
+      ? { status: 'clear' }
+      : { status: 'unresolved', reason: 'support-probe-clear-result-lacks-strict-positive-certificate' };
+  }
+  if (result?.status === 'penetrating'
+    && Number.isFinite(result.witness?.fieldValue)
+    && result.witness.fieldValue < 0
+    && result.witness.position
+    && axes.every((axis) => Number.isFinite(result.witness.position[axis]))) {
+    return {
+      status: 'blocked',
+      witness: { ...result.witness, time: 1 },
+    };
+  }
+  return {
+    status: 'unresolved',
+    reason: result?.reason ?? `support-probe-${result?.status ?? 'missing'}`,
+  };
+};
+
 const sweptCapsule = (query, walker, startCenter, endCenter, upStart, upEnd) => {
   const result = query.querySweptCapsule({
     startCenter: point(startCenter),
@@ -432,33 +460,21 @@ export const stepGravityAlignedCapsuleWalker = (walker, query, input = {}, delta
 
   if (!jumpRequested && motion.status === 'clear') {
     const supportEnd = subtract(position, scale(frame.up, config.supportProbeDistance));
-    const supportGravity = readGravity(query, supportEnd);
-    if (supportGravity.status !== 'resolved') {
-      return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-support-gravity' });
-    }
-    const supportFrameResult = transportGravityFrame(frame, supportGravity.acceleration, {
-      minimumGravityMagnitude: config.minimumGravityMagnitude,
-    });
-    if (supportFrameResult.status !== 'resolved') {
-      return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-support-frame' });
-    }
-    const supportSweep = sweptCapsule(query, walker, position, supportEnd, frame.up, supportFrameResult.frame.up);
-    lastQueryStatus = supportSweep.status;
-    if (supportSweep.status === 'unresolved') {
+    const supportProbe = staticCapsuleSupportProbe(query, walker, supportEnd, frame.up);
+    lastQueryStatus = supportProbe.status;
+    if (supportProbe.status === 'unresolved') {
       return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-support-query' });
     }
-    if (supportSweep.status === 'blocked') {
+    if (supportProbe.status === 'blocked') {
       const contact = evaluateSupportWitness(
-        query, walker, supportSweep, position, supportEnd, frame.up, supportFrameResult.frame.up, config,
+        query, walker, supportProbe, supportEnd, supportEnd, frame.up, frame.up, config,
       );
       if (contact.status === 'unresolved') {
         return freezeWalker({ ...walker, velocity: [0, 0, 0], grounded: false, collisionStatus: 'unresolved-support-evidence' });
       }
       if (contact.status === 'supported') {
-        // This is a probe, not a requested movement. Its blocked witness proves
-        // support within the probe distance; keep the already-certified clear
-        // body pose instead of marching it onto the zero-clearance boundary.
-        // The collision skin then remains available to certify the next step.
+        // A non-moving capsule probe below the feet confirms nearby support.
+        // The real body stays on its certified-clear pose and retains its skin.
         nextVelocity = subtract(nextVelocity, scale(frame.up, dot(nextVelocity, frame.up)));
         grounded = true;
         collisionStatus = 'grounded';
