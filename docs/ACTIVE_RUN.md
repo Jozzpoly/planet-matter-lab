@@ -1,3 +1,42 @@
+## Live continuation checkpoint — Muse A1 contact candidate and compact ingress geometry — 2026-12-15, 11:35 Europe/Warsaw
+
+### Fresh repository identity
+- Canonical `main` HEAD at this checkpoint: `0a94171089e2a3a8c5b222454a624694b37de010`.
+- Runtime source remains `c62efcabb7c5bde26604540678dc0c738541bde4`; test checkpoint remains `592e155a5d54e34020d8633d3e6c4aad54f0c6b3`.
+- `pml-build.json` still points to those identities. No runtime source, test checkpoint, or manifest changed in this work unit.
+
+### A1 — Muse published a complete but uncommitted contact candidate
+Issue #21 comment [7731808855](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7731808855) contains the complete motor/viewer/wiring/test diff and candidate blob identities:
+- Motor `9de8d6b2dae8c53dfb6b832349538ab27c245b1d`.
+- Viewer `af3b45fb277045add84c5e96f0f5180c77aacc7c`.
+- Wiring test `006018264006b6ee1b5f76d9b7a2f3e5cd8a416b`.
+- Bond test `58dc1ff130fa01b7ee9bb71677d8aa3ea8314202`.
+
+Muse reports Node v24.22.1, targeted 35/35 PASS, check 281 modules PASS, build PASS, full suite 568/574 (six failures). The candidate is **not committed and not independently native-reproduced here**. Muse says the six are the same four depth-9 ramp/physics cases and two capability-map cases, but a same-environment clean-base receipt is still missing.
+
+GPT's independent planar derivation confirms the revised true-normal gap and 50° search envelope. Review posted as Issue #21 comment [7732024383](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7732024383). Remaining A1 gates: real-ramp cost/sample-count profiling (roughly 63 field samples per stable support step at 50°, before evidence/sweep work; a seat+post-seat check can roughly double it), clean-base versus candidate package comparison, and explicit decision on default-on `surfaceBond`. No A1 promotion yet. The A0 false-CLEAR/certificate problem remains independent and open.
+
+### First ingress geometry — compact ramp proposal, not yet source-implemented
+Issue #21 comments [7732035651](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7732035651) and [7732054402](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7732054402) record a separate geometry-only proposal:
+- Preserve `walkable-planetary-ramp-v2` (R=10, passage radius 1.15, sweep 4.8 rad) as the long continuity/gravity stress fixture. It cuts about 15.61 wu of centreline path through the host shell band and has maximum grade about 11.64°.
+- Add a distinct exterior-ingress candidate using the same rounded chamber/floor relation, passage radius 0.95, centreline start radius 5.92, end radius 11.45, smoothstep radial profile and sweep 1.0 rad.
+- Independent parametric calculation: shell crossing t≈0.664; local grade≈36.49°; maximum grade≈45.40°; about 3.33 wu of centreline length through the R±0.95 shell band; about 6.55 wu from the chamber-side start to the shell crossing.
+- The capsule support-function check must use `h*dot(up,n)+r`, not a radial or sine shortcut. At the shell crossing the nominal support extent is ≈0.767 wu, leaving ≈0.123 wu after a 0.06 wu clearance inside the 0.95 wu tube before accounting for transition/blend error. This remains a candidate geometry, not proof of finite-body traversal.
+- The exterior route must be supported by the actual host surface up to the aperture; centreline/tube extension outside the sphere does not itself supply a floor. A single world id/revision and reverse traversal are required.
+
+### Current execution boundary
+Remote GitHub source and issue access are available. No verified local PML checkout/package runner or browser attachment is present in this work unit. No current native Node test/check/build, browser Play, deploy, or Owner acceptance was performed by GPT. Muse's reported candidate results remain labelled as such.
+
+### Next decisive operation
+1. Muse: measure A1 candidate step cost and publish a clean-base vs candidate native gate; decide the `surfaceBond` default explicitly.
+2. GPT/product: turn the compact ingress proposal into a distinct geometry profile and independent route fixture without editing Muse's motor. Preserve the 4.8-rad ramp unchanged.
+3. Integrate only after the finite-body query can make conservative decisions on the exact route; keep A0 separate from A1.
+4. Deliver one exact Viewer build that supports exterior approach → aperture → chamber → reverse exit on the same world revision. Owner Play comes only after agent-side route, cost and adversarial gates.
+
+**Do not turn this checkpoint into another campaign or status document. The next implementation should produce the compact cave geometry and its route fixture, then converge with the motor/query work.**
+
+---
+
 ## Live continuation checkpoint — strategy correction and A1 candidate review — 2026-12-15, 09:42 Europe/Warsaw
 
 **Latest Owner direction (07:34:52 UTC):** stop the repeated research loop and actually build a working world. Prioritize a product capability, not another campaign plan. Keep the long-horizon destination: one persistent curved planet with real exterior/interior continuity, player presence, spatial matter operations and save/reload. The immediate convergence path remains trustworthy surface presence → continuous CAVE-001 route → one material operation → same-world persistence.
