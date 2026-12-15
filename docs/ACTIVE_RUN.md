@@ -7,7 +7,9 @@
 - Canonical development branch: `main` (sole line). Resolve its live HEAD and parent from GitHub before every write; this baton intentionally does not claim that a stored HEAD remains current.
 - Runtime source checkpoint: `c62efcabb7c5bde26604540678dc0c738541bde4`.
 - Current test checkpoint: `592e155a5d54e34020d8633d3e6c4aad54f0c6b3`, including `tests/gravity-aligned-capsule-motor-analytic-sphere-regression.test.js` (blob `ecb813e81ca796cf19d2ca94be96adbfa423b98c`).
-- `pml-build.json` points to those same source/test checkpoints. Muse has not published a new candidate or native run on Issue #21; no open PR is visible at this checkpoint. The exact-source V8 red reproduction is not a native Node result.
+- `pml-build.json` still points to those same canonical source/test checkpoints. **New Muse report (Issue #21 comment 7728681169, 2026-12-15 08:32:41Z):** a local, uncommitted A1 surface-bond candidate was run with Node v24.22.1. Muse reports the clean-base A1 red reproduction, then 8/8 A1 analytic-sphere cases and 11/11 bond controls passing; `check` (281 modules) and `build` pass. Muse also reports `npm test`: 572 total, 566 pass, 6 fail (2 capability-map administrative cases; 4 ramp/physics cases at global static-query depth 9). These are **Muse-reported candidate results, not independently reproduced here**. The six remaining failures have not yet been independently proven to be baseline-only.
+- The motor diff shown in the comment is 36 lines, but the complete candidate source and the 11-test bond file are not on canonical `main`, no candidate commit/PR is available, and no open PR is visible. The committed A1 gate remains the deliberate red test against current `main`.
+- GPT independent review comments 7728776601 and 7728797322 identify a mismatch between the candidate's gravity-foot projection and the existing true local capsule-normal-gap diagnostic, lack of post-seat support re-probing, and Viewer telemetry that still advertises surface bond OFF. Candidate is **not accepted for landing**.
 - Last change from this line: test-only A1 regression gate plus synchronized manifest/active-run references. No runtime source, physics code, branch, workflow or deployment was changed.
 
 - K6 source wiring exists: GravityAlignedCapsuleMotor → GravityAlignedPawnController → existing viewport adapter. This is still experimental Viewer preview, not current-build browser Play or Owner acceptance.
@@ -55,14 +57,13 @@ The complete result and exact identities are recorded in [Issue #21 comment 7727
 
 ### Next decisive operation
 
-1. **Muse:** natively reproduce the exact analytic-sphere harness against the named current-main source; implement/compare a bounded correction candidate on identical initial poses. Any correction must use measured local support-normal evidence (not gravity-up), be independently swept/certified, then re-probed; unresolved correction rolls back. Publish correction vectors, post-correction gap, step cost and wall/ceiling, unresolved, jump/landing and exact-probe negative controls.
-2. **GPT:** independently review the exact candidate and evidence; continue product/Viewer work only where it does not overlap Muse's physics implementation. Do not add a UI toggle or promote an unreviewed candidate.
-3. **Promotion gate:** at least 40 wu analytic-sphere travel, braking to standstill, turn and six-orientation repetition; no monotonic lift-off, false grounded at large gap, penetration or unacceptable per-step cost. Then repeat on the stored Float64 spherical host and CAVE ramp.
-4. Only after stable contact and A0 finite-shape query authority are credible: verify exterior → natural opening → interior → exterior on one exact build, then request a narrow Owner Play observation.
-5. Keep MAT-001 as bounded reference work only; do not start production spatial mutation or persistence before a credible shared world revision/custody boundary.
+1. **Muse:** publish the complete candidate diff and exact bond-test source in a reviewable GitHub surface; keep it off canonical `main` until review. Resolve the support-gap definition against the existing `measureGravityAlignedNormalGap` geometry, then certify the seated pose with a same-revision support re-probe and post-seat gap measurement. Include oblique planes, a curved transition and a finite support edge; do not enlarge the gravity probe.
+2. **GPT:** independently review the full source/test candidate and compare its contact math with the canonical Viewer diagnostic. Do not edit the motor algorithm in parallel with Muse.
+3. **Viewer convergence:** if the candidate is accepted, update the Presence label, `dataset.pmlSurfaceBond` and `gravity-aligned-viewer-wiring.test.js` together. Canonical Viewer currently says OFF and writes OFF, while the proposed motor default would silently enable it.
+4. **Native gate:** retain the 40 wu analytic-sphere route, direction change and braking across six orientations; add true-normal-gap and post-seat controls; run the exact authored ramp. For the six package failures, compare a clean current-main base against the candidate and name the exact failing tests before calling them pre-existing.
+5. Only after stable contact and A0 finite-shape query authority are credible: verify exterior → natural opening → interior → exterior on one exact build, then request a narrow Owner Play observation. Keep MAT-001 reference work bounded until a shared world-revision/custody boundary is credible.
 
-**Do not spend another work unit merely expanding documents, adding research catalogs, changing the probe, or retelling this state. The next meaningful result must be a corrected, source-bound movement experiment or an actual playable-world capability.**
-
+**Do not add another research campaign or promote a report as a product result. The next meaningful threshold is a reviewable, geometrically correct candidate on the authored ramp, followed by one continuous Viewer route.**
 ---
 
 ## Live continuation checkpoint — New-conversation recovery and playable-planet direction — 2026-12-15, 07:25 Europe/Warsaw
