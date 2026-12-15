@@ -836,3 +836,42 @@ The motor also clears horizontal velocity after a confirmed wall block instead o
 - Decision: d14 is the strongest next depth candidate, but it is not promoted. Keep main's depth-9 default until the exact artifact and base are reviewable and the full spatial coverage certificate (outward shape-AABB and world-to-cell fraction bounds) is independently reviewed. `rangeBoundReview` remains `author-derived-unreviewed`.
 - Contact remains a separate blocker. On the ramp, post-exit exterior and clean exterior runs, reported gap p95 values are 0.1016, 0.1003 and 0.0999 wu respectively, with 384, 90 and 30 support transitions. No contact correction has been implemented or accepted. Do not connect this motor to Viewer Play yet.
 - Current session boundary: remote GitHub reads and this documentation update only. No local PML checkout, native package execution, current-build browser interaction, deployment or Actions run.
+
+## CAVE-002 rev C — source integration review (2026-12-15)
+
+### Live state
+
+- Re-fetched canonical `main`: `f527d7d1da81195360ee019f6602858ebb8411ba`. No new Muse commit or open PR was found. Muse's latest reviewable A1 candidate remains issue comment `7731808855`; the thin-layer first-boundary falsifier is still open.
+- GPT recorded the source/geometry review in Issue #21 comments `7733542520`, `7733652003`, and `7733678046`.
+- No product source or test was changed in this review. `pml-build.json` and its source/test checkpoint SHAs remain unchanged.
+- A fresh local clone attempt again failed because this environment cannot resolve `github.com`. No PML native tests, check, build, browser Play, deploy, or Owner acceptance were performed.
+
+### Source-grounded architecture findings
+
+- `CavePlanetSpecimen.js` (`874c038...`) still creates one full cubic CAVE-001 `ScalarVertexGrid`, capped at 80 cells per axis.
+- `CavePlanetProjection.js` (`ff6df3e...`) extracts one whole-grid mesh. `PlanetVolumeViewport.js` (`6ef4a72...`) expects one grid / one texture and one mesh. This path is not a use-scale host-plus-local-cave renderer.
+- `createTrilinearWorldQuery.js` (`7245954...`) is tied to the CAVE-001 stored trilinear grid. It must not be relabelled as a general analytic backend.
+- `PlanetWorldQuery.js` (`f133465...`) already provides a generic revision-bound callback boundary for field sampling and injected static/swept query backends. This is the cleaner route for a new analytic source.
+- `CaveWalkablePlanetTruth.js` (`ec31a03...`) already contains a BVH over authored centreline segments and exact nearest-polyline distance sampling. A separate CAVE-002 profile can reuse this represented geometry path; the current profile's 17–129 point constraint and one-way shell-crossing metadata are not sufficient for the two-opening rev-C profile.
+
+### Rev-C geometric and discretization evidence
+
+- Independent high-resolution integration reproduces the stated seam-to-seam centreline length: **50.1739097 wu**. Entry/exit floor seams are (s=-3.2) and (43.2); centreline shell crossings are approximately (s=3.0471967) and (36.9528033). Maximum floor-normal grade is **39.1562°**.
+- A deterministic 1121-point polyline over (s\in[-8,48]), at 0.05-wu spacing, puts both floor seams exactly at point indices 96 and 1024. Sampled curve-to-chord deviation is at most **0.0000853 wu**; maximum adjacent-segment turn is **0.7668°** over the complete curve and **0.3694°** across the traversable section. At either floor seam, adjacent segment directions differ from the host radial normal by at most **0.00145°**.
+- These are finite numerical sweeps, not a formal curvature/chord-error certificate. If the polyline is selected, it must be versioned as the actual feature geometry shared by query and projection, with its approximation bound declared.
+- The current blanket host/cave CSG tie returns `unresolved` even when the two gradients agree. At rev-C's designed floor seams they should agree; implement a differentiable-tie case with a justified numeric tolerance, while preserving unresolved for genuine creases.
+- The existing BVH sampler currently withholds a gradient at ambiguous nearest-feature ties. A future analytic boundary-evidence adapter should expose the one-sided feature normals to the existing support-cone policy rather than averaging a wide set or discarding all tie evidence.
+- A refined capsule **surface-sampling diagnostic** (radius 0.22, half-segment 0.68, gravity-aligned) found no sampled negative field values but a minimum sampled clearance of about **0.05528 wu**, below the nominal 0.06 target. This is not a continuous finite-body certificate. Do not derive the motor's final support offset from the straight cross-section formula.
+
+### Current architecture decision
+
+CAVE-002 should be a new source-geometry profile inside one global world identity/revision: analytic spherical host + versioned curved-tube/room feature; generic World Query; bounded local render/inspect patches as rebuildable projections/caches. A local grid or mesh must not become matter authority or a second world. The current Viewport needs a composite projection contract or a dedicated host-plus-local-feature path.
+
+A Lipschitz adaptive shape query remains a candidate for this analytic backend. Distance to the **represented polyline** is exactly 1-Lipschitz; max/min and the usual smooth-min composition preserve a declared upper bound when inputs do. However, the complete composed field, smoothing semantics, floating-point error, shape-cover bounds, and polyline approximation must all be included in the certificate. No `CLEAR` claim is permitted from point samples or an unbounded closest-curve approximation.
+
+### Next work boundary
+
+1. Muse continues A1 separately: publish a reviewable commit/test artifact, add the thin-layer first-boundary regression, measure actual ramp cost, and keep defaults explicit. No promotion from reported aggregate PASS counts.
+2. GPT continues CAVE-002 source/product integration design: two shell crossings and floor seams, differentiable seam normal, represented-curve error contract, one world/revision, finite-body query contract, and host/local projection composition.
+3. Do not write unvalidated CAVE-002 source to `main` while native execution is unavailable. The next code change needs a runnable test path and explicit geometry/query regressions first.
+
