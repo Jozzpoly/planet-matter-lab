@@ -8,7 +8,7 @@ This roadmap describes the direction and capability gates, not a calendar promis
 
 
 
-**Current A0 falsifier:** the trilinear static-shape query has a committed negative control showing a false CLEAR is possible under the continuous-world contract at high coordinate magnitude (2^52) when Float64 AABB construction rounds a sphere endpoint inward. The exact test is tests/trilinear-static-shape-coordinate-enclosure-negative-control.test.js, commit 16e19c4f84293968a54f09969ad9854401b38b64. It is not native-executed and is not yet fixed. This is a general numeric-domain failure; CAVE-specific impact still requires bounded-domain analysis. No global d14 promotion or collision acceptance until this is addressed.
+**Current A0 falsifiers:** the trilinear static-shape query has two committed negative controls in tests/trilinear-static-shape-coordinate-enclosure-negative-control.test.js (latest commit c8a179c51cb11d135986bbf16b2578bac5258630). One is a generic 2^52 large-coordinate case. The other uses the ordinary CAVE ramp lattice, a tested offset phase and a swept-cover-sized sphere; a synthetic stored trilinear field has a sub-ULP negative cap inside the sphere while the source-mirroring query predicts CLEAR. Neither test is native-executed or fixed. The CAVE-scale example does not prove the authored ramp's actual field contains this configuration, but it shows that ordinary planet coordinates do not eliminate the generic enclosure concern. No global d14 promotion or collision acceptance until native reproduction, a fail-closed fix or safe numeric-domain contract, and an actual-ramp bounded-range audit.
 
 ## 1. Destination: a planet that becomes a game world
 

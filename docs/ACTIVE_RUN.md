@@ -1,5 +1,17 @@
 # PML — Active Run Baton
 
+## Live continuation checkpoint — A0 CAVE-scale synthetic counterexample — 2026-12-15, morning
+
+- **Current main before documentation sync:** c8a179c51cb11d135986bbf16b2578bac5258630; sole branch main. Runtime source remains c62efcabb7c5bde26604540678dc0c738541bde4.
+- **Test artifact:** tests/trilinear-static-shape-coordinate-enclosure-negative-control.test.js, blob 828f459caeae547e79824b5f464e2ba8d31e7911, commit c8a179c51cb11d135986bbf16b2578bac5258630; it now contains two negative controls. Both remain committed-not-native-executed.
+- **Generic case:** centre 2^52, radius 0.5; upper sphere AABB endpoint rounds to centre; an exact continuous interior point has field value -1 while source-mirroring predicts a strict-positive CLEAR.
+- **CAVE-scale synthetic case:** halfExtent 13, 67 cells/axis, cellSize 26/67, phase [0.25,-0.2,0.15], sphere centre (0, 8.606100202400377, 0), radius 0.22 + 1.36/(2*31) ≈0.24193548. This radius corresponds to the conservative sphere cover of a 1.36 wu capsule segment split into 31 equal pieces. The stored field varies linearly only along the offset Y axis. The exact continuous upper sphere bound maps to local fraction ≈0.5007073453915408, but the query's rounded sub-box maximum is ≈0.5007073453915348. The stored zero crossing lies between them. The exact rational point halfway between root and sphere bound lies inside the sphere, with a negative interpolant; the negative cap width is about 2.2e-17 wu, narrower than one Float64 ULP at that world coordinate.
+- **Source-mirroring prediction:** 64 cells visited, 56 pruned, 8 certified, no negative witness, no unresolved; the static query returns CLEAR. The bound at the last intersecting cell remains strictly positive by only about 3.3e-16 after the current range guard. This is a continuous-world coverage counterexample at ordinary CAVE numeric scale, but with a sub-ULP negative cap.
+- **Scope limit:** this is a synthetic valid stored trilinear field on the CAVE ramp lattice and an exercised grid phase, not the authored ramp's actual sampled field. It disproves a blanket generic static-query guarantee at ordinary coordinate scales; it does not yet show that the real ramp spawn/route has this exact local sign configuration or that a user-visible collision failure occurs.
+- **Decision:** keep rangeBoundReview = author-derived-unreviewed; no unconditional CLEAR authority. Ask Muse to run the committed JavaScript tests natively and inspect actual ramp field/poses. Resolve either via a validated finite numeric domain and fail-closed guards, or full outward interval propagation through shape bounds, world/cell transforms and swept cover construction. Do not patch by arbitrary epsilon.
+- **Execution boundary:** committed source tests and independent Python exact-rational/Float64 simulation only. No native Node execution, full package gate, browser Play or Owner acceptance in this work unit.
+
+
 ## Live continuation checkpoint — A0 coordinate-enclosure negative control — 2026-12-14, evening
 
 - Current main before this documentation update: 16e19c4f84293968a54f09969ad9854401b38b64; sole branch main. Runtime source remains c62efcabb7c5bde26604540678dc0c738541bde4; latest test checkpoint is a231aca56f338fe6080759a71464ee51e3ab587c.

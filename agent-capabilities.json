@@ -630,7 +630,7 @@
       "planetaryRampPresencePreview": "source-wired-not-run"
     },
     "currentCheckpoint": {
-      "sourceTestCommit": "16e19c4f84293968a54f09969ad9854401b38b64",
+      "sourceTestCommit": "c8a179c51cb11d135986bbf16b2578bac5258630",
       "nativePackage": "pending",
       "browserOnCurrentCheckpoint": "source-wired-not-run",
       "walkableRoomBrowser": "not-run",
@@ -662,9 +662,9 @@
     "testFile": "tests/agent-capabilities.test.js",
     "nativeExecution": "pending-after-build-artifact-fix",
     "purpose": "Checks independent capability-map contracts, source-path integrity, evidence receipts, and the local static-server route.",
-    "nativeExecutionNote": "The last Owner native PASS validates package 3e838974 / source-test checkpoint 13d6d44. The current source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 adds the GravityAligned motor-to-Viewer controller, support-normal gap diagnostics, and planetary-ramp Presence wiring. Test checkpoint 16e19c4f84293968a54f09969ad9854401b38b64 contains those tests, the capability-map assertion correction, the MCC-001 independent source-remainder box-spline first/second-moment comparison, and a new A0 static-shape coordinate-enclosure negative control at 2^52. The A0 case is a source-derived counterexample test, committed but not native-executed. None of the current test additions has been run with native node --test or the full package gate. The earlier 12-case MCC-001 V8 receipt remains scoped to its exact historical source commit. No current-browser Play receipt or Owner acceptance exists.",
+    "nativeExecutionNote": "The last Owner native PASS validates package 3e838974 / source-test checkpoint 13d6d44. The current source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 wires GravityAligned motor to the planetary-ramp Viewer with diagnostics. Test checkpoint c8a179c51cb11d135986bbf16b2578bac5258630 includes these K6 tests, the capability-map assertion correction, MCC-001 independent source-remainder box-spline moments, and two A0 coordinate-enclosure negative controls: generic 2^52 and synthetic CAVE-scale (halfExtent 13, resolution 67, cellSize 26/67, phase [0.25,-0.2,0.15], swept-cover radius about 0.241935). The CAVE case has an exact rational negative point inside a sphere but a sub-ULP cap; it is source-mirroring evidence, not proof for the authored ramp field. All current test additions remain unexecuted by native node --test and the full package gate. The historical 12-case MCC-001 V8 receipt remains scoped to its exact historical source commit. No current-browser Play receipt or Owner acceptance exists.",
     "authoredGroups": 10,
-    "testCheckpoint": "16e19c4f84293968a54f09969ad9854401b38b64"
+    "testCheckpoint": "c8a179c51cb11d135986bbf16b2578bac5258630"
   },
   "latestOwnerObservation": {
     "date": "2026-12-06",
@@ -743,10 +743,10 @@
   "buildProvenance": {
     "manifestPath": "pml-build.json",
     "sourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4",
-    "sourceTestCheckpoint": "16e19c4f84293968a54f09969ad9854401b38b64",
+    "sourceTestCheckpoint": "c8a179c51cb11d135986bbf16b2578bac5258630",
     "runtimeDisplay": "CAVE-001 evidence card and document root datasets",
     "packageArchiveIdentity": "separate exact ZIP ref in handoff",
-    "validation": "The current source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 connects the GravityAligned finite-capsule motor to the planetary-ramp Viewer through a one-way viewport controller and camera-relative adapter, with local normal-gap and browser-step telemetry. Test checkpoint 16e19c4f84293968a54f09969ad9854401b38b64 includes K6 controller/diagnostic/Viewer tests, the capability-map assertion correction, MCC-001 independent source-remainder first/second-moment tests, and an A0 static-shape coordinate-enclosure negative control at 2^52. The A0 test records a source-derived false-CLEAR counterexample under the continuous-world geometry contract. Its AABB assertions verify the lower endpoint remains represented while the upper endpoint rounds inward; it is committed but has not been run natively. The Viewer profile remains experimental; surface bond is OFF and browser/Owner acceptance is not assessed.",
+    "validation": "The current source checkpoint c62efcabb7c5bde26604540678dc0c738541bde4 connects the GravityAligned finite-capsule motor to the planetary-ramp Viewer through a one-way viewport controller and camera-relative adapter, with local normal-gap and browser-step telemetry. Test checkpoint c8a179c51cb11d135986bbf16b2578bac5258630 includes K6 controller/diagnostic/Viewer tests, the capability-map assertion correction, MCC-001 independent source-remainder moments, and two A0 static-shape coordinate-enclosure negative controls. The first is a generic sub-ULP sphere at 2^52. The second is a synthetic CAVE-scale trilinear field on the default ramp lattice and an exercised offset phase; a continuous negative cap narrower than one world-coordinate Float64 ULP lies inside a swept-cover-sized sphere while source-mirroring predicts a strict-positive CLEAR. Both tests are committed but not native-executed. The second does not prove that the authored ramp field exhibits this sign pattern. The Viewer profile remains experimental; surface bond is OFF and browser/Owner acceptance is not assessed.",
     "validationStatus": "pending-native-and-browser-verification"
   },
   "latestBrowserObservation": {
@@ -899,12 +899,12 @@
     "date": "2026-12-14",
     "status": "current-mainline-state",
     "workingRef": "main",
-    "sourceTestCheckpoint": "16e19c4f84293968a54f09969ad9854401b38b64",
+    "sourceTestCheckpoint": "c8a179c51cb11d135986bbf16b2578bac5258630",
     "sourceTestCheckpointIsExecutableAuthority": true,
-    "sourceTestCheckpointNote": "Latest runtime source checkpoint c62efca wires GravityAligned Presence into the planetary-ramp Viewer with local normal-gap and browser-step telemetry. Test checkpoint 16e19c4f84293968a54f09969ad9854401b38b64 includes K6 controller/diagnostic/Viewer tests, MCC-001 independent source-remainder moments, the capability-map assertion correction, and the A0 translated sub-ulp sphere false-CLEAR negative control. The A0 test is source-derived and committed, not native-executed.",
+    "sourceTestCheckpointNote": "Latest runtime source checkpoint c62efca wires GravityAligned Presence into the planetary-ramp Viewer with local normal-gap and browser-step telemetry. Test checkpoint c8a179c51cb11d135986bbf16b2578bac5258630 includes K6 controller/diagnostic/Viewer tests, MCC-001 independent source-remainder moments, capability-map correction, a generic 2^52 coordinate-enclosure negative control and a second synthetic CAVE-scale negative control. Both A0 cases are committed, not native-executed; the CAVE-scale example uses the correct lattice/offset/radius scale but not the authored ramp's actual field.",
     "nativePackageGate": {
       "status": "native-gate-required-after-source-test-changes",
-      "currentSourceTestCheckpoint": "16e19c4f84293968a54f09969ad9854401b38b64",
+      "currentSourceTestCheckpoint": "c8a179c51cb11d135986bbf16b2578bac5258630",
       "requiredCommands": [
         "npm test",
         "npm run check",
@@ -913,7 +913,7 @@
       "lastCompletedOwnerReceipt": "evidence/native/2026-12-13-owner-gate.json",
       "lastCompletedPackageCommit": "3e83897425ebe74f80a942d455c6948376fbe1c9",
       "lastCompletedSourceTestCheckpoint": "13d6d44d7ef3c967bc311bf712310490a8defada",
-      "interpretation": "The previous Owner 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test checkpoint 13d6d44. Muse separately reports 556/561 tests (5 failures), check 279 modules and build PASS on base e20996031f9d0d4917a98be024b7a0222b33fba1 plus a local bond candidate; that is neither a full pass nor current main. Subsequent source-test commits added the MCC-001 independent remainder moments and a source-derived A0 negative control showing a false CLEAR risk when a radius-0.5 sphere at 2^52 loses an AABB endpoint to Float64 rounding and an interior trilinear point evaluates to -1. The A0 test is committed but not native-executed. There is no current native package gate.",
+      "interpretation": "The previous Owner 442/442 + 248-module + build receipt remains scoped to package 3e838974 / source-test checkpoint 13d6d44. Muse separately reported 556/561 tests (5 failures), check 279 modules and build PASS on base e20996031f9d0d4917a98be024b7a0222b33fba1 plus a local bond candidate; this is neither a full pass nor current main. Subsequent test commits added MCC-001 independent remainder moments and two A0 source-derived negative controls. The generic case uses 2^52. The CAVE-scale case uses the current ramp lattice dimensions, one tested grid phase and a swept-cover-sized sphere; its continuous negative cap is sub-ULP and the source-mirroring query predicts CLEAR. It uses a synthetic stored field, not the authored ramp's field. Both tests are committed but not native-executed. There is no current native package gate.",
       "currentSourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4",
       "latestPartialOwnerReceipt": "evidence/native/2026-12-13-owner-partial-gate.json",
       "latestPartialPackageCommit": "cdc17e49e1fd41c43963e69686c7f2c0999375ce",
@@ -991,40 +991,44 @@
         "scope": "ChunkSnapshot records global/chunk dimensions, cellSize, offsetFractions and coordinateDrift; full, partial and revision-aware coordinators compare against explicit expected grid identity; regression variants alter scale, phase and drift while keeping origin/dimensions fixed."
       },
       "a0CoordinateEnclosureNegativeControl": {
-        "commit": "16e19c4f84293968a54f09969ad9854401b38b64",
-        "blob": "d7500972068734e874502551bfd2d30f118ef0b9",
+        "commit": "c8a179c51cb11d135986bbf16b2578bac5258630",
+        "blob": "828f459caeae547e79824b5f464e2ba8d31e7911",
         "path": "tests/trilinear-static-shape-coordinate-enclosure-negative-control.test.js",
-        "test": "negative control: translated sub-ulp sphere can hide an interior negative trilinear region",
+        "test": "negative control: CAVE-scale swept-cover sphere can hide a sub-ulp negative trilinear cap",
         "status": "source-derived-counterexample-test-committed-not-native-executed",
-        "geometry": {
-          "centre": "2^52 on each world axis",
-          "radius": 0.5,
-          "cellSize": 64,
-          "cellResolution": 4,
+        "grid": {
+          "halfExtent": 13,
+          "cellResolution": 67,
+          "cellSize": "26/67 as Float64",
           "offsetFractions": [
-            "2^46",
-            "2^46",
-            "2^46"
+            0.25,
+            -0.2,
+            0.15
           ],
-          "storedField": "f(x)=1-8(x-2^52), independent of y and z",
-          "hiddenInteriorPoint": "(2^52+1/4, 2^52, 2^52) in exact local coordinates; distance 1/4 < radius",
-          "exactInterpolantValue": -1,
-          "cellCornerValuesAlongX": [
-            1025,
-            513,
-            1,
-            -511,
-            -1023
-          ]
+          "radiusExpression": "0.22 + 1.36/(2*31)",
+          "sphereCentre": {
+            "x": 0,
+            "y": 8.606100202400377,
+            "z": 0
+          },
+          "gridCellIndexOnY": 56
+        },
+        "field": {
+          "formula": "v(yIndex)=rootLocal+(56-yIndex), constant in X/Z",
+          "rootLocal": "0.5007073453915407",
+          "rootAfter": "rootLocal-1",
+          "exactInteriorPoint": "constructed rationally between exact zero crossing and exact sphere maximum",
+          "exactInterpolant": "negative at that point",
+          "negativeSliver": "about 2.2e-17 world units, narrower than one Float64 ULP at this coordinate"
         },
         "sourcePath": {
-          "roundedUpperAabb": "centre + radius rounds to centre",
-          "insideRadius": "radius - 32*EPSILON*maxAbs(centre) clamps to zero",
-          "neighboringCells": "cells beyond the collapsed AABB are pruned by a world-coordinate-scaled distance error of about 16 wu, while their nearest face is 64 wu away",
-          "remainingRegion": "cells covering the represented AABB intersect only the positive centre-side part of the continuous sphere"
+          "roundedQueryLocalMaximum": "about 0.5007073453915348",
+          "exactContinuousLocalMaximum": "about 0.5007073453915408",
+          "strictPositiveBoundPrediction": "about 3.3e-16 after the current 32*EPSILON*maxAbs guard",
+          "cellTraversalPrediction": "64 visited, 56 pruned, 8 certified, 0 negative witnesses, 0 unresolved"
         },
-        "resultClaim": "By source-level arithmetic, the current static-shape query returns a strict-positive CLEAR certificate although the exact continuous trilinear interpolant is negative at a point strictly inside the sphere. The committed JavaScript test records this as a negative control and asserts the current defect; it has not yet been executed natively.",
-        "review": "Needs Muse reproduction and a fail-closed fix or a clearly defined bounded coordinate domain with rejection outside its safe numeric range."
+        "scope": "Synthetic but CAVE-scale stored trilinear field on the default ramp lattice dimensions and one exercised phase. The radius matches a conservative sphere cover for a 1.36 wu capsule segment split into 31 pieces. It demonstrates a source-derived continuous-world enclosure counterexample at ordinary planet coordinates, not that the authored CAVE ramp's actual field has this sign configuration or that an independently representable Float64 sample is negative.",
+        "limitation": "The test is committed but not native-executed. Source-mirroring interval/cell-loop simulation predicts CLEAR; Muse must reproduce against the exact JavaScript module and native test runner."
       }
     },
     "browser": {
@@ -1048,9 +1052,9 @@
       "cave": "CAVE-001 is Inspect-only; walkable-room-v1 remains experimental and Owner-unaccepted.",
       "material": "No accepted spatial material cut/lift/place path or durable edited-world persistence exists."
     },
-    "immediateNextGate": "Run npm test, npm run check and npm run build on exact current main source c62efcabb7c5bde26604540678dc0c738541bde4 / tests 16e19c4f84293968a54f09969ad9854401b38b64. Reproduce the A0 negative control and fix it fail-closed (or define and enforce a safe coordinate/radius domain) before treating any static-shape CLEAR as complete coverage. Then load the source-bound planetary-ramp Presence preview in the target browser and measure controller-step + pawn-publish latency, grounded fraction, support transitions and local support-normal gap. Keep global depth9 and Viewer Play acceptance blocked until the complete spatial coverage proof and stable-contact falsifiers are closed.",
+    "immediateNextGate": "First reproduce both A0 negative controls with native Node on exact source c62efcabb7c5bde26604540678dc0c738541bde4 / tests c8a179c51cb11d135986bbf16b2578bac5258630. Distinguish the generic 2^52 failure from the CAVE-scale synthetic phase/radius case, then audit the actual authored ramp field at its true spawn/route coordinates. Define a finite safe numeric contract or outward-bound the complete shape and world-to-cell mapping; fail closed where the proof cannot be established. Only after the fix rerun npm test/check/build and current-browser route telemetry. Keep global depth9, bond OFF and Owner Play acceptance blocked until geometry coverage and stable contact gates close.",
     "sourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4",
-    "currentSourceTestCheckpoint": "16e19c4f84293968a54f09969ad9854401b38b64",
+    "currentSourceTestCheckpoint": "c8a179c51cb11d135986bbf16b2578bac5258630",
     "currentSourceCodeCheckpoint": "c62efcabb7c5bde26604540678dc0c738541bde4"
   },
   "latestDiagnosticInstrumentation": {
@@ -1946,41 +1950,83 @@
     "statusNote": "390/391 tests passed. The one failure was an exact-phrase assertion on historical browser-observation prose, not a product behavior failure.",
     "statusCode": "metadata-self-check-failure"
   },
-  "currentSourceTestCheckpoint": "16e19c4f84293968a54f09969ad9854401b38b64",
+  "currentSourceTestCheckpoint": "c8a179c51cb11d135986bbf16b2578bac5258630",
   "a0CoordinateEnclosureNegativeControl": {
-    "commit": "16e19c4f84293968a54f09969ad9854401b38b64",
-    "blob": "d7500972068734e874502551bfd2d30f118ef0b9",
-    "path": "tests/trilinear-static-shape-coordinate-enclosure-negative-control.test.js",
-    "test": "negative control: translated sub-ulp sphere can hide an interior negative trilinear region",
-    "status": "source-derived-counterexample-test-committed-not-native-executed",
-    "geometry": {
-      "centre": "2^52 on each world axis",
-      "radius": 0.5,
-      "cellSize": 64,
-      "cellResolution": 4,
-      "offsetFractions": [
-        "2^46",
-        "2^46",
-        "2^46"
-      ],
-      "storedField": "f(x)=1-8(x-2^52), independent of y and z",
-      "hiddenInteriorPoint": "(2^52+1/4, 2^52, 2^52) in exact local coordinates; distance 1/4 < radius",
-      "exactInterpolantValue": -1,
-      "cellCornerValuesAlongX": [
-        1025,
-        513,
-        1,
-        -511,
-        -1023
-      ]
+    "generic2Pow52": {
+      "commit": "16e19c4f84293968a54f09969ad9854401b38b64",
+      "blob": "d7500972068734e874502551bfd2d30f118ef0b9",
+      "path": "tests/trilinear-static-shape-coordinate-enclosure-negative-control.test.js",
+      "test": "negative control: translated sub-ulp sphere can hide an interior negative trilinear region",
+      "status": "source-derived-counterexample-test-committed-not-native-executed",
+      "geometry": {
+        "centre": "2^52 on each world axis",
+        "radius": 0.5,
+        "cellSize": 64,
+        "cellResolution": 4,
+        "offsetFractions": [
+          "2^46",
+          "2^46",
+          "2^46"
+        ],
+        "storedField": "f(x)=1-8(x-2^52), independent of y and z",
+        "hiddenInteriorPoint": "(2^52+1/4, 2^52, 2^52) in exact local coordinates; distance 1/4 < radius",
+        "exactInterpolantValue": -1,
+        "cellCornerValuesAlongX": [
+          1025,
+          513,
+          1,
+          -511,
+          -1023
+        ]
+      },
+      "sourcePath": {
+        "roundedUpperAabb": "centre + radius rounds to centre",
+        "insideRadius": "radius - 32*EPSILON*maxAbs(centre) clamps to zero",
+        "neighboringCells": "cells beyond the collapsed AABB are pruned by a world-coordinate-scaled distance error of about 16 wu, while their nearest face is 64 wu away",
+        "remainingRegion": "cells covering the represented AABB intersect only the positive centre-side part of the continuous sphere"
+      },
+      "resultClaim": "By source-level arithmetic, the current static-shape query returns a strict-positive CLEAR certificate although the exact continuous trilinear interpolant is negative at a point strictly inside the sphere. The committed JavaScript test records this as a negative control and asserts the current defect; it has not yet been executed natively.",
+      "review": "Needs Muse reproduction and a fail-closed fix or a clearly defined bounded coordinate domain with rejection outside its safe numeric range."
     },
-    "sourcePath": {
-      "roundedUpperAabb": "centre + radius rounds to centre",
-      "insideRadius": "radius - 32*EPSILON*maxAbs(centre) clamps to zero",
-      "neighboringCells": "cells beyond the collapsed AABB are pruned by a world-coordinate-scaled distance error of about 16 wu, while their nearest face is 64 wu away",
-      "remainingRegion": "cells covering the represented AABB intersect only the positive centre-side part of the continuous sphere"
-    },
-    "resultClaim": "By source-level arithmetic, the current static-shape query returns a strict-positive CLEAR certificate although the exact continuous trilinear interpolant is negative at a point strictly inside the sphere. The committed JavaScript test records this as a negative control and asserts the current defect; it has not yet been executed natively.",
-    "review": "Needs Muse reproduction and a fail-closed fix or a clearly defined bounded coordinate domain with rejection outside its safe numeric range."
+    "caveScale": {
+      "commit": "c8a179c51cb11d135986bbf16b2578bac5258630",
+      "blob": "828f459caeae547e79824b5f464e2ba8d31e7911",
+      "path": "tests/trilinear-static-shape-coordinate-enclosure-negative-control.test.js",
+      "test": "negative control: CAVE-scale swept-cover sphere can hide a sub-ulp negative trilinear cap",
+      "status": "source-derived-counterexample-test-committed-not-native-executed",
+      "grid": {
+        "halfExtent": 13,
+        "cellResolution": 67,
+        "cellSize": "26/67 as Float64",
+        "offsetFractions": [
+          0.25,
+          -0.2,
+          0.15
+        ],
+        "radiusExpression": "0.22 + 1.36/(2*31)",
+        "sphereCentre": {
+          "x": 0,
+          "y": 8.606100202400377,
+          "z": 0
+        },
+        "gridCellIndexOnY": 56
+      },
+      "field": {
+        "formula": "v(yIndex)=rootLocal+(56-yIndex), constant in X/Z",
+        "rootLocal": "0.5007073453915407",
+        "rootAfter": "rootLocal-1",
+        "exactInteriorPoint": "constructed rationally between exact zero crossing and exact sphere maximum",
+        "exactInterpolant": "negative at that point",
+        "negativeSliver": "about 2.2e-17 world units, narrower than one Float64 ULP at this coordinate"
+      },
+      "sourcePath": {
+        "roundedQueryLocalMaximum": "about 0.5007073453915348",
+        "exactContinuousLocalMaximum": "about 0.5007073453915408",
+        "strictPositiveBoundPrediction": "about 3.3e-16 after the current 32*EPSILON*maxAbs guard",
+        "cellTraversalPrediction": "64 visited, 56 pruned, 8 certified, 0 negative witnesses, 0 unresolved"
+      },
+      "scope": "Synthetic but CAVE-scale stored trilinear field on the default ramp lattice dimensions and one exercised phase. The radius matches a conservative sphere cover for a 1.36 wu capsule segment split into 31 pieces. It demonstrates a source-derived continuous-world enclosure counterexample at ordinary planet coordinates, not that the authored CAVE ramp's actual field has this sign configuration or that an independently representable Float64 sample is negative.",
+      "limitation": "The test is committed but not native-executed. Source-mirroring interval/cell-loop simulation predicts CLEAR; Muse must reproduce against the exact JavaScript module and native test runner."
+    }
   }
 }
