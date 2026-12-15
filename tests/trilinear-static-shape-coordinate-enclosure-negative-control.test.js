@@ -24,7 +24,7 @@ test('negative control: translated sub-ulp sphere can hide an interior negative 
   // At this magnitude the positive sphere AABB endpoint rounds inward:
   // centre + radius is exactly the same Float64 value as centre.
   assert.equal(centreCoordinate + radius, centreCoordinate);
-  assert.equal(centreCoordinate - radius, centreCoordinate - radius);
+  assert.ok(centreCoordinate - radius < centreCoordinate);
 
   // The stored trilinear interpolant along +X runs from +1 at the centre
   // vertex to -511 one cell later. In exact local coordinates, the point
