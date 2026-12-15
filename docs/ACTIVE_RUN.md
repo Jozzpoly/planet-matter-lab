@@ -37,6 +37,18 @@ This isolates a real defect in the current motor's CLEAR branch: it accepts tang
 
 The complete result and exact identities are recorded in [Issue #21 comment 7727415456](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7727415456).
 
+
+### A1 — native long-walk regression gate committed
+
+- Test: `tests/gravity-aligned-capsule-motor-analytic-sphere-regression.test.js`
+- Test blob: `ecb813e81ca796cf19d2ca94be96adbfa423b98c`
+- Test checkpoint: `592e155a5d54e34020d8633d3e6c4aad54f0c6b3`
+- The fixture uses an exact analytic sphere and revision-bound CLEAR motion queries to isolate surface adherence from A0 collision-query enclosure.
+- Acceptance path: 20 wu forward + 20 wu strafe, maintain a 0.075 wu maximum radial foot-gap envelope without penetration, then release and brake to standstill. Six radial spawn orientations (+/-X, +/-Y, +/-Z).
+- Separate negative control: a 0.5 wu support probe must not make a detached capsule appear grounded.
+- Exact-source V8 execution of this committed test body with a Node-test API shim reproduced **7/7 expected failures**: six orientation cases lose support at step 382 (0.10006822036927687 wu gap, 18.875702792368482 wu forward travel), and the wide-probe control reports false grounded at the same gap.
+- **Not native Node execution.** No `node --test`, `npm test`, package check/build, or browser Play was run. This is an intentional red regression gate against current motor source, not a package PASS. Muse owns the motor fix and must run this file natively; promote only after the 40 wu route, turn, braking and wide-probe control pass.
+
 ### Next decisive operation
 
 1. **Muse:** natively reproduce the exact analytic-sphere harness against the named current-main source; implement/compare a bounded correction candidate on identical initial poses. Any correction must use measured local support-normal evidence (not gravity-up), be independently swept/certified, then re-probed; unresolved correction rolls back. Publish correction vectors, post-correction gap, step cost and wall/ceiling, unresolved, jump/landing and exact-probe negative controls.
