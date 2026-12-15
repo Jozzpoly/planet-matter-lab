@@ -6,6 +6,10 @@
 
 This roadmap describes the direction and capability gates, not a calendar promise or a rigid task queue. The Owner's latest direct instruction always outranks it. The current execution state belongs only in [Active Run](ACTIVE_RUN.md); stable collaboration rules belong in the [Project Operating System](PROJECT_OPERATING_SYSTEM.md). Cross-campaign sequencing from WORLD-001 through material continuity, world persistence, planetary growth and later Jaskinia integration lives in the [Campaign Atlas](CAMPAIGN_ATLAS_2026-12-14.md).
 
+
+
+**Current A0 falsifier:** the trilinear static-shape query has a committed negative control showing a false CLEAR is possible under the continuous-world contract at high coordinate magnitude (2^52) when Float64 AABB construction rounds a sphere endpoint inward. The exact test is tests/trilinear-static-shape-coordinate-enclosure-negative-control.test.js, commit a231aca56f338fe6080759a71464ee51e3ab587c. It is not native-executed and is not yet fixed. This is a general numeric-domain failure; CAVE-specific impact still requires bounded-domain analysis. No global d14 promotion or collision acceptance until this is addressed.
+
 ## 1. Destination: a planet that becomes a game world
 
 Build one persistent, globally curved, three-dimensional planet embedded in global space. It must be possible to inhabit its exterior and interior, experience meaningful scale, curvature, gravity, light and environment, encounter volumetric matter with different compositions and physical states, alter actual spatial portions of that matter, and use the results in the same world.
