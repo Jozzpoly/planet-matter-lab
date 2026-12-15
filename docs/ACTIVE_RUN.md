@@ -16,6 +16,12 @@ Muse reports Node v24.22.1, targeted 35/35 PASS, check 281 modules PASS, build P
 
 GPT's independent planar derivation confirms the revised true-normal gap and 50° search envelope. Review posted as Issue #21 comment [7732024383](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7732024383). Remaining A1 gates: real-ramp cost/sample-count profiling (roughly 63 field samples per stable support step at 50°, before evidence/sweep work; a seat+post-seat check can roughly double it), clean-base versus candidate package comparison, and explicit decision on default-on `surfaceBond`. No A1 promotion yet. The A0 false-CLEAR/certificate problem remains independent and open.
 
+### Additional GPT A1 falsifier — thin non-walkable layer before deeper floor
+
+Issue #21 comment [7732300578](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7732300578) adds an exact one-cell tri-affine/trilinear counterexample against the uncommitted Muse candidate. Along the support ray the field is positive air → thin solid lip → air → deeper solid floor. The candidate's fixed probe/4 samples and normal-ray bisection can skip the lip, measure the deeper floor at a 0.064 wu gap instead of the first boundary at 0.027 wu, and remain grounded without running post-seat correction. The body itself can still be clear of the lip; this is false support, not penetration. It is an analytical constructed control, not a claim about the authored CAVE field and not native-executed.
+
+A1 therefore remains OPEN even after the 35/35 candidate matrix. Add the one-cell control; the expected response is first non-walkable boundary / not-supporting or UNRESOLVED. Close only with a conservative first-crossing certificate or a validated local single-boundary/monotonicity precondition that fails closed. Keep the candidate's "local normal-ray gap to selected boundary" distinct from globally nearest capsule-to-matter distance. Real-field query cost remains independently unmeasured.
+
 ### First ingress geometry — compact ramp proposal, not yet source-implemented
 Issue #21 comments [7732035651](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7732035651) and [7732054402](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7732054402) record a separate geometry-only proposal:
 - Preserve `walkable-planetary-ramp-v2` (R=10, passage radius 1.15, sweep 4.8 rad) as the long continuity/gravity stress fixture. It cuts about 15.61 wu of centreline path through the host shell band and has maximum grade about 11.64°.
