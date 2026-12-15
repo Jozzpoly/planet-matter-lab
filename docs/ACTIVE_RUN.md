@@ -916,4 +916,45 @@ The CPU analytic source remains truth. GPU rendering may use a bounded fixed-ite
 ### Implementation status
 
 No runtime source or test was changed. No native package, build, browser Play, deploy, or Owner test was executed. `pml-build.json` source/test checkpoint SHAs remain unchanged. Muse's A1 candidate remains uncommitted and its thin-layer first-boundary blocker remains open.
+## CAVE-002 rev C — interval/BVH query feasibility update (2026-12-15)
+
+### Preferred geometry source
+
+The current preference is now explicitly **continuous analytic S7 centreline as source truth**. A 0.05-wu / 1121-point polyline remains a possible render cache or coarse search aid only; it is not the authoritative geometry. See Issue #21 comments 7734052055, 7734236172, and 7734265727.
+
+### Local closest-point kernel
+
+For a point p, solve g(s)=(c(s)-p) dot c'(s)=0, where:
+- c'=-d'u + (R-d)v/R
+- c''=-(d''+(R-d)/R^2)u-2d'v/R
+- g'=|c'|^2+(c-p) dot c''
+
+The initial angular estimate is s0=R*atan2(p dot t,p dot n) in the local great-circle frame. The numerical candidate used a clipped [s0-2.5,s0+2.5] bracket, endpoint sign checks, and safeguarded Newton.
+
+Isolated deterministic V8 results:
+- 40,000 queries, query points within 2.2 wu of the centreline: no bracket failure; 39,560 interior roots and 440 endpoint cases.
+- Newton maximum 6 iterations; versus pure bisection within the same local bracket: maximum parameter difference 1.856e-10 wu and maximum distance difference 2.718e-13 wu.
+- 8,000 queries checked against 561 full-domain parameter samples: no sampled point was closer than the solver candidate.
+- These compare numerical solvers and samples, not a formal global minimum proof.
+
+### Interval and global-search prototype
+
+- A small interval-arithmetic prototype bounded g' over the expanded local bracket, splitting at every profile seam and subdividing at 0.2-wu intervals. It used outward inflation of 32 machine epsilons. Across 10,000 random offsets <=2.2 wu, all local lower bounds stayed positive; the minimum was 0.0457243, with mean 25.35 subintervals/query (maximum 26).
+- A conservative curve-interval AABB prototype used 560 intervals of 0.1 wu. Radius bounds follow from monotonic d(s) on each authored profile piece; sine/cosine ranges bound x/y. Across 20,000 random offsets <=2.2 wu, the nearest candidate beat every box wholly outside its local bracket by at least 0.490253 wu.
+- A median-split BVH over those 560 boxes (leaf capacity 4), seeded by the local candidate, visited on average 17.7–19.0 nodes and 4.8–7.2 candidate segments across four distributions (5,000 queries each). Worst measured candidate segments: 18. This is traversal count only, not wall-clock timing or completed leaf solves.
+
+### Algorithm direction
+
+A plausible fail-closed query is:
+1. Keep S7 itself as the source function and derive a static BVH of conservative parameter-interval AABBs.
+2. Seed a local nearest-point upper bound with angular estimate + safeguarded Newton.
+3. Traverse BVH by point-to-AABB lower distance; prune only if lower bound exceeds the current best upper distance.
+4. For every surviving leaf, use interval bounds on g', endpoint signs and safeguarded Newton/bisection to isolate a unique segment minimum. Subdivide uncertain leaves; unresolved if still ambiguous.
+5. Update the best candidate as leaves are solved. Return global nearest only after every unvisited interval's lower bound exceeds it.
+
+The preceding interval calculations are feasibility prototypes, not a reviewed numerical-analysis implementation. IEEE-754 outward rounding, interval transcendental functions, profile-piece seams, BVH containment, root isolation, equal-nearest-feature cases, axis singularity, and world-coordinate transforms all require independent tests. The 560-box experiment traversed candidates but did not yet solve every surviving leaf, so it is not a completed global query.
+
+### Boundary
+
+No PML runtime source or tests changed. No native package, build, browser Play, deploy, or Owner test ran. pml-build.json remains unchanged; source/test checkpoints remain c62efcabb7c5bde26604540678dc0c738541bde4 and 592e155a5d54e34020d8633d3e6c4aad54f0c6b3. Muse's A1 motor candidate remains uncommitted; the thin-layer first-boundary control remains an acceptance blocker.
 
