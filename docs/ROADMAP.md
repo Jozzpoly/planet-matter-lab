@@ -8,7 +8,7 @@ This roadmap describes the direction and capability gates, not a calendar promis
 
 
 
-**Current A0 falsifier:** the trilinear static-shape query has a committed negative control showing a false CLEAR is possible under the continuous-world contract at high coordinate magnitude (2^52) when Float64 AABB construction rounds a sphere endpoint inward. The exact test is tests/trilinear-static-shape-coordinate-enclosure-negative-control.test.js, commit a231aca56f338fe6080759a71464ee51e3ab587c. It is not native-executed and is not yet fixed. This is a general numeric-domain failure; CAVE-specific impact still requires bounded-domain analysis. No global d14 promotion or collision acceptance until this is addressed.
+**Current A0 falsifier:** the trilinear static-shape query has a committed negative control showing a false CLEAR is possible under the continuous-world contract at high coordinate magnitude (2^52) when Float64 AABB construction rounds a sphere endpoint inward. The exact test is tests/trilinear-static-shape-coordinate-enclosure-negative-control.test.js, commit 16e19c4f84293968a54f09969ad9854401b38b64. It is not native-executed and is not yet fixed. This is a general numeric-domain failure; CAVE-specific impact still requires bounded-domain analysis. No global d14 promotion or collision acceptance until this is addressed.
 
 ## 1. Destination: a planet that becomes a game world
 
