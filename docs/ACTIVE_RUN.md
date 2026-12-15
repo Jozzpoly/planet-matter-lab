@@ -1,3 +1,103 @@
+## Live continuation checkpoint — New-conversation recovery and playable-planet direction — 2026-12-15, 07:25 Europe/Warsaw
+
+**Owner instruction.** At 2026-12-15 06:25:20Z, the Owner asked for a deep recovery of this line, preparation for a new conversation, continued understanding there, and practical progress toward a genuinely playable planet. Treat this as the current active intent. Do not reduce it to “continue the last test” or restart from a remembered summary.
+
+### 1. What we are trying to make
+
+Build one persistent, globally curved, three-dimensional planet that can become a real game world. The Owner should be able to inhabit its exterior and interior, travel between them without a scene swap, experience gravity, scale, light and environment, alter actual spatial portions of heterogeneous matter, move and reuse that matter, inspect the same committed state through Play and Inspect, leave, reload and find the consequences intact.
+
+This is not a spherical voxel demo, a heightmap planet, a mesh treated as world truth, a set of local scenes connected by coordinate tricks, or an indefinitely growing research instrument. The internal representation is deliberately undecided. Geometry, material measure, topology, lineage/custody, physical state and rendering may have different authorities, but their contracts must preserve one world and one revision. Natural terrain may be organic; engineered structures must retain exact geometry where required. Approximation is allowed only when its regime and limitations are explicit.
+
+The first playable slice is a convergence crucible, not the whole dream: a player-sized body on a curved exterior, a continuous natural route into the interior and back out, then one real spatial material operation and durable save/reload. Research earns priority only when it unlocks that experience or removes a consequential false assumption.
+
+Primary intent sources: `docs/01_VISION_CONTRACT.md`, `docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md`, `docs/FIRST_PLAYABLE_WORLD_SLICE_2026-12-06.md`, `docs/ROADMAP.md`, and `docs/WORLD-001_PLAYABLE_PLANET_CAMPAIGN_2026-12-14.md`.
+
+### 2. Freshly verified repository identity
+
+At the start of this checkpoint:
+- Repository: `Jozzpoly/planet-matter-lab`; default and sole branch: `main`.
+- Live documentation HEAD: `31924ff19091dcf5497857c057473855995a49ab`, message `docs(pml): record CAVE-scale A0 enclosure counterexample`.
+- Executable source checkpoint: `c62efcabb7c5bde26604540678dc0c738541bde4`.
+- Test checkpoint: `c8a179c51cb11d135986bbf16b2578bac5258630`.
+- `pml-build.json` confirms those source/test pointers. Documentation-only commits can move HEAD without changing either executable checkpoint; every new run must resolve live HEAD and re-read the manifests.
+- The current GPT environment has remote GitHub source access, but no verified PML local checkout/package execution path. No native test, package gate, browser Play, deployment or Owner acceptance was performed in this work unit.
+
+Exact useful source identities on canonical main:
+- `src/planetViewer.js`: blob `3a367a63d1120d097dc9b715f859d5d74227baa8`.
+- `src/core/world/GravityAlignedCapsuleMotor.js`: `c835659fa281701a9e32c93adf4ff31388dc0ff7`.
+- `src/render/GravityAlignedPawnController.js`: `63287f3183bfa8faa6eae920c2068c45f69c0967`.
+- `src/render/GravityAlignedPawnDiagnostics.js`: `450568999de0fb639230c2f43f2e9f560e8ef25c`.
+- `src/core/world/createTrilinearStaticShapeQuery.js`: `15a6939d089e247f46334c9f40fff685572d77fe`.
+- `src/core/world/createTrilinearSweptCapsuleQuery.js`: `a85f87e46e441a351f93ab8d02ea99b6ed0af6ea`.
+- `src/core/world/createTrilinearWorldQuery.js`: `7245954f9ba32c9e935af1974031653c36320db9`.
+- `src/core/geometry/CaveWalkablePlanetTruth.js`: `ec31a033ca89c857d55d0be15934abf0bf125af7`.
+- `src/core/world/CavePlanetSpecimen.js`: `874c038aedcb19c33777f56e23442e3f4d92a6da`.
+
+### 3. Current product reality — do not overstate it
+
+- The standard Planet Viewer still has the older `createPlanetaryPawn/stepPlanetaryPawn` path. It samples the grid directly and uses approximate field-gradient/offset logic; it is not the finite-body planetary Play foundation.
+- The `walkable-planetary-ramp-v2` profile has K6 source wiring: `GravityAlignedCapsuleMotor` → `GravityAlignedPawnController` → the existing viewport adapter. Camera-relative input and readouts for grounded fraction, support transitions, local support-normal gap and controller-step cost are present.
+- This remains an experimental Viewer preview. No exact-current-build browser Play or Owner acceptance is recorded. Surface bond/snap remains OFF in canonical main. `CaveWalkingMotor` remains intact for the separate `walkable-room-v1` profile.
+- The ramp is a demanding fixture, not the final planet or a complete natural cave. Its current geometry uses a host sphere radius 10, chamber distance 6.6, a normalized radial direction defaulting to [3,2,6], a 65-point planetary-ascent passage over 4.8 radians, passage radius 1.15 and a smooth implicit composition. The truth function itself does not define gravity.
+- The stored specimen defaults to halfExtent 13, resolution 67 and cell size 26/67 wu; grid offsets are constrained to ±0.49 cell. The CAVE-scale A0 case uses phase [0.25,-0.2,0.15].
+- The GravityAligned capsule defaults to radius 0.22, half-segment length 0.68 and a 0.1 wu support probe. It is a deterministic kinematic motor, not a general rigid-body/friction solver.
+
+### 4. The most important current blocker: A0 spatial-query enclosure
+
+Canonical `createTrilinearStaticShapeQuery.js` still defaults to `maxDepth=9`. The ramp profile opts into depth 14 locally; this is not a global promotion. The swept-capsule query uses its own subdivision and a finite cover-query budget. The local interval arithmetic in `trilinearSubboxBounds.js` outward-rounds the field range once a local fraction box is supplied, but the complete chain that constructs and maps the queried shape into those local boxes has not been independently certified.
+
+Two negative controls are committed in `tests/trilinear-static-shape-coordinate-enclosure-negative-control.test.js`, blob `828f459caeae547e79824b5f464e2ba8d31e7911`, test checkpoint `c8a179c51cb11d135986bbf16b2578bac5258630`:
+1. A generic translated sphere near 2^52 whose positive AABB cap is lost to Float64 rounding.
+2. A synthetic CAVE-scale trilinear field on the actual ramp lattice and an exercised offset phase. A continuous negative cap about 2.2e-17 wu wide lies inside a swept-cover-sized sphere, while source-mirroring predicts strict-positive CLEAR.
+
+Both tests are committed but **not natively executed**. The CAVE-scale case is synthetic: it does not prove that the authored ramp's actual field or spawn/route contains the same sign arrangement, nor that an Owner-visible collision failure occurs. It does invalidate an unconditional generic continuous-shape CLEAR claim. A one-`nextUp` scratch diagnostic makes this sub-box unresolved, but is only a repair hint, not a complete certificate.
+
+Do not patch with an arbitrary epsilon. Close the issue either by (a) outward interval propagation through shape AABB construction, world-to-cell transform, cell addressing, local fractions and swept-cover construction, or (b) a clearly specified and validated numeric domain with fail-closed rejection outside it. Preserve `rangeBoundReview=author-derived-unreviewed` until the proof is independently reviewed.
+
+### 5. Separate blocker: stable locomotion, not just reachability
+
+Muse's earlier headless-controller measurements reported a strong OFF/ON contact improvement (route grounded fraction 62.1%→99.9%, support transitions 385→1; exterior 92.2%→100%, transitions 80→0), at roughly 2.2× controller-step p50 cost. Those figures are Muse-reported headless results, not GPT-reproduced browser or Owner-feel evidence. The candidate motor/test blobs remain unavailable as canonical Git objects and the candidate is not in main.
+
+The prior independent source review found two unresolved candidate questions: the snap/correction branch did not cover a clear primary sweep subsequently classified as supported, and the proposed correction/gap logic used gravity-up rather than the measured local support normal. No trigger-count split or full adversarial matrix closed those questions. Do not import the candidate from prose or let its A/B result stand in for stable curved-surface walking.
+
+Treat these as two distinct gates:
+- **Query authority:** can the complete finite shape/swept body be classified conservatively?
+- **Contact/motor:** does movement adhere to real curvature, stop and brake predictably, turn, jump/land and maintain stable support without drift, hovering, snapping to walls or jitter?
+
+Start the surface-adherence comparison against an analytic sphere independently of the cave ramp. The cave route alone cannot validate exterior planetary walking.
+
+### 6. Material work remains real, but must not displace Presence
+
+Issue #22 / MAT-001 holds the reference lane. MCC-001 has an exact rational `BigInt` reference and several genuinely different formulations, including a committed box-spline path for source/remainder first and second moments. The newest additions are committed, but not run through the current native package gate. The fixture is a bounded kinematic reference, not a production extractor. The current `OwnershipLedger` is aggregate batch accounting, not spatial custody authority. There is no accepted production cut/lift/place path, safe spatial transfer, or durable edited-world save/reload.
+
+Keep independent material reference work alive when it can falsify a real decision. Do not build a universal Matter framework or start production material mutation before spatial correctness, custody/recovery and shared world revision are credible.
+
+### 7. Collaboration and long-horizon context
+
+- Owner: vision, taste, prioritization and product acceptance. Do not make the Owner a routine code/research courier or use their time to debug an artifact agents can still reject.
+- Muse: physics/query/contact implementation, native execution, route telemetry and hostile verification. Do not edit the same motor/query algorithms in parallel.
+- This GPT line: product/Viewer integration, camera/input semantics, browser Play/Inspect when an exact runtime is available, source/provenance audit and adversarial review of Muse artifacts.
+- The second Browser/GPT line is independent; its private conversation was not accessible from this line. Do not bypass that boundary. Share exact evidence through Issues #21 (Presence/WORLD-001) and #22 (Material/MAT-001), so neither line depends on the Owner relaying private context.
+- Muse's currently visible Browser tab also contained a separate “Library of Organs” campaign (six reported transplants: hull flood-fill, truss collapse, tensor fields, plank/forge, underground arch/gas and sensory FDTD/SOR; further repository archaeology was shown as active). Treat this as a possible future donor library, not proof of PML integration and not a reason to interrupt the playable-planet campaign. Any agent-reported transplant still needs fetchable artifacts and a consumer-side test before adoption.
+- Longer sequence: trustworthy presence → spatial matter operation → custody/movement/construction → one committed persistent world → an enjoyable emergent planetary loop → measured growth of materials/geology/environment/tools → selected proven PML capabilities exposed to Jaskinia. Jaskinia is a later medium/host, not a reason to merge projects now. FrameMatter convergence remains deferred until PML is genuinely playable and at least primitively enjoyable.
+
+### 8. Next decisive operations on resume
+
+1. **Resolve new evidence first.** Re-read live main, `pml-build.json`, `agent-capabilities.json`, the newest Issue #21/#22 comments, and the current Muse handoff. In Issue #21, the newest A0 diagnostic at this checkpoint is comment `7724875712`; no later Muse-native A0 reproduction was visible in the retrieved issue thread. Treat the Muse Browser conversation as a separate channel, not a substitute for exact repository artifacts.
+2. **Close the actual-ramp question.** Independently sample the authored `CaveWalkablePlanetTruth` and the stored Float64 specimen around real ramp spawn and representative capsule route poses. Measure analytic truth versus stored trilinear values, distance to zero crossings, local cell phase, orientation and margins to the A0 sub-box boundaries. Distinguish the authored field from the synthetic counterexample. Do this before proposing a query-engine patch.
+3. **Get an exact native reproduction.** Muse should run the committed A0 JavaScript tests against the exact named main source/test identity, then the current package tests/check/build where available, publishing Node version, commit, exact failing test names/stacks, elapsed time and exit codes. A passing negative-control test means “defect reproduced”, not subsystem accepted. Do not transfer an old 556/561 or other candidate result to current main.
+4. **Keep the motor line separate.** In parallel, require an analytic-sphere exterior test matrix for contact adherence, radial drift, braking/stop, turns, slopes, jump/landing, support-normal versus gravity-up and per-step cost. Preserve negative controls for walls/ceilings, missing support, unresolved queries and the exact 0.1 wu probe boundary. Muse owns physics implementation; this line reviews and does not race it.
+5. **Only then converge the vertical slice.** Once query CLEAR semantics and stable exterior contact are independently credible, rerun the same finite body through exterior → natural opening → interior → exterior on one source-bound world, then connect/verify the exact current Viewer build in browser Play/Inspect. Ask for narrow Owner acceptance only after the agent-side adversarial and native gates.
+6. Keep MAT-001 alive as a bounded independent lane, but make the first real spatial cut serve the same world and its eventual gameplay. No production mutation or persistence claim until quantity, composition, geometry/topology, lineage, custody, recovery and save/reload are demonstrated.
+
+### 9. New-conversation reading order and evidence boundary
+
+Start with the latest direct Owner message, then `AGENT_ENTRY.md`, `docs/PROJECT_OPERATING_SYSTEM.md`, `docs/ROADMAP.md`, this `docs/ACTIVE_RUN.md`, `docs/OWNER_INTENT_AND_AGENT_CONTINUITY_2026-12-11.md`, `docs/CAMPAIGN_ATLAS_2026-12-14.md`, and `docs/WORLD-001_PLAYABLE_PLANET_CAMPAIGN_2026-12-14.md`. Then inspect the exact current source/tests and newest Issue #21/#22 evidence. Use `AI_HANDOFF.md` only for targeted historical recovery; it is a 139 KB historical archive, not the live queue.
+
+Keep facts, Owner observation, measured results, inference, hypothesis and unknown separate. Never claim a native run, browser interaction, deployment, or Owner acceptance that did not occur. The next conversation should continue from the highest-value unresolved question above, not spend its first run retelling this handoff.
+
+---
+
 # PML — Active Run Baton
 
 ## Live continuation checkpoint — A0 CAVE-scale synthetic counterexample — 2026-12-15, morning
