@@ -1,3 +1,54 @@
+## Live continuation checkpoint — A1 exact-source analytic-sphere reproduction — 2026-12-15, 07:40 Europe/Warsaw
+
+**Latest Owner direction (07:34:52 UTC):** stop the repeated research loop and actually build a working world. Prioritize a product capability, not another campaign plan. Keep the long-horizon destination: one persistent curved planet with real exterior/interior continuity, player presence, spatial matter operations and save/reload. The immediate convergence path remains trustworthy surface presence → continuous CAVE-001 route → one material operation → same-world persistence.
+
+### Fresh repository state
+
+- Canonical branch: `main` (sole branch); HEAD before this checkpoint: `47266d699600afe657328f5e94c482f070feac4c`.
+- Runtime source checkpoint remains `c62efcabb7c5bde26604540678dc0c738541bde4`; test checkpoint remains `c8a179c51cb11d135986bbf16b2578bac5258630`.
+- K6 source wiring exists: GravityAlignedCapsuleMotor → GravityAlignedPawnController → existing viewport adapter. This is still experimental Viewer preview, not current-build browser Play or Owner acceptance.
+- Local server is loopback-only at 127.0.0.1:8123. This remote GPT session has no PML checkout or local browser/server attachment. Do not ask the Owner to repair the runtime or launch an unverified package.
+- Muse owns physics/query/contact implementation and native execution. GPT must not race-edit the same motor algorithm.
+
+### A1 — exact current motor source reproduced on an analytic sphere
+
+**Evidence status:** exact-source isolated JavaScript execution in a V8 tool isolate. Not a native Node package/test run, not browser execution, and not an authored CAVE-field result.
+
+Fetched exact current-main sources:
+- `src/core/world/GravityAlignedCapsuleMotor.js`: `c835659fa281701a9e32c93adf4ff31388dc0ff7`
+- `src/core/world/GravityFrame.js`: `0db7f596ddeca8eb16c03de603418b224660aab2`
+- `src/core/world/GravitySupportEvidence.js`: `2ba6e3d6b48d664392213732bf2fabafa7f36227`
+
+The exact module bodies were executed together after only removing ESM import/export syntax. Motor logic was not rewritten. Fixture:
+- Analytic sphere radius 10 wu; exact radial gravity and outward normal.
+- Capsule radius 0.22 wu; half-segment 0.68 wu.
+- Spawn centre radius 10.96 wu, giving true radial foot gap 0.06 wu.
+- Current motor defaults: maxSpeed 3 wu/s, acceleration 18 wu/s², probe 0.1 wu, fixed dt 1/60 s.
+- Spawn and each swept motion return revision-bound CLEAR with strict-positive certificate. This isolates contact/adherence, not collision failure.
+- Field sign is positive air / negative solid; boundary normal is exact radial normal.
+
+**Result:** in all six initial radial orientations (+X, -X, +Y, -Y, +Z, -Z), the motor loses support at step 382 with true radial foot gap 0.1000682203692772 wu and status `not-supporting-surface`.
+- Step 12: gap 0.057942 wu.
+- Step 240: gap 0.083920 wu.
+- Step 320: gap 0.093021 wu.
+- A same-pose control with probe increased to 0.5 wu remains `grounded=true` at step 382 despite the 0.100068 wu gap. This hides drift; it does not repair contact.
+
+This isolates a real defect in the current motor's CLEAR branch: it accepts tangential motion and reclassifies support, but does not restore the capsule to a bounded local support-normal gap. The existing 12-step CAVE integration smoke test with a 0.5 wu probe cannot disprove the long-walk failure.
+
+The complete result and exact identities are recorded in [Issue #21 comment 7727415456](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7727415456).
+
+### Next decisive operation
+
+1. **Muse:** natively reproduce the exact analytic-sphere harness against the named current-main source; implement/compare a bounded correction candidate on identical initial poses. Any correction must use measured local support-normal evidence (not gravity-up), be independently swept/certified, then re-probed; unresolved correction rolls back. Publish correction vectors, post-correction gap, step cost and wall/ceiling, unresolved, jump/landing and exact-probe negative controls.
+2. **GPT:** independently review the exact candidate and evidence; continue product/Viewer work only where it does not overlap Muse's physics implementation. Do not add a UI toggle or promote an unreviewed candidate.
+3. **Promotion gate:** at least 40 wu analytic-sphere travel, braking to standstill, turn and six-orientation repetition; no monotonic lift-off, false grounded at large gap, penetration or unacceptable per-step cost. Then repeat on the stored Float64 spherical host and CAVE ramp.
+4. Only after stable contact and A0 finite-shape query authority are credible: verify exterior → natural opening → interior → exterior on one exact build, then request a narrow Owner Play observation.
+5. Keep MAT-001 as bounded reference work only; do not start production spatial mutation or persistence before a credible shared world revision/custody boundary.
+
+**Do not spend another work unit merely expanding documents, adding research catalogs, changing the probe, or retelling this state. The next meaningful result must be a corrected, source-bound movement experiment or an actual playable-world capability.**
+
+---
+
 ## Live continuation checkpoint — New-conversation recovery and playable-planet direction — 2026-12-15, 07:25 Europe/Warsaw
 
 **Owner instruction.** At 2026-12-15 06:25:20Z, the Owner asked for a deep recovery of this line, preparation for a new conversation, continued understanding there, and practical progress toward a genuinely playable planet. Treat this as the current active intent. Do not reduce it to “continue the last test” or restart from a remembered summary.
