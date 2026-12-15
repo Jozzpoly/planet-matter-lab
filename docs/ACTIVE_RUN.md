@@ -4,8 +4,15 @@
 
 ### Fresh repository state
 
-- Canonical branch: `main` (sole branch); HEAD before this checkpoint: `47266d699600afe657328f5e94c482f070feac4c`.
-- Runtime source checkpoint remains `c62efcabb7c5bde26604540678dc0c738541bde4`; test checkpoint remains `c8a179c51cb11d135986bbf16b2578bac5258630`.
+- Canonical branch: `main`; current HEAD `ca87420225d78bd86ebbd9eb9b2ac96e5f150671` (`docs(pml): register A1 long-walk regression gate`).
+- Runtime source checkpoint: `c62efcabb7c5bde26604540678dc0c738541bde4`.
+- Current test checkpoint: `592e155a5d54e34020d8633d3e6c4aad54f0c6b3`, including `tests/gravity-aligned-capsule-motor-analytic-sphere-regression.test.js` (blob `ecb813e81ca796cf19d2ca94be96adbfa423b98c`).
+- `pml-build.json` points to those same source/test checkpoints. Muse has not yet published a new candidate or native run on Issue #21; no open PR is visible. The exact-source V8 red reproduction is not a native Node result.
+- Last change from this line: test-only A1 regression gate plus synchronized manifest/active-run references. No runtime source, physics code, branch, workflow or deployment was changed.
+
+
+- Canonical branch: `main` (sole branch); current HEAD at this update: `ca87420225d78bd86ebbd9eb9b2ac96e5f150671`.
+- Runtime source checkpoint remains `c62efcabb7c5bde26604540678dc0c738541bde4`; current test checkpoint is `592e155a5d54e34020d8633d3e6c4aad54f0c6b3` (A1 regression gate added).
 - K6 source wiring exists: GravityAlignedCapsuleMotor → GravityAlignedPawnController → existing viewport adapter. This is still experimental Viewer preview, not current-build browser Play or Owner acceptance.
 - Local server is loopback-only at 127.0.0.1:8123. This remote GPT session has no PML checkout or local browser/server attachment. Do not ask the Owner to repair the runtime or launch an unverified package.
 - Muse owns physics/query/contact implementation and native execution. GPT must not race-edit the same motor algorithm.
