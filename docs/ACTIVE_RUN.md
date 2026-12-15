@@ -875,3 +875,45 @@ A Lipschitz adaptive shape query remains a candidate for this analytic backend. 
 2. GPT continues CAVE-002 source/product integration design: two shell crossings and floor seams, differentiable seam normal, represented-curve error contract, one world/revision, finite-body query contract, and host/local projection composition.
 3. Do not write unvalidated CAVE-002 source to `main` while native execution is unavailable. The next code change needs a runnable test path and explicit geometry/query regressions first.
 
+## CAVE-002 rev C — continuous S7 nearest-curve candidate (2026-12-15)
+
+### Revised source-geometry preference
+
+The 1121-point / 0.05-wu polyline remains a useful rendering/cache discretization and a fallback search structure, but it should **not** become the authoritative cave curve. Prefer the analytic S7 centreline as source geometry and calculate distance to that continuous curve. Issue #21 comment: `7734052055`.
+
+For (c(s)=(R-d(s))u(s)), (v=du/ds):
+
+```text
+c'  = -d' u + (R-d)/R * v
+c'' = -(d'' + (R-d)/R^2) * u - 2*d'/R * v
+g(s)  = (c(s)-p) dot c'(s)
+g'(s) = |c'(s)|^2 + (c(s)-p) dot c''(s)
+```
+
+A closest interior parameter solves (g(s)=0). The local angular seed is (s_0=R*atan2(p·t,p·n)) in the cave's local great-circle basis. A bounded bracket, explicit endpoint checks, and safeguarded Newton can solve the local candidate; a global interval/BVH check must still certify that no other path interval contains a closer feature. If uniqueness or the global minimum is not proven, return UNRESOLVED.
+
+### New isolated numerical evidence
+
+- 40,000 deterministic random points, offsets up to 2.2 wu from the S7 centreline over its complete ([-8,48]) parameter domain: 0 local bracket failures; 39,560 interior cases and 440 endpoint cases.
+- Safeguarded Newton used at most 6 iterations. Compared with pure bisection of the stationarity equation within the same bracket, maximum parameter discrepancy was (1.8560e-10) wu and maximum distance discrepancy (2.7176e-13) wu.
+- An independent 8,000-point check against 561 uniformly sampled parameters over the entire path found no sampled curve point closer than the solver result.
+- Separate 100,000-point local-bracket sweep (offsets <=2.2 wu) had zero sign-bracket failures. The minimum sampled (g') over 61 samples in each bracket was 0.2409.
+- A separate 40,000-point exact tube-normal sample at radius 1.15 also converged to the intended parameter within 1.14e-13 wu, with maximum distance residual 2.70e-13 wu.
+
+**Evidence boundary:** these are isolated deterministic V8 numerical experiments, not repository tests or native Node execution. The parameter bisection and Newton operate within the same local bracket; global optimality was only challenged by the coarse all-path scan. Sampling (g') does not prove it stays positive between samples. No interval-arithmetic proof, query certificate, browser result, or Owner acceptance exists.
+
+### Next proof obligation
+
+Before the analytic curve query may return CLEAR:
+1. outward-bound (g') over each candidate parameter interval and prove strict monotonicity on the selected bracket;
+2. use conservative curve-interval AABBs (or equivalent global branch-and-bound) to exclude every path interval outside the local bracket;
+3. bound numeric error in the curve and distance evaluation; handle endpoint minima and the centreline singularity explicitly;
+4. expose unresolved nearest-feature cases rather than silently selecting one;
+5. keep the smooth host/tube seam differentiable only when one-sided boundary normals agree within a justified roundoff tolerance.
+
+The CPU analytic source remains truth. GPU rendering may use a bounded fixed-iteration approximation or a disposable local mesh cache, but must consume the same S7 parameters and may not become physics authority. The polyline remains a fallback, not an implicit change of source geometry.
+
+### Implementation status
+
+No runtime source or test was changed. No native package, build, browser Play, deploy, or Owner test was executed. `pml-build.json` source/test checkpoint SHAs remain unchanged. Muse's A1 candidate remains uncommitted and its thin-layer first-boundary blocker remains open.
+
