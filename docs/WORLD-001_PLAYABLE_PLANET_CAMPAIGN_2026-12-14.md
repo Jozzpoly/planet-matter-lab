@@ -27,17 +27,33 @@ The first campaign does not require a general rigid-body solver. A deterministic
 8. **One truth for Play and Inspect.** Rendering, mesh, LOD and camera are projections. They do not become independent world or matter authorities.
 9. **Repeatability.** The same exact source/build and parameters reproduce the route and diagnostics across representative radial orientations and stored-grid phases.
 
+## 2.1 Separate the topology harness from the first inhabitable place
+
+The current R=10 CAVE-001 world is a **topology-amplifying test**, not a use-scale planet. Keep it: it makes curvature, global orientation and route-closure problems visible at manageable cost. Do not make its current ramp the only player-facing route.
+
+The explicit `walkable-planetary-ramp-v2` profile is a useful stress fixture: it has a 4.8-radian, 65-point ascent tube of radius 1.15 wu. The current Viewer gravity-aligned Presence spawn is on the chamber floor, so this path exercises an interior-to-far-side-exterior ascent. It does not yet demonstrate the intended exterior approach → natural cave entrance → chamber → exterior return.
+
+The closer first-place route is the existing `walkable-room-v1` bent-entry geometry. Bind it to the gravity-aligned motor after A1 is sound. Start the player outside near the actual shell crossing, approach the aperture, enter the chamber, then reverse back outside. The same source world, global coordinates and revision must remain active throughout. The long planetary ramp stays as a separate curvature/gravity stress route.
+
+### Why simple radius scaling is not a solution
+
+`CavePlanetSpecimen.js` uses a near-constant reference cell size of `22/56` wu and caps `cellResolution` at 80. For `walkable-room-v1` with an illustrative planet radius of 1000 wu, its own formula requests 5096 cells per axis and the 80-cell guard rejects the specimen. Forcing 80 instead yields 25.025 wu cells; a 2.3 wu passage is only 0.092 cell wide. A four-cells-across illustration would require about 3482 cells per axis, roughly 315 GiB for one dense Float64 scalar field.
+
+This is not a reason to discard the small fixture. It means the product-scale path must not use one dense, full-domain uniform grid. Compare two bounded candidates on the same cave and boundary tests: (a) a global analytic/procedural host with local refined regions, and (b) a sparse hierarchical field. Keep the final representation undecided until one proves local detail, global continuity, finite-body query behaviour and edit locality. A local grid or mesh remains a projection/cache unless explicitly assigned authority.
+
+The initial use-scale world must also carry a world identity/revision and a region-local operation boundary from the start. Do not build a static walk demo whose source state must be replaced before it can support excavation, custody and save/reload.
+
 ## 3. Current source reality — inspected on 2026-12-14
 
 The following are source facts, not acceptance claims:
 
-- The standard planet Viewer currently uses `createPlanetaryPawn/stepPlanetaryPawn`. That prototype samples `grid` directly, estimates local offset from `F/|∇F|`, projects approximate penetration and can set character-up from the field gradient. Its source comment explicitly calls it a technical presence proxy, not a final character controller. It is not a suitable foundation for finite-body planetary Play.
-- CAVE `walkable-room-v1` exposes the older `CaveWalkingMotor` in the Viewer. This is not the gravity-aligned ramp motor.
-- `walkable-planetary-ramp-v2` remains Inspect-only in `planetViewer.js`.
-- `GravityAlignedCapsuleMotor` is a stronger experimental path: revision-bound static and swept capsule queries, gravity-frame transport and one-sided boundary-normal support evidence. It is not imported by the Viewer.
-- `GravityAlignedPawnAdapter.js` is a standalone one-way renderer/input adapter. Its exact focused suite was rerun on source/test checkpoint `fe3e11d529af27d2c537547af2eb254b4c6a10e5`: 6/6 PASS under Node 22.16.0. It is not runtime integration, browser evidence or route acceptance.
-- The current static-shape backend on `main` still has default `maxDepth=9` and one cover span `radius*0.2`. Muse's `9→13` candidate remains local/uncommitted; its cost and adversarial evidence are still requested.
-- Muse reports 819 steps and 64/64 route checkpoints reached, but only 505/819 steps grounded. Raw per-step telemetry and exact candidate artifacts have not yet been published to GitHub. This is a reported reachability result, not stable walking.
+- The standard/default planet Viewer still uses `createPlanetaryPawn/stepPlanetaryPawn`. That legacy prototype samples `grid` directly and uses approximate `F/|∇F|` correction; it is not the finite-body planetary Play foundation.
+- CAVE `walkable-room-v1` still uses the older `CaveWalkingMotor` in the Viewer. It is a useful bent-entry geometry candidate, not the current gravity-aligned motor route.
+- `walkable-planetary-ramp-v2` is **already source-wired** to `GravityAlignedCapsuleMotor → GravityAlignedPawnController → GravityAlignedPawnAdapter` in an explicit experimental Presence mode. This is source integration only, not a browser run or Owner acceptance. Its spawn is on the chamber floor and its long ramp is an interior-to-exterior stress route, not the exterior-first natural-cave path.
+- The ramp Presence path opts into static query depth 14 locally; the canonical static-shape default remains depth 9. The source-level A0 coordinate/range-enclosure concerns are not closed by increasing depth.
+- The candidate A1 surface-bond change is still local/uncommitted. Muse reports 8/8 analytic-sphere cases and 11/11 bond tests passing, plus check/build PASS, but the full package report is 566/572 with six failures. These are Muse-reported candidate results, not independently reproduced on canonical main. The complete candidate and test file are not yet available as a commit/PR.
+- Independent source review found that the posted candidate's gravity-foot projection is not the same as the existing true local capsule-normal gap, and that post-seat support is not re-probed. The Viewer still advertises bond OFF. Keep the candidate unpromoted until corrected and fully reviewable.
+- The current ChatGPT environment has remote GitHub source access but no verified PML checkout/package/browser runtime. Do not claim native execution, browser Play or Owner acceptance from source inspection.
 
 ## 4. Campaign gates
 
@@ -65,15 +81,13 @@ The full route must report every step and checkpoint, with stable world identity
 
 ### P-PLAY — connect the motor to the real Viewer
 
-Only after the finite-body route and surface-support gates are independently reviewable:
+The gravity-aligned motor is already source-wired in the experimental planetary-ramp Viewer profile. Do not count this wiring as a completed Play feature. The remaining product work is to:
 
-- import the gravity-aligned motor through the existing one-way adapter;
-- use camera-relative WASD projected onto the validated support tangent;
-- preserve separate camera yaw/pitch and physical body frame;
-- implement jump edge, release braking, reset, exit and focus/blur key clearing;
-- reuse the existing fixed-step lifecycle patterns;
-- extend `scripts/browser-cdp-harness.mjs` into an exact-build CAVE/planet Play runner;
-- assert real displacement, support, jump/landing, stable world id/revision, no runtime errors and actual exterior exit; capture checkpoints and screenshots.
+- correct and promote the motor only after true support-normal gap, post-seat support evidence and the actual-ramp tests pass;
+- reuse the same gravity-aligned path for the exterior-first bent-entry cave route rather than relying on the legacy `CaveWalkingMotor`;
+- preserve camera yaw/pitch separately from the physical gravity frame and verify jump, release braking, reset, exit and focus/blur key clearing;
+- extend `scripts/browser-cdp-harness.mjs` into an exact-build exterior → aperture → chamber → exterior Play runner;
+- assert real displacement, finite-body clearance, support, jump/landing, stable world id/revision, no runtime errors and route return; capture checkpoints and screenshots.
 
 Do not add Playwright merely for the first keyboard run, and do not make Cloudflare Preview a prerequisite for local CDP. Distribution and interaction verification are separate gates.
 
@@ -96,11 +110,12 @@ Only after P, M and their convergence work: expand materials, geology, structure
 
 ## 6. Immediate priority
 
-1. Reproduce the curved-surface support/drift falsifier and classify the 314 reported non-grounded steps from Muse's run.
-2. Close the exact static-depth candidate gate with same-pose depth 9–13 diagnostics, negative controls and query cost.
-3. Re-run the continuous route on the accepted physics candidate, including the exterior surface, not only the interior ascent.
-4. Integrate the prepared adapter and perform the exact-build CDP Play route.
-5. Only then request Owner observation.
+1. **Muse / A1:** publish the full candidate source and tests; replace the gravity-foot pseudo-gap with the true support-normal capsule gap, re-probe support after any seat correction, and include oblique planes, curved transitions, finite edges, rollback and real-ramp cost. Do not enlarge the gravity probe.
+2. **GPT / first place:** keep the R=10 ramp as a stress fixture; prepare the exterior-first `walkable-room-v1` bent-entry route on the gravity-aligned path. The first run should enter from outside and return through the same opening on one world id/revision.
+3. **Scale architecture:** build a bounded two-region/use-scale fixture and compare analytic-host-plus-local-refinement with a sparse hierarchical field. Do not scale the current dense full-domain grid or choose a universal representation from one test.
+4. **A0 / integration:** audit conservative finite-body bounds on the exact route; combine the accepted query and contact candidates in one Viewer/CDP build. Do not let isolated test passes substitute for the complete route.
+5. **Matter convergence:** define the region/revision/operation boundary before the first edit, then deliver one bounded spatial excavation with correct local material measure/composition and save/reload. Keep the aggregate OwnershipLedger out of production authority until its spatial and concurrency failures are repaired.
+6. Request Owner observation only after the exact build passes the agent-side route and adversarial checks.
 
 The full native package gate is also non-green in the latest reported baseline, and this ChatGPT environment currently has no PML checkout: `git clone` cannot resolve GitHub here. Remote source inspection is not native execution. Every execution claim must name its exact source/test SHA, runtime and command; do not dispatch GitHub Actions without Owner permission.
 

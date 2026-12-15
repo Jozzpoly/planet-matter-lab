@@ -1,6 +1,16 @@
-## Live continuation checkpoint — A1 exact-source analytic-sphere reproduction — 2026-12-15, 09:16 Europe/Warsaw
+## Live continuation checkpoint — strategy correction and A1 candidate review — 2026-12-15, 09:42 Europe/Warsaw
 
 **Latest Owner direction (07:34:52 UTC):** stop the repeated research loop and actually build a working world. Prioritize a product capability, not another campaign plan. Keep the long-horizon destination: one persistent curved planet with real exterior/interior continuity, player presence, spatial matter operations and save/reload. The immediate convergence path remains trustworthy surface presence → continuous CAVE-001 route → one material operation → same-world persistence.
+
+### Strategic re-evaluation — Owner instruction 2026-12-15 08:42:23 UTC
+
+**Decision:** preserve the destination, change the product path. CAVE-001 at R=10 is a topology/gravity falsification fixture, not a use-scale world. Keep the 4.8-radian `walkable-planetary-ramp-v2` as a stress route; it spawns on the chamber floor and tests interior-to-far-side-exterior ascent, not exterior approach → cave entry → return.
+
+The first inhabitable place should use the existing bent-entry `walkable-room-v1` geometry, with an exterior spawn, surface approach, cave entry and reverse return under the GravityAligned motor. Do not quietly fall back to the legacy CaveWalkingMotor.
+
+A full-domain uniform grid cannot be scaled to use-scale by changing only radius: `CavePlanetSpecimen.js` keeps a reference cell size of `22/56` and caps resolution at 80. At illustrative R=1000 wu it requests 5096 cells/axis and rejects the specimen; forcing 80 produces 25.025 wu cells, only 0.092 cell across a 2.3 wu passage. Keep final representation undecided; next compare a global analytic/procedural host with local refined regions against a sparse hierarchical field on the same boundary/query fixture.
+
+Carry world id/revision and a bounded region-operation boundary from the start, so the first place can become editable and persistent without replacing its source model. The first real slice must converge Play, Inspect, a bounded spatial edit and save/reload; A1/A0 test campaigns are means, not separate product destinations.
 
 ### Fresh repository state
 
@@ -57,13 +67,14 @@ The complete result and exact identities are recorded in [Issue #21 comment 7727
 
 ### Next decisive operation
 
-1. **Muse:** publish the complete candidate diff and exact bond-test source in a reviewable GitHub surface; keep it off canonical `main` until review. Resolve the support-gap definition against the existing `measureGravityAlignedNormalGap` geometry, then certify the seated pose with a same-revision support re-probe and post-seat gap measurement. Include oblique planes, a curved transition and a finite support edge; do not enlarge the gravity probe.
-2. **GPT:** independently review the full source/test candidate and compare its contact math with the canonical Viewer diagnostic. Do not edit the motor algorithm in parallel with Muse.
-3. **Viewer convergence:** if the candidate is accepted, update the Presence label, `dataset.pmlSurfaceBond` and `gravity-aligned-viewer-wiring.test.js` together. Canonical Viewer currently says OFF and writes OFF, while the proposed motor default would silently enable it.
-4. **Native gate:** retain the 40 wu analytic-sphere route, direction change and braking across six orientations; add true-normal-gap and post-seat controls; run the exact authored ramp. For the six package failures, compare a clean current-main base against the candidate and name the exact failing tests before calling them pre-existing.
-5. Only after stable contact and A0 finite-shape query authority are credible: verify exterior → natural opening → interior → exterior on one exact build, then request a narrow Owner Play observation. Keep MAT-001 reference work bounded until a shared world-revision/custody boundary is credible.
+1. **Muse / A1:** publish the complete candidate source and 11-test file. Correct the true local capsule-normal gap, perform same-revision post-seat support re-probing and true-gap verification, and test oblique planes, curved transitions, finite edges, jump/landing and rollback.
+2. **GPT / product place:** prepare the exterior-first bent-entry route using `walkable-room-v1` geometry on the GravityAligned controller. Start outside, approach the aperture, enter the chamber and reverse back out. Keep the existing planetary ramp as a separate global-continuity stress fixture.
+3. **GPT / scale:** compare a global analytic/procedural host with local refinement against a sparse hierarchical field. The current uniform full-domain specimen is not a use-scale path; keep region boundaries in one global coordinate frame and query revision.
+4. **A0 / shared route:** make finite-body bounds conservative on the exact route, then combine query + contact + Viewer in one source-bound browser/CDP build.
+5. **Matter:** define the region revision and operation commit boundary before the first edit, then perform one bounded heterogeneous excavation and durable save/reload. Do not use the current aggregate OwnershipLedger as spatial authority.
+6. Ask for Owner observation only after exact-build route assertions and adversarial review pass.
 
-**Do not add another research campaign or promote a report as a product result. The next meaningful threshold is a reviewable, geometrically correct candidate on the authored ramp, followed by one continuous Viewer route.**
+**Progress criterion:** the next important milestone is no longer another isolated motor PASS. It is one controllable, exterior-first place with honest finite-body clearance, shared Play/Inspect state and a credible path to spatial mutation/persistence.
 ---
 
 ## Live continuation checkpoint — New-conversation recovery and playable-planet direction — 2026-12-15, 07:25 Europe/Warsaw
