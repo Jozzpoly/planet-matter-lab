@@ -1,3 +1,48 @@
+## Live checkpoint — A1 first-boundary falsifier and CAVE-002 rev C — 2026-12-15
+
+### Canonical state
+- Latest `main` before this baton update: `c874d3621271b4d949f386c2ec13a6b865051d35`.
+- Runtime source remains `c62efcabb7c5bde26604540678dc0c738541bde4`; test checkpoint remains `592e155a5d54e34020d8633d3e6c4aad54f0c6b3`; `pml-build.json` still points to them. This work unit made no runtime/test/manifest changes.
+- No open PR. No new Muse reply or commit since the uncommitted candidate posted in Issue #21 comment 7731808855.
+- GPT did not run native Node tests, package check/build, browser Play or deployment. The exact local PML checkout/runtime remains unavailable.
+
+### A1 — revised contact candidate still fails the first-boundary contract
+Muse's new normal-gap metric, slope-derived gravity-ray envelope and post-seat same-revision re-probe/rollback resolve the earlier planar geometry errors. But the new independent thin-lip control in [Issue #21 comment 7732300578](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7732300578) demonstrates false support:
+- one trilinear cell contains air → 0.011 wu solid lip → air → deeper solid;
+- fixed probe sampling and normal-ray binary search skip the lip;
+- motor selects a deeper, walkable boundary at 0.064 wu rather than the first steep boundary at 0.027 wu;
+- snap does not trigger and the motor can report grounded while a thin non-walkable layer remains between capsule and selected floor.
+This is a constructed exact trilinear counterexample, not a claim about the authored CAVE data and not native-executed. It is enough to reject fixed-spacing sampling as a general guarantee.
+
+**Required next A1 change:** a query that certifies the first boundary along a finite ray, split at every grid-cell boundary. Inside one trilinear cell, restriction to a line is a polynomial of degree ≤3. Isolate all roots (including double/tangent and near-coincident roots) by derivative-root partitioning plus outward interval bounds; traverse intervals in ray order and accept a support candidate only after all preceding intervals are certified air. Use the same query for gravity-foot boundary discovery and true normal-gap measurement. If the root or preceding-air proof is ambiguous, return UNRESOLVED. See [Issue #21 comment 7732549669](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7732549669).
+
+Do not land the Muse candidate on its 35/35 targeted plane/slope matrix alone. Still outstanding: first-boundary root isolation, permanent thin-lip negative control, true ramp cost, clean-base vs candidate native suite, and explicit consumer-scoped `surfaceBond` policy. A0 static finite-body false-CLEAR remains a separate blocker.
+
+### CAVE-002 — supersede the earlier ingress proposals with rev C
+The earlier S5/short-ramp proposals are historical; they are not current geometry authority. The latest candidate is [Issue #21 comment 7732896519](https://github.com/Jozzpoly/planet-matter-lab/issues/21#issuecomment-7732896519).
+
+- One global analytic spherical host, R=1000 wu; cave path is parameterized by surface arc length s.
+- Tube radius 1.15 wu. Entry ramp s∈[-8,16], room plateau s∈[16,24], mirrored exit ramp s∈[24,48].
+- Seventh-order smootherstep S7(x)=35x^4−84x^5+70x^6−20x^7.
+- Entry depth d(t): `-2 + 0.85*S7(t/0.2)` for t≤0.2; `-1.15 + 7.13*S7((t−0.2)/0.8)` thereafter, t=(s+8)/24. Exit mirrors the entry. Plateau depth 5.98 wu.
+- At entry floor seam s=−3.2, d=−1.15=−tubeRadius and d', d'', d''' all vanish. The lower tube wall meets the host sphere at Qfloor=R·u with matching position/tangent/curvature (C2). Exit floor seam s=43.2. The floor seam is the walkable contact transition; the roof seam is a separate overhead rim.
+- Analytic calculation: max floor-normal grade ≈39.156° (s≈6.412); roof-side shell crossing s≈4.503; centreline shell crossing s≈3.047; roof seam local grade≈35.811°. Surface separation of floor seams≈46.4 wu. Floor seam→room join centreline length≈21.111 wu per side; room plateau≈7.952 wu; total floor route≈50.174 wu. Exterior approach to first seam≈4.8 wu.
+- Room centre near s=20, depth5.5 wu, rounded-room half extents [3,4,1.35], corner radius0.28. Nominal room floor depth7.13 wu matches the tube floor at the room join (5.98+1.15=7.13).
+- Capsule support extent along the floor normal is m=0.22+0.68*cos(grade). It is0.90 wu at the flat seam and≈0.747 wu at maximum grade. This is a cross-section fit check only, not a full-body/swept clearance proof.
+- Use one local refined field around the cave, not a dense R=1000 full-domain grid. A rough 12×52×12 wu oriented region at h≈0.25 would hold ~0.5M Float64 vertices (~3.8 MiB), before overhead/projections. This is a sizing estimate, not an implemented region system. Global sphere and analytic cave remain source truth; local field/mesh is a cache until a region-operation authority is defined.
+
+**Why rev C supersedes the earlier candidate:** the floor/host seam is designed to be tangent with curvature continuity, instead of relying on the centreline shell crossing or an abrupt hard CSG rim. The earlier S5 derivative and R10 ramp remain historical experiments only. The existing R=10 CAVE profiles and 4.8-rad ramp remain useful topology/gravity falsification fixtures, not the use-scale game world.
+
+### Current decisive operations
+1. Muse: close A1 with certified first-boundary detection, the thin-lip negative control, real-ramp cost and a same-environment clean-base/candidate native gate. No motor edits by GPT.
+2. GPT/product: turn CAVE-002 rev C into a source-bound analytic specimen + bounded local region and a Play/Inspect consumer of one world ID/revision. Validate full capsule route in both directions before promoting it.
+3. Keep the 4.8-rad R=10 ramp unchanged as a stress fixture. Do not select a global uniform grid or promote the mesh as matter authority.
+4. Only after the place is inhabitable, converge one spatial edit with material measure/custody and durable save/reload.
+
+**Product threshold:** one exterior-to-exterior cave route the Owner can inhabit, inspect and later edit. Another motor PASS, geometry note or campaign document alone does not meet it.
+
+---
+
 ## Live continuation checkpoint — Muse A1 contact candidate and compact ingress geometry — 2026-12-15, 11:35 Europe/Warsaw
 
 ### Fresh repository identity
